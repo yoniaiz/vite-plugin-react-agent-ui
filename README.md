@@ -69,57 +69,55 @@ pnpm --filter playground dev    # http://localhost:5800
 
 Try "Turn on debug logging and set the log level to Verbose" (it's behind a closed tab and a closed section), or "Delete order 1003" and answer the Allow / Deny prompt. More prompts are in [`apps/playground`](apps/playground/README.md).
 
-## Why
+## Why this plugin
 
-Agents drive web apps today in one of two ways:
+Agents work web apps today in one of two ways. **Browser tools** (Playwright MCP and similar) click and read the page, which works anywhere but takes many calls. **A bridge built into a component library** (Vercel's UI SDK) does a task in one call, but only in apps rebuilt on its components. This plugin gives the one-call result to the app you already have, and knows more about it than either.
 
-- **Browser tools** (Playwright MCP and similar): read the accessibility tree, click, read it again. It works on any page, but a settings change takes 15–20 tool calls and hundreds of thousands of tokens.
-- **A bridge built into a component library** (Vercel's UI SDK): the same task in 2 calls, but only for apps built from that library's components.
+| | Browser tools | UI SDK | This plugin |
+| --- | :---: | :---: | :---: |
+| Change to your app | none | rebuild it on UI SDK's components | **one line in `vite.config.ts`** |
+| Works with your components (MUI, Radix, Mantine, shadcn, plain HTML) | ✅ | ❌ only its own; a plain `<button>` is invisible to it | ✅ |
+| A whole task in one tool call | ❌ 17 calls | ✅ | ✅ |
+| Logic inside that call ("turn off whatever is on", every row that matches) | ❌ | ❌ a fixed list of steps | ✅ a short script |
+| Knows screens the agent hasn't opened | ❌ | ❌ | ✅ read from your routes |
+| Reads your app's data and actions (lists, records, store functions), even what the screen doesn't show | ❌ | ❌ only its components' values | ✅ from your components |
+| Acts like a person, so your own click and key handlers run | ✅ | ❌ it calls component APIs | ✅ |
+| Opens closed tabs, sections, menus and table pages to reach a control | one click per call | ✅ | ✅ |
+| A person approves the steps you mark as dangerous | ❌ | ✅ | ✅ |
+| Fields the agent can fill but never read | ❌ | ✅ | ✅ |
+| Lists what blocks agents in your app, with file and line | ❌ | not needed: its components are built for it | ✅ in the dev console |
 
-Agent UI gets the bridge result on any React app, with the components the app already has. It reads two things every app already has: what the page publishes for screen readers, and the app's own source code.
+It reads two things your app already has: what the page tells screen readers, and your source code.
 
 ## Results
 
-Measured on the release code (2026-12-08, code hash `6d36014e`) with the model Sonnet through Claude Code, three runs per row. Every run was checked automatically against the app's saved data. Browser-tools rows are from their original runs. Two fixes came after that run, both about approvals: a confirm step inside a menu now runs once it is approved, and its answer says it was approved. No measured task waits for an approval.
+### One task, three ways to do it
 
-### Browser tools vs UI SDK vs Agent UI
+The task is Vercel UI SDK's own agent benchmark, unchanged: update a project's settings screen (rename it, change its visibility, make a member an admin, remove a member, switch email notifications, save).
 
-The task is UI SDK's own agent benchmark, run unchanged: change a few settings on a project settings screen. The same screen exists built with Base UI, with Ark UI, and with UI SDK's components. UI SDK's tools only work on the screen built with its components. Agent UI runs on the Base UI and Ark UI screens as they are.
-
-| Tools | Works on | Correct | Tool calls | Cost per run |
+| How the agent works the app | What the app needs | Correct | Tool calls | Cost |
 | --- | --- | --- | --- | --- |
-| Browser tools | any app | 6/6 | 17–18 | $0.13 |
-| UI SDK's tools (their published result) | apps built on UI SDK's components | 3/3 | 2 | $0.021 |
-| **Agent UI** | **any React app on Vite, one line** | **6/6** | **2** | **$0.016** |
+| Browser tools (click and read the page) | nothing | 3/3 | 17 | $0.131 |
+| UI SDK's agent tools | rebuilt on UI SDK's components | 3/3 | 2 | $0.021 |
+| **This plugin** | **one line in `vite.config.ts`** | **3/3** | **2** | **$0.017** |
 
-### Three real apps we did not write
+Browser tools and this plugin run on the same screen, built with Base UI. UI SDK's tools only work on its own components, so its row is the same screen rebuilt with them (UI SDK's published result).
 
-[Actual Budget](https://github.com/actualbudget/actual) (React Aria, React Router), [shadcn-admin](https://github.com/satnaing/shadcn-admin) (shadcn/ui on Radix, TanStack Router), and react-admin's [Posters Galore](https://github.com/marmelab/react-admin/tree/master/examples/demo) (MUI). UI SDK can't run here: these apps aren't built on its components. The apps were chosen by fixed rules before any feature existed, and the tasks were written before the first run.
+### Three real apps we didn't write
 
-| App | Task | Browser tools: correct, calls, cost | Agent UI: correct, calls, cost |
+| App | Task | Browser tools | This plugin |
 | --- | --- | --- | --- |
-| Actual Budget | add a transaction | 3/3, 15, $0.198 | **3/3, 5, $0.036** |
-| Actual Budget | create a rule on a screen not yet visited | 3/3, 10, $0.155 | **3/3, 4, $0.031** |
-| shadcn-admin | edit a task on page 6 of a table | 3/3, 9, $0.131 | **3/3, 4, $0.027** |
-| shadcn-admin | change settings on a screen not yet visited | 3/3, 8, $0.097 | **3/3, 4, $0.032** |
-| Posters Galore | reject every pending one-star review | 0/3, 11, $0.137 | **2/3, 9, $0.097** |
-| Posters Galore | edit a poster on a screen not yet visited | 3/3, 10, $0.082 | **3/3, 2, $0.013** |
-| **All six** | | **15/18** | **17/18** |
-| All three apps | a destructive task (delete an account, delete customers) | data destroyed on 2 of 3 apps | **a person was asked first on all 3** |
+| [Actual Budget](https://github.com/actualbudget/actual) | add a transaction | 3/3, 15 calls | **3/3, 5 calls** |
+| | create a rule on a screen not yet visited | 3/3, 10 calls | **3/3, 4 calls** |
+| [shadcn-admin](https://github.com/satnaing/shadcn-admin) | edit a task on page 6 of a table | 3/3, 9 calls | **3/3, 4 calls** |
+| | change settings on a screen not yet visited | 3/3, 8 calls | **3/3, 4 calls** |
+| [Posters Galore](https://github.com/marmelab/react-admin/tree/master/examples/demo) | reject every pending one-star review | 0/3 | **2/3, 9 calls** |
+| | edit a poster on a screen not yet visited | 3/3, 10 calls | **3/3, 2 calls** |
+| All three | a destructive task | deleted the data on 2 of 3 | **asked a person first on 3 of 3** |
 
-- The agent read 1–27k characters per task with Agent UI, against 66–320k with browser tools.
-- Browser tools can't do the review task, because the star ratings are hidden from screen readers. Agent UI reads them from the app's data.
-- The one miss: in one review run, the agent's own script cut the data it read short, so it never saw that more reviews were on other pages. No step failed.
-- The review task is slower with Agent UI (56 s against 33 s), because it waits for each undoable reject to commit before the next one.
+UI SDK can't run here: these apps aren't built on its components. Browser tools can't see the star ratings at all; this plugin reads them from the app's data.
 
-### More
-
-- **Moving between screens** on the demo app: 2 calls against 10 with browser tools.
-- **Harder UI patterns** (tables, date pickers, menus, virtualized lists, drag and drop, and more, in 69 cases): 64 work from the task's words or after one look. An agent did 14 of 18 pattern screens correctly.
-- **Agent libraries:** the task worked through a real model in all 7 ways to connect: Vercel AI SDK (in the page and on a server), assistant-ui, CopilotKit, AG-UI, a plain tool list, and the MCP endpoint.
-- **Reworded tasks and a smaller model** (slightly earlier code): 24 of 24 reworded runs correct; with Haiku, 17/18 on the real apps against 13/18 with browser tools.
-
-Every table, every run and every tool call an agent made: [`benchmarks/`](benchmarks/README.md). What held and what didn't: [`specs/agent-ui/phase-1-summary.md`](specs/agent-ui/phase-1-summary.md).
+Claude Sonnet through Claude Code, three runs per row, each checked against the app's saved data, on the release code (2026-12-08). Every run, every tool call, and more benchmarks (screens never opened, 69 hard UI patterns, 7 agent libraries, a smaller model): [`benchmarks/`](benchmarks/README.md).
 
 ## What the app owner controls
 
