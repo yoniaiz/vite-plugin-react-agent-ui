@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import type {} from "@agent-ui/vite-plugin/client";
+import type {} from "vite-plugin-react-agent-ui/client";
 import { expect, test, type Page } from "@playwright/test";
 import { preview, type PreviewServer } from "vite";
 

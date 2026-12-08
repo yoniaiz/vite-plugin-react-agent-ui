@@ -640,7 +640,7 @@ async function keyStep(session: Session, keys: string, number: number, turn: Tur
     pressed.push(combo)
   }
   const changes = location.href !== at ? [`the page moved to ${quote(location.pathname + location.search + location.hash)}`] : differences(before, picture())
-  const done: StepDone = { step: number, target: keys, did: `pressed ${keys}${on}`, ...(changes.length ? { changes } : {}) }
+  const done: StepDone = { step: number, target: keys, did: `pressed ${keys}${on}${approvedNote(focused?.confirm)}`, ...(changes.length ? { changes } : {}) }
   session.done.push(done)
   notePending(session, done)
   refreshTouched(session)
@@ -671,7 +671,7 @@ async function dragStep(session: Session, step: Step, number: number, turn: Turn
   const changes = differences(before, picture())
   turn.changed({ step: number, do: "drag", target: step.target, control: `item ${quote(planned.item.name)}`, before: outcome.before, after: outcome.after })
   session.changedAt = performance.now()
-  const done: StepDone = { step: number, target: step.target, did: outcome.did, ...(changes.length ? { changes } : {}) }
+  const done: StepDone = { step: number, target: step.target, did: `${outcome.did}${approvedNote(planned.confirm)}`, ...(changes.length ? { changes } : {}) }
   session.done.push(done)
   notePending(session, done)
   refreshTouched(session)
@@ -703,6 +703,10 @@ function multiValued(control: Control) {
   return el instanceof HTMLInputElement && el.value === "" && valueOf(control) !== ""
 }
 
+function approvedNote(confirm: string | undefined) {
+  return confirm === undefined ? "" : `; it needed a person and the app's approval allowed it: ${quote(confirm)}`
+}
+
 function pickerNeedsPerson(control: Control) {
   return new StepError(`${quoteKey(control)} needs a person: ${FILE_NOTE.toLowerCase()} Ask the person to choose the file`)
 }
@@ -714,7 +718,8 @@ async function actStep(
   turn: Turn,
   held: { control: Control | null }
 ): Promise<Value> {
-  const { control, via, reads, option, cell: inCell, end, thumbs } = await resolve(step)
+  let resolved = await resolve(step)
+  let { control } = resolved
   held.control = control
   if (control.role === "signature") throw new StepError(`${quoteKey(control)} needs a person: ${SIGNATURE_NOTE} Ask the person to sign it`)
   if (control.role === "file") throw pickerNeedsPerson(control)
@@ -730,8 +735,15 @@ async function actStep(
       ...(control.confirm !== undefined ? { confirm: control.confirm } : {}),
     })
     if (refused) throw new Refused(refused)
-    if (!control.el.isConnected) throw new StepError(`${quote(key)} left the page while waiting for approval`)
+    if (!control.el.isConnected) {
+      const again = await resolve(step).catch(() => null)
+      if (!again || keyOf(again.control) !== key) throw new StepError(`${quote(key)} left the page while waiting for approval`)
+      resolved = again
+      control = again.control
+      held.control = control
+    }
   }
+  const { via, reads, option, cell: inCell, end, thumbs } = resolved
   const before = picture()
   const at = location.href
   const was = valueOf(control)
@@ -769,7 +781,7 @@ async function actStep(
   const done: StepDone = {
     step: number,
     target: step.target,
-    did: `${control.kind} ${quote(key)}: ${via ? `${via}, ` : ""}${outcome.did}`,
+    did: `${control.kind} ${quote(key)}: ${via ? `${via}, ` : ""}${outcome.did}${step.do === "expect" ? "" : approvedNote(control.confirm)}`,
     ...(changes.length ? { changes } : {}),
   }
   session.done.push(done)

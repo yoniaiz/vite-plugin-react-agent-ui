@@ -26,7 +26,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@agent-ui/vite-plugin": "workspace:*",
+    "vite-plugin-react-agent-ui": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",

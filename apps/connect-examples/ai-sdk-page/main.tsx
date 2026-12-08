@@ -1,4 +1,4 @@
-import { agentUITools } from "@agent-ui/connect/ai-sdk"
+import { agentUITools } from "agent-ui-connect/ai-sdk"
 import { useChat } from "@ai-sdk/react"
 import { DirectChatTransport, stepCountIs, ToolLoopAgent } from "ai"
 import { createRoot } from "react-dom/client"

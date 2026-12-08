@@ -27,14 +27,14 @@ function linkedApp() {
   rmSync(APP, { recursive: true, force: true })
   cpSync(FIXTURE, APP, { recursive: true })
   const modules = path.join(APP, "node_modules")
-  mkdirSync(path.join(modules, "@agent-ui"), { recursive: true })
+  mkdirSync(modules, { recursive: true })
   const own = path.join(PACKAGE_DIR, "package.json")
   const reactDom = packageDir("react-dom", own)
   const links = {
     react: packageDir("react", own),
     "react-dom": reactDom,
     scheduler: packageDir("scheduler", path.join(reactDom, "package.json")),
-    "@agent-ui/vite-plugin": PACKAGE_DIR,
+    "vite-plugin-react-agent-ui": PACKAGE_DIR,
   }
   for (const [name, target] of Object.entries(links)) symlinkSync(target, path.join(modules, name), "dir")
 }

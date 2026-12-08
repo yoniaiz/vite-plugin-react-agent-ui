@@ -19,7 +19,7 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
-    "@agent-ui/vite-plugin": "workspace:*",
+    "vite-plugin-react-agent-ui": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "^24.0.0",
     "@types/react": "catalog:",

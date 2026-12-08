@@ -1,6 +1,6 @@
 # Phase 1 summary: operating and navigating any React app, out of the box
 
-All numbers in "Results" sections 1–3 come from the release run (task 43, 2026-12-08) on the release code, `packages/*/src` hash `6d36014e`, model Sonnet (`claude-sonnet-5-5`), three runs per row. Browser-tools baselines come from their original runs (they don't depend on our code). Section 4 is a validation run on slightly earlier code, labelled as such.
+All numbers in "Results" sections 1–3 come from the release run (task 43, 2026-12-08) on the release code, `packages/*/src` hash `6d36014e`, model Sonnet (`claude-sonnet-5-5`), three runs per row. Browser-tools baselines come from their original runs (they don't depend on our code). Section 4 is a validation run on slightly earlier code, labelled as such. Two fixes came after the release run, both about approvals (task 47: a confirm step inside a menu now runs once approved, where clicking the approval closed the menu; task 48: the step's answer says the approval allowed it); no measured task waits for an approval.
 
 ## What phase 1 is
 

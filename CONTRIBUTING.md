@@ -17,7 +17,7 @@ pnpm exec playwright install chromium
 pnpm typecheck                                   # every package
 pnpm test                                        # unit tests (Vitest)
 pnpm -r --if-present test:browser                # browser tests of the packages (Playwright, Chromium)
-pnpm --filter @agent-ui/vite-plugin test         # the plugin's Vitest and Playwright suites
+pnpm --filter vite-plugin-react-agent-ui test         # the plugin's Vitest and Playwright suites
 pnpm e2e                                         # root smoke test
 pnpm --filter demo build && pnpm --filter demo e2e   # the demo app with the plugin (one test checks the production build)
 pnpm --filter agent-benchmark e2e                # the benchmark screens and the production-build check

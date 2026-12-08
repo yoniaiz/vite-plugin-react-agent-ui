@@ -1,4 +1,4 @@
-import { agentUIToolkit } from "@agent-ui/connect/assistant-ui"
+import { agentUIToolkit } from "agent-ui-connect/assistant-ui"
 import { AssistantRuntimeProvider, AuiConfig, ComposerPrimitive, MessagePrimitive, ThreadPrimitive, Tools } from "@assistant-ui/react"
 import { AssistantChatTransport, useChatRuntime } from "@assistant-ui/react-ai-sdk"
 import { lastAssistantMessageIsCompleteWithToolCalls } from "ai"

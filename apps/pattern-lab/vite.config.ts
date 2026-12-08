@@ -1,4 +1,4 @@
-import agentUI from "@agent-ui/vite-plugin"
+import agentUI from "vite-plugin-react-agent-ui"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 

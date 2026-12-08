@@ -1,15 +1,15 @@
-# @agent-ui/vite-plugin
+# vite-plugin-react-agent-ui
 
 One line in a Vite config lets any AI agent operate a React app's UI, know its screens and its building blocks.
 
 ## Install
 
 ```bash
-pnpm add -D @agent-ui/vite-plugin
+pnpm add -D vite-plugin-react-agent-ui
 ```
 
 ```ts
-import agentUI from "@agent-ui/vite-plugin"
+import agentUI from "vite-plugin-react-agent-ui"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 

@@ -145,4 +145,27 @@ test.describe("stock Mantine selects and pagination", () => {
     expect(result.steps[0].did).toContain("turned 2 pages on in the table")
     expect(await page.getByTestId("orders").textContent()).not.toContain("1013")
   })
+
+  test("a confirm item in a menu runs after an approval given by clicking outside the menu, which closes it", async ({ page }) => {
+    await page.evaluate(() => {
+      const probe = window as unknown as { __agent: { setApprover(approve: () => Promise<boolean>): void }; __asked: number }
+      probe.__asked = 0
+      probe.__agent.setApprover(async () => {
+        probe.__asked += 1
+        await new Promise((done) => setTimeout(done, 50))
+        document.querySelector<HTMLElement>("[data-testid=state]")!.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }))
+        document.querySelector<HTMLElement>("[data-testid=state]")!.click()
+        await new Promise((done) => setTimeout(done, 300))
+        return true
+      })
+    })
+    const opened = await run(page, 'await press("Actions for Beta")')
+    expect(opened.error).toBeUndefined()
+    await page.evaluate(() => ((window as unknown as { __asked: number }).__asked = 0))
+    const result = await run(page, 'await press("Actions for Beta > Archive project")')
+    expect(result.error).toBeUndefined()
+    expect(result.steps[0].did).toContain(`it needed a person and the app's approval allowed it: "This archives the project"`)
+    await expect(page.getByTestId("projects")).toHaveText("Alpha")
+    expect(await page.evaluate(() => (window as unknown as { __asked: number }).__asked)).toBe(1)
+  })
 })

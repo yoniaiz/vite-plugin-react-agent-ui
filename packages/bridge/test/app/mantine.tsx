@@ -1,5 +1,5 @@
 import "@mantine/core/styles.css"
-import { Autocomplete, MantineProvider, MultiSelect, Pagination, Select, Table, Button } from "@mantine/core"
+import { Autocomplete, MantineProvider, Menu, MultiSelect, Pagination, Select, Table, Button } from "@mantine/core"
 import * as React from "react"
 import { createRoot } from "react-dom/client"
 
@@ -41,6 +41,45 @@ function Orders() {
       </Table>
       <Pagination total={Math.ceil(rows.length / PAGE_SIZE)} value={page} onChange={setPage} />
       <output data-testid="orders">{rows.map((row) => row.id).join(",")}</output>
+    </section>
+  )
+}
+
+function Projects() {
+  const [projects, setProjects] = React.useState(["Alpha", "Beta"])
+  return (
+    <section aria-label="Projects">
+      <Table>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>Project</Table.Th>
+            <Table.Th>Actions</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {projects.map((name) => (
+            <Table.Tr key={name}>
+              <Table.Td>{name}</Table.Td>
+              <Table.Td>
+                <Menu>
+                  <Menu.Target>
+                    <Button size="xs" aria-label={`Actions for ${name}`}>
+                      ...
+                    </Button>
+                  </Menu.Target>
+                  <Menu.Dropdown>
+                    <Menu.Item>Rename project</Menu.Item>
+                    <Menu.Item data-agent-confirm="This archives the project" onClick={() => setProjects((all) => all.filter((one) => one !== name))}>
+                      Archive project
+                    </Menu.Item>
+                  </Menu.Dropdown>
+                </Menu>
+              </Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+      <output data-testid="projects">{projects.join(",")}</output>
     </section>
   )
 }
@@ -105,6 +144,7 @@ function Screen() {
       </label>
       <output data-testid="state">{JSON.stringify({ language, typedLanguage, level, options, searchOptions })}</output>
       <Orders />
+      <Projects />
     </main>
   )
 }

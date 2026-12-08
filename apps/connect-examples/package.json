@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@ag-ui/client": "1.0.5",
-    "@agent-ui/connect": "workspace:*",
+    "agent-ui-connect": "workspace:*",
     "@ai-sdk/openai": "3.0.147",
     "@ai-sdk/provider": "4.0.40",
     "@ai-sdk/react": "^4.0.196",
@@ -25,7 +25,7 @@
     "rxjs": "7.8.1"
   },
   "devDependencies": {
-    "@agent-ui/vite-plugin": "workspace:*",
+    "vite-plugin-react-agent-ui": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",

@@ -251,12 +251,12 @@ function addPlugin(app) {
   const indent = lines[pluginAt].match(/^\s*/)[0]
   const edited = [...lines]
   edited.splice(pluginAt + 1, 0, `${indent}agentUI(),`)
-  edited.splice(lastImport + 1, 0, `import agentUI from ${quote}@agent-ui/vite-plugin${quote}${semi}`)
+  edited.splice(lastImport + 1, 0, `import agentUI from ${quote}vite-plugin-react-agent-ui${quote}${semi}`)
 
-  const scope = path.join(path.dirname(file), "node_modules", "@agent-ui")
-  const link = path.join(scope, "vite-plugin")
-  const madeScope = !existsSync(scope)
-  if (madeScope) mkdirSync(scope, { recursive: true })
+  const modules = path.join(path.dirname(file), "node_modules")
+  const link = path.join(modules, "vite-plugin-react-agent-ui")
+  const madeModules = !existsSync(modules)
+  if (madeModules) mkdirSync(modules, { recursive: true })
   if (existsSync(link)) throw new Error(`${app.name}: ${link} already exists`)
   symlinkSync(PLUGIN_PACKAGE, link, "dir")
   writeFileSync(file, edited.join("\n"))
@@ -272,7 +272,7 @@ function addPlugin(app) {
     try {
       if (lstatSync(link).isSymbolicLink()) unlinkSync(link)
     } catch {}
-    if (madeScope && existsSync(scope) && readdirSync(scope).length === 0) rmdirSync(scope)
+    if (madeModules && existsSync(modules) && readdirSync(modules).length === 0) rmdirSync(modules)
   }
   return {
     file: app.viteConfig,

@@ -1,6 +1,6 @@
 import * as React from "react"
 import { createRoot } from "react-dom/client"
-import { type ApprovalRequest, getAgentUI } from "@agent-ui/vite-plugin/client"
+import { type ApprovalRequest, getAgentUI } from "vite-plugin-react-agent-ui/client"
 
 type Probe = Window & { __bridgeAtStart?: boolean; __asked?: ApprovalRequest[] }
 

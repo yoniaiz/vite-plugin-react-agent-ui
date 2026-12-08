@@ -2,7 +2,7 @@ import "@mantine/core/styles.css"
 import "@mantine/notifications/styles.css"
 import "./styles.css"
 
-import { agentUIToolkit } from "@agent-ui/connect/assistant-ui"
+import { agentUIToolkit } from "agent-ui-connect/assistant-ui"
 import { AssistantRuntimeProvider, AuiConfig, Tools } from "@assistant-ui/react"
 import { AssistantChatTransport, useChatRuntime } from "@assistant-ui/react-ai-sdk"
 import { createTheme, MantineProvider, Notification } from "@mantine/core"

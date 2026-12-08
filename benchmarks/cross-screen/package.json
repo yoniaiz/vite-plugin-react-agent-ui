@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@agent-ui/vite-plugin": "workspace:*",
+    "vite-plugin-react-agent-ui": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "@vitejs/plugin-react": "catalog:",

@@ -1,4 +1,4 @@
-import { createAgentUIRunner } from "@agent-ui/connect/ag-ui"
+import { createAgentUIRunner } from "agent-ui-connect/ag-ui"
 import { HttpAgent, type Message } from "@ag-ui/client"
 import { useEffect, useState, useSyncExternalStore } from "react"
 import { createRoot } from "react-dom/client"

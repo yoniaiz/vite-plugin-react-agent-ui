@@ -1,5 +1,5 @@
 {
-  "name": "@agent-ui/vite-plugin",
+  "name": "vite-plugin-react-agent-ui",
   "version": "0.1.0",
   "description": "One line in a Vite config lets any AI agent operate a React app's UI and know its screens.",
   "keywords": [

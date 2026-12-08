@@ -1,4 +1,4 @@
-import { agentUIBody, useAgentUIChat } from "@agent-ui/connect/ai-sdk"
+import { agentUIBody, useAgentUIChat } from "agent-ui-connect/ai-sdk"
 import { DefaultChatTransport } from "ai"
 import { createRoot } from "react-dom/client"
 import { Composer } from "../shared/Composer.tsx"

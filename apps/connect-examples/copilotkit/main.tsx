@@ -1,4 +1,4 @@
-import { useAgentUITools } from "@agent-ui/connect/copilotkit"
+import { useAgentUITools } from "agent-ui-connect/copilotkit"
 import { AbstractAgent, EventType, type BaseEvent, type Message, type RunAgentInput } from "@ag-ui/client"
 import { CopilotChat, CopilotKitProvider, useAgent, useCopilotKit } from "@copilotkit/react-core/v2"
 import "@copilotkit/react-core/v2/styles.css"

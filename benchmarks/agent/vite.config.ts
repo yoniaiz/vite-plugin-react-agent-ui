@@ -1,5 +1,5 @@
 // Modified from vercel-labs/ui benchmarks/agent at f7d6fed; see NOTICE.md.
-import agentUI from "@agent-ui/vite-plugin"
+import agentUI from "vite-plugin-react-agent-ui"
 import react from "@vitejs/plugin-react"
 import { fileURLToPath } from "node:url"
 import { defineConfig } from "vite"

@@ -1,4 +1,4 @@
-import { createToolRunner, toolList } from "@agent-ui/connect/tools"
+import { createToolRunner, toolList } from "agent-ui-connect/tools"
 import { useState, useSyncExternalStore } from "react"
 import { createRoot } from "react-dom/client"
 import { askBrain, brainMode, type BrainMessage } from "../shared/brain.ts"

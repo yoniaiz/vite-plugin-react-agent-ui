@@ -44,7 +44,7 @@ jobs:
         run: pnpm -r --if-present --workspace-concurrency=1 test:browser
 
       - name: Plugin tests
-        run: pnpm --filter @agent-ui/vite-plugin test
+        run: pnpm --filter vite-plugin-react-agent-ui test
 
       - name: Browser tests (root, demo app, benchmark screens)
         run: |

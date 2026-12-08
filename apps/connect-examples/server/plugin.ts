@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
 import type { Message, RunAgentInput } from "@ag-ui/client"
-import { agentUIToolsFrom } from "@agent-ui/connect/ai-sdk/server"
+import { agentUIToolsFrom } from "agent-ui-connect/ai-sdk/server"
 import { createOpenAI } from "@ai-sdk/openai"
 import { frontendTools } from "@assistant-ui/react-ai-sdk"
 import { createOpenRouter } from "@openrouter/ai-sdk-provider"

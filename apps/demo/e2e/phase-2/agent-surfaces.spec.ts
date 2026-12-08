@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import type {} from "@agent-ui/vite-plugin/client";
-import agentUI from "@agent-ui/vite-plugin";
+import type {} from "vite-plugin-react-agent-ui/client";
+import agentUI from "vite-plugin-react-agent-ui";
 import react from "@vitejs/plugin-react";
 import { expect, test, type Page } from "@playwright/test";
 import { createServer, preview, type PreviewServer, type ViteDevServer } from "vite";

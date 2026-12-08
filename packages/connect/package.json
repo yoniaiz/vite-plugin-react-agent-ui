@@ -1,5 +1,5 @@
 {
-  "name": "@agent-ui/connect",
+  "name": "agent-ui-connect",
   "version": "0.1.0",
   "description": "Thin adapters from a page's agent tools (window.agentUI) to Vercel AI SDK, assistant-ui, CopilotKit, AG-UI or any model API.",
   "keywords": [

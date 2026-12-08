@@ -35,7 +35,7 @@ type Approvals = {
 }
 
 const MISSING =
-  "No agent tools on this page: window.agentUI is missing. Add agentUI() from @agent-ui/vite-plugin to the Vite config's plugins."
+  "No agent tools on this page: window.agentUI is missing. Add agentUI() from vite-plugin-react-agent-ui to the Vite config's plugins."
 const WEBMCP_SOURCE = "webmcp"
 
 let routed: { asks: Map<string, Ask>; order: Map<string, string[]> } | null = null

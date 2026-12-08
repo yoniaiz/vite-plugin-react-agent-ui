@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Agent UI">
+  <rect width="120" height="120" rx="30" fill="#C8F135"/>
+  <g transform="translate(4 2)">
+    <circle cx="42" cy="34" r="17" fill="none" stroke="#0B0B0F" stroke-width="3" opacity="0.3"/>
+    <circle cx="42" cy="34" r="9" fill="none" stroke="#0B0B0F" stroke-width="3" opacity="0.65"/>
+    <path d="M42 34 L42 92 L56 79 L66 100 L77 95 L67 74 L86 74 Z" fill="#0B0B0F" stroke="#C8F135" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

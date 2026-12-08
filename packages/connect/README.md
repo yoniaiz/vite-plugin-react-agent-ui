@@ -1,4 +1,4 @@
-# @agent-ui/connect
+# agent-ui-connect
 
 Thin adapters from the page's agent tools (`window.agentUI`, put there by `agentUI()` in the Vite config) to the tool format of agent libraries, and how coding agents reach the same tools over MCP. Tool names, descriptions and JSON schemas pass through unchanged, and every call runs in the page. The package never calls a model.
 
@@ -14,7 +14,7 @@ Example apps for each section: `apps/connect-examples/<name>/main.tsx`.
 The model runs on your server and the tools run in the browser: keys stay on the server.
 
 ```tsx
-import { agentUIBody, useAgentUIChat } from "@agent-ui/connect/ai-sdk"
+import { agentUIBody, useAgentUIChat } from "agent-ui-connect/ai-sdk"
 import { DefaultChatTransport } from "ai"
 
 const transport = new DefaultChatTransport({ api: "/api/chat", body: agentUIBody })
@@ -22,7 +22,7 @@ const chat = useAgentUIChat({ transport })
 ```
 
 ```ts
-import { agentUIToolsFrom } from "@agent-ui/connect/ai-sdk/server"
+import { agentUIToolsFrom } from "agent-ui-connect/ai-sdk/server"
 
 const body = await request.json()
 const result = streamText({ model, messages: await convertToModelMessages(body.messages), tools: agentUIToolsFrom(body) })
@@ -33,7 +33,7 @@ const result = streamText({ model, messages: await convertToModelMessages(body.m
 An agent that runs in the page itself (`DirectChatTransport`, `ToolLoopAgent`, `generateText`):
 
 ```ts
-import { agentUITools } from "@agent-ui/connect/ai-sdk"
+import { agentUITools } from "agent-ui-connect/ai-sdk"
 
 const agent = new ToolLoopAgent({ model, tools: agentUITools() })
 ```
@@ -41,7 +41,7 @@ const agent = new ToolLoopAgent({ model, tools: agentUITools() })
 ## assistant-ui (`@assistant-ui/react` 0.15)
 
 ```tsx
-import { agentUIToolkit } from "@agent-ui/connect/assistant-ui"
+import { agentUIToolkit } from "agent-ui-connect/assistant-ui"
 
 const toolkit = agentUIToolkit()
 const runtime = useChatRuntime({ transport, sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls })
@@ -54,7 +54,7 @@ Server: `tools: frontendTools(body.tools)` from `@assistant-ui/react-ai-sdk`, as
 ## CopilotKit (`@copilotkit/react-core` 1.91, v2 API)
 
 ```tsx
-import { useAgentUITools } from "@agent-ui/connect/copilotkit"
+import { useAgentUITools } from "agent-ui-connect/copilotkit"
 
 function AgentTools() {
   useAgentUITools()
@@ -90,7 +90,7 @@ const handle = createCopilotNodeHandler(createCopilotRuntimeHandler({ runtime, b
 For any agent served over AG-UI, the protocol LangGraph, Mastra and others speak, or your own. The page's tools go to the agent as AG-UI frontend tools in every run, and their calls run in the page.
 
 ```ts
-import { createAgentUIRunner } from "@agent-ui/connect/ag-ui"
+import { createAgentUIRunner } from "agent-ui-connect/ag-ui"
 import { HttpAgent } from "@ag-ui/client"
 
 const agent = new HttpAgent({ url: "/api/agent" })
@@ -105,7 +105,7 @@ await runner.run()
 ## Anything else: a plain tool list
 
 ```ts
-import { createToolRunner, openAITools, toolList } from "@agent-ui/connect/tools"
+import { createToolRunner, openAITools, toolList } from "agent-ui-connect/tools"
 
 const tools = toolList()
 const runner = createToolRunner()
