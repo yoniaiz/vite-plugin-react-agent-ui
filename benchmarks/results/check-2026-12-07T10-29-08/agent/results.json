@@ -1,0 +1,60 @@
+{
+  "framework": "react-bridge-run",
+  "task": "settings",
+  "model": "sonnet",
+  "checkCost": 0.0033445000000000003,
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 9.89,
+        "tokens": 22733,
+        "cost": 0.014900900000000002,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nThe script made every change and pressed Save in one pass. Its output showed these results:\n- The project name is now Atlas.\n- Visibility is Internal.\n- Priya Shah's role changed from Member to Admin.\n- Tom Becker was removed after I confirmed the dialog.\n- Email Deploy failures is on and Weekly digest is off. I didn't touch the Slack settings.\n\nNothing went wrong. I didn't look at the page after saving, so I haven't seen a save confirmation message."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 9.799,
+        "tokens": 22763,
+        "cost": 0.015113300000000001,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded. I used 2 tool calls: one `run` script that did everything and saved, then `done`.\n\nThe script made these changes:\n- Renamed the project to Atlas.\n- Set visibility to Internal.\n- Made Priya Shah an admin.\n- Removed Tom Becker after confirming the dialog.\n- Turned on Deploy failures and turned off Weekly digest in the Email notifications.\n\nI didn't touch the Slack notifications.\n\nThe script's own output showed each change taking effect, and it pressed Save last. Nothing went wrong. I didn't reload the page afterward to check that the saved settings persisted."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge (run)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1916,
+      "seconds": 9.89,
+      "tokens": 22733,
+      "cost": 0.014900900000000002,
+      "correct": "1/1"
+    },
+    {
+      "library": "Ark UI + bridge (run)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1920,
+      "seconds": 9.799,
+      "tokens": 22763,
+      "cost": 0.015113300000000001,
+      "correct": "1/1"
+    }
+  ]
+}

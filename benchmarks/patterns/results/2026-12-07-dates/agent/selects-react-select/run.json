@@ -1,0 +1,132 @@
+{
+  "pattern": 1,
+  "patternName": "Selects and comboboxes",
+  "screen": "selects-react-select",
+  "library": "react-select 5",
+  "task": "Set Plan to Team. Set Country to Portugal. Set Assignee to Grace Hopper. Set Shipping country to Japan and City to Osaka. Add the tags Urgent and Billing.",
+  "calls": 2,
+  "chars": 1740,
+  "done": true,
+  "seconds": 10.231,
+  "tokens": 24062,
+  "cost": 0.0324218,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "I succeeded, using 2 tool calls: one `run` script and then `done`. The script's own checks confirmed every value before I finished:\n- Plan: Team\n- Country: Portugal\n- Assignee: Grace Hopper\n- Shipping country: Japan\n- City: Osaka\n- Tags: Urgent, Billing\n\nNothing went wrong. The task didn't mention saving, so I didn't press a save button.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 5,
+  "refusals": 0,
+  "checks": {
+    "read-only": true,
+    "searchable": true,
+    "async": true,
+    "dependent": true,
+    "multi": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 5189,
+    "stop_reason": "end_turn",
+    "session_id": "4e9c13b4-2a57-48d9-8faf-c03f54463926",
+    "total_cost_usd": 0.0324218,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 6150,
+      "cache_read_input_tokens": 17298,
+      "output_tokens": 608,
+      "output_tokens_details": {
+        "thinking_tokens": 23
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6150,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 139,
+          "cache_read_input_tokens": 8163,
+          "cache_creation_input_tokens": 163,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 163
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 608,
+        "cacheReadInputTokens": 17298,
+        "cacheCreationInputTokens": 6150,
+        "webSearchRequests": 0,
+        "costUSD": 0.0324218,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 23,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 6150,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I succeeded, using 2 tool calls: one `run` script and then `done`. The script's own checks confirmed every value before I finished:\n- Plan: Team\n- Country: Portugal\n- Assignee: Grace Hopper\n- Shipping country: Japan\n- City: Osaka\n- Tags: Urgent, Billing\n\nNothing went wrong. The task didn't mention saving, so I didn't press a save button.",
+    "ttft_ms": 2479,
+    "type": "result",
+    "duration_ms": 9022,
+    "uuid": "3d3749fa-2616-4077-9301-2471345f9f41",
+    "ttft_stream_ms": 1123,
+    "time_to_request_ms": 176,
+    "first_content_frame_ms": 1124,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

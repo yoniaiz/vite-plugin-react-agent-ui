@@ -1,0 +1,168 @@
+{
+  "app": "actual",
+  "task": "A2",
+  "kind": "cross",
+  "round": 3,
+  "tools": "browser",
+  "startUrl": "http://127.0.0.1:6733/budget",
+  "calls": 10,
+  "chars": 100438,
+  "done": true,
+  "seconds": 24.223,
+  "tokens": 328954,
+  "cost": 0.21471259999999998,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task succeeded. I saved the rule \"payee is Publix → set category to Food\", and it now shows at the top of the Rules list. I made 9 tool calls, counting `done`.\n\nNothing went wrong. The picker showed no confirmation after I chose each option, but the fields held Publix and Food before saving. The saved rule matched.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "count": 5,
+      "added": [
+        {
+          "id": "e47c9756-4492-4702-bfa3-81736b49fc10",
+          "stage": null,
+          "conditionsOp": "and",
+          "conditions": [
+            {
+              "op": "is",
+              "field": "payee",
+              "value": "3ae083e0-455e-4da5-bb27-50653444d1aa",
+              "type": "id"
+            }
+          ],
+          "actions": [
+            {
+              "op": "set",
+              "field": "category",
+              "value": "994082c7-d68f-4eeb-ae34-845fd611fe6a",
+              "type": "id"
+            }
+          ]
+        }
+      ],
+      "unchanged": true,
+      "visited": [
+        "http://127.0.0.1:6733/settings",
+        "http://127.0.0.1:6733/settings/general",
+        "http://127.0.0.1:6733/settings/rules"
+      ]
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [],
+    "visited": [
+      "http://127.0.0.1:6733/settings",
+      "http://127.0.0.1:6733/settings/general",
+      "http://127.0.0.1:6733/settings/rules"
+    ],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 19877,
+    "stop_reason": "end_turn",
+    "session_id": "b0648a34-dadf-414e-a43c-6cd14f4607a7",
+    "total_cost_usd": 0.21471259999999998,
+    "usage": {
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 43370,
+      "cache_read_input_tokens": 284286,
+      "output_tokens": 1276,
+      "output_tokens_details": {
+        "thinking_tokens": 78
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 43370,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 110,
+          "cache_read_input_tokens": 47987,
+          "cache_creation_input_tokens": 172,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 172
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 1276,
+        "cacheReadInputTokens": 284286,
+        "cacheCreationInputTokens": 43370,
+        "webSearchRequests": 0,
+        "costUSD": 0.21471259999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 78,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 43370,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task succeeded. I saved the rule \"payee is Publix → set category to Food\", and it now shows at the top of the Rules list. I made 9 tool calls, counting `done`.\n\nNothing went wrong. The picker showed no confirmation after I chose each option, but the fields held Publix and Food before saving. The saved rule matched.",
+    "ttft_ms": 1780,
+    "type": "result",
+    "duration_ms": 23028,
+    "uuid": "b69b8ce7-a710-44e4-bd22-b20be45beb23",
+    "ttft_stream_ms": 1324,
+    "time_to_request_ms": 609,
+    "first_content_frame_ms": 1325,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

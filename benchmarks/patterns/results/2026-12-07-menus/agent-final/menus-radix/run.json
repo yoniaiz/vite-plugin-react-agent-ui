@@ -1,0 +1,133 @@
+{
+  "pattern": 5,
+  "patternName": "Hover-only controls, nested and context menus",
+  "screen": "menus-radix",
+  "library": "Radix (shadcn/ui style)",
+  "task": "Download report-q3.pdf. Share budget.xlsx. Move notes.txt to the Archive folder. Duplicate logo.png.",
+  "calls": 5,
+  "chars": 1774,
+  "done": true,
+  "seconds": 15.905,
+  "tokens": 49597,
+  "cost": 0.040957600000000004,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "Partly succeeded. I made 6 tool calls, counting `done`.\n\n- **Download report-q3.pdf:** done.\n- **Move notes.txt to Archive:** done. The row now reads \"Archive\".\n- **Duplicate logo.png:** done. \"logo copy.png\" appeared.\n- **Share budget.xlsx:** not done. The Share button only appears while the mouse hovers over the row, and my script can't hover. The row's \"More actions\" menu and right-click menu have no Share item. The app lists no share action either.",
+  "error": null,
+  "correct": "no",
+  "failed": [
+    "hover-display: Shared files is unset, wanted [\"budget.xlsx\"]"
+  ],
+  "changes": 4,
+  "refusals": 0,
+  "checks": {
+    "hover-opacity": true,
+    "hover-display": "Shared files is unset, wanted [\"budget.xlsx\"]",
+    "submenu": true,
+    "context-menu": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 12414,
+    "stop_reason": "end_turn",
+    "session_id": "710f6493-fe29-444f-9e2f-023a045ea9ca",
+    "total_cost_usd": 0.040957600000000004,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 6757,
+      "cache_read_input_tokens": 41856,
+      "output_tokens": 972,
+      "output_tokens_details": {
+        "thinking_tokens": 56
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6757,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 174,
+          "cache_read_input_tokens": 8797,
+          "cache_creation_input_tokens": 136,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 136
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 972,
+        "cacheReadInputTokens": 41856,
+        "cacheCreationInputTokens": 6757,
+        "webSearchRequests": 0,
+        "costUSD": 0.040957600000000004,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 56,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 6757,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Partly succeeded. I made 6 tool calls, counting `done`.\n\n- **Download report-q3.pdf:** done.\n- **Move notes.txt to Archive:** done. The row now reads \"Archive\".\n- **Duplicate logo.png:** done. \"logo copy.png\" appeared.\n- **Share budget.xlsx:** not done. The Share button only appears while the mouse hovers over the row, and my script can't hover. The row's \"More actions\" menu and right-click menu have no Share item. The app lists no share action either.",
+    "ttft_ms": 1705,
+    "type": "result",
+    "duration_ms": 14698,
+    "uuid": "759f4a2f-fbce-44f9-9173-62f9f658388c",
+    "ttft_stream_ms": 902,
+    "time_to_request_ms": 115,
+    "first_content_frame_ms": 902,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

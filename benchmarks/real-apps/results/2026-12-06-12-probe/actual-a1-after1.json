@@ -1,0 +1,12 @@
+{
+ "calls": [
+  {
+   "ms": 955,
+   "r": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Date\\\" failed: filling \\\"Date\\\" didn't hold: when the field lost focus it went back to \\\"01/01/2017\\\". On screen now, appeared in this call: button \\\"Cancel\\\", button \\\"Add\\\". The step before it is done and stays done: send a script with only what is left.\",\"line\":1,\"step\":2},\"steps\":[{\"step\":1,\"target\":\"Add New\",\"did\":\"button \\\"Add New\\\": pressed\",\"changes\":[\"row \\\"S M T W T F S\\\" appeared\",\"row \\\"Categorize 0.00\\\" appeared, with field \\\"Date field\\\"\",\"row \\\"12/25/2016 Kroger Clothing 0.00\\\" is gone\",\"row \\\"12/24/2016 Kroger Clothing 0.00\\\" is gone\",\"row \\\"12/24/2016 Kroger Clothing 0.00\\\" is gone\"]}],\"values\":{}}"
+  },
+  {
+   "ms": 28,
+   "r": "{\"ok\":true,\"value\":67,\"steps\":[],\"values\":{}}"
+  }
+ ]
+}

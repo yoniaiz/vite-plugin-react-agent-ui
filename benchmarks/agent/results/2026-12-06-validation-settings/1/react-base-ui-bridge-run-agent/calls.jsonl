@@ -1,0 +1,3 @@
+{"at":2272,"ms":68,"tool":"see_screen","args":[],"chars":263}
+{"at":4403,"ms":2554,"tool":"run","args":["{\"script\":\"await fill(\\\"Project name\\\",\\\"Atlas\\\");await choose(\\\"Visibility\\\",\\\"Internal\\\");await choose(\\\"Priya Shah > Role\\\",\\\"Admin\\\");await press(\\\"Tom Becker > Remove\\\");await press(\\\"Confirm\\\");await toggle(\\\"Email notifications > Deploy failures\\\",true);await toggle(\\\"Email notifications > Weekly digest\\\",false);return await find(\\\"\\\",{closed:true})\"}"],"chars":6625}
+{"at":8302,"ms":44,"tool":"run","args":["{\"script\":\"await press(\\\"Save settings\\\")\"}"],"chars":144}

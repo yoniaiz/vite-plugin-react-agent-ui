@@ -1,0 +1,193 @@
+✖ MUI X DataGrid: press on a column header sorts by it, not Select all rows (3380.209333ms)
+✖ selects-mantine: fill on an async combobox waits for its options and picks the match (2023.680791ms)
+✖ selects-mantine: fill with no matching suggestion says none was picked (2044.449458ms)
+✖ selects-react-select: fill on an async combobox waits for its options and picks the match (2164.176917ms)
+✖ selects-react-select: fill with no matching suggestion says none was picked (2151.782917ms)
+✖ Radix submenu: the item really runs (2119.848292ms)
+✖ MUI X tree: pressing a closed branch opens it, and the file can be opened (2004.631875ms)
+✖ react-hook-form wizard: Next blocked by validation fails with the field's error (2565.38375ms)
+✖ real-time list: a change the server undoes is reported as not held (2003.350625ms)
+✖ TanStack Table with Radix checkboxes: a toggle that took is reported as taken (2036.327042ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 0
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22710.015583
+
+✖ failing tests:
+
+test at truth.test.mjs:53:1
+✖ MUI X DataGrid: press on a column header sorts by it, not Select all rows (3380.209333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'checkbox "Select all rows": pressed',
+  +   'checkbox "Unselect all rows": pressed'
+  -   'column header "Amount": pressed; the column is now sorted ascending',
+  -   'column header "Amount": pressed; the column is now sorted descending'
+    ]
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/truth.test.mjs:56:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'checkbox "Select all rows": pressed', 'checkbox "Unselect all rows": pressed' ],
+    expected: [ 'column header "Amount": pressed; the column is now sorted ascending', 'column header "Amount": pressed; the column is now sorted descending' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at truth.test.mjs:64:3
+✖ selects-mantine: fill on an async combobox waits for its options and picks the match (2023.680791ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /picked the option "Grace Hopper"/. Input:
+  
+  'select "Assignee": filled "Grace Hopper"'
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/truth.test.mjs:67:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'select "Assignee": filled "Grace Hopper"',
+    expected: /picked the option "Grace Hopper"/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at truth.test.mjs:71:3
+✖ selects-mantine: fill with no matching suggestion says none was picked (2044.449458ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /: filled "Nobody Atall"$/. Input:
+  
+  'select "Assignee": filled "Nobody Atall"'
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/truth.test.mjs:73:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'select "Assignee": filled "Nobody Atall"',
+    expected: /: filled "Nobody Atall"$/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at truth.test.mjs:64:3
+✖ selects-react-select: fill on an async combobox waits for its options and picks the match (2164.176917ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /picked the option "Grace Hopper"/. Input:
+  
+  'select "Assignee": filled "Grace Hopper"'
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/truth.test.mjs:67:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'select "Assignee": filled "Grace Hopper"',
+    expected: /picked the option "Grace Hopper"/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at truth.test.mjs:71:3
+✖ selects-react-select: fill with no matching suggestion says none was picked (2151.782917ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /: filled "Nobody Atall"$/. Input:
+  
+  'select "Assignee": filled "Nobody Atall"'
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/truth.test.mjs:73:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'select "Assignee": filled "Nobody Atall"',
+    expected: /: filled "Nobody Atall"$/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at truth.test.mjs:79:1
+✖ Radix submenu: the item really runs (2119.848292ms)
+  AssertionError [ERR_ASSERTION]: {"step":3,"target":"Archive","did":"menu item \"More actions > Move to ▸ > Archive\": pressed","changes":["closed menu \"Move to ▸\""]}
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/truth.test.mjs:82:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at truth.test.mjs:86:1
+✖ MUI X tree: pressing a closed branch opens it, and the file can be opened (2004.631875ms)
+  AssertionError [ERR_ASSERTION]: Line 2: press "2026" failed: nothing on the page is called "2026". On screen now, around it: tree item "Finance"; its text reads "Finance". The step before it is done and stays done: send a script with only what is left.
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/truth.test.mjs:88:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at truth.test.mjs:93:1
+✖ react-hook-form wizard: Next blocked by validation fails with the field's error (2565.38375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  7 !== 6
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/truth.test.mjs:99:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 7,
+    expected: 6,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at truth.test.mjs:104:1
+✖ real-time list: a change the server undoes is reported as not held (2003.350625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/truth.test.mjs:106:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at truth.test.mjs:111:1
+✖ TanStack Table with Radix checkboxes: a toggle that took is reported as taken (2036.327042ms)
+  AssertionError [ERR_ASSERTION]: Line 1: toggle "TASK-8002" failed: turning "TASK-8002 Write onboarding In progress Medium" on didn't take: it is still off. On screen now, appeared in this call: checkbox "Select all" = "mixed", button "Title ⇅", checkbox "TASK-8001 Fix login flow Todo Low" = off, field "TASK-8001 Fix login flow Todo Low > Estimate (h)" = "1", button "TASK-8001 Fix login flow Todo Low > Open menu ⋯", checkbox "TASK-8002 Write onboarding In progress Medium" = on, field "TASK-8002 Write onboarding In progress Medium > Estimate (h)" = "2", button "TASK-8002 Write onboarding In progress Medium > Open menu ⋯", checkbox "TASK-8003 Review API keys Done High" = off, field "TASK-8003 Review API keys Done High > Estimate (h)" = "3", button "TASK-8003 Review API keys Done High > Open menu ⋯", checkbox "TASK-8004 Plan export to CSV Backlog Low" = off, field "TASK-8004 Plan export to CSV Backlog Low > Estimate (h)" = "4", button "TASK-8004 Plan export to CSV Backlog Low > Open menu ⋯" and 18 more.
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/truth.test.mjs:113:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

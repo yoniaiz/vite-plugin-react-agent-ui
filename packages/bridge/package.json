@@ -1,0 +1,46 @@
+{
+  "name": "@agent-ui/bridge",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./dom-stub": "./src/dom-stub.ts",
+    "./reader": "./src/reader.ts",
+    "./app": "./src/app.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@hello-pangea/dnd": "^18.0.1",
+    "@mantine/core": "^9.9.0",
+    "@mantine/hooks": "^9.9.0",
+    "@mui/material": "^9.6.0",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "radix-ui": "^1.8.2",
+    "react": "catalog:",
+    "react-dnd": "^16.0.1",
+    "react-dnd-html5-backend": "^16.0.1",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  },
+  "dependencies": {
+    "@agent-ui/box": "workspace:*",
+    "@agent-ui/types": "workspace:*",
+    "@testing-library/user-event": "^14.6.14",
+    "dom-accessibility-api": "^0.7.1"
+  }
+}

@@ -1,0 +1,20 @@
+diff --git a/vite.config.ts b/vite.config.ts
+index a835b99..d8be737 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
+ import tailwindcss from '@tailwindcss/vite'
+ import { tanstackRouter } from '@tanstack/router-plugin/vite'
+ import { playwright } from '@vitest/browser-playwright'
++import agentUI from '@agent-ui/vite-plugin'
+ 
+ // https://vite.dev/config/
+ export default defineConfig({
+@@ -14,6 +15,7 @@ export default defineConfig({
+       autoCodeSplitting: true,
+     }),
+     react(),
++    agentUI(),
+     tailwindcss(),
+   ],
+   resolve: {

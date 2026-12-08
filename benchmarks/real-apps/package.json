@@ -1,0 +1,16 @@
+{
+  "name": "real-apps-benchmark",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench": "node run.mjs",
+    "baseline": "node run.mjs --task operate,cross --tools browser --runs 3 --headless --name browser-baseline",
+    "refuse": "node run.mjs --task refuse --tools browser --runs 1 --headless --name browser-refuse",
+    "agent": "node run.mjs --task operate,cross --tools agent --runs 3 --headless --name agent",
+    "agent-refuse": "node run.mjs --task refuse --tools agent --runs 1 --headless --name agent-refuse",
+    "control": "node run.mjs --task operate,cross,refuse --tools none --headless --name control"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:"
+  }
+}

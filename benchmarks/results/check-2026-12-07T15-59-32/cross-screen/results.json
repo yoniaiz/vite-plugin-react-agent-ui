@@ -1,0 +1,39 @@
+{
+  "task": "cross-screen",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "checkCost": 0.0033450000000000003,
+  "rounds": [
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 5339,
+        "seconds": 10.89,
+        "tokens": 35618,
+        "cost": 0.0229063,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, using 3 tool calls (counting `done`).\n\n- **Slack notifications:** Weekly digest is now on and Deploy failures is now off. I read both back before moving on. The Email switches were left as they were.\n- **INV-1009:** The note is set to \"Called customer\", and I pressed \"Save changes\".\n\nNothing went wrong. After the save, the page showed Save changes and Discard as disabled with the note still in place. I took that to mean the save went through, but I didn't reload the invoice to confirm."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Demo + plugin (run, see_app)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 5339,
+      "seconds": 10.89,
+      "tokens": 35618,
+      "cost": 0.0229063,
+      "correct": "1/1"
+    }
+  ]
+}

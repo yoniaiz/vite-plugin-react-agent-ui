@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the agent UI plugin works</title>
+<style>
+  :root {
+    --ink: #1d2230;
+    --muted: #5d6475;
+    --line: #e3e6ee;
+    --bg: #fbfbfd;
+    --card: #ffffff;
+    --accent: #3b5bdb;
+    --accent-soft: #eef2ff;
+    --good: #2b8a3e;
+    --good-soft: #ebfbee;
+    --warn: #b35c00;
+    --warn-soft: #fff4e6;
+    --todo: #868e96;
+    --todo-soft: #f1f3f5;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 24px 96px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.02em; }
+  h2 { font-size: 24px; margin: 64px 0 12px; letter-spacing: -0.01em; }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 20px; color: var(--muted); margin-bottom: 28px; }
+  .meta { font-size: 14px; color: var(--muted); }
+  code, pre { font-family: var(--mono); font-size: 14px; }
+  code { background: var(--todo-soft); padding: 1px 5px; border-radius: 4px; }
+  pre {
+    background: #151a26; color: #e7eaf3; padding: 16px 18px; border-radius: 10px;
+    overflow-x: auto; line-height: 1.55; margin: 12px 0 18px;
+  }
+  pre .c { color: #8b93a7; }
+  pre .k { color: #9ab4ff; }
+  pre .s { color: #b8e3a1; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 22px; margin: 16px 0;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.03em;
+    padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: 6px;
+  }
+  .tag.done { color: var(--good); background: var(--good-soft); }
+  .tag.next { color: var(--todo); background: var(--todo-soft); }
+  .tag.run { color: var(--warn); background: var(--warn-soft); }
+  .flow { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+  .step {
+    display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start;
+    padding: 14px 0; border-bottom: 1px dashed var(--line);
+  }
+  .step:last-child { border-bottom: 0; }
+  .num {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700; font-size: 15px;
+  }
+  .step b { display: block; margin-bottom: 2px; }
+  .step p { margin: 0; color: var(--muted); }
+  .layers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+  @media (max-width: 720px) { .layers { grid-template-columns: 1fr; } }
+  .layer { border-radius: 12px; padding: 18px 20px; border: 1px solid var(--line); background: var(--card); }
+  .layer h3 { margin-top: 0; }
+  .layer.page { border-top: 4px solid var(--accent); }
+  .layer.code { border-top: 4px solid #7048e8; }
+  .layer ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+  .bars { margin: 18px 0 8px; }
+  .bar-row { display: grid; grid-template-columns: 210px 1fr 60px; gap: 12px; align-items: center; margin: 8px 0; font-size: 15px; }
+  @media (max-width: 720px) { .bar-row { grid-template-columns: 130px 1fr 44px; font-size: 13px; } }
+  .bar { height: 22px; border-radius: 5px; background: #c5cad6; }
+  .bar.ours { background: var(--accent); }
+  .bar.theirs { background: #7048e8; }
+  .bar-row .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0 20px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .box-diagram {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; align-items: stretch; margin: 18px 0;
+  }
+  @media (max-width: 720px) { .box-diagram { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); justify-self: center; } }
+  .zone { border: 2px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--card); }
+  .zone.sealed { border-color: #7048e8; background: #f6f3ff; }
+  .zone h3 { margin-top: 0; }
+  .zone ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+  .arrow { display: grid; place-items: center; padding: 0 12px; font-size: 26px; color: var(--muted); }
+  .note { border-left: 4px solid var(--warn); background: var(--warn-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+  .plain { color: var(--muted); }
+  footer { margin-top: 72px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="meta">Agent UI plugin · explainer · 2026-12-05</p>
+<h1>How it works</h1>
+<p class="lede">A Vite plugin you add with one line. It lets any AI agent use your React app the way a person would, and later build new UI inside it, without you registering components or rebuilding anything.</p>
+
+<div class="card">
+  <p><b>The idea in three sentences.</b> Today an agent drives a web page by reading it, clicking one thing, reading it again, clicking the next thing: dozens of round trips. Vercel's UI SDK made that one call, but only for apps built from its own components. We get the same one call on any app, because the page already describes itself for screen readers, and the build already knows the code.</p>
+</div>
+
+<h2>Two things we read, so the developer writes nothing</h2>
+<p>Everything rests on two sources of facts that every app already has.</p>
+
+<div class="layers">
+  <div class="layer page">
+    <h3>1. What the page says about itself</h3>
+    <p>Browsers keep an accessibility description of every page so screen readers can use it: this is a button called "Save", this is a switch called "Weekly digest" and it is on, this is a tab that is closed.</p>
+    <ul>
+      <li>Every serious component library (Base UI, Ark, MUI, Mantine, Radix…) already fills this in.</li>
+      <li>The bridge reads it to <b>find</b> controls and to <b>check</b> what changed.</li>
+    </ul>
+  </div>
+  <div class="layer code">
+    <h3>2. What the code says</h3>
+    <p>At build time the plugin reads the whole project once with the TypeScript compiler.</p>
+    <ul>
+      <li><b>The app map</b>: every screen, what is on it, how to get there, even screens nobody has opened.</li>
+      <li><b>The building blocks</b>: every component the app uses, its props, and real examples of how the app uses it.</li>
+      <li><b>The design</b>: colours, spacing and other tokens from the app's CSS.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>The life of one task</h2>
+<p>This is UI SDK's own benchmark task, on a settings page built with Base UI, a library our bridge knows nothing special about. The agent is told: rename the project to Atlas, set visibility to Internal, make Priya Shah an admin, remove Tom Becker and confirm, turn Deploy failures on and Weekly digest off in Email, then save.</p>
+
+<h3>What the agent sent (real, from the run log)</h3>
+<pre><span class="k">await</span> fill(<span class="s">"Project name"</span>, <span class="s">"Atlas"</span>)
+<span class="k">await</span> choose(<span class="s">"Visibility"</span>, <span class="s">"Internal"</span>)
+<span class="k">await</span> choose(<span class="s">"Priya Shah &gt; Role"</span>, <span class="s">"Admin"</span>)
+<span class="k">await</span> press(<span class="s">"Tom Becker &gt; Remove"</span>)
+<span class="k">await</span> press(<span class="s">"Confirm"</span>)
+<span class="k">await</span> toggle(<span class="s">"Email notifications &gt; Deploy failures"</span>, <span class="k">true</span>)
+<span class="k">await</span> toggle(<span class="s">"Email notifications &gt; Weekly digest"</span>, <span class="k">false</span>)
+<span class="k">await</span> press(<span class="s">"Save"</span>)</pre>
+<p>It wrote this straight from the words of the task, without looking at the page first. That is one tool call. The second call is the benchmark's <code>done</code>. Here is what happens inside, line by line.</p>
+
+<div class="flow">
+  <div class="step"><div class="num">1</div><div><b>The script goes into a sealed box</b><p>It runs in a separate JavaScript interpreter (QuickJS) that can only call the few functions we hand it: fill, choose, toggle, press, expect, find, see. It cannot touch the page, the network, cookies or storage. More on this below.</p></div></div>
+  <div class="step"><div class="num">2</div><div><b>Each call is matched by words</b><p>"Priya Shah &gt; Role" means: the row that says Priya Shah, then the control called Role in it. Matching is on whole words and ignores case and accents. If two controls fit, the call is refused and the error lists both, so the agent never guesses.</p></div></div>
+  <div class="step"><div class="num">3</div><div><b>Hidden things are opened automatically</b><p>Weekly digest lives on a tab that is not open, inside a collapsed section. The bridge sees closed tabs and sections in the accessibility description, opens them in turn (sections first, a limited number of tries), finds the switch, and acts there. Row menus and dialogs work the same way.</p></div></div>
+  <div class="step"><div class="num">4</div><div><b>It acts like a person</b><p>It types, clicks and presses keys with simulated input (the same library testing tools use), so the component library's own behaviour runs, as it would for a human. It never calls the app's code behind its back.</p></div></div>
+  <div class="step"><div class="num">5</div><div><b>Every step must take, or the call stops</b><p>After each action it reads the page again and checks the change happened. If not, it stops there, says the earlier steps stay done, and says what to resend. So "Save" at the end only runs if everything before it is really in place.</p></div></div>
+  <div class="step"><div class="num">6</div><div><b>The app owner stays in control</b><p>Every action passes one gate. An element marked "confirm" needs a person to approve (the app shows its own sentence). A "secret" field can be filled but never read. A "hidden" region is never seen. Password and card fields are secret automatically.</p></div></div>
+  <div class="step"><div class="num">7</div><div><b>One answer comes back</b><p>What each step changed, what appeared, what is still open, and the final value of every control it touched. That answer is the proof, so the agent does not need to look again.</p></div></div>
+</div>
+
+<h3>Why the number of calls matters</h3>
+<p>Every call is a round trip through the model: it costs time, money and tokens, and every page read fills the model's memory. Same task, same model (Sonnet), medians of three runs:</p>
+
+<div class="bars">
+  <div class="bar-row"><span>Base UI, browser tools</span><div class="bar" style="width:100%"></div><span class="v">17</span></div>
+  <div class="bar-row"><span>Ark UI, browser tools</span><div class="bar" style="width:100%"></div><span class="v">18</span></div>
+  <div class="bar-row"><span>UI SDK page, its own bridge</span><div class="bar theirs" style="width:11.8%"></div><span class="v">2</span></div>
+  <div class="bar-row"><span>Base UI, <b>our bridge</b></span><div class="bar ours" style="width:11.8%"></div><span class="v">2</span></div>
+  <div class="bar-row"><span>Ark UI, <b>our bridge</b></span><div class="bar ours" style="width:11.8%"></div><span class="v">2</span></div>
+</div>
+<p class="plain">Tool calls per task. Browser tools: about 300,000 tokens, 30 s, $0.13. Our bridge: about 22,000 tokens, 9 s, $0.016, the same as UI SDK's own bridge. Every run was correct.</p>
+<p>That is the first claim, now measured: <b>you do not need UI SDK's components to get UI SDK's result.</b></p>
+
+<h2>When the task needs a decision</h2>
+<p>"In Email, turn off whatever is on." The agent can't know what is on without reading. With a script, it reads, decides and acts in the same call:</p>
+<pre><span class="k">for</span> (<span class="k">const</span> item <span class="k">of</span> <span class="k">await</span> find(<span class="s">"Email"</span>, { closed: <span class="k">true</span> }))
+  <span class="k">if</span> (item.kind === <span class="s">"switch"</span> &amp;&amp; item.value) <span class="k">await</span> toggle(item.target, <span class="k">false</span>)
+<span class="k">await</span> press(<span class="s">"Save"</span>)</pre>
+<p class="plain">Real script from the run log, slightly shortened. A plain list of steps needs one extra call to look first. The data stays in the page; only the result goes back to the model.</p>
+
+<h2>The sealed box</h2>
+<p>The agent writes code, so we must make sure that code can't do damage even if a malicious page tricks the agent.</p>
+<div class="box-diagram">
+  <div class="zone sealed">
+    <h3>Inside the box (QuickJS)</h3>
+    <ul>
+      <li>The agent's script</li>
+      <li>Its own separate memory and built-ins</li>
+      <li>Step and time limits stop endless loops</li>
+      <li>No <code>window</code>, <code>document</code>, <code>fetch</code>, storage, timers</li>
+    </ul>
+  </div>
+  <div class="arrow">⇄</div>
+  <div class="zone">
+    <h3>Outside (your app)</h3>
+    <ul>
+      <li>Only the handed-in functions cross over</li>
+      <li>Values are copied, never shared</li>
+      <li>Works under a strict security policy (no <code>eval</code>)</li>
+      <li>Every action still goes through the gate</li>
+    </ul>
+  </div>
+</div>
+<p class="plain">52 escape attempts are tested and blocked (reaching the window, the network, walking prototype chains, polluting shared objects, endless loops). Two other interpreters were tried and rejected: one exposes the whole page, the other had 13 critical escapes this year. A security review by a person is still required before any release.</p>
+
+<h2>One line to install</h2>
+<pre><span class="c">// vite.config.ts</span>
+<span class="k">import</span> agentUI <span class="k">from</span> <span class="s">"@agent-ui/vite-plugin"</span>
+
+<span class="k">export default</span> defineConfig({ plugins: [react(), agentUI()] })</pre>
+<p>Nothing changes in the app's source. The plugin puts the bridge into the page and reads the code at build time. Agents reach it through a plain JavaScript object on the page, <code>window.agentUI</code>, which an in-app assistant or a server-side agent can call. Where the browser supports WebMCP, the plugin also registers the tools there, so the browser's own agent can use them. <code>agentUI({ enabled: false })</code> leaves nothing in the build. A page with no agent pays nothing: same listeners, same script time.</p>
+
+<h2>What the agent sees: three ways to look, one way to act</h2>
+<table>
+  <tr><th>Tool</th><th>What it gives</th><th></th></tr>
+  <tr><td><b>see the screen</b></td><td>The controls on this page with their names, kinds and values. Kept short, with a count of what was left out.</td><td><span class="tag done">built</span></td></tr>
+  <tr><td><b>see the app</b></td><td>The map of all screens, and search: "where is weekly digest?" answers "Settings › Notifications › Email", even if that screen was never opened.</td><td><span class="tag run">in progress</span></td></tr>
+  <tr><td><b>see the design</b></td><td>The building blocks the app really uses, most used first, each with a real example from the app's own code, plus its colours and spacing.</td><td><span class="tag run">read from code, tool next</span></td></tr>
+  <tr><td><b>run</b></td><td>The one way to act: a short script that can operate, navigate, compute, and later render.</td><td><span class="tag done">built</span></td></tr>
+</table>
+
+<h3>A piece of what "see the design" returns for the demo app</h3>
+<pre>SectionCard · app, src/components/SectionCard.tsx · 16 uses in 9 files
+  props: title: string, description?: string, action?: ReactNode, children: ReactNode
+  e.g. src/screens/Dashboard.tsx:55
+    &lt;SectionCard title="Customers" description="Active accounts"&gt;
+      &lt;Text className="app-stat-value"&gt;{customers.length}&lt;/Text&gt;
+    &lt;/SectionCard&gt;</pre>
+<p class="plain">Nobody wrote this list. It comes from the code: if the app uses a component, the agent can use it. The whole first answer is about 1,800 tokens.</p>
+
+<h2>What comes next: building new UI inside the app</h2>
+<p>The second half of the product. The agent writes a small piece of UI in JSX, made of the app's own components:</p>
+<div class="flow">
+  <div class="step"><div class="num">a</div><div><b>Checked before it renders</b> <span class="tag done">built</span><p>Every mistake gets a message a compiler would give: <code>&lt;StatusBadge status="late"&gt;: "late" is not allowed for status. Allowed values: "paid", "open", "overdue".</code> The agent fixes it in the next call.</p></div></div>
+  <div class="step"><div class="num">b</div><div><b>Rendered inside the app, in a side panel</b> <span class="tag next">next</span><p>Inside the app's own React tree, so it gets the app's theme and routing and looks native. Always in a frame that says "made by the assistant", with close and undo.</p></div></div>
+  <div class="step"><div class="num">c</div><div><b>Wired to live data and real actions</b> <span class="tag run">in progress</span><p>A list of overdue invoices that updates when the data changes, and whose buttons call the app's real "select" and "update" actions. Confirm-marked actions still ask the person.</p></div></div>
+  <div class="step"><div class="num">d</div><div><b>Other places to show it</b> <span class="tag next">next</span><p>An empty div the developer marks becomes a place to render, for example inside a chat message. A "keep" button saves a view for this user.</p></div></div>
+</div>
+
+<h2>How we prove it</h2>
+<table>
+  <tr><th>Proof</th><th>Result</th><th></th></tr>
+  <tr><td>UI SDK's benchmark, rerun here unchanged</td><td>Matches their published numbers</td><td><span class="tag done">done</span></td></tr>
+  <tr><td>Our bridge on Base UI and Ark UI</td><td class="n">2 calls, 3/3 correct</td><td><span class="tag done">done</span></td></tr>
+  <tr><td>A task that spans screens the agent hasn't visited</td><td>Demo app built ("Tallyhouse": Mantine, React Router, about a dozen screens)</td><td><span class="tag run">running</span></td></tr>
+  <tr><td>Rendered UI that follows live data and does real actions</td><td>—</td><td><span class="tag next">next</span></td></tr>
+  <tr><td>Three real open-source apps, one line added</td><td>Chosen and task set fixed in advance: Actual Budget (React Aria), shadcn-admin (Radix, TanStack Router), react-admin demo (MUI)</td><td><span class="tag next">next</span></td></tr>
+</table>
+
+<div class="note"><b>Honest limits so far.</b> The bridge is only as good as the page's accessibility markup; badly labelled apps will show it, and the real-apps test is meant to find where. The app map can't see labels that come from translation files or live data. The sealed box adds 368 KB, loaded only the first time a script runs. A few matching rules (like "Confirm" pressing a dialog's one non-cancel button) were added after reading benchmark transcripts; each discarded attempt is recorded.</div>
+
+<footer>
+  Source of truth: <code>specs/agent-ui/</code>: <code>decisions.md</code>, <code>prd.md</code>, the board in <code>README.md</code>, and the numbers in <code>benchmarks/agent/RESULTS.md</code>.
+</footer>
+</main>
+</body>
+</html>

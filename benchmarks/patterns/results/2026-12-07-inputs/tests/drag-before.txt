@@ -1,0 +1,302 @@
+
+Running 17 tests using 2 workers
+
+[1/17] [chromium] › test/specs/lists.spec.ts:10:3 › long lists and near names › see() lists every control on screen, also below the fold and past the screen cap
+[2/17] [chromium] › test/specs/drag.spec.ts:14:3 › drag and drop: dnd-kit › a sortable item moves to the top of its list with the keyboard its instructions describe
+  1) [chromium] › test/specs/lists.spec.ts:10:3 › long lists and near names › see() lists every control on screen, also below the fold and past the screen cap 
+
+    Error: page.evaluate: Execution context was destroyed, most likely because of a navigation.
+
+       at helpers.ts:18
+
+      16 |
+      17 | function call<T>(page: Page, tool: string, input: unknown = {}) {
+    > 18 |   return page.evaluate(
+         |               ^
+      19 |     ([tool, input]) => (window as unknown as { __agent: Record<string, (input: unknown) => Promise<unknown>> }).__agent[tool as string](input),
+      20 |     [tool, input] as const
+      21 |   ) as Promise<T>
+        at call (<repo>/packages/bridge/test/specs/helpers.ts:18:15)
+        at run (<repo>/packages/bridge/test/specs/lists.spec.ts:5:45)
+        at <repo>/packages/bridge/test/specs/lists.spec.ts:11:26
+
+    Error Context: test-results/lists-long-lists-and-near--5b818-old-and-past-the-screen-cap-chromium/error-context.md
+
+
+[3/17] [chromium] › test/specs/lists.spec.ts:19:3 › long lists and near names › row checkboxes that repeat one name on every row take the row's name
+  2) [chromium] › test/specs/drag.spec.ts:14:3 › drag and drop: dnd-kit › a sortable item moves to the top of its list with the keyboard its instructions describe 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: ReferenceError: 'drag' is not defined."
+
+      14 |   test("a sortable item moves to the top of its list with the keyboard its instructions describe", async ({ page }) => {
+      15 |     const result = await run(page, `await drag("Fix login bug", "Priorities > top")`)
+    > 16 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      17 |     expect(result.steps[0].did).toMatch(/keyboard/)
+      18 |     expect(((await stored(page, "__priorities")) as string[])[0]).toBe("Fix login bug")
+      19 |   })
+        at <repo>/packages/bridge/test/specs/drag.spec.ts:16:35
+
+    Error Context: test-results/drag-drag-and-drop-dnd-kit-d9126-d-its-instructions-describe-chromium/error-context.md
+
+
+[4/17] [chromium] › test/specs/drag.spec.ts:21:3 › drag and drop: dnd-kit › an item moves after another item
+  3) [chromium] › test/specs/drag.spec.ts:21:3 › drag and drop: dnd-kit › an item moves after another item 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: ReferenceError: 'drag' is not defined."
+
+      21 |   test("an item moves after another item", async ({ page }) => {
+      22 |     const result = await run(page, `await drag("Update pricing page", "Plan the offsite", { position: "after" })`)
+    > 23 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      24 |     expect(await stored(page, "__priorities")).toEqual(["Answer support tickets", "Plan the offsite", "Update pricing page", "Fix login bug", "Review hiring pipeline"])
+      25 |   })
+      26 |
+        at <repo>/packages/bridge/test/specs/drag.spec.ts:23:35
+
+    Error Context: test-results/drag-drag-and-drop-dnd-kit-an-item-moves-after-another-item-chromium/error-context.md
+
+
+[5/17] [chromium] › test/specs/lists.spec.ts:36:3 › long lists and near names › a button whose name is the only one of its kind in a list of plain rows keeps its row
+[6/17] [chromium] › test/specs/drag.spec.ts:27:3 › drag and drop: dnd-kit › a card moves to another column by keyboard, and the answer says where it is now
+  4) [chromium] › test/specs/lists.spec.ts:36:3 › long lists and near names › a button whose name is the only one of its kind in a list of plain rows keeps its row 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 1
+
+    - Array [
+    -   Array [
+    -     "Unstar",
+    -     "Margaret Lopez margaret@example.com",
+    -   ],
+    - ]
+    + Array []
+
+      39 |     })
+      40 |     expect(result.error?.message).toBeUndefined()
+    > 41 |     expect(result.value).toEqual([["Unstar", "Margaret Lopez margaret@example.com"]])
+         |                          ^
+      42 |     const again = await call<RunResult>(page, "run", { script: `await press("Margaret Lopez > Unstar")` })
+      43 |     expect(again.error?.message).toBeUndefined()
+      44 |   })
+        at <repo>/packages/bridge/test/specs/lists.spec.ts:41:26
+
+    Error Context: test-results/lists-long-lists-and-near--9dbe1-of-plain-rows-keeps-its-row-chromium/error-context.md
+
+
+  5) [chromium] › test/specs/drag.spec.ts:27:3 › drag and drop: dnd-kit › a card moves to another column by keyboard, and the answer says where it is now 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: ReferenceError: 'drag' is not defined."
+
+      27 |   test("a card moves to another column by keyboard, and the answer says where it is now", async ({ page }) => {
+      28 |     const result = await run(page, `await drag("Write docs", "Done")`)
+    > 29 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      30 |     expect(result.steps[0].did).toMatch(/"To do".*"Done"/)
+      31 |     expect(((await stored(page, "__cards")) as Record<string, string>)["Write docs"]).toBe("Done")
+      32 |   })
+        at <repo>/packages/bridge/test/specs/drag.spec.ts:29:35
+
+    Error Context: test-results/drag-drag-and-drop-dnd-kit-55a8c-answer-says-where-it-is-now-chromium/error-context.md
+
+
+[7/17] [chromium] › test/specs/lists.spec.ts:46:3 › long lists and near names › a name that differs only by case is not ambiguous when one control matches the case exactly
+[8/17] [chromium] › test/specs/drag.spec.ts:34:3 › drag and drop: dnd-kit › the same moves work with the pointer when there is no keyboard sensor
+  6) [chromium] › test/specs/drag.spec.ts:34:3 › drag and drop: dnd-kit › the same moves work with the pointer when there is no keyboard sensor 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: ReferenceError: 'drag' is not defined."
+
+      36 |     await page.waitForSelector("body[data-mounted]")
+      37 |     const result = await run(page, `await drag("Write docs", "Done")\nawait drag("Review hiring pipeline", "Priorities > top")`)
+    > 38 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      39 |     expect(result.steps[0].did).toMatch(/pointer/)
+      40 |     expect(((await stored(page, "__cards")) as Record<string, string>)["Write docs"]).toBe("Done")
+      41 |     expect(((await stored(page, "__priorities")) as string[])[0]).toBe("Review hiring pipeline")
+        at <repo>/packages/bridge/test/specs/drag.spec.ts:38:35
+
+    Error Context: test-results/drag-drag-and-drop-dnd-kit-5a6b2-there-is-no-keyboard-sensor-chromium/error-context.md
+
+
+[9/17] [chromium] › test/specs/lists.spec.ts:54:3 › long lists and near names › a number field compares as numbers
+[10/17] [chromium] › test/specs/drag.spec.ts:44:3 › drag and drop: dnd-kit › a disabled card fails without moving
+  7) [chromium] › test/specs/drag.spec.ts:44:3 › drag and drop: dnd-kit › a disabled card fails without moving 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /disabled/
+    Received string:  "Line 1: ReferenceError: 'drag' is not defined."
+
+      44 |   test("a disabled card fails without moving", async ({ page }) => {
+      45 |     const result = await run(page, `await drag("Pay invoices", "Done")`)
+    > 46 |     expect(result.error?.message).toMatch(/disabled/)
+         |                                   ^
+      47 |     expect(await stored(page, "__cards")).toBeNull()
+      48 |   })
+      49 |
+        at <repo>/packages/bridge/test/specs/drag.spec.ts:46:35
+
+    Error Context: test-results/drag-drag-and-drop-dnd-kit-d4df1-d-card-fails-without-moving-chromium/error-context.md
+
+
+[11/17] [chromium] › test/specs/drag.spec.ts:50:3 › drag and drop: dnd-kit › a drag is a step: it goes through operate and the gate, and a missing item lists what can be dragged
+  8) [chromium] › test/specs/drag.spec.ts:50:3 › drag and drop: dnd-kit › a drag is a step: it goes through operate and the gate, and a missing item lists what can be dragged 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "No step ran: step 1 needs \"do\", one of fill, choose, toggle, press, expect, go."
+
+      50 |   test("a drag is a step: it goes through operate and the gate, and a missing item lists what can be dragged", async ({ page }) => {
+      51 |     const result = await call<OperateResult>(page, "operate", { steps: [{ target: "Design logo", do: "drag", value: "Doing" }] })
+    > 52 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      53 |     expect(((await stored(page, "__cards")) as Record<string, string>)["Design logo"]).toBe("Doing")
+      54 |     const marked = await run(page, `await drag("Write docs", "Released")`)
+      55 |     expect(marked.error?.message).toMatch(/needs a person: Releasing needs a person/)
+        at <repo>/packages/bridge/test/specs/drag.spec.ts:52:35
+
+    Error Context: test-results/drag-drag-and-drop-dnd-kit-ec8c1-m-lists-what-can-be-dragged-chromium/error-context.md
+
+
+[12/17] [chromium] › test/specs/drag.spec.ts:65:3 › drag and drop: @hello-pangea/dnd › an item is reordered within its list and moved to another list, by keyboard
+  9) [chromium] › test/specs/drag.spec.ts:65:3 › drag and drop: @hello-pangea/dnd › an item is reordered within its list and moved to another list, by keyboard 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: ReferenceError: 'drag' is not defined."
+
+      65 |   test("an item is reordered within its list and moved to another list, by keyboard", async ({ page }) => {
+      66 |     const result = await run(page, `await drag("Billing export", "Backlog > top")\nawait drag("Search", "Sprint")`)
+    > 67 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      68 |     expect(result.steps[0].did).toMatch(/keyboard/)
+      69 |     expect(await stored(page, "__lists")).toEqual({ Backlog: ["Billing export", "Login page"], Sprint: ["Onboarding email", "Dark mode", "Search"], Frozen: ["Old dashboard"] })
+      70 |   })
+        at <repo>/packages/bridge/test/specs/drag.spec.ts:67:35
+
+    Error Context: test-results/drag-drag-and-drop-hello-p-548c8-to-another-list-by-keyboard-chromium/error-context.md
+
+
+[13/17] [chromium] › test/specs/drag.spec.ts:72:3 › drag and drop: @hello-pangea/dnd › an item moves before an item of another list
+  10) [chromium] › test/specs/drag.spec.ts:72:3 › drag and drop: @hello-pangea/dnd › an item moves before an item of another list 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: ReferenceError: 'drag' is not defined."
+
+      72 |   test("an item moves before an item of another list", async ({ page }) => {
+      73 |     const result = await run(page, `await drag("Login page", "Dark mode", { position: "before" })`)
+    > 74 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      75 |     expect(((await stored(page, "__lists")) as Record<string, string[]>).Sprint).toEqual(["Onboarding email", "Login page", "Dark mode"])
+      76 |   })
+      77 |
+        at <repo>/packages/bridge/test/specs/drag.spec.ts:74:35
+
+    Error Context: test-results/drag-drag-and-drop-hello-p-3d667-ore-an-item-of-another-list-chromium/error-context.md
+
+
+[14/17] [chromium] › test/specs/drag.spec.ts:78:3 › drag and drop: @hello-pangea/dnd › a list that refuses the drop fails with a clear message and nothing moves
+  11) [chromium] › test/specs/drag.spec.ts:78:3 › drag and drop: @hello-pangea/dnd › a list that refuses the drop fails with a clear message and nothing moves 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /didn't move/
+    Received string:  "Line 1: ReferenceError: 'drag' is not defined."
+
+      78 |   test("a list that refuses the drop fails with a clear message and nothing moves", async ({ page }) => {
+      79 |     const result = await run(page, `await drag("Search", "Frozen")`)
+    > 80 |     expect(result.error?.message).toMatch(/didn't move/)
+         |                                   ^
+      81 |     expect(result.error?.message).toContain(`"Backlog"`)
+      82 |     expect(await stored(page, "__lists")).toBeNull()
+      83 |   })
+        at <repo>/packages/bridge/test/specs/drag.spec.ts:80:35
+
+    Error Context: test-results/drag-drag-and-drop-hello-p-5f752-r-message-and-nothing-moves-chromium/error-context.md
+
+
+[15/17] [chromium] › test/specs/drag.spec.ts:89:3 › drag and drop: HTML5 drag events › a react-dnd card moves to another bin with HTML5 drag events
+  12) [chromium] › test/specs/drag.spec.ts:89:3 › drag and drop: HTML5 drag events › a react-dnd card moves to another bin with HTML5 drag events 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: ReferenceError: 'drag' is not defined."
+
+      89 |   test("a react-dnd card moves to another bin with HTML5 drag events", async ({ page }) => {
+      90 |     const result = await run(page, `await drag("Parcel 12", "Shipped")`)
+    > 91 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      92 |     expect(result.steps[0].did).toMatch(/drag events/)
+      93 |     expect(((await stored(page, "__parcels")) as Record<string, string>)["Parcel 12"]).toBe("Shipped")
+      94 |   })
+        at <repo>/packages/bridge/test/specs/drag.spec.ts:91:35
+
+    Error Context: test-results/drag-drag-and-drop-HTML5-d-38dff--bin-with-HTML5-drag-events-chromium/error-context.md
+
+
+[16/17] [chromium] › test/specs/drag.spec.ts:96:3 › drag and drop: HTML5 drag events › a react-dnd bin that refuses the drop fails
+  13) [chromium] › test/specs/drag.spec.ts:96:3 › drag and drop: HTML5 drag events › a react-dnd bin that refuses the drop fails 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /didn't move/
+    Received string:  "Line 1: ReferenceError: 'drag' is not defined."
+
+       96 |   test("a react-dnd bin that refuses the drop fails", async ({ page }) => {
+       97 |     const result = await run(page, `await drag("Parcel 40", "Returned")`)
+    >  98 |     expect(result.error?.message).toMatch(/didn't move/)
+          |                                   ^
+       99 |     expect(await stored(page, "__parcels")).toBeNull()
+      100 |   })
+      101 |
+        at <repo>/packages/bridge/test/specs/drag.spec.ts:98:35
+
+    Error Context: test-results/drag-drag-and-drop-HTML5-d-95984-that-refuses-the-drop-fails-chromium/error-context.md
+
+
+[17/17] [chromium] › test/specs/drag.spec.ts:102:3 › drag and drop: HTML5 drag events › a plain draggable list item moves to the top
+  14) [chromium] › test/specs/drag.spec.ts:102:3 › drag and drop: HTML5 drag events › a plain draggable list item moves to the top 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: ReferenceError: 'drag' is not defined."
+
+      102 |   test("a plain draggable list item moves to the top", async ({ page }) => {
+      103 |     const result = await run(page, `await drag("Coffee", "Shopping list > top")`)
+    > 104 |     expect(result.error?.message).toBeUndefined()
+          |                                   ^
+      105 |     expect(await stored(page, "__shopping")).toEqual(["Coffee", "Milk", "Bread", "Eggs"])
+      106 |   })
+      107 | })
+        at <repo>/packages/bridge/test/specs/drag.spec.ts:104:35
+
+    Error Context: test-results/drag-drag-and-drop-HTML5-d-70feb--list-item-moves-to-the-top-chromium/error-context.md
+
+
+  14 failed
+    [chromium] › test/specs/drag.spec.ts:14:3 › drag and drop: dnd-kit › a sortable item moves to the top of its list with the keyboard its instructions describe 
+    [chromium] › test/specs/drag.spec.ts:21:3 › drag and drop: dnd-kit › an item moves after another item 
+    [chromium] › test/specs/drag.spec.ts:27:3 › drag and drop: dnd-kit › a card moves to another column by keyboard, and the answer says where it is now 
+    [chromium] › test/specs/drag.spec.ts:34:3 › drag and drop: dnd-kit › the same moves work with the pointer when there is no keyboard sensor 
+    [chromium] › test/specs/drag.spec.ts:44:3 › drag and drop: dnd-kit › a disabled card fails without moving 
+    [chromium] › test/specs/drag.spec.ts:50:3 › drag and drop: dnd-kit › a drag is a step: it goes through operate and the gate, and a missing item lists what can be dragged 
+    [chromium] › test/specs/drag.spec.ts:65:3 › drag and drop: @hello-pangea/dnd › an item is reordered within its list and moved to another list, by keyboard 
+    [chromium] › test/specs/drag.spec.ts:72:3 › drag and drop: @hello-pangea/dnd › an item moves before an item of another list 
+    [chromium] › test/specs/drag.spec.ts:78:3 › drag and drop: @hello-pangea/dnd › a list that refuses the drop fails with a clear message and nothing moves 
+    [chromium] › test/specs/drag.spec.ts:89:3 › drag and drop: HTML5 drag events › a react-dnd card moves to another bin with HTML5 drag events 
+    [chromium] › test/specs/drag.spec.ts:96:3 › drag and drop: HTML5 drag events › a react-dnd bin that refuses the drop fails 
+    [chromium] › test/specs/drag.spec.ts:102:3 › drag and drop: HTML5 drag events › a plain draggable list item moves to the top 
+    [chromium] › test/specs/lists.spec.ts:10:3 › long lists and near names › see() lists every control on screen, also below the fold and past the screen cap 
+    [chromium] › test/specs/lists.spec.ts:36:3 › long lists and near names › a button whose name is the only one of its kind in a list of plain rows keeps its row 
+  3 passed (35.7s)

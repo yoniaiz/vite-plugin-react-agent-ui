@@ -1,0 +1,119 @@
+{
+  "framework": "react-bridge-run",
+  "task": "settings",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 6,
+        "chars": 12675,
+        "seconds": 18.132,
+        "tokens": 77756,
+        "cost": 0.0657415,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "I finished the task, but I didn't re-read the page after the final save to confirm it took. I made 6 tool calls before `done`.\n\n- **Before saving:** The step results showed the name as Atlas and visibility as Internal. Priya Shah's row changed to Admin, and Tom Becker's row was gone after I confirmed the removal dialog. In Email notifications, Deploy failures read on and Weekly digest read off. I didn't touch Slack.\n- **Save:** I pressed Save settings once, and it ran without error.\n- **Problem:** One of my scripts threw an error on a read-only filter I added at the end. The changes before it had already taken, so I didn't repeat them."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 3943,
+        "seconds": 13.031,
+        "tokens": 23858,
+        "cost": 0.0343847,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded, using 3 tool calls (the `done` call included).\n\nThe first script made every change:\n- Renamed the project to Atlas.\n- Set visibility to Internal.\n- Made Priya Shah an admin.\n- Removed Tom Becker and confirmed the dialog.\n- Turned on Deploy failures and turned off Weekly digest.\n\nThe script's own readout showed each value as set. I left Slack untouched. Then I pressed \"Save settings\". The app showed no visible confirmation of the save, so I can't be sure it registered. Nothing went wrong."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 7,
+        "chars": 13933,
+        "seconds": 20.674,
+        "tokens": 79319,
+        "cost": 0.0556756,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded, as far as I could tell. I made 8 tool calls, including `done`.\n\nEvery change was confirmed in the tool's step output before I saved:\n- The project name reads Atlas.\n- Visibility reads Internal.\n- Priya Shah's row now reads Admin.\n- Tom Becker's row is gone after I confirmed the removal.\n- In Email notifications, Deploy failures is on and Weekly digest is off.\n- I didn't touch the Slack notifications.\n\nOne verification script threw an error because I used a non-existent function. The toggles had already taken, so nothing was lost. I didn't re-read the page after saving, so I have no on-screen confirmation that the save itself went through."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 8,
+        "chars": 13239,
+        "seconds": 25.825,
+        "tokens": 93219,
+        "cost": 0.0585781,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded, with one caveat: I saved without re-checking the project name and visibility afterward.\n\nI made 8 tool calls before `done`. Each change was confirmed in the answer from its own step, and I pressed Save settings last.\n\n- **Project name and visibility:** the name now reads Atlas and visibility reads Internal, both confirmed before I moved on.\n- **Members:** Priya Shah's row now reads Admin, and Tom Becker's row is gone after I confirmed the removal.\n- **Email notifications:** Deploy failures is on and Weekly digest is off.\n- **Slack:** I didn't touch it. The Slack Deploy failures box was already on and New members was off.\n\nTwo things went wrong:\n- \"Deploy failures\" matched both the Email and Slack sections, so I had to prefix it with \"Email >\".\n- One script threw a TypeError in my own return line, after the toggles had already worked."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 6,
+        "chars": 12552,
+        "seconds": 18.492,
+        "tokens": 63838,
+        "cost": 0.049045,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded, in 6 tool calls (including `done`).\n\nBefore saving, I checked that the name read Atlas and the visibility read Internal. The step output showed Priya Shah's row changing to Admin and Tom Becker's row gone after I confirmed the removal. It also showed Deploy failures on and Weekly digest off. I didn't touch the Slack notifications.\n\nNothing went wrong. One limit: the save step returned no confirmation message, so I haven't seen proof that the save went through."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 9,
+        "chars": 13577,
+        "seconds": 27.415,
+        "tokens": 108914,
+        "cost": 0.0663116,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded, using 9 tool calls including `done`.\n\nBefore saving, I checked every value. The project name was Atlas and visibility was Internal. Priya Shah was Admin, Tom Becker was gone, Email Deploy failures was on, and Email Weekly digest was off. The Slack settings were untouched. I pressed Save settings, but the page showed no confirmation message, so I can't confirm the save beyond the button press.\n\nTwo things went wrong. \"Deploy failures\" exists under both Email and Slack, so my first attempt failed until I wrote \"Email > Deploy failures\". Two verification scripts also errored because of how I handled the results of `find`."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge (run)",
+      "tools": "agent",
+      "calls": 6,
+      "chars": 12675,
+      "seconds": 18.492,
+      "tokens": 77756,
+      "cost": 0.0556756,
+      "correct": "3/3"
+    },
+    {
+      "library": "Ark UI + bridge (run)",
+      "tools": "agent",
+      "calls": 8,
+      "chars": 13239,
+      "seconds": 25.825,
+      "tokens": 93219,
+      "cost": 0.0585781,
+      "correct": "3/3"
+    }
+  ]
+}

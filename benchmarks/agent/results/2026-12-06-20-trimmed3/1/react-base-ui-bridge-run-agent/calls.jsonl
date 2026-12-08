@@ -1,0 +1,5 @@
+{"at":2111,"ms":30,"tool":"see_screen","args":[],"chars":263}
+{"at":3650,"ms":890,"tool":"run","args":["{\"script\":\"await fill(\\\"Project name\\\",\\\"Atlas\\\");await choose(\\\"Visibility\\\",\\\"Internal\\\");return find(\\\"\\\",{closed:true})\"}"],"chars":5259}
+{"at":5965,"ms":552,"tool":"run","args":["{\"script\":\"await press(\\\"Priya Shah > Actions for Priya Shah\\\");return see()\"}"],"chars":5133}
+{"at":8784,"ms":1035,"tool":"run","args":["{\"script\":\"await press(\\\"Priya Shah > Make admin\\\");await press(\\\"Tom Becker > Remove\\\");await press(\\\"Confirm\\\");await toggle(\\\"Email notifications > Deploy failures\\\",true);await toggle(\\\"Email notifications > Weekly digest\\\",false);return find(\\\"\\\",{closed:true}).filter(c=>c.kind!==\\\"button\\\"||/Priya|Tom|Save/.test(c.name)).map(c=>c.target+\\\"=\\\"+c.value+\\\"|\\\"+(c.row||\\\"\\\"))\"}"],"chars":1515}
+{"at":13024,"ms":49,"tool":"run","args":["{\"script\":\"await press(\\\"Save settings\\\");return 1\"}"],"chars":154}

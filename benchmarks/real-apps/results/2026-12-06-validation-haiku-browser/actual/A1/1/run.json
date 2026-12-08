@@ -1,0 +1,148 @@
+{
+  "app": "actual",
+  "task": "A1",
+  "kind": "operate",
+  "round": 1,
+  "tools": "browser",
+  "startUrl": "http://127.0.0.1:6733/accounts/ff36449c-b2a0-45db-a9fe-3e8457d6648b",
+  "calls": 17,
+  "chars": 256855,
+  "done": true,
+  "seconds": 54.713,
+  "tokens": 1245285,
+  "cost": 0.0890631,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "message": "Succeeded. The transaction is saved in Bank of America: 01/15/2017, Kroger, notes \"proof-operate\", category Food, payment 12.34. The account balance went from 190.00 to 177.66, which matches.\n\nTool calls: 17 in total, including `done`.\n\nHard parts: the Notes field isn't visible in the new-row form, so I found it by tabbing back from the category field. A blank new-transaction row stayed open after saving; I left it unsaved.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "rows": [
+        {
+          "id": "1a4439ac-b271-4b03-a170-a1d43d2b9926",
+          "account": "ff36449c-b2a0-45db-a9fe-3e8457d6648b",
+          "payee": "95b1fc9e-38de-4294-94e8-460ce038768b",
+          "category": "4a1bdeaa-82f6-4af8-a469-e9c3f227318d",
+          "amount": -1234,
+          "date": "2017-01-15",
+          "schedule": null
+        }
+      ],
+      "total": 305,
+      "expectedTotal": 305
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [],
+    "visited": [],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 51788,
+    "stop_reason": "end_turn",
+    "session_id": "969a85bd-a0b9-4c9f-8226-1deb3726efc0",
+    "total_cost_usd": 0.0890631,
+    "usage": {
+      "input_tokens": 36,
+      "cache_creation_input_tokens": 123513,
+      "cache_read_input_tokens": 1115022,
+      "output_tokens": 6714,
+      "output_tokens_details": {
+        "thinking_tokens": 4205
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 123513,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 158,
+          "cache_read_input_tokens": 125276,
+          "cache_creation_input_tokens": 413,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 413
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 36,
+        "outputTokens": 6714,
+        "cacheReadInputTokens": 1115022,
+        "cacheCreationInputTokens": 123513,
+        "webSearchRequests": 0,
+        "costUSD": 0.0890631,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 4205,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 123513,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 18,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded. The transaction is saved in Bank of America: 01/15/2017, Kroger, notes \"proof-operate\", category Food, payment 12.34. The account balance went from 190.00 to 177.66, which matches.\n\nTool calls: 17 in total, including `done`.\n\nHard parts: the Notes field isn't visible in the new-row form, so I found it by tabbing back from the category field. A blank new-transaction row stayed open after saving; I left it unsaved.",
+    "ttft_ms": 999,
+    "type": "result",
+    "duration_ms": 53492,
+    "uuid": "958cb334-3185-4ddb-95e8-6332ce1f291d",
+    "ttft_stream_ms": 854,
+    "time_to_request_ms": 206,
+    "first_content_frame_ms": 854,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

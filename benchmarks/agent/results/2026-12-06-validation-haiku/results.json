@@ -1,0 +1,119 @@
+{
+  "framework": "react-base-ui-pair",
+  "task": "settings",
+  "model": "haiku",
+  "rounds": [
+    [
+      {
+        "library": "Base UI",
+        "tools": "browser",
+        "calls": 17,
+        "chars": 41002,
+        "seconds": 50.881,
+        "tokens": 309115,
+        "cost": 0.00940468,
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded, as far as I can tell. I renamed the project to Atlas, set visibility to Internal, made Priya Shah an admin, and removed Tom Becker after confirming. I turned on Deploy failures and turned off Weekly digest, leaving Mentions and Slack alone. Before saving, I rechecked the General tab. I clicked Save and saw no confirmation message, so I did not verify that the save persisted. I made 16 tool calls before `done`, 17 including it."
+      },
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 4,
+        "chars": 4746,
+        "seconds": 21.369,
+        "tokens": 47825,
+        "cost": 0.0037764100000000004,
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded. The project is now named Atlas, visibility is Internal, Priya Shah is an admin, Tom Becker was removed (confirmed), Email Deploy failures is on, Email Weekly digest is off, and Slack settings were left alone. I checked each value before saving, then pressed Save settings.\n\nTool calls: 4 (see_screen, two run calls, done).\n\nHard part: the \"Deploy failures\" label appears under both Email and Slack, so the first attempt failed and I retried with the \"Email > \" place prefix. The first run had already applied the name, visibility, role and removal, so I didn't repeat those."
+      }
+    ],
+    [
+      {
+        "library": "Base UI",
+        "tools": "browser",
+        "calls": 17,
+        "chars": 41002,
+        "seconds": 47.233,
+        "tokens": 313406,
+        "cost": 0.00876385,
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded, with one caveat: I checked the General tab before saving but did not reopen Notifications or Members after saving.\n\nAll changes were made and saved: project renamed to Atlas, visibility set to Internal, Priya Shah made admin, Tom Becker removed (confirmed in the dialog), Email Deploy failures on, Weekly digest off. Slack was not touched.\n\nTool calls: 17, including `done`.\n\nNothing went wrong."
+      },
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 3200,
+        "seconds": 17.788,
+        "tokens": 35709,
+        "cost": 0.00204652,
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded. I saved the settings with all the requested changes applied:\n- Project renamed from Apollo to Atlas.\n- Visibility changed from Private to Internal.\n- Priya Shah is now Admin.\n- Tom Becker was removed, and I confirmed the dialog.\n- Email Deploy failures is on and Email Weekly digest is off.\n- Slack notifications were not touched.\n\nI checked the values before saving. Tool calls: 2 page calls (`see_screen` and `run`), plus `done`. Nothing went wrong. The run was one script, and the Deploy failures label appears in both Email and Slack, so I used the \"Email\" section as the place."
+      }
+    ],
+    [
+      {
+        "library": "Base UI",
+        "tools": "browser",
+        "calls": 17,
+        "chars": 41002,
+        "seconds": 45.376,
+        "tokens": 313901,
+        "cost": 0.00882444,
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded. I made 16 browser tool calls before `done`, which I ran once.\n\n- Renamed the project to Atlas and set visibility to Internal.\n- Made Priya Shah an admin.\n- Removed Tom Becker and confirmed the dialog.\n- Turned on Email \"Deploy failures\" and turned off \"Weekly digest\". Slack was not touched.\n- Checked the General values, then clicked Save settings.\n\nNothing went wrong. The save showed no error, but I did not reopen the Members or Notifications tabs after saving to confirm they persisted."
+      },
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 2188,
+        "seconds": 12.347,
+        "tokens": 33350,
+        "cost": 0.0015562,
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded. I renamed the project to Atlas, set visibility to Internal, made Priya Shah an admin, and removed Tom Becker after confirming. I turned on Email Deploy failures and turned off Email Weekly digest, and left Slack alone. I saved, and the result showed each value as set. Tool calls: 3 (two page actions, plus `done`). Nothing went wrong."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI",
+      "tools": "browser",
+      "calls": 17,
+      "chars": 41002,
+      "seconds": 47.233,
+      "tokens": 313406,
+      "cost": 0.00882444,
+      "correct": "3/3"
+    },
+    {
+      "library": "Base UI + bridge (run)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 3200,
+      "seconds": 17.788,
+      "tokens": 35709,
+      "cost": 0.00204652,
+      "correct": "3/3"
+    }
+  ]
+}

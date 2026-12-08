@@ -1,0 +1,31 @@
+{
+  "name": "agent-benchmark",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port ${BENCHMARK_PORT:-5410} --strictPort",
+    "bench": "node harness/bench.mjs",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test",
+    "dev:agent-ui": "vite --mode agent-ui --port ${BENCHMARK_PORT:-5410} --strictPort"
+  },
+  "dependencies": {
+    "@agent-ui/bridge": "workspace:*",
+    "@ark-ui/react": "^5.40.0",
+    "@base-ui/react": "^1.9.0",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@agent-ui/vite-plugin": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@types/node": "^24.0.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

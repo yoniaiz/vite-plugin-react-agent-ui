@@ -1,0 +1,6 @@
+{"at":2061,"ms":34,"tool":"see_screen","args":[],"chars":263}
+{"at":3608,"ms":777,"tool":"run","args":["{\"script\":\"await fill(\\\"Project name\\\",\\\"Atlas\\\"); await choose(\\\"Visibility\\\",\\\"Internal\\\"); return find(\\\"\\\",{closed:true})\"}"],"chars":5259}
+{"at":5811,"ms":630,"tool":"run","args":["{\"script\":\"await press(\\\"Members > Actions for Priya Shah\\\"); return see()\"}"],"chars":5130}
+{"at":8295,"ms":1579,"tool":"run","args":["{\"script\":\"await press(\\\"Members > Actions for Priya Shah > Make admin\\\"); await press(\\\"Members > Actions for Tom Becker > Remove\\\"); await press(\\\"Confirm\\\"); await toggle(\\\"Notifications > Email > Deploy failures\\\",true); await toggle(\\\"Notifications > Email > Weekly digest\\\",false); return find(\\\"\\\",{kind:\\\"switch\\\",closed:true})\"}"],"chars":2618}
+{"at":12452,"ms":48,"tool":"run","args":["{\"script\":\"await press(\\\"Save settings\\\"); return find(\\\"\\\",{closed:true}).filter(x=>x.kind==\\\"field\\\"||x.kind==\\\"select\\\"||/Priya|Tom/.test(x.row||\\\"\\\")).map(x=>x.target+\\\"=\\\"+x.value+\\\" \\\"+(x.row||\\\"\\\"))\"}"],"chars":292}
+{"at":13872,"ms":383,"tool":"find","args":["{\"text\":\"Priya\",\"closed\":true}"],"chars":117}

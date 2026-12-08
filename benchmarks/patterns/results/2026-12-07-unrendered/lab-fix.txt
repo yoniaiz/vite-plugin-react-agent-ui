@@ -1,0 +1,4 @@
+Lab fix (approved by t34): ListsFeed sentinel got style={{ minHeight: 1 }}.
+Person check (lab-fix-wheel.mjs: Playwright mouse wheel, 60 x 400 px over the Posts scroller, 1440x900):
+before: posts=20 top=672 h=1051 ch=378 border=1px
+after:  posts=200 top=9461 h=9839 ch=378 border=1px

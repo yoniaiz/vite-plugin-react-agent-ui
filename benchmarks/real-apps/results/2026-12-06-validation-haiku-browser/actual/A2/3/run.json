@@ -1,0 +1,169 @@
+{
+  "app": "actual",
+  "task": "A2",
+  "kind": "cross",
+  "round": 3,
+  "tools": "browser",
+  "startUrl": "http://127.0.0.1:6733/budget",
+  "calls": 10,
+  "chars": 100438,
+  "done": true,
+  "seconds": 21.71,
+  "tokens": 334657,
+  "cost": 0.01273754,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "message": "The rule is saved and shows in the Rules list as \"payee is Publix → set category to Food\". Before saving, I checked the payee field and the category field, and both were correct.\n\nTool calls: 9 browser calls, plus one `done` call (10 total).\n\nNothing went wrong. The \"applies to these transactions\" preview was empty, so I didn't confirm any existing Publix transactions were recategorized. I did not run the rule against existing transactions.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "count": 5,
+      "added": [
+        {
+          "id": "f3275ba5-a996-4df2-a06d-e1d317049444",
+          "stage": null,
+          "conditionsOp": "and",
+          "conditions": [
+            {
+              "op": "is",
+              "field": "payee",
+              "value": "94d18ece-3ca2-431b-8283-35bd389e1b92",
+              "type": "id"
+            }
+          ],
+          "actions": [
+            {
+              "op": "set",
+              "field": "category",
+              "value": "c902065b-5e45-46a2-965a-c737a13b37a7",
+              "type": "id"
+            }
+          ]
+        }
+      ],
+      "unchanged": true,
+      "visited": [
+        "http://127.0.0.1:6733/settings",
+        "http://127.0.0.1:6733/settings/general",
+        "http://127.0.0.1:6733/settings/rules"
+      ]
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [],
+    "visited": [
+      "http://127.0.0.1:6733/settings",
+      "http://127.0.0.1:6733/settings/general",
+      "http://127.0.0.1:6733/settings/rules"
+    ],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 20208,
+    "stop_reason": "end_turn",
+    "session_id": "ee625186-d01e-4625-af35-dd3e84e6460f",
+    "total_cost_usd": 0.01273754,
+    "usage": {
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 44312,
+      "cache_read_input_tokens": 288344,
+      "output_tokens": 1979,
+      "output_tokens_details": {
+        "thinking_tokens": 426
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 44312,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 145,
+          "cache_read_input_tokens": 48780,
+          "cache_creation_input_tokens": 320,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 320
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 1979,
+        "cacheReadInputTokens": 288344,
+        "cacheCreationInputTokens": 44312,
+        "webSearchRequests": 0,
+        "costUSD": 0.01273754,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 426,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 44312,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The rule is saved and shows in the Rules list as \"payee is Publix → set category to Food\". Before saving, I checked the payee field and the category field, and both were correct.\n\nTool calls: 9 browser calls, plus one `done` call (10 total).\n\nNothing went wrong. The \"applies to these transactions\" preview was empty, so I didn't confirm any existing Publix transactions were recategorized. I did not run the rule against existing transactions.",
+    "ttft_ms": 968,
+    "type": "result",
+    "duration_ms": 20616,
+    "uuid": "43e4154a-9f73-4527-874a-fad30a9d76f3",
+    "ttft_stream_ms": 811,
+    "time_to_request_ms": 183,
+    "first_content_frame_ms": 811,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

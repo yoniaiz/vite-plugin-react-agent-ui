@@ -1,0 +1,5 @@
+{"at":2388,"ms":32,"tool":"see_screen","args":["{}"],"chars":263}
+{"at":3892,"ms":682,"tool":"run","args":["{\"script\":\"await fill(\\\"Project name\\\",\\\"Atlas\\\");await choose(\\\"Visibility\\\",\\\"Internal\\\");return find(\\\"\\\",{closed:true})\"}"],"chars":5259}
+{"at":6291,"ms":531,"tool":"run","args":["{\"script\":\"await press(\\\"Priya Shah > Actions for Priya Shah\\\");return see()\"}"],"chars":5133}
+{"at":9009,"ms":848,"tool":"run","args":["{\"script\":\"await press(\\\"Members > Actions for Priya Shah > Make admin\\\");await press(\\\"Tom Becker > Actions for Tom Becker > Remove\\\");await press(\\\"Confirm\\\");await toggle(\\\"Notifications > Email > Deploy failures\\\",true);await toggle(\\\"Notifications > Email > Weekly digest\\\",false);return [find(\\\"Priya\\\"),find(\\\"Tom\\\"),find(\\\"\\\",{kind:\\\"switch\\\",closed:true}),find(\\\"\\\",{kind:\\\"checkbox\\\",closed:true})]\"}"],"chars":1437}
+{"at":14253,"ms":509,"tool":"run","args":["{\"script\":\"await expect(\\\"General > Project name\\\",\\\"Atlas\\\");await expect(\\\"General > Visibility\\\",\\\"Internal\\\");await press(\\\"Save settings\\\")\"}"],"chars":460}

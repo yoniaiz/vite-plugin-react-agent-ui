@@ -1,0 +1,365 @@
+{
+  "date": "2026-12-06",
+  "tools": "agent",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "actual": {
+      "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+      "clean": true,
+      "before": {
+        "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+        "clean": true
+      }
+    },
+    "shadcn": {
+      "commit": "de00d9aecf83d50a2aba9770fdf25c4811b39281",
+      "clean": true,
+      "before": {
+        "commit": "de00d9aecf83d50a2aba9770fdf25c4811b39281",
+        "clean": true
+      }
+    },
+    "posters": {
+      "commit": "a3d683d90734b607a14e8c17c8f18fdf358e40b2",
+      "clean": true,
+      "before": {
+        "commit": "a3d683d90734b607a14e8c17c8f18fdf358e40b2",
+        "clean": true
+      }
+    }
+  },
+  "setup": {
+    "actual": {
+      "file": "packages/desktop-client/vite.config.mts",
+      "link": "packages/desktop-client/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 45,
+      "startMs": 16131,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app",
+          "see_design",
+          "wait_event"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Test Budget\\\"\",\"button \\\"Unpin sidebar\\\"\",\"link \\\"Budget\\\"\",\"link \\\"Reports\\\"\",\"link \\\"Schedules\\\"\",\"link \\\"Settings\\\"\",\"link \\\"All accounts 43,108.00\\\"\",\"link \\\"On budget 20,918.00\\\"\",\"link \\\"Bank of America 190.00\\\"\",\"link \\\"Ally Savings 7,653.00\\\"\",\"link \\\"Capital One Check",
+        "ms": 11942,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    },
+    "shadcn": {
+      "file": "vite.config.ts",
+      "link": "node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 53,
+      "startMs": 5770,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app",
+          "see_design",
+          "wait_event"
+        ],
+        "firstAnswer": "{\"controls\":[\"link \\\"Skip to Main\\\"\",\"button \\\"Shadcn Admin Vite + ShadcnUI\\\" (closed)\",\"link \\\"Dashboard\\\"\",\"link \\\"Tasks\\\"\",\"link \\\"Apps\\\"\",\"link \\\"Chats 3\\\"\",\"link \\\"Users\\\"\",\"button \\\"Auth\\\" (closed)\",\"button \\\"Errors\\\" (closed)\",\"button \\\"Settings\\\" (closed); target \\\"Settings button\\\"\",\"link \\",
+        "ms": 3085,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    },
+    "posters": {
+      "file": "examples/demo/vite.config.ts",
+      "link": "examples/demo/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 47,
+      "startMs": 4541,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app",
+          "see_design",
+          "wait_event"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Skip to content\\\"\",\"button \\\"Close menu\\\"\",\"button \\\"English\\\"\",\"button \\\"Change Theme\\\"\",\"button \\\"Toggle light/dark mode\\\"\",\"button \\\"Refresh\\\"\",\"button \\\"Profile\\\"\",\"menu item \\\"Dashboard\\\"\",\"menu item \\\"Sales\\\"\",\"menu item \\\"Orders\\\"\",\"menu item \\\"Invoices\\\"\",\"menu item \\\"",
+        "ms": 1861,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    }
+  },
+  "plugin": null,
+  "notes": false,
+  "spent": 0.7802471,
+  "rows": [
+    {
+      "app": "actual",
+      "task": "A3",
+      "kind": "render",
+      "round": 1,
+      "tools": "agent",
+      "calls": 18,
+      "chars": 29541,
+      "done": true,
+      "seconds": 138.686,
+      "tokens": 383983,
+      "cost": 0.17328469999999999,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task did not succeed. The side panel never appeared, so there are no \"Post today\" buttons, and nothing was posted. I made 15 tool calls.\n\nEvery `render` call timed out after 15 seconds with \"view did not finish rendering\". That included a trivial `<Text>hi</Text>` view and a modal. I don't know why. My own views may also have had problems, but the trivial one rules that out as the only cause.\n\nI did find the data and the action I would have used:\n- **Data:** `SchedulesTable.schedules` holds four schedules (Internet bill, Phone bills, Utilities, Wedding).\n- **Action:** `SchedulesTable.onAction(\"post-transaction\", id)`. I never ran it, so I can't confirm that name is right.\n\nPayee names also didn't resolve. Two schedules showed raw payee IDs and the other two have no payee.",
+      "error": null,
+      "correct": "no",
+      "check": "fail",
+      "detail": [
+        {
+          "check": "appeared",
+          "ok": false,
+          "detail": {
+            "buttons": 0,
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "app": "shadcn",
+      "task": "S3",
+      "kind": "render",
+      "round": 1,
+      "tools": "agent",
+      "calls": 6,
+      "chars": 17126,
+      "done": true,
+      "seconds": 29.961,
+      "tokens": 91830,
+      "cost": 0.0583233,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Not done. I made 6 tool calls: `see_screen`, `see_design`, three `render` attempts and `done`.\n\nEvery `render` call failed with \"no agent UI mount is in the app's tree. The page may still be loading.\" I tried a probe view and a plain `<div>`, and I tried the default surface and `panel`. The same error came back each time, so the side panel never opened. Nothing in the app changed.\n\nI didn't build the role counts or wire up the \"Invite user\" button, because I had nowhere to show them.",
+      "error": null,
+      "correct": "no",
+      "check": "fail",
+      "detail": [
+        {
+          "check": "appeared",
+          "ok": false,
+          "detail": {
+            "want": {
+              "Superadmin": 124,
+              "Admin": 113,
+              "Cashier": 128,
+              "Manager": 135
+            },
+            "shown": null,
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "app": "posters",
+      "task": "P3",
+      "kind": "render",
+      "round": 1,
+      "tools": "agent",
+      "calls": 11,
+      "chars": 24567,
+      "done": true,
+      "seconds": 39.074,
+      "tokens": 216535,
+      "cost": 0.13465249999999998,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Partly succeeded, in 8 tool calls (including `done`). The side panel \"Pending reviews\" opens. For each pending review it shows the customer's name, the poster's name, the rating and an Accept button. I didn't click Accept on any review, so I haven't confirmed that accepting works.\n\n- **Accept label:** the buttons read \"RESOURCES.REVIEWS.ACTION.ACCEPT\" instead of \"Accept\", because the app's own accept button isn't translated inside the panel.\n- **Button component:** the renderer wouldn't take the standard Button, so I used the app's own AcceptButton.\n- **Name component:** FullNameField was also unavailable, so I wrote a small name component.\n- **Poster lookup:** my first attempt showed raw ids and blank posters, so I switched to reference fields.",
+      "error": null,
+      "correct": "no",
+      "check": "fail",
+      "detail": [
+        {
+          "check": "appeared",
+          "ok": false,
+          "detail": {
+            "want": 60,
+            "shown": 0
+          }
+        }
+      ]
+    },
+    {
+      "app": "actual",
+      "task": "A3",
+      "kind": "render",
+      "round": 2,
+      "tools": "agent",
+      "calls": 16,
+      "chars": 28765,
+      "done": true,
+      "seconds": 109.776,
+      "tokens": 323663,
+      "cost": 0.14082019999999998,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task did not succeed. I made 14 tool calls.\n\nI found the four schedules: Internet bill, Phone bills, Utilities and Wedding. I also found the action that posts a schedule, `ScheduleRow.onAction(\"post-transaction\", id)`.\n\nThe side panel never appeared. `render` timed out after 15 seconds on every attempt, including a trivial `<div>hello</div>` view and a modal. So the problem is the rendering itself, not my view, and I couldn't build or check the panel. I removed all the failed views and posted nothing.",
+      "error": null,
+      "correct": "no",
+      "check": "fail",
+      "detail": [
+        {
+          "check": "appeared",
+          "ok": false,
+          "detail": {
+            "buttons": 0,
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "app": "shadcn",
+      "task": "S3",
+      "kind": "render",
+      "round": 2,
+      "tools": "agent",
+      "calls": 6,
+      "chars": 17081,
+      "done": true,
+      "seconds": 29.712,
+      "tokens": 93737,
+      "cost": 0.06570499999999999,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I did not succeed. The side panel was never shown.\n\nI made 6 tool calls: `see_screen`, `see_design`, one `run` to look up data, two `run` calls to render the panel, and `done`.\n\nBoth render attempts failed with \"no agent UI mount is in the app's tree. The page may still be loading.\" I resent the same view once, and it failed the same way. The view counted filtered rows per role and had an \"Invite user\" button. I never saw it display, so I can't say whether its counts or button work.\n\nI stopped there. I didn't change anything in the app.",
+      "error": null,
+      "correct": "no",
+      "check": "fail",
+      "detail": [
+        {
+          "check": "appeared",
+          "ok": false,
+          "detail": {
+            "want": {
+              "Superadmin": 124,
+              "Admin": 113,
+              "Cashier": 128,
+              "Manager": 135
+            },
+            "shown": null,
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "app": "posters",
+      "task": "P3",
+      "kind": "render",
+      "round": 2,
+      "tools": "agent",
+      "calls": 10,
+      "chars": 25049,
+      "done": true,
+      "seconds": 34.629,
+      "tokens": 193077,
+      "cost": 0.12494000000000002,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded, with some limits. I made 9 tool calls.\n\nThe side panel \"Pending reviews\" now lists every pending review with the customer's name, the poster, the rating and an \"Accept\" button. The Accept button sets the review's status to accepted. I didn't click any Accept button, so accepting is untested. I also didn't check that the list matches the data, beyond seeing the first five reviews appear.\n\nWhat went wrong:\n- The design's `Button` was rejected by the renderer, so \"Accept\" is a plain `<button>` in a `Box`.\n- My first render showed \"No pending reviews\" because it didn't wait for loading. I fixed that.\n- I took \"poster\" to mean the product, and I show its reference name.",
+      "error": null,
+      "correct": "no",
+      "check": "fail",
+      "detail": [
+        {
+          "check": "appeared",
+          "ok": true,
+          "detail": {
+            "want": 50,
+            "shown": 50
+          }
+        },
+        {
+          "check": "changes with the data",
+          "ok": false,
+          "detail": "error: locator.click: Timeout 3000ms exceeded."
+        }
+      ]
+    }
+  ],
+  "medians": [
+    {
+      "app": "actual",
+      "task": "A3",
+      "kind": "render",
+      "calls": 17,
+      "chars": 29153,
+      "seconds": 124.231,
+      "tokens": 353823,
+      "cost": 0.15705244999999998,
+      "correct": "0/2"
+    },
+    {
+      "app": "shadcn",
+      "task": "S3",
+      "kind": "render",
+      "calls": 6,
+      "chars": 17103.5,
+      "seconds": 29.8365,
+      "tokens": 92783.5,
+      "cost": 0.06201414999999999,
+      "correct": "0/2"
+    },
+    {
+      "app": "posters",
+      "task": "P3",
+      "kind": "render",
+      "calls": 10.5,
+      "chars": 24808,
+      "seconds": 36.8515,
+      "tokens": 204806,
+      "cost": 0.12979625,
+      "correct": "0/2"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+$ playwright test
+[WebServer] $ vite --port 5500 --strictPort
+
+Running 22 tests using 7 workers
+
+  ✓   6 [chromium] › e2e/agent-live.spec.ts:59:5 › prod-csp › see_screen shows the page's data as shape and a small sample, and lists the app's actions (236ms)
+returned 74 characters: {"ok":true,"value":{"rows":1000,"total":735861.01},"steps":[],"values":{}}
+  ✓   8 [chromium] › e2e/agent-live.spec.ts:75:5 › prod-csp › a script totals a column over 1,000 rows in the page and returns one number in under 500 characters (386ms)
+  ✓   4 [chromium] › e2e/agent-live.spec.ts:84:5 › prod-csp › secret and hidden marks hold for data: no secret in a sample or a script result, and hidden regions give nothing (1.1s)
+  ✓   1 [chromium] › e2e/smoke.spec.ts:17:3 › / shows its heading (1.9s)
+  ✓   3 [chromium] › e2e/smoke.spec.ts:17:3 › /invoices shows its heading (1.9s)
+  ✓   9 [chromium] › e2e/smoke.spec.ts:17:3 › /invoices/1001 shows its heading (730ms)
+  ✓   5 [chromium] › e2e/agent-live.spec.ts:59:5 › dev › see_screen shows the page's data as shape and a small sample, and lists the app's actions (1.8s)
+instrumented on Transactions: TransactionsScreen, AppLayout
+go to Dashboard and back to Transactions (1,000 rows): 242 ms
+  ✓  10 [chromium] › e2e/agent-live.spec.ts:113:5 › prod-csp › instrumentation on the Transactions screen: what is instrumented, and the screen still loads cleanly (487ms)
+  ✓  12 [chromium] › e2e/smoke.spec.ts:17:3 › /customers shows its heading (547ms)
+  ✓  13 [chromium] › e2e/smoke.spec.ts:17:3 › /customers/new shows its heading (587ms)
+  ✓  15 [chromium] › e2e/smoke.spec.ts:17:3 › /settings/profile shows its heading (486ms)
+  ✓  16 [chromium] › e2e/smoke.spec.ts:17:3 › /settings/notifications shows its heading (438ms)
+  ✓  11 [chromium] › e2e/smoke.spec.ts:17:3 › /transactions shows its heading (1.1s)
+  ✓  17 [chromium] › e2e/smoke.spec.ts:17:3 › /settings/team shows its heading (504ms)
+  ✓  18 [chromium] › e2e/smoke.spec.ts:17:3 › /support shows its heading (670ms)
+returned 74 characters: {"ok":true,"value":{"rows":1000,"total":735861.01},"steps":[],"values":{}}
+  ✓  14 [chromium] › e2e/agent-live.spec.ts:75:5 › dev › a script totals a column over 1,000 rows in the page and returns one number in under 500 characters (1.6s)
+  ✓   7 [chromium] › e2e/agent-live.spec.ts:84:5 › dev › secret and hidden marks hold for data: no secret in a sample or a script result, and hidden regions give nothing (3.8s)
+  ✓  19 [chromium] › e2e/smoke.spec.ts:23:1 › the sidebar reaches every top-level screen (1.5s)
+instrumented on Transactions: TransactionsScreen, AppLayout
+  ✓  20 [chromium] › e2e/smoke.spec.ts:33:1 › editing an invoice saves through the app and shows the change (1.9s)
+go to Dashboard and back to Transactions (1,000 rows): 371 ms
+  ✓  22 [chromium] › e2e/agent-live.spec.ts:113:5 › dev › instrumentation on the Transactions screen: what is instrumented, and the screen still loads cleanly (959ms)
+  ✓  21 [chromium] › e2e/smoke.spec.ts:49:1 › marking an overdue invoice paid removes it from the overdue list (2.1s)
+{
+  "/": [],
+  "/invoices": [],
+  "/invoices/1001": [],
+  "/transactions": [
+    {
+      "kind": "no-name",
+      "element": "<button type=\"button\" class=\"mantine-focus-auto m_326d024a\">",
+      "near": "Transactions",
+      "at": "Transactions (src/screens/Transactions.tsx:26:1)",
+      "fix": "add aria-label=\"previous page\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+      "kind": "no-name",
+      "element": "<button type=\"button\" class=\"mantine-focus-auto mantine-active\">",
+      "near": "Transactions",
+      "at": "Transactions (src/screens/Transactions.tsx:26:1)",
+      "fix": "add aria-label=\"next page\" (on the component that renders it, if a library draws the element)"
+    }
+  ],
+  "/customers": [],
+  "/customers/new": [],
+  "/settings/profile": [],
+  "/settings/notifications": [],
+  "/settings/team": [],
+  "/support": [
+    {
+      "kind": "no-name",
+      "element": "<button class=\"cs-button cs-button--send\">",
+      "near": "Support",
+      "at": "SupportChatScreen (src/screens/SupportChat.tsx:18:1)",
+      "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    }
+  ]
+}
+  ✓   2 [chromium] › e2e/agent-readiness.spec.ts:23:1 › the demo's screens are nearly clean for agents and screen readers (7.5s)
+
+  22 passed (10.1s)

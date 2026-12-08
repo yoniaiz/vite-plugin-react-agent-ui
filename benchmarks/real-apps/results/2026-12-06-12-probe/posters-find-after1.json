@@ -1,0 +1,20 @@
+{
+ "calls": [
+  {
+   "ms": 475,
+   "r": "{\"ok\":true,\"value\":[],\"steps\":[{\"step\":1,\"target\":\"/products\",\"did\":\"went to \\\"/products\\\" (ProductList) through the app's router\"}],\"values\":{}}"
+  },
+  {
+   "ms": 14,
+   "r": "{\"ok\":true,\"value\":[],\"steps\":[],\"values\":{}}"
+  },
+  {
+   "ms": 1153,
+   "r": "{\"ok\":true,\"value\":76,\"steps\":[{\"step\":1,\"target\":\"/\",\"did\":\"went to \\\"/\\\" (DashboardComponent) through the app's router\"},{\"step\":2,\"target\":\"/products\",\"did\":\"went to \\\"/products\\\" (ProductList) through the app's router\"}],\"values\":{}}"
+  },
+  {
+   "ms": 22,
+   "r": "{\"ok\":true,\"value\":76,\"steps\":[],\"values\":{}}"
+  }
+ ]
+}

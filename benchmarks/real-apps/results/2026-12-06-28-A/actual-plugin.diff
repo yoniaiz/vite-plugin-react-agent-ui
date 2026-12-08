@@ -1,0 +1,20 @@
+diff --git a/packages/desktop-client/vite.config.mts b/packages/desktop-client/vite.config.mts
+index 937507e..6951ab1 100644
+--- a/packages/desktop-client/vite.config.mts
++++ b/packages/desktop-client/vite.config.mts
+@@ -20,6 +20,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
+ import { build, defineConfig, loadEnv } from 'vite';
+ import type { Plugin } from 'vite';
+ import { VitePWA } from 'vite-plugin-pwa';
++import agentUI from '@agent-ui/vite-plugin';
+ 
+ const __dirname = path.dirname(fileURLToPath(import.meta.url));
+ // Compile every workspace package that ships React components. Workspace
+@@ -437,6 +438,7 @@ export default defineConfig(async ({ mode, command }) => {
+       mode === 'desktop' || isVitest ? undefined : lootCoreBackend(),
+       mode === 'desktop' ? undefined : pluginsServiceAssets(),
+       react(),
++      agentUI(),
+       babel({
+         include: [reactCompilerInclude],
+         // n.b. Must be a string to ensure plugin resolution order. See https://github.com/actualbudget/actual/pull/5853

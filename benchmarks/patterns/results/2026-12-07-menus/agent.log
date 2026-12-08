@@ -1,0 +1,15 @@
+pattern lab: starting on http://localhost:6831
+no   menus-radix: 5 calls, $0.043, 14 s | hover-display: Shared files is unset, wanted ["budget.xlsx"]
+     I did not fully succeed: three of the four tasks are done, and I could not share budget.xlsx. I made 5 tool calls, plus `done`. - **Download:** report-q3.pdf was downloaded. - **Move:** notes.txt is now in Archive. - **Duplicate:** logo.png was duplicated, and the copy is named "logo copy.png". - **
+     spent so far: $0.043
+no   menus-mui: 7 calls, $0.042, 13 s | hover-js: Pinned members is unset, wanted ["Grace Hopper"]; context-menu: Note highlighted is unset, wanted true
+     I did not succeed. I made 7 tool calls, counting `done`. The page showed no controls at all. `find` for "Grace Hopper", "note" and everything else returned nothing, and `see_screen` came back empty. The app map lists only a Home screen ("Pattern lab") and a layout, and `go("/")` changed nothing on s
+     spent so far: $0.085
+yes  command-palette: 9 calls, $0.052, 19 s
+     Probably succeeded, but I couldn't confirm that dark mode is on. I made 8 tool calls, counting `done`. The page has no dark mode switch. I found "Toggle dark mode" only in the command menu, which I opened with ⌘K. I pressed it, and the menu closed. The page showed no state I could read, so I couldn'
+     spent so far: $0.136
+yes  lists-tanstack-virtual: 3 calls, $0.030, 23 s
+     I pressed Star on Margaret Lopez's row, but I couldn't confirm it took effect. The press ran without an error. The follow-up search came back empty, because the list had scrolled away from her row. I never re-read the star state. I made 3 tool calls: one to find the row, one to press Star, and one t
+     spent so far: $0.166
+
+Spent $0.166. benchmarks/patterns/results/2026-12-07-menus/agent

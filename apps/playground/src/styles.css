@@ -1,0 +1,85 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.chat-header {
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.viewport {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--mantine-spacing-md);
+}
+
+.message {
+  margin-bottom: var(--mantine-spacing-sm);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.user {
+  margin-left: 15%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--mantine-color-blue-0);
+}
+
+.message.assistant {
+  margin-right: 5%;
+}
+
+.message-error {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--mantine-color-red-8);
+  background: var(--mantine-color-red-0);
+}
+
+.tool-block {
+  white-space: normal;
+}
+
+.tool-code {
+  max-height: 240px;
+  overflow: auto;
+  font-size: 11px;
+  white-space: pre-wrap;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--mantine-spacing-xs);
+  margin: var(--mantine-spacing-sm);
+  padding: 8px 8px 8px 12px;
+  border: 1px solid var(--mantine-color-gray-4);
+  border-radius: 16px;
+}
+
+.composer:focus-within {
+  border-color: var(--mantine-color-blue-5);
+}
+
+.composer-input {
+  flex: 1;
+  resize: none;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: var(--mantine-font-size-sm);
+  background: transparent;
+  max-height: 160px;
+}

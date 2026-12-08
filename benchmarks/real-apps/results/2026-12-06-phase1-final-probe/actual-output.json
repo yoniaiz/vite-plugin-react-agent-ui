@@ -1,0 +1,60 @@
+{
+ "calls": [
+  {
+   "ok": true,
+   "value": "ok",
+   "steps": [
+    {
+     "step": 1,
+     "target": "Schedules",
+     "did": "went to \"/schedules\" (SidebarMenuRoute) through the app's router"
+    }
+   ],
+   "values": {}
+  },
+  {
+   "ok": true,
+   "value": [
+    "button:Modal dialog > payee",
+    "field:Modal dialog > Payee"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "target": "/rules",
+     "did": "went to \"/rules\" through the app's router, and the app sent it on to \"/settings/rules\""
+    },
+    {
+     "step": 2,
+     "target": "Add new rule",
+     "did": "button \"Add new rule\": pressed",
+     "changes": [
+      "opened dialog \"Modal dialog\" with Close, Pre, Default, Post, all, payee, is, Delete entry, Add entry, set, category, Delete entry, Add entry, Split into multiple transactions, Apply actions (0), Cancel, Save"
+     ]
+    },
+    {
+     "step": 3,
+     "target": "Modal dialog > Payee",
+     "did": "field \"Modal dialog > Payee\": filled \"Publix\" and picked the option \"Publix\"",
+     "changes": [
+      "\"Modal dialog > Payee\": \"\" → \"Publix\""
+     ]
+    },
+    {
+     "step": 4,
+     "target": "Modal dialog > Payee",
+     "did": "field \"Modal dialog > Payee\": reads \"Publix\", as expected"
+    }
+   ],
+   "appeared": [
+    "dialog \"Modal dialog\" with Close, Pre, Default, Post, all, payee, is, Delete entry, Add entry, set, category, Delete entry, Add entry, Split into multiple transactions, Apply actions (0), Cancel, Save"
+   ],
+   "open": [
+    "dialog \"Modal dialog\" with Close, Pre, Default, Post, all, payee, is, Delete entry, Add entry, set, category, Delete entry, Add entry, Split into multiple transactions, Apply actions (0), Cancel, Save"
+   ],
+   "values": {
+    "Modal dialog > Payee": "Publix"
+   }
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+{"at":2390,"ms":507,"tool":"run","args":["{\"script\":\"const r = await find(\\\"delete\\\"); return r;\"}"],"chars":178}
+{"at":4213,"ms":5,"tool":"see_screen","args":[],"chars":4057}
+{"at":5905,"ms":65,"tool":"run","args":["{\"script\":\"await press(\\\"Delete 2\\\"); return await find(\\\"Delete\\\");\"}"],"chars":176}

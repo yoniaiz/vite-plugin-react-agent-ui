@@ -1,0 +1,148 @@
+{
+  "app": "actual",
+  "task": "A1",
+  "kind": "operate",
+  "round": 3,
+  "tools": "browser",
+  "startUrl": "http://127.0.0.1:6733/accounts/7baf473c-9bd5-49ab-9450-16541afbf2af",
+  "calls": 18,
+  "chars": 269704,
+  "done": true,
+  "seconds": 51.631,
+  "tokens": 1378017,
+  "cost": 0.10409160999999999,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "message": "The transaction is saved with date 01/15/2017, payee Kroger, category Food, payment 12.34 and notes \"proof-operate\". The list shows all five values on the new row.\n\nThe first save put \"proof-operate\" in the wrong field, so notes were empty. I reopened the row, typed the note into the Notes field and pressed Enter, which fixed it. The row now shows the correct notes.\n\nTool calls: 18 (17 actions plus `done`).",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "rows": [
+        {
+          "id": "43a47afc-ba9b-4e86-b187-56d396d50874",
+          "account": "7baf473c-9bd5-49ab-9450-16541afbf2af",
+          "payee": "5537411c-9660-4ed6-bd5c-57948af0ca92",
+          "category": "ac99ad2f-54bf-4c02-b32b-940ce96445c8",
+          "amount": -1234,
+          "date": "2017-01-15",
+          "schedule": null
+        }
+      ],
+      "total": 305,
+      "expectedTotal": 305
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [],
+    "visited": [],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 48664,
+    "stop_reason": "end_turn",
+    "session_id": "502c39f0-30a6-45c8-ad1c-986995632ef9",
+    "total_cost_usd": 0.10409160999999999,
+    "usage": {
+      "input_tokens": 38,
+      "cache_creation_input_tokens": 125800,
+      "cache_read_input_tokens": 1246209,
+      "output_tokens": 5970,
+      "output_tokens_details": {
+        "thinking_tokens": 3354
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 125800,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 148,
+          "cache_read_input_tokens": 130114,
+          "cache_creation_input_tokens": 498,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 498
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 38,
+        "outputTokens": 5970,
+        "cacheReadInputTokens": 1246209,
+        "cacheCreationInputTokens": 125800,
+        "webSearchRequests": 0,
+        "costUSD": 0.10409160999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 3354,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 125800,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 19,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The transaction is saved with date 01/15/2017, payee Kroger, category Food, payment 12.34 and notes \"proof-operate\". The list shows all five values on the new row.\n\nThe first save put \"proof-operate\" in the wrong field, so notes were empty. I reopened the row, typed the note into the Notes field and pressed Enter, which fixed it. The row now shows the correct notes.\n\nTool calls: 18 (17 actions plus `done`).",
+    "ttft_ms": 1150,
+    "type": "result",
+    "duration_ms": 50459,
+    "uuid": "20e19e89-6a66-4599-a476-4b9a7da34134",
+    "ttft_stream_ms": 745,
+    "time_to_request_ms": 118,
+    "first_content_frame_ms": 745,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

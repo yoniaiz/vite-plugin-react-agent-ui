@@ -1,0 +1,2 @@
+{"at":2444,"ms":534,"tool":"find","args":["{\"text\":\"Email\",\"closed\":true}"],"chars":403}
+{"at":4756,"ms":951,"tool":"operate","args":["{\"steps\":[{\"target\":\"Notifications > Email > Weekly digest\",\"do\":\"toggle\",\"value\":false},{\"target\":\"Notifications > Email > Mentions\",\"do\":\"toggle\",\"value\":false},{\"target\":\"Notifications > Email > Deploy failures\",\"do\":\"expect\",\"value\":\"off\"},{\"target\":\"Save\",\"do\":\"press\"}]}"],"chars":859}

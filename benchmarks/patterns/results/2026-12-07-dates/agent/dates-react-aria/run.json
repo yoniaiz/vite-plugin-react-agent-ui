@@ -1,0 +1,130 @@
+{
+  "pattern": 3,
+  "patternName": "Date and time pickers",
+  "screen": "dates-react-aria",
+  "library": "React Aria Components 1",
+  "task": "Set Check-in to 2027-03-15. Set Trip dates from 2027-04-01 to 2027-04-10. Set Alarm to 7:45 AM.",
+  "calls": 2,
+  "chars": 1387,
+  "done": true,
+  "seconds": 8.028,
+  "tokens": 23246,
+  "cost": 0.029310499999999996,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "Succeeded. I made 2 tool calls: one `run` and one `done`.\n\nThe `run` call set all three fields, and the page's readback matched each value:\n- **Check-in:** 3/15/2027\n- **Trip dates:** 4/1/2027 – 4/10/2027\n- **Alarm:** 7:45 AM\n\nThe page showed no save button, so I didn't save. Nothing went wrong.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 3,
+  "refusals": 0,
+  "checks": {
+    "segmented": true,
+    "range": true,
+    "time": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 4330,
+    "stop_reason": "end_turn",
+    "session_id": "f40a68aa-71cf-4099-843c-5b64ef592ff9",
+    "total_cost_usd": 0.029310499999999996,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 5825,
+      "cache_read_input_tokens": 16985,
+      "output_tokens": 430,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5825,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 134,
+          "cache_read_input_tokens": 7862,
+          "cache_creation_input_tokens": 139,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 139
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 430,
+        "cacheReadInputTokens": 16985,
+        "cacheCreationInputTokens": 5825,
+        "webSearchRequests": 0,
+        "costUSD": 0.029310499999999996,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 5825,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded. I made 2 tool calls: one `run` and one `done`.\n\nThe `run` call set all three fields, and the page's readback matched each value:\n- **Check-in:** 3/15/2027\n- **Trip dates:** 4/1/2027 – 4/10/2027\n- **Alarm:** 7:45 AM\n\nThe page showed no save button, so I didn't save. Nothing went wrong.",
+    "ttft_ms": 1755,
+    "type": "result",
+    "duration_ms": 6893,
+    "uuid": "55362152-2565-4ab1-8255-cc60a7cb325a",
+    "ttft_stream_ms": 937,
+    "time_to_request_ms": 204,
+    "first_content_frame_ms": 938,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

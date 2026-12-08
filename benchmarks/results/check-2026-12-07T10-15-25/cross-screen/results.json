@@ -1,0 +1,39 @@
+{
+  "task": "cross-screen",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "checkCost": 0.0033451,
+  "rounds": [
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1789,
+        "seconds": 9.172,
+        "tokens": 23576,
+        "cost": 0.0148061,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded. I used 2 tool calls: one `run` script and `done`.\n\nThe script turned on Slack Weekly digest and turned off Slack Deploy failures. It left the Email notifications alone. It then set the INV-1009 note to \"Called customer\" and pressed Save changes.\n\nThe script checked each value before saving. The answer showed the toggles and the note with the right values. I didn't reload the invoice afterward to confirm the save, and nothing went wrong."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Demo + plugin (run, see_app)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1789,
+      "seconds": 9.172,
+      "tokens": 23576,
+      "cost": 0.0148061,
+      "correct": "1/1"
+    }
+  ]
+}

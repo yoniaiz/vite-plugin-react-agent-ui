@@ -1,0 +1,86 @@
+{
+  "name": "@agent-ui/vite-plugin",
+  "version": "0.1.0",
+  "description": "One line in a Vite config lets any AI agent operate a React app's UI and know its screens.",
+  "keywords": [
+    "vite",
+    "vite-plugin",
+    "react",
+    "ai",
+    "agent",
+    "llm",
+    "webmcp",
+    "accessibility",
+    "automation"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/agent-ui.git",
+    "directory": "packages/vite-plugin"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./client": {
+        "types": "./dist/client.d.ts",
+        "default": "./dist/client.js"
+      },
+      "./package.json": "./package.json"
+    },
+    "types": "./dist/index.d.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/runtime.js",
+    "./dist/live-runtime.js",
+    "./dist/mcp-page.js",
+    "./dist/bridge/*.js"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "build": "tsdown && node scripts/build-bridge.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --root ../.. packages/vite-plugin && playwright test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "magic-string": "^1.4.5",
+    "typescript": "catalog:"
+  },
+  "devDependencies": {
+    "@agent-ui/bridge": "workspace:*",
+    "@agent-ui/code-reader": "workspace:*",
+    "@agent-ui/live": "workspace:*",
+    "@agent-ui/types": "workspace:*",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@playwright/test": "catalog:",
+    "@tanstack/react-router": "^1.170.46",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "^7.18.7",
+    "tsdown": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "vite": "catalog:"
+  }
+}

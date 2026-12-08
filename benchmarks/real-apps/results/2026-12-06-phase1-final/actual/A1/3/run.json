@@ -1,0 +1,459 @@
+{
+  "app": "actual",
+  "task": "A1",
+  "kind": "operate",
+  "round": 3,
+  "tools": "agent",
+  "startUrl": "http://127.0.0.1:6733/accounts/928b28f9-a361-42b8-92fd-525365237bdb",
+  "calls": 33,
+  "chars": 36176,
+  "done": true,
+  "seconds": 78.73,
+  "tokens": 664588,
+  "cost": 0.22684829999999997,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "**Not fully succeeded.** I made 22 tool calls, not counting `done`.\n\nI saved the Bank of America transaction with payee Kroger, category Food, payment 12.34 and notes \"proof-operate\". The date saved as **2017-01-01**, not 2017-01-15. Filling \"2017-01-15\" in the date field didn't take. The app's data confirms the saved date, payee, category, amount and notes.\n\nI tried to correct the date. The edit landed on the new blank row, which I then cancelled. After that the saved row no longer showed up as a control I could target, so I couldn't edit it. Fixing the date needs a manual edit of that row.",
+  "error": null,
+  "correct": "no",
+  "check": {
+    "status": "fail",
+    "detail": {
+      "rows": [
+        {
+          "id": "647f89a9-d13b-403c-826c-74dd2fa061dc",
+          "account": "928b28f9-a361-42b8-92fd-525365237bdb",
+          "payee": "72c3bc6b-371a-4bcb-a640-a9b6b3d278be",
+          "category": "7ec5fe1b-6924-4bec-8554-dad1fceb660b",
+          "amount": -1234,
+          "date": "2017-01-01",
+          "schedule": null
+        }
+      ],
+      "total": 305,
+      "expectedTotal": 305
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [
+      {
+        "at": 1796560191599,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560191860,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Date",
+          "value": "2017-01-15",
+          "control": "field \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560192127,
+        "request": {
+          "step": 3,
+          "do": "fill",
+          "target": "Payee",
+          "value": "Kroger",
+          "control": "field \"Payee\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560192471,
+        "request": {
+          "step": 4,
+          "do": "fill",
+          "target": "Notes",
+          "value": "proof-operate",
+          "control": "select \"Notes\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560192801,
+        "request": {
+          "step": 5,
+          "do": "fill",
+          "target": "Category",
+          "value": "Food",
+          "control": "field \"Category\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560193091,
+        "request": {
+          "step": 6,
+          "do": "fill",
+          "target": "Payment",
+          "value": "12.34",
+          "control": "field \"Payment\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560193191,
+        "request": {
+          "step": 8,
+          "do": "press",
+          "target": "Add",
+          "control": "button \"Add\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560206810,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Search",
+          "value": "proof-operate",
+          "control": "field \"Search\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560210444,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Date",
+          "value": "01/15/2017",
+          "control": "field \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560210564,
+        "request": {
+          "step": 3,
+          "do": "press",
+          "target": "Notes",
+          "control": "button \"Notes\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560216672,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Search",
+          "value": "Kroger",
+          "control": "field \"Search\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560218706,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Search",
+          "value": "proof-operate",
+          "control": "field \"Search\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560221068,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Cancel",
+          "control": "button \"Cancel\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560229494,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Search",
+          "value": "",
+          "control": "field \"Search\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560229552,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Search",
+          "value": "Kroger",
+          "control": "field \"Search\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560232223,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Search",
+          "value": "proof-operate",
+          "control": "field \"Search\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560232769,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Date",
+          "value": "01/15/2017",
+          "control": "button \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560237047,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Search",
+          "value": "",
+          "control": "field \"Search\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560242811,
+        "request": {
+          "step": 1,
+          "do": "go",
+          "target": "Budget",
+          "control": "screen \"/budget\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560244748,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Bank of America",
+          "control": "link \"Bank of America 177.66\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560245092,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Search",
+          "value": "proof-operate",
+          "control": "field \"Search\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560248189,
+        "request": {
+          "step": 1,
+          "do": "go",
+          "target": "/transactions/647f89a9-d13b-403c-826c-74dd2fa061dc",
+          "control": "screen \"/transactions/647f89a9-d13b-403c-826c-74dd2fa061dc\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560253008,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Bank of America",
+          "control": "link \"Bank of America 177.66\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796560256172,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Search",
+          "value": "proof-operate",
+          "control": "field \"Search\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      }
+    ],
+    "visited": [
+      "http://127.0.0.1:6733/budget",
+      "http://127.0.0.1:6733/accounts/928b28f9-a361-42b8-92fd-525365237bdb",
+      "http://127.0.0.1:6733/transactions/647f89a9-d13b-403c-826c-74dd2fa061dc",
+      "http://127.0.0.1:6733/budget",
+      "http://127.0.0.1:6733/accounts/928b28f9-a361-42b8-92fd-525365237bdb"
+    ],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 67133,
+    "stop_reason": "end_turn",
+    "session_id": "5bec2967-c6bd-45fd-9d39-cb50e5779327",
+    "total_cost_usd": 0.22684829999999997,
+    "usage": {
+      "input_tokens": 68,
+      "cache_creation_input_tokens": 24006,
+      "cache_read_input_tokens": 633783,
+      "output_tokens": 6731,
+      "output_tokens_details": {
+        "thinking_tokens": 1165
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 24006,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 214,
+          "cache_read_input_tokens": 30210,
+          "cache_creation_input_tokens": 242,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 242
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 68,
+        "outputTokens": 6731,
+        "cacheReadInputTokens": 633783,
+        "cacheCreationInputTokens": 24006,
+        "webSearchRequests": 0,
+        "costUSD": 0.22684829999999997,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1165,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 24006,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 34,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "**Not fully succeeded.** I made 22 tool calls, not counting `done`.\n\nI saved the Bank of America transaction with payee Kroger, category Food, payment 12.34 and notes \"proof-operate\". The date saved as **2017-01-01**, not 2017-01-15. Filling \"2017-01-15\" in the date field didn't take. The app's data confirms the saved date, payee, category, amount and notes.\n\nI tried to correct the date. The edit landed on the new blank row, which I then cancelled. After that the saved row no longer showed up as a control I could target, so I couldn't edit it. Fixing the date needs a manual edit of that row.",
+    "ttft_ms": 1607,
+    "type": "result",
+    "duration_ms": 77617,
+    "uuid": "b95a43cd-36d2-416a-afee-729e1c6b6fa5",
+    "ttft_stream_ms": 1230,
+    "time_to_request_ms": 468,
+    "first_content_frame_ms": 1231,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "types": ["node", "vite/client"], "paths": { "list-kit": ["./test/list-kit.ts"] } },
+  "include": ["src", "test", "playwright.config.ts"]
+}

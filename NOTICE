@@ -1,0 +1,85 @@
+agent-ui
+Copyright (c) 2026 the agent-ui contributors
+Licensed under the MIT License (see LICENSE).
+
+This repository contains, and its packages depend on, third-party software
+under the licenses listed below.
+
+
+1. Code copied into this repository
+====================================
+
+benchmarks/agent
+  A copy of the agent benchmark from Vercel's UI SDK
+  (https://github.com/vercel-labs/ui, folder benchmarks/agent,
+  commit f7d6fed914f61d10928bbf66fa23ca56e13cb197).
+  Copyright 2026 Vercel, Inc.
+  Licensed under the Apache License, Version 2.0: benchmarks/agent/LICENSE.
+  The files copied unchanged and every change made are listed in
+  benchmarks/agent/NOTICE.md. Files changed there carry a first line saying
+  they were modified.
+
+benchmarks/real-apps/agent.mjs
+  Modified from the same benchmark (harness/bench.mjs, browser.mjs, task.mjs),
+  under the same Apache License, Version 2.0. benchmarks/real-apps and
+  benchmarks/cross-screen import benchmarks/agent/harness/task.mjs and
+  benchmarks/agent/harness/tool.mjs unchanged.
+
+
+2. Runtime dependencies of the published packages
+=================================================
+
+Packages: @agent-ui/vite-plugin, @agent-ui/bridge, @agent-ui/box,
+@agent-ui/live, @agent-ui/code-reader, @agent-ui/connect, @agent-ui/types.
+The bridge and the sealed box are bundled into the app's page, so the code
+of the packages marked [in the page] ships to the app's users.
+
+QuickJS [in the page]
+  Copyright (c) 2017-2021 Fabrice Bellard
+  Copyright (c) 2017-2021 Charlie Gordon
+  MIT License. Compiled into @jitl/quickjs-asmjs-mjs-release-sync.
+
+quickjs-emscripten: quickjs-emscripten-core, @jitl/quickjs-ffi-types,
+@jitl/quickjs-asmjs-mjs-release-sync 0.32.0 [in the page]
+  Copyright (c) 2019-2024 Jake Teton-Landis
+  MIT License. https://github.com/justjake/quickjs-emscripten
+
+sucrase 3.35.1 [in the page]
+  Copyright (c) 2012-2018 various contributors (see its AUTHORS)
+  MIT License. https://github.com/alangpierce/sucrase
+  Its dependencies: lines-and-columns (MIT, Copyright (c) 2015 Brian Donovan),
+  ts-interface-checker (Apache-2.0, Grist Labs), commander (MIT), mz (MIT),
+  pirates (MIT), tinyglobby (MIT), fdir (MIT), picomatch (MIT),
+  any-promise (MIT), thenify (MIT), thenify-all (MIT), object-assign (MIT),
+  @jridgewell/gen-mapping, resolve-uri, sourcemap-codec, trace-mapping (MIT).
+
+dom-accessibility-api 0.7.1 [in the page]
+  Copyright (c) 2020 Sebastian Silbermann
+  MIT License. https://github.com/eps1lon/dom-accessibility-api
+
+@testing-library/user-event 14.6.14 [in the page]
+  Copyright (c) 2020 Giorgio Polvara
+  MIT License. https://github.com/testing-library/user-event
+
+@testing-library/dom 10.4.2 (peer dependency of user-event)
+  Copyright (c) 2017 Kent C. Dodds
+  MIT License. https://github.com/testing-library/dom-testing-library
+  Its dependencies: aria-query (Apache-2.0, A11yance),
+  dom-accessibility-api 0.5.16 (MIT), lz-string (MIT, Copyright (c) 2013
+  pieroxy), pretty-format (MIT, Copyright (c) Facebook, Inc. and its
+  affiliates), react-is (MIT, Copyright (c) Facebook, Inc. and its
+  affiliates), ansi-regex (MIT), ansi-styles (MIT), dequal (MIT),
+  picocolors (ISC), @babel/code-frame, @babel/helper-validator-identifier,
+  @babel/runtime (MIT), js-tokens (MIT), @types/aria-query (MIT).
+
+magic-string 1.4.5 (build time)
+  Copyright 2018 Rich Harris
+  MIT License. https://github.com/Rich-Harris/magic-string
+
+TypeScript 5.9 (build time)
+  Copyright (c) Microsoft Corporation
+  Apache License, Version 2.0. https://github.com/microsoft/TypeScript
+
+Licenses were read from each package's package.json and license file in
+node_modules (pnpm licenses list --prod for the packages above). The full
+license texts are in each package's distribution.

@@ -1,0 +1,12 @@
+
+Running 8 tests using 1 worker
+
+[1/8] [chromium] › test/specs/dates.spec.ts:12:3 › dates, times and the rest of selects › a group of date spinbuttons is one date field: filled segment by segment in the field's order, read back as one value
+[2/8] [chromium] › test/specs/dates.spec.ts:22:3 › dates, times and the rest of selects › a numeric date is read in the field's own order
+[3/8] [chromium] › test/specs/dates.spec.ts:28:3 › dates, times and the rest of selects › a time field takes a 12-hour time, meridiem included
+[4/8] [chromium] › test/specs/dates.spec.ts:35:3 › dates, times and the rest of selects › words that aren't a date fail before anything is typed
+[5/8] [chromium] › test/specs/dates.spec.ts:41:3 › dates, times and the rest of selects › a button that opens a calendar is filled by walking to the month with its wordless arrows, pressing the day and OK
+[6/8] [chromium] › test/specs/dates.spec.ts:49:3 › dates, times and the rest of selects › native date and time inputs are fields, set in their own format
+[7/8] [chromium] › test/specs/dates.spec.ts:62:3 › dates, times and the rest of selects › a combobox whose input is too small to click opens through the box around it
+[8/8] [chromium] › test/specs/dates.spec.ts:69:3 › dates, times and the rest of selects › an editor that ignores clearing is replaced by select-all and paste
+  8 passed (9.6s)

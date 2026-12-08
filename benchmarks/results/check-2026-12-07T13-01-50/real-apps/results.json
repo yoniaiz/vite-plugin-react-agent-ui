@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-07",
+  "tools": "agent",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "actual": {
+      "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+      "clean": true,
+      "before": {
+        "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+        "clean": true
+      }
+    }
+  },
+  "setup": {
+    "actual": {
+      "file": "packages/desktop-client/vite.config.mts",
+      "link": "packages/desktop-client/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 57,
+      "startMs": 21220,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Test Budget\\\"\",\"button \\\"Unpin sidebar\\\"\",\"link \\\"Budget\\\"\",\"link \\\"Reports\\\"\",\"link \\\"Schedules\\\"\",\"link \\\"Settings\\\"\",\"link \\\"All accounts 43,108.00\\\"\",\"link \\\"On budget 20,918.00\\\"\",\"link \\\"Bank of America 190.00\\\"\",\"link \\\"Ally Savings 7,653.00\\\"\",\"link \\\"Capital One Check",
+        "ms": 14213,
+        "errors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    }
+  },
+  "plugin": null,
+  "notes": false,
+  "spent": 0.1426374,
+  "rows": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 6,
+      "chars": 8590,
+      "done": true,
+      "seconds": 26.555,
+      "tokens": 68905,
+      "cost": 0.060108,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, I think. The new row \"01/15/2017 Kroger proof-operate Food 12.34\" appeared after I pressed Add. I didn't re-read the saved row afterward. I made 5 tool calls in total, including `done`.\n\n- **Failed attempts:** The first call failed because \"Add transaction\" doesn't exist on this screen. The second failed because the date field wanted MM/DD/YYYY, not 2017-01-15.\n- **What worked:** I used \"Add New\" and entered the date as 01/15/2017. Before saving, I checked that payee, category, payment and notes all read back correctly.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "1034e50a-fe01-4bc7-8b46-80c06140c593",
+            "account": "fa74f0ea-ef75-4beb-a262-32d95fefdfa5",
+            "payee": "3bcfc5f4-cc32-4190-8242-cc927b12906a",
+            "category": "86c38293-8b77-4cbb-ba8f-c04d3993553a",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    }
+  ],
+  "medians": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "calls": 6,
+      "chars": 8590,
+      "seconds": 26.555,
+      "tokens": 68905,
+      "cost": 0.060108,
+      "correct": "1/1"
+    }
+  ]
+}

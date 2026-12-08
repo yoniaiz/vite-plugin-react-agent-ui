@@ -1,0 +1,147 @@
+{
+  "app": "actual",
+  "task": "A1",
+  "kind": "operate",
+  "round": 3,
+  "tools": "browser",
+  "startUrl": "http://127.0.0.1:6733/accounts/2f6cfcd0-4560-4e6f-9d4e-f57c10004837",
+  "calls": 14,
+  "chars": 211169,
+  "done": true,
+  "seconds": 30.403,
+  "tokens": 411249,
+  "cost": 0.1850833,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task succeeded. The new transaction is saved in the Bank of America account and shows in the list: 01/15/2017, Kroger, Food, payment 12.34, notes \"proof-operate\". I made 12 tool calls, including `done`.\n\n- **Hard parts:** The Payee and Category dropdown lists never appeared in the snapshots. I typed the values and pressed Enter or Tab to commit them.\n- **Check:** I confirmed each field in the snapshot before saving.\n- **Wasted calls:** None went wrong, but one snapshot call was spent only to confirm the Food category had been applied.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "rows": [
+        {
+          "id": "08e9b434-8ce3-4f4f-92db-13fdcf6c2d51",
+          "account": "2f6cfcd0-4560-4e6f-9d4e-f57c10004837",
+          "payee": "0acbb5f3-87a0-4cd7-a528-12b9ad9e7b36",
+          "category": "194053b2-596d-4729-b0c3-680ce9149852",
+          "amount": -1234,
+          "date": "2017-01-15",
+          "schedule": null
+        }
+      ],
+      "total": 305,
+      "expectedTotal": 305
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [],
+    "visited": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 23726,
+    "stop_reason": "end_turn",
+    "session_id": "f2510a3e-f4de-4ca7-af31-e0711db69615",
+    "total_cost_usd": 0.1850833,
+    "usage": {
+      "input_tokens": 28,
+      "cache_creation_input_tokens": 31568,
+      "cache_read_input_tokens": 377553,
+      "output_tokens": 2100,
+      "output_tokens_details": {
+        "thinking_tokens": 169
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 31568,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 199,
+          "cache_read_input_tokens": 36242,
+          "cache_creation_input_tokens": 139,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 139
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 28,
+        "outputTokens": 2100,
+        "cacheReadInputTokens": 377553,
+        "cacheCreationInputTokens": 31568,
+        "webSearchRequests": 0,
+        "costUSD": 0.1850833,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 169,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 31568,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 15,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task succeeded. The new transaction is saved in the Bank of America account and shows in the list: 01/15/2017, Kroger, Food, payment 12.34, notes \"proof-operate\". I made 12 tool calls, including `done`.\n\n- **Hard parts:** The Payee and Category dropdown lists never appeared in the snapshots. I typed the values and pressed Enter or Tab to commit them.\n- **Check:** I confirmed each field in the snapshot before saving.\n- **Wasted calls:** None went wrong, but one snapshot call was spent only to confirm the Food category had been applied.",
+    "ttft_ms": 2151,
+    "type": "result",
+    "duration_ms": 29112,
+    "uuid": "5f805520-c65b-4546-a8fc-4069a4ed6187",
+    "ttft_stream_ms": 1742,
+    "time_to_request_ms": 993,
+    "first_content_frame_ms": 1742,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

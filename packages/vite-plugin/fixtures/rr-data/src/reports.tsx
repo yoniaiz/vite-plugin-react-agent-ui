@@ -1,0 +1,14 @@
+export function Component() {
+  return (
+    <>
+      <h1>Reports</h1>
+      <label>
+        Date range
+        <select>
+          <option>This week</option>
+          <option>This month</option>
+        </select>
+      </label>
+    </>
+  )
+}

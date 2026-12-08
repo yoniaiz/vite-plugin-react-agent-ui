@@ -1,0 +1,3 @@
+{"at":2344,"ms":388,"tool":"run","args":["{\"script\":\"await fill(\\\"Shipping > City\\\", \\\"Lyon\\\"); const s = await find(\\\"Save\\\", {kind:\\\"button\\\", closed:true}); return s;\"}"],"chars":167}
+{"at":3978,"ms":4,"tool":"see_screen","args":[],"chars":4057}
+{"at":5672,"ms":97,"tool":"run","args":["{\"script\":\"await fill(\\\"City 2\\\", \\\"Lyon\\\"); await expect(\\\"City 2\\\", \\\"Lyon\\\"); await expect(\\\"City 1\\\", \\\"Paris\\\");\"}"],"chars":350}

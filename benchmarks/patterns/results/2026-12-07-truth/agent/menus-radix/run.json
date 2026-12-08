@@ -1,0 +1,134 @@
+{
+  "pattern": 5,
+  "patternName": "Hover-only controls, nested and context menus",
+  "screen": "menus-radix",
+  "library": "Radix (shadcn/ui style)",
+  "task": "Download report-q3.pdf. Share budget.xlsx. Move notes.txt to the Archive folder. Duplicate logo.png.",
+  "calls": 7,
+  "chars": 5413,
+  "done": true,
+  "seconds": 17.387,
+  "tokens": 71890,
+  "cost": 0.0365687,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task only partly succeeded. I made 7 tool calls, including `done`.\n\n- **Done:** I pressed Download on report-q3.pdf, and notes.txt now shows Archive as its folder.\n- **Not done:** Sharing budget.xlsx and duplicating logo.png. Each row has only a Download button and a \"More actions\" menu. That menu holds Rename and Move to, so there's no Share or Duplicate control. An action search for \"share\" and \"duplicate\" also found nothing.\n- **Hard part:** My first script guessed the menu paths, and the Share step failed. The Move to submenu had to be opened first before Archive could be pressed.",
+  "error": null,
+  "correct": "no",
+  "failed": [
+    "hover-display: Shared files is unset, wanted [\"budget.xlsx\"]",
+    "context-menu: Number of logo files is 1, wanted 2"
+  ],
+  "changes": 4,
+  "refusals": 0,
+  "checks": {
+    "hover-opacity": true,
+    "hover-display": "Shared files is unset, wanted [\"budget.xlsx\"]",
+    "submenu": true,
+    "context-menu": "Number of logo files is 1, wanted 2"
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 15489,
+    "stop_reason": "end_turn",
+    "session_id": "220d2f2c-3789-4886-bef5-04799c95ae92",
+    "total_cost_usd": 0.0365687,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 4426,
+      "cache_read_input_tokens": 66227,
+      "output_tokens": 1221,
+      "output_tokens_details": {
+        "thinking_tokens": 24
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4426,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 214,
+          "cache_read_input_tokens": 10528,
+          "cache_creation_input_tokens": 160,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 160
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 1221,
+        "cacheReadInputTokens": 66227,
+        "cacheCreationInputTokens": 4426,
+        "webSearchRequests": 0,
+        "costUSD": 0.0365687,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 24,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 4426,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task only partly succeeded. I made 7 tool calls, including `done`.\n\n- **Done:** I pressed Download on report-q3.pdf, and notes.txt now shows Archive as its folder.\n- **Not done:** Sharing budget.xlsx and duplicating logo.png. Each row has only a Download button and a \"More actions\" menu. That menu holds Rename and Move to, so there's no Share or Duplicate control. An action search for \"share\" and \"duplicate\" also found nothing.\n- **Hard part:** My first script guessed the menu paths, and the Share step failed. The Move to submenu had to be opened first before Archive could be pressed.",
+    "ttft_ms": 1675,
+    "type": "result",
+    "duration_ms": 16260,
+    "uuid": "8afe09fa-bd82-4b8f-a567-cf43002d6b14",
+    "ttft_stream_ms": 988,
+    "time_to_request_ms": 175,
+    "first_content_frame_ms": 989,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

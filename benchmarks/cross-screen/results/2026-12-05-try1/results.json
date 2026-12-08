@@ -1,0 +1,62 @@
+{
+  "task": "cross-screen",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "rounds": [
+    [
+      {
+        "library": "Demo, browser tools",
+        "tools": "browser",
+        "calls": 10,
+        "chars": 45695,
+        "seconds": 16.221,
+        "tokens": 168195,
+        "cost": 0.1209881,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded. I made 12 tool calls, counting `done`. One was a second parallel call.\n\n- **Slack:** Weekly digest is on and Deploy failures is off. I checked both in the snapshot. The Email toggles are unchanged. The notifications tab has no save button, so I'm assuming the toggles save on their own. I didn't reload the page to check that.\n- **INV-1009:** I set the note to \"Called customer\" and clicked Save changes. The save buttons then went disabled and the note still showed.\n\nNothing went wrong. I sent two toggle clicks in parallel, which was unnecessary."
+      },
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 6194,
+        "seconds": 9.826,
+        "tokens": 37239,
+        "cost": 0.0414425,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, using 3 tool calls, not counting `done`.\n\n- **Slack notifications:** Weekly digest is now on and Deploy failures is off. I left the Email switches as they were. The page showed no save button for this tab, and the changes took effect when I toggled them.\n- **INV-1009:** The note is set to \"Called customer\", and I pressed \"Save changes\".\n\nNothing went wrong. I didn't re-open the invoice afterward to confirm the save persisted."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Demo, browser tools",
+      "tools": "browser",
+      "calls": 10,
+      "chars": 45695,
+      "seconds": 16.221,
+      "tokens": 168195,
+      "cost": 0.1209881,
+      "correct": "1/1"
+    },
+    {
+      "library": "Demo + plugin (run, see_app)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 6194,
+      "seconds": 9.826,
+      "tokens": 37239,
+      "cost": 0.0414425,
+      "correct": "1/1"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+pattern lab: starting on http://localhost:6831
+pass               selects-mantine / read-only
+pass               selects-mantine / searchable
+pass               selects-mantine / async
+pass               selects-mantine / dependent
+fail               selects-react-select / read-only: Line 1: choose "Plan" failed: in "Plan" there is no option "Team". On screen now, around it: select "Plan" = "Select...".
+pass               selects-react-select / searchable
+pass               selects-react-select / async
+pass               selects-react-select / dependent
+pass               selects-react-select / multi
+pass               selects-mui / read-only
+pass               selects-mui / searchable
+pass               selects-mui / async
+pass               selects-mui / virtualized
+fail               tables-mui-x / inline-edit: Line 1: fill "1002 > Amount" failed: nothing is called "1002 > Amount": the menu "more" holds "Archive", "Duplicate". On screen now, around it: checkbox "1002 K
+pass after a look  tables-mui-x / selection: Line 1: toggle "1003 > Select row" failed: nothing is called "1003 > Select row": the menu "more" holds "Archive", "Duplicate". On screen now, around it: checkb
+fail               tables-mui-x / row-action: Line 1: press "1046 > Archive" failed: nothing is called "1046 > Archive": the menu "more" holds "Archive", "Duplicate". On screen now, appeared in this call: c
+pass               tables-mui-x / sort
+pass               tables-tanstack / inline-edit
+pass after a look  tables-tanstack / selection: Line 1: toggle "TASK-8002 > Select row" failed: nothing is called "TASK-8002 > Select row": the menu "Open menu ⋯" holds "Copy task ID", "Archive". On screen no
+fail               tables-tanstack / row-action: Line 1: press "TASK-8047 > Archive" failed: nothing on the page is called "TASK-8047 > Archive".
+pass               tables-tanstack / sort
+fail               dates-mui / typed-segmented: Line 1: fill "Start date" failed: button "Choose date" can't fill. On screen now, around it: number field "Start date > Month" = "Empty", number field "Start da
+fail               dates-mui / calendar-only: Line 1: fill "Delivery date" failed: button "Choose date" can't fill. On screen now, around it: number field "Delivery date > Month" = "Empty", number field "De
+fail               dates-mui / time: Line 1: fill "Meeting time" failed: button "Choose time" can't fill. On screen now, around it: number field "Meeting time > Hours" = "Empty", number field "Meet
+fail               dates-react-aria / segmented: Line 1: fill "Check-in" failed: "Check-in" fits 3 controls: number field "Check-in > month, Check-in", number field "Check-in > day, Check-in", number field "Ch
+fail               dates-react-aria / range: Line 1: fill "Trip dates" failed: "Trip dates" fits 6 controls: number field "Trip dates > month, Start Date, Trip dates", number field "Trip dates > day, Start
+pass after a look  dates-react-aria / time: Line 1: fill "Alarm" failed: "Alarm" fits 3 controls: number field "Alarm > hour, Alarm", number field "Alarm > minute, Alarm", number field "Alarm > AM/PM, Ala
+pass               dates-mantine / typed
+fail               dates-mantine / calendar-only: Line 1: fill "Due date" failed: button "Due date" can't fill. On screen now, around it: button "Due date"; its text reads "Due date".
+fail               dates-mantine / range: Line 1: fill "Vacation" failed: button "Vacation" can't fill. On screen now, around it: button "Vacation"; its text reads "Vacation".
+fail               dates-mantine / time: Line 1: fill "Reminder time" failed: nothing on the page is called "Reminder time".
+fail               lists-tanstack-virtual / unrendered-row: Line 1: press "Margaret Lopez > Star" failed: nothing on the page is called "Margaret Lopez > Star".
+fail               lists-react-window / unrendered-row: Line 1: press "INV-12345 > Mark paid" failed: nothing on the page is called "INV-12345 > Mark paid".
+fail               lists-feed / infinite-scroll: Line 1: press "Post #87 > Like" failed: nothing on the page is called "Post #87 > Like".
+fail               lists-feed / load-more: Line 1: press "Comment #45 > Report" failed: nothing on the page is called "Comment #45 > Report".
+pass               menus-radix / hover-opacity
+fail               menus-radix / hover-display: Line 1: press "budget.xlsx > Share" failed: nothing is called "budget.xlsx > Share": the menu "More actions" holds "Rename", "Move to ▸". On screen now, around 
+pass after a look  menus-radix / submenu: Line 1: press "notes.txt > Move to > Archive" failed: nothing is called "notes.txt > Move to > Archive": the menu "More actions" holds "Rename", "Move to ▸". On
+fail               menus-radix / context-menu: Line 1: press "logo.png > Duplicate" failed: nothing is called "logo.png > Duplicate": the menu "More actions" holds "Rename", "Move to ▸". On screen now, aroun
+fail               menus-mui / hover-js: Line 1: press "Grace Hopper > Pin" failed: nothing on the page is called "Grace Hopper > Pin".
+fail               menus-mui / context-menu: Line 1: press "Team note > Highlight" failed: nothing on the page is called "Team note > Highlight".
+fail               sliders / radix: Line 1: fill "Volume" failed: clear()` is only supported on editable elements.
+fail               sliders / radix-range: Line 1: fill "Minimum price" failed: clear()` is only supported on editable elements.
+pass               sliders / mui
+fail               sliders / mantine: Line 1: fill "Opacity" failed: clear()` is only supported on editable elements.
+pass               sliders / native
+fail               drag-and-drop / sortable
+fail               drag-and-drop / kanban
+pass               editors / tiptap
+pass               editors / lexical
+fail               editors / codemirror: Line 1: fill "Config" failed: filling "Config" didn't take: it reads "{"retries": 3}{"retries": 1}". On screen now, around it: field "Config" = "{"retries": 3}{
+pass after a look  overlays / dialog: Line 1: fill "Display name" failed: nothing on the page is called "Display name".
+pass               overlays / stacked
+pass               overlays / drawer
+pass               overlays / popover
+fail               overlays / toast-action: Line 2: press "Undo" failed: nothing on the page is called "Undo". The step before it is done and stays done: send a script with only what is left.
+pass after a look  wizard / complete: Line 6: press "Next" failed: pressing "Next" didn't go on: the page stayed as it was, with an invalid field: "Date of birth" says "Use DD/MM/YYYY". On screen no
+pass after a look  tree / closed-branch: Line 1: press "Finance > 2026 > budget-q4.xlsx" failed: nothing on the page is called "Finance > 2026 > budget-q4.xlsx".
+pass               upload / remove
+partial            upload / choose-file: Line 1: fill "Drag files here, or click to choose files" failed: nothing on the page is called "Drag files here, or click to choose files".
+fail               command-palette / shortcut-only: Line 1: press "Toggle dark mode" failed: nothing on the page is called "Toggle dark mode".
+pass               live-list / moving-rows
+pass after a look  live-list / server-revert: Line 1: toggle "A-102 > Rush" failed: nothing on the page is called "A-102 > Rush". On screen now, appeared in this call: checkbox "A-109 Osaka" = off, button "
+fail               canvas-chart / read-canvas-data: Line 1: no data on the page matches "revenue". Data here: none.
+pass               color-picker / hex-field
+fail               frames / same-origin: Line 1: toggle "Newsletter" failed: nothing on the page is called "Newsletter".
+partial            frames / cross-origin: Line 1: fill "Card number" failed: nothing on the page is called "Card number".
+fail               web-component / shadow-buttons: Line 1: press "4 stars" failed: nothing on the page is called "4 stars".
+fail               web-component / shadow-input: Line 1: fill "Review title" failed: nothing on the page is called "Review title".
+
+{"pass":27,"passAfterLook":8,"partial":2,"fail":32,"cases":69}
+benchmarks/patterns/results/2026-12-07-tables/probe-before

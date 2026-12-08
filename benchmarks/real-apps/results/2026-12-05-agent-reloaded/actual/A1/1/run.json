@@ -1,0 +1,290 @@
+{
+  "app": "actual",
+  "task": "A1",
+  "kind": "operate",
+  "round": 1,
+  "tools": "agent",
+  "startUrl": "http://127.0.0.1:6733/accounts/b79a1772-a260-44dc-859e-6bd6d00c4f94",
+  "calls": 24,
+  "chars": 20355,
+  "done": true,
+  "seconds": 65.677,
+  "tokens": 388972,
+  "cost": 0.1781433,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "I did not complete the task. The transaction was not saved, and I made 18 tool calls before calling `done`.\n\nAfter \"Add New\", the new row's inputs showed up only as unnamed \"field\" controls. Payee, Category, Payment and Notes didn't show up as inputs at all. Every fill on \"field\" went to the search box instead of the row's date field. My last attempt, `fill(\"✓ > field\", …)`, was also reported as filling a field whose value went from \"\" to \"01/15/2017\". That points to the search box again. Right after that, the page started throwing `page.evaluate` errors on every read, and I couldn't check its state.\n\nI never entered Kroger, Food, 12.34 or the notes. The search box may still hold \"01/15/2017\".",
+  "error": null,
+  "correct": "no",
+  "check": {
+    "status": "fail",
+    "detail": {
+      "rows": [],
+      "total": 304,
+      "expectedTotal": 305
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [
+      {
+        "at": 1796504948247,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Date",
+          "value": "2017-01-15",
+          "control": "button \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796504953768,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796504966935,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "field",
+          "value": "01/15/2017",
+          "control": "field \"field\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796504969652,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "field",
+          "value": "",
+          "control": "field \"field\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796504972039,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796504981367,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796504987241,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796504991313,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796504991371,
+        "request": {
+          "step": 2,
+          "do": "press",
+          "target": "Payee",
+          "control": "button \"Payee\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796504996065,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796505001143,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796505001345,
+        "request": {
+          "step": 3,
+          "do": "fill",
+          "target": "✓ > field",
+          "value": "01/15/2017",
+          "control": "field \"field\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      }
+    ],
+    "visited": [
+      "http://127.0.0.1:6733/accounts/b79a1772-a260-44dc-859e-6bd6d00c4f94",
+      "http://127.0.0.1:6733/accounts/b79a1772-a260-44dc-859e-6bd6d00c4f94",
+      "http://127.0.0.1:6733/accounts/b79a1772-a260-44dc-859e-6bd6d00c4f94"
+    ],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 58035,
+    "stop_reason": "end_turn",
+    "session_id": "e6b0b172-49e2-49a5-80c5-8997ac5ed5b1",
+    "total_cost_usd": 0.1781433,
+    "usage": {
+      "input_tokens": 50,
+      "cache_creation_input_tokens": 20152,
+      "cache_read_input_tokens": 362653,
+      "output_tokens": 6117,
+      "output_tokens_details": {
+        "thinking_tokens": 1861
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 20152,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 239,
+          "cache_read_input_tokens": 22121,
+          "cache_creation_input_tokens": 207,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 207
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 50,
+        "outputTokens": 6117,
+        "cacheReadInputTokens": 362653,
+        "cacheCreationInputTokens": 20152,
+        "webSearchRequests": 0,
+        "costUSD": 0.1781433,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1861,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 20152,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 25,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I did not complete the task. The transaction was not saved, and I made 18 tool calls before calling `done`.\n\nAfter \"Add New\", the new row's inputs showed up only as unnamed \"field\" controls. Payee, Category, Payment and Notes didn't show up as inputs at all. Every fill on \"field\" went to the search box instead of the row's date field. My last attempt, `fill(\"✓ > field\", …)`, was also reported as filling a field whose value went from \"\" to \"01/15/2017\". That points to the search box again. Right after that, the page started throwing `page.evaluate` errors on every read, and I couldn't check its state.\n\nI never entered Kroger, Food, 12.34 or the notes. The search box may still hold \"01/15/2017\".",
+    "ttft_ms": 2077,
+    "type": "result",
+    "duration_ms": 64343,
+    "uuid": "c2998a18-d123-4785-8cda-7acd51153a40",
+    "ttft_stream_ms": 917,
+    "time_to_request_ms": 232,
+    "first_content_frame_ms": 919,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

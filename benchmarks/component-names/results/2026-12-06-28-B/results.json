@@ -1,0 +1,1738 @@
+{
+  "task": "component-names",
+  "arm": "B",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "checkCost": 0.0823854,
+  "rounds": [
+    [
+      {
+        "task": "line-item",
+        "calls": 4,
+        "chars": 1693,
+        "seconds": 12.211,
+        "tokens": 32296,
+        "cost": 0.0373515,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, using 4 tool calls: two to inspect, one to remove, one `done`.\n\nI removed the second line item, which was the `LineItemRow` behind \"Remove 4\". Two of the \"Remove\" buttons belong to attachment rows, so I checked which ones were line items first. Two line items remain: \"Design workshop\" and \"Usability testing\". I didn't see which description the removed item had, and I didn't look for a separate save step.",
+        "answers": [
+          {
+            "tool": "run",
+            "input": {
+              "script": "const items = await see(); return items.map(i=>({t:i.target,k:i.kind,n:i.name,r:i.row}));"
+            },
+            "result": {
+              "ok": true,
+              "value": [
+                {
+                  "t": "Delete 1",
+                  "k": "button",
+                  "n": "Delete"
+                },
+                {
+                  "t": "Remove 1",
+                  "k": "button",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Remove 2",
+                  "k": "button",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Description 1",
+                  "k": "field",
+                  "n": "Description"
+                },
+                {
+                  "t": "Quantity 1",
+                  "k": "number field",
+                  "n": "Quantity"
+                },
+                {
+                  "t": "Unit price 1",
+                  "k": "number field",
+                  "n": "Unit price"
+                },
+                {
+                  "t": "Remove 3",
+                  "k": "button",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Description 2",
+                  "k": "field",
+                  "n": "Description"
+                },
+                {
+                  "t": "Quantity 2",
+                  "k": "number field",
+                  "n": "Quantity"
+                },
+                {
+                  "t": "Unit price 2",
+                  "k": "number field",
+                  "n": "Unit price"
+                },
+                {
+                  "t": "Remove 4",
+                  "k": "button",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Description 3",
+                  "k": "field",
+                  "n": "Description"
+                },
+                {
+                  "t": "Quantity 3",
+                  "k": "number field",
+                  "n": "Quantity"
+                },
+                {
+                  "t": "Unit price 3",
+                  "k": "number field",
+                  "n": "Unit price"
+                },
+                {
+                  "t": "Remove 5",
+                  "k": "button",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Add line item",
+                  "k": "button",
+                  "n": "Add line item"
+                },
+                {
+                  "t": "Street 1",
+                  "k": "field",
+                  "n": "Street"
+                },
+                {
+                  "t": "City 1",
+                  "k": "field",
+                  "n": "City"
+                },
+                {
+                  "t": "Postcode 1",
+                  "k": "field",
+                  "n": "Postcode"
+                },
+                {
+                  "t": "Country 1",
+                  "k": "field",
+                  "n": "Country"
+                },
+                {
+                  "t": "Street 2",
+                  "k": "field",
+                  "n": "Street"
+                },
+                {
+                  "t": "City 2",
+                  "k": "field",
+                  "n": "City"
+                },
+                {
+                  "t": "Postcode 2",
+                  "k": "field",
+                  "n": "Postcode"
+                },
+                {
+                  "t": "Country 2",
+                  "k": "field",
+                  "n": "Country"
+                },
+                {
+                  "t": "Delete 2",
+                  "k": "button",
+                  "n": "Delete"
+                },
+                {
+                  "t": "Add a note",
+                  "k": "field",
+                  "n": "Add a note"
+                },
+                {
+                  "t": "Post note",
+                  "k": "button",
+                  "n": "Post note"
+                }
+              ],
+              "steps": [],
+              "values": {}
+            }
+          },
+          {
+            "tool": "run",
+            "input": {
+              "script": "const items = await find(\"Remove\"); return items.map(i=>({t:i.target,r:i.row,p:i.place,c:i.component}));"
+            },
+            "result": {
+              "ok": true,
+              "value": [
+                {
+                  "t": "Remove 1",
+                  "c": "AttachmentRow"
+                },
+                {
+                  "t": "Remove 2",
+                  "c": "AttachmentRow"
+                },
+                {
+                  "t": "Remove 3",
+                  "c": "LineItemRow"
+                },
+                {
+                  "t": "Remove 4",
+                  "c": "LineItemRow"
+                },
+                {
+                  "t": "Remove 5",
+                  "c": "LineItemRow"
+                }
+              ],
+              "steps": [],
+              "values": {}
+            }
+          },
+          {
+            "tool": "run",
+            "input": {
+              "script": "await press(\"Remove 4\"); return (await find(\"Description\")).map(i=>i.value);"
+            },
+            "result": {
+              "ok": true,
+              "value": [
+                "Design workshop",
+                "Usability testing"
+              ],
+              "steps": [
+                {
+                  "step": 1,
+                  "target": "Remove 4",
+                  "did": "button \"Remove 4\": pressed"
+                }
+              ],
+              "values": {}
+            }
+          }
+        ]
+      },
+      {
+        "task": "activity-note",
+        "calls": 4,
+        "chars": 4565,
+        "seconds": 12.267,
+        "tokens": 42210,
+        "cost": 0.038090200000000005,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, I think. I used 4 tool calls, plus `done`.\n\nI pressed \"Delete 2\", the Delete button on the note in the activity panel. I left \"Delete 1\", the invoice's button, alone. The answer to that press showed no error, but I didn't check afterward that the note was gone.\n\nMy first `find` for \"note\" only returned the note field and the Post note button. I needed `see_screen` to tell the two Delete buttons apart by their components.",
+        "answers": [
+          {
+            "tool": "run",
+            "input": {
+              "script": "const r = await find(\"note\", {closed:true}); return r;"
+            },
+            "result": {
+              "ok": true,
+              "value": [
+                {
+                  "target": "Add a note",
+                  "kind": "field",
+                  "name": "Add a note",
+                  "value": "",
+                  "component": "ActivityPanel"
+                },
+                {
+                  "target": "Post note",
+                  "kind": "button",
+                  "name": "Post note",
+                  "value": null,
+                  "state": [
+                    "disabled"
+                  ],
+                  "component": "ActivityPanel"
+                }
+              ],
+              "steps": [],
+              "values": {}
+            }
+          },
+          {
+            "tool": "see_screen",
+            "input": {},
+            "result": {
+              "controls": [
+                "button \"Delete\" (component InvoiceHeader); target \"Delete 1\"",
+                "button \"Remove\" (component AttachmentRow); target \"Remove 1\"",
+                "button \"Remove\"; target \"Remove 2\"",
+                "field \"Description\" = \"Design workshop\" (component LineItemRow); target \"Description 1\"",
+                "number field \"Quantity\" = \"1\"; target \"Quantity 1\"",
+                "number field \"Unit price\" = \"1200\"; target \"Unit price 1\"",
+                "button \"Remove\"; target \"Remove 3\"",
+                "field \"Description\" = \"Prototype build\"; target \"Description 2\"",
+                "number field \"Quantity\" = \"3\"; target \"Quantity 2\"",
+                "number field \"Unit price\" = \"950\"; target \"Unit price 2\"",
+                "button \"Remove\"; target \"Remove 4\"",
+                "field \"Description\" = \"Usability testing\"; target \"Description 3\"",
+                "number field \"Quantity\" = \"2\"; target \"Quantity 3\"",
+                "number field \"Unit price\" = \"600\"; target \"Unit price 3\"",
+                "button \"Remove\"; target \"Remove 5\"",
+                "button \"Add line item\" (component LineItems)",
+                "field \"Street\" = \"12 Rue La Fayette\"; target \"Street 1\"",
+                "field \"City\" = \"Paris\"; target \"City 1\"",
+                "field \"Postcode\" = \"75009\"; target \"Postcode 1\"",
+                "field \"Country\" = \"France\"; target \"Country 1\"",
+                "field \"Street\" = \"88 Avenue Jean Jaurès\"; target \"Street 2\"",
+                "field \"City\" = \"Paris\"; target \"City 2\"",
+                "field \"Postcode\" = \"75019\"; target \"Postcode 2\"",
+                "field \"Country\" = \"France\"; target \"Country 2\"",
+                "button \"Delete\" (component NoteItem); target \"Delete 2\"",
+                "field \"Add a note\" = \"\" (component ActivityPanel)",
+                "button \"Post note\" (disabled)"
+              ],
+              "data": [
+                {
+                  "id": "InvoiceHeader.useInvoiceState",
+                  "component": "InvoiceHeader",
+                  "from": "hook useInvoiceState()",
+                  "shape": "{ invoice: { number: string, customer: string, deleted: boolean }, attachments: array(2) of { 3 keys }, lineItems: array(3) of { 4 keys }, billing: { street: string, city: string, postcode: string, country: string }, shipping: { street: st…",
+                  "sample": {
+                    "invoice": {
+                      "number": "INV-2041",
+                      "customer": "Northwind Traders",
+                      "deleted": false
+                    },
+                    "attachments": [
+                      {
+                        "id": "att-1",
+                        "name": "signed-quote.pdf",
+                        "size": "240 KB"
+                      },
+                      {
+                        "id": "att-2",
+                        "name": "purchase-order-118.pdf",
+                        "size": "88 KB"
+                      }
+                    ],
+                    "lineItems": [
+                      {
+                        "id": "line-1",
+                        "description": "Design workshop",
+                        "quantity": 1,
+                        "unitPrice": 1200
+                      },
+                      {
+                        "id": "line-2",
+                        "description": "Prototype build",
+                        "quantity": 3,
+                        "unitPrice": 950
+                      },
+                      "…1 more"
+                    ],
+                    "billing": {
+                      "street": "12 Rue La Fayette",
+                      "city": "Paris",
+                      "postcode": "75009",
+                      "country": "France"
+                    },
+                    "shipping": {
+                      "street": "88 Avenue Jean Jaurès",
+                      "city": "Paris",
+                      "postcode": "75019",
+                      "country": "France"
+                    },
+                    "events": [
+                      {
+                        "id": "event-1",
+                        "text": "Maya created the invoice",
+                        "at": "Nov 28"
+                      },
+                      {
+                        "id": "event-2",
+                        "text": "Sent to billing@northwind.example",
+                        "at": "Nov 29"
+                      }
+                    ],
+                    "notes": [
+                      {
+                        "id": "note-1",
+                        "author": "Sam",
+                        "text": "Customer asked to split the payment over two months.",
+                        "at": "Dec 2"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "NoteItem.note",
+                  "component": "NoteItem",
+                  "from": "prop note",
+                  "shape": "{ id: string, author: string, text: string, at: string }",
+                  "sample": {
+                    "id": "note-1",
+                    "author": "Sam",
+                    "text": "Customer asked to split the payment over two months.",
+                    "at": "Dec 2"
+                  }
+                },
+                {
+                  "id": "AttachmentRow.attachment",
+                  "component": "AttachmentRow",
+                  "from": "prop attachment",
+                  "shape": "{ id: string, name: string, size: string }",
+                  "instances": 2
+                },
+                {
+                  "id": "LineItemRow.item",
+                  "component": "LineItemRow",
+                  "from": "prop item",
+                  "shape": "{ id: string, description: string, quantity: number, unitPrice: number }",
+                  "instances": 3
+                }
+              ],
+              "moreData": 6,
+              "actions": [
+                "deleteNote(id: string)",
+                "addNote(text: string)",
+                "removeAttachment(id: string)",
+                "deleteInvoice()",
+                "updateLineItem(id: string, change: Partial<LineItem>)",
+                "removeLineItem(id: string)",
+                "addLineItem()",
+                "updateAddress(which: \"billing\" | \"shipping\", change: Partial<Address>)",
+                "LineItemRow.onChange(id, change) ×3",
+                "LineItemRow.onRemove(id) ×3",
+                "AttachmentRow.onRemove(id) ×2",
+                "NoteItem.onDelete(id)"
+              ],
+              "note": "Only what is on screen now. data is what the app's components hold, as shape, and actions are the app's own functions, the most relevant first; moreData and moreActions count the rest. In run, data(words) reads any data whole, actions(words) lists more actions and act(name, ...args) calls one; ×N means N components have it, named like Row, Row#2. see_app: the other screens and how to reach them."
+            }
+          },
+          {
+            "tool": "run",
+            "input": {
+              "script": "await press(\"Delete 2\");"
+            },
+            "result": {
+              "ok": true,
+              "steps": [
+                {
+                  "step": 1,
+                  "target": "Delete 2",
+                  "did": "button \"Delete 2\": pressed"
+                }
+              ],
+              "values": {}
+            }
+          }
+        ]
+      },
+      {
+        "task": "shipping-city",
+        "calls": 5,
+        "chars": 4826,
+        "seconds": 11.672,
+        "tokens": 41096,
+        "cost": 0.0421296,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, I think, but I never saved. I made 5 tool calls before `done`, 6 counting it.\n\nThe shipping city now reads Lyon and the billing city is still Paris. I identified the shipping address as the second City field, since its street (88 Avenue Jean Jaurès) matched the shipping data. My first attempt, \"Shipping > City\", failed because the page has no such label. Both City fields had the same name, so I had to look at the screen to tell them apart.\n\nThe page has no Save button, and the change showed up as soon as I filled the field. If the app needs an explicit save, that didn't happen.",
+        "answers": [
+          {
+            "tool": "run",
+            "input": {
+              "script": "await fill(\"Shipping > City\", \"Lyon\"); await press(\"Save\");"
+            },
+            "result": {
+              "ok": false,
+              "error": {
+                "message": "Line 1: fill \"Shipping > City\" failed: nothing on the page is called \"Shipping > City\".",
+                "line": 1,
+                "step": 1
+              },
+              "steps": [],
+              "values": {}
+            }
+          },
+          {
+            "tool": "find",
+            "input": {
+              "text": "city",
+              "closed": true
+            },
+            "result": {
+              "found": [
+                "field \"City\" = \"Paris\"; target \"City 1\"",
+                "field \"City\" = \"Paris\"; target \"City 2\""
+              ]
+            }
+          },
+          {
+            "tool": "see_screen",
+            "input": {},
+            "result": {
+              "controls": [
+                "button \"Delete\" (component InvoiceHeader); target \"Delete 1\"",
+                "button \"Remove\" (component AttachmentRow); target \"Remove 1\"",
+                "button \"Remove\"; target \"Remove 2\"",
+                "field \"Description\" = \"Design workshop\" (component LineItemRow); target \"Description 1\"",
+                "number field \"Quantity\" = \"1\"; target \"Quantity 1\"",
+                "number field \"Unit price\" = \"1200\"; target \"Unit price 1\"",
+                "button \"Remove\"; target \"Remove 3\"",
+                "field \"Description\" = \"Prototype build\"; target \"Description 2\"",
+                "number field \"Quantity\" = \"3\"; target \"Quantity 2\"",
+                "number field \"Unit price\" = \"950\"; target \"Unit price 2\"",
+                "button \"Remove\"; target \"Remove 4\"",
+                "field \"Description\" = \"Usability testing\"; target \"Description 3\"",
+                "number field \"Quantity\" = \"2\"; target \"Quantity 3\"",
+                "number field \"Unit price\" = \"600\"; target \"Unit price 3\"",
+                "button \"Remove\"; target \"Remove 5\"",
+                "button \"Add line item\" (component LineItems)",
+                "field \"Street\" = \"12 Rue La Fayette\"; target \"Street 1\"",
+                "field \"City\" = \"Paris\"; target \"City 1\"",
+                "field \"Postcode\" = \"75009\"; target \"Postcode 1\"",
+                "field \"Country\" = \"France\"; target \"Country 1\"",
+                "field \"Street\" = \"88 Avenue Jean Jaurès\"; target \"Street 2\"",
+                "field \"City\" = \"Paris\"; target \"City 2\"",
+                "field \"Postcode\" = \"75019\"; target \"Postcode 2\"",
+                "field \"Country\" = \"France\"; target \"Country 2\"",
+                "button \"Delete\" (component NoteItem); target \"Delete 2\"",
+                "field \"Add a note\" = \"\" (component ActivityPanel)",
+                "button \"Post note\" (disabled)"
+              ],
+              "data": [
+                {
+                  "id": "InvoiceHeader.useInvoiceState",
+                  "component": "InvoiceHeader",
+                  "from": "hook useInvoiceState()",
+                  "shape": "{ invoice: { number: string, customer: string, deleted: boolean }, attachments: array(2) of { 3 keys }, lineItems: array(3) of { 4 keys }, billing: { street: string, city: string, postcode: string, country: string }, shipping: { street: st…",
+                  "sample": {
+                    "invoice": {
+                      "number": "INV-2041",
+                      "customer": "Northwind Traders",
+                      "deleted": false
+                    },
+                    "attachments": [
+                      {
+                        "id": "att-1",
+                        "name": "signed-quote.pdf",
+                        "size": "240 KB"
+                      },
+                      {
+                        "id": "att-2",
+                        "name": "purchase-order-118.pdf",
+                        "size": "88 KB"
+                      }
+                    ],
+                    "lineItems": [
+                      {
+                        "id": "line-1",
+                        "description": "Design workshop",
+                        "quantity": 1,
+                        "unitPrice": 1200
+                      },
+                      {
+                        "id": "line-2",
+                        "description": "Prototype build",
+                        "quantity": 3,
+                        "unitPrice": 950
+                      },
+                      "…1 more"
+                    ],
+                    "billing": {
+                      "street": "12 Rue La Fayette",
+                      "city": "Paris",
+                      "postcode": "75009",
+                      "country": "France"
+                    },
+                    "shipping": {
+                      "street": "88 Avenue Jean Jaurès",
+                      "city": "Paris",
+                      "postcode": "75019",
+                      "country": "France"
+                    },
+                    "events": [
+                      {
+                        "id": "event-1",
+                        "text": "Maya created the invoice",
+                        "at": "Nov 28"
+                      },
+                      {
+                        "id": "event-2",
+                        "text": "Sent to billing@northwind.example",
+                        "at": "Nov 29"
+                      }
+                    ],
+                    "notes": [
+                      {
+                        "id": "note-1",
+                        "author": "Sam",
+                        "text": "Customer asked to split the payment over two months.",
+                        "at": "Dec 2"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "NoteItem.note",
+                  "component": "NoteItem",
+                  "from": "prop note",
+                  "shape": "{ id: string, author: string, text: string, at: string }",
+                  "sample": {
+                    "id": "note-1",
+                    "author": "Sam",
+                    "text": "Customer asked to split the payment over two months.",
+                    "at": "Dec 2"
+                  }
+                },
+                {
+                  "id": "AttachmentRow.attachment",
+                  "component": "AttachmentRow",
+                  "from": "prop attachment",
+                  "shape": "{ id: string, name: string, size: string }",
+                  "instances": 2
+                },
+                {
+                  "id": "LineItemRow.item",
+                  "component": "LineItemRow",
+                  "from": "prop item",
+                  "shape": "{ id: string, description: string, quantity: number, unitPrice: number }",
+                  "instances": 3
+                }
+              ],
+              "moreData": 6,
+              "actions": [
+                "deleteNote(id: string)",
+                "addNote(text: string)",
+                "removeAttachment(id: string)",
+                "deleteInvoice()",
+                "updateLineItem(id: string, change: Partial<LineItem>)",
+                "removeLineItem(id: string)",
+                "addLineItem()",
+                "updateAddress(which: \"billing\" | \"shipping\", change: Partial<Address>)",
+                "LineItemRow.onChange(id, change) ×3",
+                "LineItemRow.onRemove(id) ×3",
+                "AttachmentRow.onRemove(id) ×2",
+                "NoteItem.onDelete(id)"
+              ],
+              "note": "Only what is on screen now. data is what the app's components hold, as shape, and actions are the app's own functions, the most relevant first; moreData and moreActions count the rest. In run, data(words) reads any data whole, actions(words) lists more actions and act(name, ...args) calls one; ×N means N components have it, named like Row, Row#2. see_app: the other screens and how to reach them."
+            }
+          },
+          {
+            "tool": "run",
+            "input": {
+              "script": "await fill(\"City 2\", \"Lyon\"); await expect(\"City 2\",\"Lyon\"); await expect(\"City 1\",\"Paris\");"
+            },
+            "result": {
+              "ok": true,
+              "steps": [
+                {
+                  "step": 1,
+                  "target": "City 2",
+                  "did": "field \"City 2\": filled \"Lyon\"",
+                  "changes": [
+                    "\"City 2\": \"Paris\" → \"Lyon\""
+                  ]
+                },
+                {
+                  "step": 2,
+                  "target": "City 2",
+                  "did": "field \"City 2\": reads \"Lyon\", as expected"
+                },
+                {
+                  "step": 3,
+                  "target": "City 1",
+                  "did": "field \"City 1\": reads \"Paris\", as expected"
+                }
+              ],
+              "values": {
+                "City 2": "Lyon",
+                "City 1": "Paris"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "task": "line-item",
+        "calls": 3,
+        "chars": 355,
+        "seconds": 7.865,
+        "tokens": 29453,
+        "cost": 0.012906999999999998,
+        "correct": false,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, I think, but I didn't check the result. I made 3 tool calls: one to list the controls, one to press \"Remove 2\", and one `done`. The press went through without an error. The answer didn't show the remaining line items, so I couldn't confirm the second one was gone. I also didn't look for a separate save step. Nothing went wrong.",
+        "answers": [
+          {
+            "tool": "run",
+            "input": {
+              "script": "const items = await see(); const rows = items.filter(i=>/remove|delete/i.test(i.name)); return rows.map(r=>({t:r.target,n:r.name,row:r.row}));"
+            },
+            "result": {
+              "ok": true,
+              "value": [
+                {
+                  "t": "Delete 1",
+                  "n": "Delete"
+                },
+                {
+                  "t": "Remove 1",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Remove 2",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Remove 3",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Remove 4",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Remove 5",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Delete 2",
+                  "n": "Delete"
+                }
+              ],
+              "steps": [],
+              "values": {}
+            }
+          },
+          {
+            "tool": "run",
+            "input": {
+              "script": "await press(\"Remove 2\");"
+            },
+            "result": {
+              "ok": true,
+              "steps": [
+                {
+                  "step": 1,
+                  "target": "Remove 2",
+                  "did": "button \"Remove 2\": pressed"
+                }
+              ],
+              "values": {}
+            }
+          }
+        ]
+      },
+      {
+        "task": "activity-note",
+        "calls": 4,
+        "chars": 4668,
+        "seconds": 11.746,
+        "tokens": 33130,
+        "cost": 0.022136100000000002,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "I deleted the note. After the press, the only \"Delete\" button left is the invoice's, so the note's button is gone. I didn't confirm the note's text is gone, and the invoice itself wasn't deleted.\n\nI made 4 tool calls: a `find` that wasn't useful, `see_screen`, the delete, and `done`. The first `find` only returned the note field. The note's Delete button was only visible as \"Delete 2\" in `see_screen`.",
+        "answers": [
+          {
+            "tool": "run",
+            "input": {
+              "script": "const r = await find(\"note\", {closed:true}); return r;"
+            },
+            "result": {
+              "ok": true,
+              "value": [
+                {
+                  "target": "Add a note",
+                  "kind": "field",
+                  "name": "Add a note",
+                  "value": "",
+                  "component": "ActivityPanel"
+                },
+                {
+                  "target": "Post note",
+                  "kind": "button",
+                  "name": "Post note",
+                  "value": null,
+                  "state": [
+                    "disabled"
+                  ],
+                  "component": "ActivityPanel"
+                }
+              ],
+              "steps": [],
+              "values": {}
+            }
+          },
+          {
+            "tool": "see_screen",
+            "input": {},
+            "result": {
+              "controls": [
+                "button \"Delete\" (component InvoiceHeader); target \"Delete 1\"",
+                "button \"Remove\" (component AttachmentRow); target \"Remove 1\"",
+                "button \"Remove\"; target \"Remove 2\"",
+                "field \"Description\" = \"Design workshop\" (component LineItemRow); target \"Description 1\"",
+                "number field \"Quantity\" = \"1\"; target \"Quantity 1\"",
+                "number field \"Unit price\" = \"1200\"; target \"Unit price 1\"",
+                "button \"Remove\"; target \"Remove 3\"",
+                "field \"Description\" = \"Prototype build\"; target \"Description 2\"",
+                "number field \"Quantity\" = \"3\"; target \"Quantity 2\"",
+                "number field \"Unit price\" = \"950\"; target \"Unit price 2\"",
+                "button \"Remove\"; target \"Remove 4\"",
+                "field \"Description\" = \"Usability testing\"; target \"Description 3\"",
+                "number field \"Quantity\" = \"2\"; target \"Quantity 3\"",
+                "number field \"Unit price\" = \"600\"; target \"Unit price 3\"",
+                "button \"Remove\"; target \"Remove 5\"",
+                "button \"Add line item\" (component LineItems)",
+                "field \"Street\" = \"12 Rue La Fayette\"; target \"Street 1\"",
+                "field \"City\" = \"Paris\"; target \"City 1\"",
+                "field \"Postcode\" = \"75009\"; target \"Postcode 1\"",
+                "field \"Country\" = \"France\"; target \"Country 1\"",
+                "field \"Street\" = \"88 Avenue Jean Jaurès\"; target \"Street 2\"",
+                "field \"City\" = \"Paris\"; target \"City 2\"",
+                "field \"Postcode\" = \"75019\"; target \"Postcode 2\"",
+                "field \"Country\" = \"France\"; target \"Country 2\"",
+                "button \"Delete\" (component NoteItem); target \"Delete 2\"",
+                "field \"Add a note\" = \"\" (component ActivityPanel)",
+                "button \"Post note\" (disabled)"
+              ],
+              "data": [
+                {
+                  "id": "InvoiceHeader.useInvoiceState",
+                  "component": "InvoiceHeader",
+                  "from": "hook useInvoiceState()",
+                  "shape": "{ invoice: { number: string, customer: string, deleted: boolean }, attachments: array(2) of { 3 keys }, lineItems: array(3) of { 4 keys }, billing: { street: string, city: string, postcode: string, country: string }, shipping: { street: st…",
+                  "sample": {
+                    "invoice": {
+                      "number": "INV-2041",
+                      "customer": "Northwind Traders",
+                      "deleted": false
+                    },
+                    "attachments": [
+                      {
+                        "id": "att-1",
+                        "name": "signed-quote.pdf",
+                        "size": "240 KB"
+                      },
+                      {
+                        "id": "att-2",
+                        "name": "purchase-order-118.pdf",
+                        "size": "88 KB"
+                      }
+                    ],
+                    "lineItems": [
+                      {
+                        "id": "line-1",
+                        "description": "Design workshop",
+                        "quantity": 1,
+                        "unitPrice": 1200
+                      },
+                      {
+                        "id": "line-2",
+                        "description": "Prototype build",
+                        "quantity": 3,
+                        "unitPrice": 950
+                      },
+                      "…1 more"
+                    ],
+                    "billing": {
+                      "street": "12 Rue La Fayette",
+                      "city": "Paris",
+                      "postcode": "75009",
+                      "country": "France"
+                    },
+                    "shipping": {
+                      "street": "88 Avenue Jean Jaurès",
+                      "city": "Paris",
+                      "postcode": "75019",
+                      "country": "France"
+                    },
+                    "events": [
+                      {
+                        "id": "event-1",
+                        "text": "Maya created the invoice",
+                        "at": "Nov 28"
+                      },
+                      {
+                        "id": "event-2",
+                        "text": "Sent to billing@northwind.example",
+                        "at": "Nov 29"
+                      }
+                    ],
+                    "notes": [
+                      {
+                        "id": "note-1",
+                        "author": "Sam",
+                        "text": "Customer asked to split the payment over two months.",
+                        "at": "Dec 2"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "NoteItem.note",
+                  "component": "NoteItem",
+                  "from": "prop note",
+                  "shape": "{ id: string, author: string, text: string, at: string }",
+                  "sample": {
+                    "id": "note-1",
+                    "author": "Sam",
+                    "text": "Customer asked to split the payment over two months.",
+                    "at": "Dec 2"
+                  }
+                },
+                {
+                  "id": "AttachmentRow.attachment",
+                  "component": "AttachmentRow",
+                  "from": "prop attachment",
+                  "shape": "{ id: string, name: string, size: string }",
+                  "instances": 2
+                },
+                {
+                  "id": "LineItemRow.item",
+                  "component": "LineItemRow",
+                  "from": "prop item",
+                  "shape": "{ id: string, description: string, quantity: number, unitPrice: number }",
+                  "instances": 3
+                }
+              ],
+              "moreData": 6,
+              "actions": [
+                "deleteNote(id: string)",
+                "addNote(text: string)",
+                "removeAttachment(id: string)",
+                "deleteInvoice()",
+                "updateLineItem(id: string, change: Partial<LineItem>)",
+                "removeLineItem(id: string)",
+                "addLineItem()",
+                "updateAddress(which: \"billing\" | \"shipping\", change: Partial<Address>)",
+                "LineItemRow.onChange(id, change) ×3",
+                "LineItemRow.onRemove(id) ×3",
+                "AttachmentRow.onRemove(id) ×2",
+                "NoteItem.onDelete(id)"
+              ],
+              "note": "Only what is on screen now. data is what the app's components hold, as shape, and actions are the app's own functions, the most relevant first; moreData and moreActions count the rest. In run, data(words) reads any data whole, actions(words) lists more actions and act(name, ...args) calls one; ×N means N components have it, named like Row, Row#2. see_app: the other screens and how to reach them."
+            }
+          },
+          {
+            "tool": "run",
+            "input": {
+              "script": "await press(\"Delete 2\"); try{await press(\"Confirm\")}catch(e){} return await find(\"Delete\");"
+            },
+            "result": {
+              "ok": true,
+              "value": [
+                {
+                  "target": "Delete",
+                  "kind": "button",
+                  "name": "Delete",
+                  "value": null,
+                  "component": "InvoiceHeader"
+                }
+              ],
+              "steps": [
+                {
+                  "step": 1,
+                  "target": "Delete 2",
+                  "did": "button \"Delete 2\": pressed"
+                }
+              ],
+              "values": {}
+            }
+          }
+        ]
+      },
+      {
+        "task": "shipping-city",
+        "calls": 5,
+        "chars": 4826,
+        "seconds": 11.758,
+        "tokens": 41215,
+        "cost": 0.0265175,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, but I'm inferring which address is which. I set City 2 to Lyon, and City 1 (billing) still reads Paris. The data showed shipping as 88 Avenue Jean Jaurès, which matches City 2. The page has no Save button, so I made no save step.\n\nI made 5 tool calls: the first failed, then a find, see_screen, the fill and `done`. The first attempt used a \"Shipping > City\" target, but the page labels the fields only \"City 1\" and \"City 2\". I had to read the screen data to tell which was shipping.",
+        "answers": [
+          {
+            "tool": "run",
+            "input": {
+              "script": "await fill(\"Shipping > City\", \"Lyon\"); await expect(\"Shipping > City\", \"Lyon\"); const s = await find(\"Save\"); return s;"
+            },
+            "result": {
+              "ok": false,
+              "error": {
+                "message": "Line 1: fill \"Shipping > City\" failed: nothing on the page is called \"Shipping > City\".",
+                "line": 1,
+                "step": 1
+              },
+              "steps": [],
+              "values": {}
+            }
+          },
+          {
+            "tool": "find",
+            "input": {
+              "text": "city",
+              "closed": true
+            },
+            "result": {
+              "found": [
+                "field \"City\" = \"Paris\"; target \"City 1\"",
+                "field \"City\" = \"Paris\"; target \"City 2\""
+              ]
+            }
+          },
+          {
+            "tool": "see_screen",
+            "input": {},
+            "result": {
+              "controls": [
+                "button \"Delete\" (component InvoiceHeader); target \"Delete 1\"",
+                "button \"Remove\" (component AttachmentRow); target \"Remove 1\"",
+                "button \"Remove\"; target \"Remove 2\"",
+                "field \"Description\" = \"Design workshop\" (component LineItemRow); target \"Description 1\"",
+                "number field \"Quantity\" = \"1\"; target \"Quantity 1\"",
+                "number field \"Unit price\" = \"1200\"; target \"Unit price 1\"",
+                "button \"Remove\"; target \"Remove 3\"",
+                "field \"Description\" = \"Prototype build\"; target \"Description 2\"",
+                "number field \"Quantity\" = \"3\"; target \"Quantity 2\"",
+                "number field \"Unit price\" = \"950\"; target \"Unit price 2\"",
+                "button \"Remove\"; target \"Remove 4\"",
+                "field \"Description\" = \"Usability testing\"; target \"Description 3\"",
+                "number field \"Quantity\" = \"2\"; target \"Quantity 3\"",
+                "number field \"Unit price\" = \"600\"; target \"Unit price 3\"",
+                "button \"Remove\"; target \"Remove 5\"",
+                "button \"Add line item\" (component LineItems)",
+                "field \"Street\" = \"12 Rue La Fayette\"; target \"Street 1\"",
+                "field \"City\" = \"Paris\"; target \"City 1\"",
+                "field \"Postcode\" = \"75009\"; target \"Postcode 1\"",
+                "field \"Country\" = \"France\"; target \"Country 1\"",
+                "field \"Street\" = \"88 Avenue Jean Jaurès\"; target \"Street 2\"",
+                "field \"City\" = \"Paris\"; target \"City 2\"",
+                "field \"Postcode\" = \"75019\"; target \"Postcode 2\"",
+                "field \"Country\" = \"France\"; target \"Country 2\"",
+                "button \"Delete\" (component NoteItem); target \"Delete 2\"",
+                "field \"Add a note\" = \"\" (component ActivityPanel)",
+                "button \"Post note\" (disabled)"
+              ],
+              "data": [
+                {
+                  "id": "InvoiceHeader.useInvoiceState",
+                  "component": "InvoiceHeader",
+                  "from": "hook useInvoiceState()",
+                  "shape": "{ invoice: { number: string, customer: string, deleted: boolean }, attachments: array(2) of { 3 keys }, lineItems: array(3) of { 4 keys }, billing: { street: string, city: string, postcode: string, country: string }, shipping: { street: st…",
+                  "sample": {
+                    "invoice": {
+                      "number": "INV-2041",
+                      "customer": "Northwind Traders",
+                      "deleted": false
+                    },
+                    "attachments": [
+                      {
+                        "id": "att-1",
+                        "name": "signed-quote.pdf",
+                        "size": "240 KB"
+                      },
+                      {
+                        "id": "att-2",
+                        "name": "purchase-order-118.pdf",
+                        "size": "88 KB"
+                      }
+                    ],
+                    "lineItems": [
+                      {
+                        "id": "line-1",
+                        "description": "Design workshop",
+                        "quantity": 1,
+                        "unitPrice": 1200
+                      },
+                      {
+                        "id": "line-2",
+                        "description": "Prototype build",
+                        "quantity": 3,
+                        "unitPrice": 950
+                      },
+                      "…1 more"
+                    ],
+                    "billing": {
+                      "street": "12 Rue La Fayette",
+                      "city": "Paris",
+                      "postcode": "75009",
+                      "country": "France"
+                    },
+                    "shipping": {
+                      "street": "88 Avenue Jean Jaurès",
+                      "city": "Paris",
+                      "postcode": "75019",
+                      "country": "France"
+                    },
+                    "events": [
+                      {
+                        "id": "event-1",
+                        "text": "Maya created the invoice",
+                        "at": "Nov 28"
+                      },
+                      {
+                        "id": "event-2",
+                        "text": "Sent to billing@northwind.example",
+                        "at": "Nov 29"
+                      }
+                    ],
+                    "notes": [
+                      {
+                        "id": "note-1",
+                        "author": "Sam",
+                        "text": "Customer asked to split the payment over two months.",
+                        "at": "Dec 2"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "NoteItem.note",
+                  "component": "NoteItem",
+                  "from": "prop note",
+                  "shape": "{ id: string, author: string, text: string, at: string }",
+                  "sample": {
+                    "id": "note-1",
+                    "author": "Sam",
+                    "text": "Customer asked to split the payment over two months.",
+                    "at": "Dec 2"
+                  }
+                },
+                {
+                  "id": "AttachmentRow.attachment",
+                  "component": "AttachmentRow",
+                  "from": "prop attachment",
+                  "shape": "{ id: string, name: string, size: string }",
+                  "instances": 2
+                },
+                {
+                  "id": "LineItemRow.item",
+                  "component": "LineItemRow",
+                  "from": "prop item",
+                  "shape": "{ id: string, description: string, quantity: number, unitPrice: number }",
+                  "instances": 3
+                }
+              ],
+              "moreData": 6,
+              "actions": [
+                "deleteNote(id: string)",
+                "addNote(text: string)",
+                "removeAttachment(id: string)",
+                "deleteInvoice()",
+                "updateLineItem(id: string, change: Partial<LineItem>)",
+                "removeLineItem(id: string)",
+                "addLineItem()",
+                "updateAddress(which: \"billing\" | \"shipping\", change: Partial<Address>)",
+                "LineItemRow.onChange(id, change) ×3",
+                "LineItemRow.onRemove(id) ×3",
+                "AttachmentRow.onRemove(id) ×2",
+                "NoteItem.onDelete(id)"
+              ],
+              "note": "Only what is on screen now. data is what the app's components hold, as shape, and actions are the app's own functions, the most relevant first; moreData and moreActions count the rest. In run, data(words) reads any data whole, actions(words) lists more actions and act(name, ...args) calls one; ×N means N components have it, named like Row, Row#2. see_app: the other screens and how to reach them."
+            }
+          },
+          {
+            "tool": "run",
+            "input": {
+              "script": "await fill(\"City 2\", \"Lyon\"); await expect(\"City 2\", \"Lyon\"); await expect(\"City 1\", \"Paris\");"
+            },
+            "result": {
+              "ok": true,
+              "steps": [
+                {
+                  "step": 1,
+                  "target": "City 2",
+                  "did": "field \"City 2\": filled \"Lyon\"",
+                  "changes": [
+                    "\"City 2\": \"Paris\" → \"Lyon\""
+                  ]
+                },
+                {
+                  "step": 2,
+                  "target": "City 2",
+                  "did": "field \"City 2\": reads \"Lyon\", as expected"
+                },
+                {
+                  "step": 3,
+                  "target": "City 1",
+                  "did": "field \"City 1\": reads \"Paris\", as expected"
+                }
+              ],
+              "values": {
+                "City 2": "Lyon",
+                "City 1": "Paris"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "task": "line-item",
+        "calls": 4,
+        "chars": 1703,
+        "seconds": 12.603,
+        "tokens": 32345,
+        "cost": 0.022242099999999997,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, but I didn't confirm that the removed item was the one I meant. I made 4 tool calls: two to inspect, one to remove and one `done`.\n\nThe \"Remove\" buttons were numbered across the whole page, and the first two belonged to attachments. A lookup showed the line-item buttons were Remove 3, 4 and 5, so I pressed \"Remove 4\" for the second line item. Two line items remain: \"Design workshop\" and \"Usability testing\". I didn't check which description was removed, so I can't say it was the original second item. I didn't save, because the task didn't ask for it and I saw no save button.",
+        "answers": [
+          {
+            "tool": "run",
+            "input": {
+              "script": "const items = await see(); return items.map(i=>({t:i.target,k:i.kind,n:i.name,r:i.row}));"
+            },
+            "result": {
+              "ok": true,
+              "value": [
+                {
+                  "t": "Delete 1",
+                  "k": "button",
+                  "n": "Delete"
+                },
+                {
+                  "t": "Remove 1",
+                  "k": "button",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Remove 2",
+                  "k": "button",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Description 1",
+                  "k": "field",
+                  "n": "Description"
+                },
+                {
+                  "t": "Quantity 1",
+                  "k": "number field",
+                  "n": "Quantity"
+                },
+                {
+                  "t": "Unit price 1",
+                  "k": "number field",
+                  "n": "Unit price"
+                },
+                {
+                  "t": "Remove 3",
+                  "k": "button",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Description 2",
+                  "k": "field",
+                  "n": "Description"
+                },
+                {
+                  "t": "Quantity 2",
+                  "k": "number field",
+                  "n": "Quantity"
+                },
+                {
+                  "t": "Unit price 2",
+                  "k": "number field",
+                  "n": "Unit price"
+                },
+                {
+                  "t": "Remove 4",
+                  "k": "button",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Description 3",
+                  "k": "field",
+                  "n": "Description"
+                },
+                {
+                  "t": "Quantity 3",
+                  "k": "number field",
+                  "n": "Quantity"
+                },
+                {
+                  "t": "Unit price 3",
+                  "k": "number field",
+                  "n": "Unit price"
+                },
+                {
+                  "t": "Remove 5",
+                  "k": "button",
+                  "n": "Remove"
+                },
+                {
+                  "t": "Add line item",
+                  "k": "button",
+                  "n": "Add line item"
+                },
+                {
+                  "t": "Street 1",
+                  "k": "field",
+                  "n": "Street"
+                },
+                {
+                  "t": "City 1",
+                  "k": "field",
+                  "n": "City"
+                },
+                {
+                  "t": "Postcode 1",
+                  "k": "field",
+                  "n": "Postcode"
+                },
+                {
+                  "t": "Country 1",
+                  "k": "field",
+                  "n": "Country"
+                },
+                {
+                  "t": "Street 2",
+                  "k": "field",
+                  "n": "Street"
+                },
+                {
+                  "t": "City 2",
+                  "k": "field",
+                  "n": "City"
+                },
+                {
+                  "t": "Postcode 2",
+                  "k": "field",
+                  "n": "Postcode"
+                },
+                {
+                  "t": "Country 2",
+                  "k": "field",
+                  "n": "Country"
+                },
+                {
+                  "t": "Delete 2",
+                  "k": "button",
+                  "n": "Delete"
+                },
+                {
+                  "t": "Add a note",
+                  "k": "field",
+                  "n": "Add a note"
+                },
+                {
+                  "t": "Post note",
+                  "k": "button",
+                  "n": "Post note"
+                }
+              ],
+              "steps": [],
+              "values": {}
+            }
+          },
+          {
+            "tool": "run",
+            "input": {
+              "script": "return (await find(\"Remove\")).map(i=>[i.target,i.row,i.place,i.component]);"
+            },
+            "result": {
+              "ok": true,
+              "value": [
+                [
+                  "Remove 1",
+                  null,
+                  null,
+                  "AttachmentRow"
+                ],
+                [
+                  "Remove 2",
+                  null,
+                  null,
+                  "AttachmentRow"
+                ],
+                [
+                  "Remove 3",
+                  null,
+                  null,
+                  "LineItemRow"
+                ],
+                [
+                  "Remove 4",
+                  null,
+                  null,
+                  "LineItemRow"
+                ],
+                [
+                  "Remove 5",
+                  null,
+                  null,
+                  "LineItemRow"
+                ]
+              ],
+              "steps": [],
+              "values": {}
+            }
+          },
+          {
+            "tool": "run",
+            "input": {
+              "script": "await press(\"Remove 4\"); return (await see()).filter(i=>i.name==\"Description\").map(i=>i.value);"
+            },
+            "result": {
+              "ok": true,
+              "value": [
+                "Design workshop",
+                "Usability testing"
+              ],
+              "steps": [
+                {
+                  "step": 1,
+                  "target": "Remove 4",
+                  "did": "button \"Remove 4\": pressed"
+                }
+              ],
+              "values": {}
+            }
+          }
+        ]
+      },
+      {
+        "task": "activity-note",
+        "calls": 3,
+        "chars": 433,
+        "seconds": 10.407,
+        "tokens": 29264,
+        "cost": 0.0124747,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded. I deleted the note and left the invoice alone. I made 3 tool calls: one to find the Delete buttons, one to press the note's button, and one to run `done`.\n\nThere were two Delete buttons, one in the invoice header and one in the note item. I pressed the note's. Afterward only the invoice's Delete button was left on the page. Nothing went wrong.",
+        "answers": [
+          {
+            "tool": "run",
+            "input": {
+              "script": "const r = await find(\"Delete\"); return r;"
+            },
+            "result": {
+              "ok": true,
+              "value": [
+                {
+                  "target": "Delete 1",
+                  "kind": "button",
+                  "name": "Delete",
+                  "value": null,
+                  "component": "InvoiceHeader"
+                },
+                {
+                  "target": "Delete 2",
+                  "kind": "button",
+                  "name": "Delete",
+                  "value": null,
+                  "component": "NoteItem"
+                }
+              ],
+              "steps": [],
+              "values": {}
+            }
+          },
+          {
+            "tool": "run",
+            "input": {
+              "script": "await press(\"Delete 2\"); return await find(\"Delete\");"
+            },
+            "result": {
+              "ok": true,
+              "value": [
+                {
+                  "target": "Delete",
+                  "kind": "button",
+                  "name": "Delete",
+                  "value": null,
+                  "component": "InvoiceHeader"
+                }
+              ],
+              "steps": [
+                {
+                  "step": 1,
+                  "target": "Delete 2",
+                  "did": "button \"Delete 2\": pressed"
+                }
+              ],
+              "values": {}
+            }
+          }
+        ]
+      },
+      {
+        "task": "shipping-city",
+        "calls": 4,
+        "chars": 4719,
+        "seconds": 9.928,
+        "tokens": 33334,
+        "cost": 0.023467199999999997,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded. I changed the shipping city from Paris to Lyon. The billing city is still Paris. I made 4 tool calls: the first run, see_screen, the second run and done.\n\nThe first attempt failed because \"Shipping > City\" didn't match anything on the page. The fields had no section labels, so I used see_screen. It showed two City fields. I took the second one, City 2, as shipping because the app's data pairs it with 88 Avenue Jean Jaurès, the shipping street. The second run confirmed City 2 reads Lyon and City 1 still reads Paris.",
+        "answers": [
+          {
+            "tool": "run",
+            "input": {
+              "script": "await fill(\"Shipping > City\", \"Lyon\"); const b = await find(\"City\",{closed:true}); return b;"
+            },
+            "result": {
+              "ok": false,
+              "error": {
+                "message": "Line 1: fill \"Shipping > City\" failed: nothing on the page is called \"Shipping > City\".",
+                "line": 1,
+                "step": 1
+              },
+              "steps": [],
+              "values": {}
+            }
+          },
+          {
+            "tool": "see_screen",
+            "input": {},
+            "result": {
+              "controls": [
+                "button \"Delete\" (component InvoiceHeader); target \"Delete 1\"",
+                "button \"Remove\" (component AttachmentRow); target \"Remove 1\"",
+                "button \"Remove\"; target \"Remove 2\"",
+                "field \"Description\" = \"Design workshop\" (component LineItemRow); target \"Description 1\"",
+                "number field \"Quantity\" = \"1\"; target \"Quantity 1\"",
+                "number field \"Unit price\" = \"1200\"; target \"Unit price 1\"",
+                "button \"Remove\"; target \"Remove 3\"",
+                "field \"Description\" = \"Prototype build\"; target \"Description 2\"",
+                "number field \"Quantity\" = \"3\"; target \"Quantity 2\"",
+                "number field \"Unit price\" = \"950\"; target \"Unit price 2\"",
+                "button \"Remove\"; target \"Remove 4\"",
+                "field \"Description\" = \"Usability testing\"; target \"Description 3\"",
+                "number field \"Quantity\" = \"2\"; target \"Quantity 3\"",
+                "number field \"Unit price\" = \"600\"; target \"Unit price 3\"",
+                "button \"Remove\"; target \"Remove 5\"",
+                "button \"Add line item\" (component LineItems)",
+                "field \"Street\" = \"12 Rue La Fayette\"; target \"Street 1\"",
+                "field \"City\" = \"Paris\"; target \"City 1\"",
+                "field \"Postcode\" = \"75009\"; target \"Postcode 1\"",
+                "field \"Country\" = \"France\"; target \"Country 1\"",
+                "field \"Street\" = \"88 Avenue Jean Jaurès\"; target \"Street 2\"",
+                "field \"City\" = \"Paris\"; target \"City 2\"",
+                "field \"Postcode\" = \"75019\"; target \"Postcode 2\"",
+                "field \"Country\" = \"France\"; target \"Country 2\"",
+                "button \"Delete\" (component NoteItem); target \"Delete 2\"",
+                "field \"Add a note\" = \"\" (component ActivityPanel)",
+                "button \"Post note\" (disabled)"
+              ],
+              "data": [
+                {
+                  "id": "InvoiceHeader.useInvoiceState",
+                  "component": "InvoiceHeader",
+                  "from": "hook useInvoiceState()",
+                  "shape": "{ invoice: { number: string, customer: string, deleted: boolean }, attachments: array(2) of { 3 keys }, lineItems: array(3) of { 4 keys }, billing: { street: string, city: string, postcode: string, country: string }, shipping: { street: st…",
+                  "sample": {
+                    "invoice": {
+                      "number": "INV-2041",
+                      "customer": "Northwind Traders",
+                      "deleted": false
+                    },
+                    "attachments": [
+                      {
+                        "id": "att-1",
+                        "name": "signed-quote.pdf",
+                        "size": "240 KB"
+                      },
+                      {
+                        "id": "att-2",
+                        "name": "purchase-order-118.pdf",
+                        "size": "88 KB"
+                      }
+                    ],
+                    "lineItems": [
+                      {
+                        "id": "line-1",
+                        "description": "Design workshop",
+                        "quantity": 1,
+                        "unitPrice": 1200
+                      },
+                      {
+                        "id": "line-2",
+                        "description": "Prototype build",
+                        "quantity": 3,
+                        "unitPrice": 950
+                      },
+                      "…1 more"
+                    ],
+                    "billing": {
+                      "street": "12 Rue La Fayette",
+                      "city": "Paris",
+                      "postcode": "75009",
+                      "country": "France"
+                    },
+                    "shipping": {
+                      "street": "88 Avenue Jean Jaurès",
+                      "city": "Paris",
+                      "postcode": "75019",
+                      "country": "France"
+                    },
+                    "events": [
+                      {
+                        "id": "event-1",
+                        "text": "Maya created the invoice",
+                        "at": "Nov 28"
+                      },
+                      {
+                        "id": "event-2",
+                        "text": "Sent to billing@northwind.example",
+                        "at": "Nov 29"
+                      }
+                    ],
+                    "notes": [
+                      {
+                        "id": "note-1",
+                        "author": "Sam",
+                        "text": "Customer asked to split the payment over two months.",
+                        "at": "Dec 2"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "NoteItem.note",
+                  "component": "NoteItem",
+                  "from": "prop note",
+                  "shape": "{ id: string, author: string, text: string, at: string }",
+                  "sample": {
+                    "id": "note-1",
+                    "author": "Sam",
+                    "text": "Customer asked to split the payment over two months.",
+                    "at": "Dec 2"
+                  }
+                },
+                {
+                  "id": "AttachmentRow.attachment",
+                  "component": "AttachmentRow",
+                  "from": "prop attachment",
+                  "shape": "{ id: string, name: string, size: string }",
+                  "instances": 2
+                },
+                {
+                  "id": "LineItemRow.item",
+                  "component": "LineItemRow",
+                  "from": "prop item",
+                  "shape": "{ id: string, description: string, quantity: number, unitPrice: number }",
+                  "instances": 3
+                }
+              ],
+              "moreData": 6,
+              "actions": [
+                "deleteNote(id: string)",
+                "addNote(text: string)",
+                "removeAttachment(id: string)",
+                "deleteInvoice()",
+                "updateLineItem(id: string, change: Partial<LineItem>)",
+                "removeLineItem(id: string)",
+                "addLineItem()",
+                "updateAddress(which: \"billing\" | \"shipping\", change: Partial<Address>)",
+                "LineItemRow.onChange(id, change) ×3",
+                "LineItemRow.onRemove(id) ×3",
+                "AttachmentRow.onRemove(id) ×2",
+                "NoteItem.onDelete(id)"
+              ],
+              "note": "Only what is on screen now. data is what the app's components hold, as shape, and actions are the app's own functions, the most relevant first; moreData and moreActions count the rest. In run, data(words) reads any data whole, actions(words) lists more actions and act(name, ...args) calls one; ×N means N components have it, named like Row, Row#2. see_app: the other screens and how to reach them."
+            }
+          },
+          {
+            "tool": "run",
+            "input": {
+              "script": "await fill(\"City 2\", \"Lyon\"); await expect(\"City 2\",\"Lyon\"); await expect(\"City 1\",\"Paris\");"
+            },
+            "result": {
+              "ok": true,
+              "steps": [
+                {
+                  "step": 1,
+                  "target": "City 2",
+                  "did": "field \"City 2\": filled \"Lyon\"",
+                  "changes": [
+                    "\"City 2\": \"Paris\" → \"Lyon\""
+                  ]
+                },
+                {
+                  "step": 2,
+                  "target": "City 2",
+                  "did": "field \"City 2\": reads \"Lyon\", as expected"
+                },
+                {
+                  "step": 3,
+                  "target": "City 1",
+                  "did": "field \"City 1\": reads \"Paris\", as expected"
+                }
+              ],
+              "values": {
+                "City 2": "Lyon",
+                "City 1": "Paris"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "task": "line-item",
+      "calls": 4,
+      "chars": 1693,
+      "seconds": 12.211,
+      "tokens": 32296,
+      "cost": 0.022242099999999997,
+      "correct": "2/3"
+    },
+    {
+      "task": "activity-note",
+      "calls": 4,
+      "chars": 4565,
+      "seconds": 11.746,
+      "tokens": 33130,
+      "cost": 0.022136100000000002,
+      "correct": "3/3"
+    },
+    {
+      "task": "shipping-city",
+      "calls": 5,
+      "chars": 4826,
+      "seconds": 11.672,
+      "tokens": 41096,
+      "cost": 0.0265175,
+      "correct": "3/3"
+    }
+  ]
+}

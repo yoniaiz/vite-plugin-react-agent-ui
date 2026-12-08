@@ -1,0 +1,120 @@
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Running 55 tests using 7 workers
+
+  ✓   1 [preview] › test/specs/plugin.spec.ts:25:1 › the bridge is on the page before the app's own code runs, with no import in the app (168ms)
+  ✓   2 [dev] › test/specs/plugin.spec.ts:25:1 › the bridge is on the page before the app's own code runs, with no import in the app (189ms)
+  ✓   4 [preview] › test/specs/plugin.spec.ts:34:1 › nothing heavy loads until the first call, and the first call works without a reload (1.0s)
+  ✓   6 [dev] › test/specs/plugin.spec.ts:34:1 › nothing heavy loads until the first call, and the first call works without a reload (1.1s)
+  ✓   7 [app-map] › test/specs/navigation.spec.ts:52:5 › rr-data › see_app lists every screen: nested, with a param, and the lazy one (619ms)
+  ✓  12 [app-map] › test/specs/navigation.spec.ts:64:5 › rr-data › search finds a control on a screen not opened yet, with how to get there (303ms)
+  ✓  10 [preview] › test/specs/plugin.spec.ts:45:1 › an app gives its approval function at runtime through the optional import (1.0s)
+  ✓  14 [preview] › test/specs/plugin.spec.ts:52:1 › with the browser's WebMCP API, the tools register once the app sets its approval function (159ms)
+  ✓  11 [dev] › test/specs/plugin.spec.ts:45:1 › an app gives its approval function at runtime through the optional import (1.1s)
+  ✓  15 [dev] › test/specs/plugin.spec.ts:52:1 › with the browser's WebMCP API, the tools register once the app sets its approval function (176ms)
+  ✓   9 [mcp] › test/specs/mcp.spec.ts:54:1 › with no tab open, listing and calling say to open the app (2.1s)
+  ✓  13 [app-map] › test/specs/navigation.spec.ts:72:5 › rr-data › go moves through the app's router to a nested screen without a reload, and the next step works there (1.3s)
+  ✓   5 [app-map] › test/specs/install.spec.ts:90:3 › an app with resolve.preserveSymlinks that reaches the plugin through a linked node_modules › the bridge loads and acts in dev (1.5s)
+  ✓  17 [app-map] › test/specs/navigation.spec.ts:81:5 › rr-data › go fills a param, and the route's loader runs once (612ms)
+  ✓  19 [app-map] › test/specs/install.spec.ts:94:3 › an app with resolve.preserveSymlinks that reaches the plugin through a linked node_modules › the bridge loads and acts in a production build (1.0s)
+  -  21 [app-map] › test/specs/install.spec.ts:99:8 › an app with resolve.preserveSymlinks that reaches the plugin through a linked node_modules › the renderer loads and draws in dev and in a production build
+  ✓  18 [app-map] › test/specs/readiness.spec.ts:52:3 › agent readiness in dev › lists each gap on the screen with where it is in the source and the exact fix (661ms)
+  ✓  16 [mcp] › test/specs/mcp.spec.ts:63:1 › the tools are the open page's tools, and a call runs in that tab (2.0s)
+  ✓  20 [app-map] › test/specs/navigation.spec.ts:91:5 › rr-data › go reaches a lazily loaded screen (1.4s)
+  ✓   8 [app-map] › test/specs/app-map.spec.ts:50:3 › the demo app's production build › carries the map in its own chunk, loaded only when an agent asks (220ms)
+  ✓  25 [app-map] › test/specs/app-map.spec.ts:59:3 › the demo app's production build › lists every screen with its main controls (143ms)
+  ✓  26 [app-map] › test/specs/app-map.spec.ts:70:3 › the demo app's production build › finds a control's label on screens never opened, and gives one screen in detail (154ms)
+  ✓  24 [app-map] › test/specs/navigation.spec.ts:97:5 › rr-data › the app's own guard runs: going to /admin ends on /login, and the answer says so (436ms)
+  ✓  28 [app-map] › test/specs/navigation.spec.ts:103:5 › rr-data › a step naming a control on another screen fails with the screen that holds it (422ms)
+  ✓  29 [app-map] › test/specs/navigation.spec.ts:110:5 › rr-data › the browser's back and forward work after go (422ms)
+  ✓  30 [app-map] › test/specs/navigation.spec.ts:52:5 › rr-browser › see_app lists every screen: nested, with a param, and the lazy one (318ms)
+  ✓  31 [app-map] › test/specs/navigation.spec.ts:64:5 › rr-browser › search finds a control on a screen not opened yet, with how to get there (165ms)
+  ✓  23 [mcp] › test/specs/mcp.spec.ts:81:1 › the tools are still listed after the tab closes, and a call then says to open the app (2.8s)
+  ✓  33 [mcp] › test/specs/mcp.spec.ts:93:1 › a step on a control that needs a person is refused with the app's sentence (768ms)
+  ✓  32 [app-map] › test/specs/navigation.spec.ts:72:5 › rr-browser › go moves through the app's router to a nested screen without a reload, and the next step works there (1.2s)
+  ✓  27 [app-map] › test/specs/app-map.spec.ts:118:3 › the dev server › updates the map when a screen is edited, without a restart or a reload (2.7s)
+  -  36 [app-map] › test/specs/app-map.spec.ts:137:8 › the dev server › updates see the design when a component's props are edited, without a restart or a reload
+  ✓  35 [app-map] › test/specs/navigation.spec.ts:81:5 › rr-browser › go fills a param, and the route's loader runs once (513ms)
+  ✓  34 [mcp] › test/specs/mcp.spec.ts:109:1 › cancelling the MCP request stops the call in the page (830ms)
+  ✓  38 [mcp] › test/specs/mcp.spec.ts:136:1 › a tab that closes during a call ends the call with an error (931ms)
+  ✓  39 [mcp] › test/specs/mcp.spec.ts:151:1 › a request from another origin is refused (1ms)
+  ✓  40 [mcp] › test/specs/mcp.spec.ts:160:1 › mcp: false serves no endpoint and adds no page script (222ms)
+  ✓  37 [app-map] › test/specs/navigation.spec.ts:91:5 › rr-browser › go reaches a lazily loaded screen (1.4s)
+  ✓  41 [mcp] › test/specs/mcp.spec.ts:178:1 › a production build has no MCP code (253ms)
+  ✓  42 [app-map] › test/specs/navigation.spec.ts:97:5 › rr-browser › the app's own guard runs: going to /admin ends on /login, and the answer says so (413ms)
+  ✓  43 [app-map] › test/specs/navigation.spec.ts:103:5 › rr-browser › a step naming a control on another screen fails with the screen that holds it (363ms)
+  ✓  44 [app-map] › test/specs/navigation.spec.ts:110:5 › rr-browser › the browser's back and forward work after go (711ms)
+  ✓  45 [app-map] › test/specs/navigation.spec.ts:52:5 › tanstack › see_app lists every screen: nested, with a param, and the lazy one (507ms)
+  ✓  46 [app-map] › test/specs/navigation.spec.ts:64:5 › tanstack › search finds a control on a screen not opened yet, with how to get there (147ms)
+  ✓  47 [app-map] › test/specs/navigation.spec.ts:72:5 › tanstack › go moves through the app's router to a nested screen without a reload, and the next step works there (1.2s)
+  ✓  48 [app-map] › test/specs/navigation.spec.ts:81:5 › tanstack › go fills a param, and the route's loader runs once (505ms)
+  ✓  22 [app-map] › test/specs/readiness.spec.ts:103:3 › agent readiness in dev › prints one collapsed group per screen in the console, not again on return (10.8s)
+  ✓  49 [app-map] › test/specs/navigation.spec.ts:91:5 › tanstack › go reaches a lazily loaded screen (1.2s)
+transforming...
+✓ 38 modules transformed.
+rendering chunks...
+  ✓  51 [app-map] › test/specs/navigation.spec.ts:97:5 › tanstack › the app's own guard runs: going to /admin ends on /login, and the answer says so (408ms)
+computing gzip size...
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+  ✓  50 [app-map] › test/specs/readiness.spec.ts:123:3 › agent readiness in a build › ends vite build with a short summary, and puts nothing of the checker in the output (591ms)
+transforming...
+  ✓  52 [app-map] › test/specs/navigation.spec.ts:103:5 › tanstack › a step naming a control on another screen fails with the screen that holds it (353ms)
+✓ 38 modules transformed.
+rendering chunks...
+computing gzip size...
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+  ✓  53 [app-map] › test/specs/readiness.spec.ts:138:3 › agent readiness in a build › readiness: false prints no summary (571ms)
+  ✓  54 [app-map] › test/specs/navigation.spec.ts:110:5 › tanstack › the browser's back and forward work after go (436ms)
+  ✓  55 [app-map] › test/specs/readiness.spec.ts:159:3 › agent readiness off › readiness: false prints nothing in the console and has no report (2.7s)
+{
+  "with plugin": {
+    "counts": {
+      "addEventListener": 330,
+      "requestAnimationFrame": 18
+    },
+    "longTasks": 0,
+    "scriptMs": 63,
+    "taskMs": 132,
+    "heapKB": 8013,
+    "scriptMsAll": [
+      65,
+      61,
+      63,
+      64,
+      61
+    ]
+  },
+  "without plugin": {
+    "counts": {
+      "addEventListener": 330,
+      "requestAnimationFrame": 18
+    },
+    "longTasks": 0,
+    "scriptMs": 63,
+    "taskMs": 135,
+    "heapKB": 7866,
+    "scriptMsAll": [
+      66,
+      62,
+      65,
+      63,
+      62
+    ]
+  }
+}
+  ✓   3 [idle] › test/specs/idle.spec.ts:80:1 › the bridge adds no listeners, observers or measurable work to a page no agent is using (17.6s)
+
+  2 skipped
+  53 passed (26.7s)

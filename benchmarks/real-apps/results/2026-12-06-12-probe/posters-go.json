@@ -1,0 +1,10 @@
+[
+ {"tool":"see_app","args":{"screen":"/invoices"}},
+ {"tool":"see_app","args":{"screen":"/products"}},
+ {"tool":"run","args":{"script":"await go(\"Posters\"); return 1"}},
+ {"tool":"run","args":{"script":"await go(\"/products\"); return 1"}},
+ {"tool":"run","args":{"script":"await go(\"/\"); return 1"}},
+ {"tool":"run","args":{"script":"await go(\"/products\"); return 1"}},
+ {"tool":"run","args":{"script":"return (await find(\"Cat Nose\",{closed:true})).length"}},
+ {"tool":"run","args":{"script":"await press(\"Posters > Cat Nose 31.86x11.63, $20.78\"); return 1"}}
+]

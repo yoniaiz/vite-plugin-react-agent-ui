@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-07",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "spent": 0.0931101,
+  "budget": 0.4,
+  "rows": [
+    {
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "screen": "menus-radix",
+      "library": "Radix (shadcn/ui style)",
+      "task": "Download report-q3.pdf. Share budget.xlsx. Move notes.txt to the Archive folder. Duplicate logo.png.",
+      "calls": 5,
+      "chars": 1774,
+      "done": true,
+      "seconds": 15.905,
+      "tokens": 49597,
+      "cost": 0.040957600000000004,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Partly succeeded. I made 6 tool calls, counting `done`.\n\n- **Download report-q3.pdf:** done.\n- **Move notes.txt to Archive:** done. The row now reads \"Archive\".\n- **Duplicate logo.png:** done. \"logo copy.png\" appeared.\n- **Share budget.xlsx:** not done. The Share button only appears while the mouse hovers over the row, and my script can't hover. The row's \"More actions\" menu and right-click menu have no Share item. The app lists no share action either.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "hover-display: Shared files is unset, wanted [\"budget.xlsx\"]"
+      ],
+      "changes": 4,
+      "refusals": 0,
+      "checks": {
+        "hover-opacity": true,
+        "hover-display": "Shared files is unset, wanted [\"budget.xlsx\"]",
+        "submenu": true,
+        "context-menu": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 13,
+      "patternName": "Command palette and shortcuts",
+      "screen": "command-palette",
+      "library": "cmdk 1",
+      "task": "Turn on dark mode.",
+      "calls": 9,
+      "chars": 3398,
+      "done": true,
+      "seconds": 19.57,
+      "tokens": 85389,
+      "cost": 0.052152500000000004,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Probably succeeded, but I couldn't confirm it. I made 8 tool calls, including `done`.\n\nDark mode had no visible control, and searches for \"dark\", \"theme\" and \"appearance\" found nothing. Opening the command menu with Meta+K showed a \"Toggle dark mode\" option, and I pressed it. The menu closed. I couldn't check that dark mode is now on, because the page exposes no state for it. Before I pressed it, the option's value read `true`, so dark mode may already have been on and I may have switched it off.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "shortcut-only": true
+      },
+      "pageErrors": []
+    }
+  ]
+}

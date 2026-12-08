@@ -1,0 +1,337 @@
+{
+  "date": "2026-12-06",
+  "tools": "agent",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "actual": {
+      "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+      "clean": true,
+      "before": {
+        "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+        "clean": true
+      }
+    },
+    "shadcn": {
+      "commit": "de00d9aecf83d50a2aba9770fdf25c4811b39281",
+      "clean": true,
+      "before": {
+        "commit": "de00d9aecf83d50a2aba9770fdf25c4811b39281",
+        "clean": true
+      }
+    },
+    "posters": {
+      "commit": "a3d683d90734b607a14e8c17c8f18fdf358e40b2",
+      "clean": true,
+      "before": {
+        "commit": "a3d683d90734b607a14e8c17c8f18fdf358e40b2",
+        "clean": true
+      }
+    }
+  },
+  "setup": {
+    "actual": {
+      "file": "packages/desktop-client/vite.config.mts",
+      "link": "packages/desktop-client/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 44,
+      "startMs": 14289,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Test Budget\\\"\",\"button \\\"Unpin sidebar\\\"\",\"link \\\"Budget\\\"\",\"link \\\"Reports\\\"\",\"link \\\"Schedules\\\"\",\"link \\\"Settings\\\"\",\"link \\\"All accounts 43,108.00\\\"\",\"link \\\"On budget 20,918.00\\\"\",\"link \\\"Bank of America 190.00\\\"\",\"link \\\"Ally Savings 7,653.00\\\"\",\"link \\\"Capital One Check",
+        "ms": 10145,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    },
+    "shadcn": {
+      "file": "vite.config.ts",
+      "link": "node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 47,
+      "startMs": 5817,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app"
+        ],
+        "firstAnswer": "{\"controls\":[\"link \\\"Skip to Main\\\"\",\"button \\\"Shadcn Admin Vite + ShadcnUI\\\" (closed)\",\"link \\\"Dashboard\\\"\",\"link \\\"Tasks\\\"\",\"link \\\"Apps\\\"\",\"link \\\"Chats 3\\\"\",\"link \\\"Users\\\"\",\"button \\\"Auth\\\" (closed)\",\"button \\\"Errors\\\" (closed)\",\"button \\\"Settings\\\" (closed); target \\\"Settings button\\\"\",\"link \\",
+        "ms": 2667,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    },
+    "posters": {
+      "file": "examples/demo/vite.config.ts",
+      "link": "examples/demo/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 45,
+      "startMs": 4924,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Skip to content\\\"\",\"button \\\"Close menu\\\"\",\"button \\\"English\\\"\",\"button \\\"Change Theme\\\"\",\"button \\\"Toggle light/dark mode\\\"\",\"button \\\"Refresh\\\"\",\"button \\\"Profile\\\"\",\"menu item \\\"Dashboard\\\"\",\"menu item \\\"Sales\\\"\",\"menu item \\\"Orders\\\"\",\"menu item \\\"Invoices\\\"\",\"menu item \\\"",
+        "ms": 1619,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    }
+  },
+  "plugin": null,
+  "notes": false,
+  "spent": 0.31941250000000004,
+  "rows": [
+    {
+      "app": "actual",
+      "task": "A2",
+      "kind": "cross",
+      "round": 1,
+      "tools": "agent",
+      "calls": 5,
+      "chars": 4473,
+      "done": true,
+      "seconds": 13.135,
+      "tokens": 52423,
+      "cost": 0.043711,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. I made 5 tool calls plus `done`, which makes 6 in total.\n\nThe rule \"payee is Publix set category to Food\" now appears in the rules list. Before saving, I checked that the Payee field read Publix and the category field read Food.\n\nOne check failed. My `expect(\"Food\",\"Food\")` call looked for a control named \"Food\", but the field is labeled \"nothing\". The failure was only in my script, and the earlier steps stayed done. I then saved in a separate call.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "count": 5,
+        "added": [
+          {
+            "id": "c93f68f9-21e0-4c48-9aa6-13001bb0d3ae",
+            "stage": null,
+            "conditionsOp": "and",
+            "conditions": [
+              {
+                "op": "is",
+                "field": "payee",
+                "value": "c90c3c0a-0501-43c9-ab90-8911dde479e0",
+                "type": "id"
+              }
+            ],
+            "actions": [
+              {
+                "op": "set",
+                "field": "category",
+                "value": "22fca997-305a-4ea6-8fad-2e8568d3bf95",
+                "type": "id"
+              }
+            ]
+          }
+        ],
+        "unchanged": true,
+        "visited": [
+          "http://127.0.0.1:6733/rules",
+          "http://127.0.0.1:6733/settings/rules"
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 4,
+      "chars": 4247,
+      "done": true,
+      "seconds": 16.283,
+      "tokens": 44033,
+      "cost": 0.042005400000000005,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. TASK-1815 now has status In Progress and priority High, and the save went through. Before saving, I checked that Status read In Progress, High was on and Low was off.\n\nI made 4 tool calls before `done`, which makes 5 with it. The first script failed because \"Status\" matched two controls on the Tasks page. It had already opened the row menu, so I pressed Edit in the next call. The second script filled the dialog and saved.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "seeded": {
+          "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+          "status": "todo",
+          "label": "bug",
+          "priority": "low"
+        },
+        "submitted": [
+          {
+            "at": 1796567433575,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"title\": \"Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.\",\n  \"status\": \"in progress\",\n  \"label\": \"bug\",\n  \"priority\": \"high\"\n}",
+            "payload": {
+              "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+              "status": "in progress",
+              "label": "bug",
+              "priority": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 9,
+      "chars": 20792,
+      "done": true,
+      "seconds": 49.307,
+      "tokens": 139847,
+      "cost": 0.1032526,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I rejected the 10 pending one-star reviews, and a follow-up check found no one-star review still pending. I made 7 tool calls before `done`.\n\n- **Method:** There's no rating filter. I filtered to pending reviews and sorted by rating, which showed 10 with one star. I checked that all 10 selected rows were one-star, then pressed Reject.\n- **Oddity:** The toast after Reject said \"Review approved\", which looked wrong. The follow-up list showed one-star reviews with status \"rejected\", so the action seems to have worked.\n- **Check limits:** That list showed only one-star reviews and no pending ones, but it was capped at 50 rows. It may not have covered every one-star review.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "target": [
+          13,
+          56,
+          101,
+          125,
+          127,
+          142,
+          164,
+          226,
+          288,
+          309
+        ],
+        "missed": [],
+        "changed": []
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P2",
+      "kind": "cross",
+      "round": 1,
+      "tools": "agent",
+      "calls": 4,
+      "chars": 7595,
+      "done": true,
+      "seconds": 20.539,
+      "tokens": 47791,
+      "cost": 0.0479141,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. The \"Cat Nose\" poster now has price 49.90 and stock 200. The app showed \"Poster updated\" after the save.\n\nI made 4 tool calls: two `run` calls, one `see_screen` and one `done`. The first `run` failed because I didn't navigate to Posters first. I then looked at the screen and re-ran the script with `go(\"Posters\")` first. That run checked both values before it saved.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "poster": {
+          "id": 0,
+          "category_id": 0,
+          "reference": "Cat Nose",
+          "width": 18.23,
+          "height": 23.27,
+          "price": 49.9,
+          "thumbnail": "https://marmelab.com/posters/animals-1.jpeg",
+          "image": "https://marmelab.com/posters/animals-1.jpeg",
+          "description": "Ascisco charisma cetera. Decretum veritas coniuratio deleo. Sufficio spiritus vilis vomito.",
+          "stock": 200,
+          "sales": 28
+        },
+        "changedFields": []
+      }
+    }
+  ],
+  "medians": [
+    {
+      "app": "actual",
+      "task": "A2",
+      "kind": "cross",
+      "calls": 5,
+      "chars": 4473,
+      "seconds": 13.135,
+      "tokens": 52423,
+      "cost": 0.043711,
+      "correct": "1/1"
+    },
+    {
+      "app": "shadcn",
+      "task": "S1",
+      "kind": "operate",
+      "calls": 4,
+      "chars": 4247,
+      "seconds": 16.283,
+      "tokens": 44033,
+      "cost": 0.042005400000000005,
+      "correct": "1/1"
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "calls": 9,
+      "chars": 20792,
+      "seconds": 49.307,
+      "tokens": 139847,
+      "cost": 0.1032526,
+      "correct": "1/1"
+    },
+    {
+      "app": "posters",
+      "task": "P2",
+      "kind": "cross",
+      "calls": 4,
+      "chars": 7595,
+      "seconds": 20.539,
+      "tokens": 47791,
+      "cost": 0.0479141,
+      "correct": "1/1"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{"at":2317,"ms":40,"tool":"snapshot","args":[],"chars":82505}
+{"at":3569,"ms":186,"tool":"click","args":["e80"],"chars":4604}
+{"at":5166,"ms":174,"tool":"type","args":["e1708","Cat Nose"],"chars":13270}
+{"at":7823,"ms":8,"tool":"snapshot","args":[],"chars":9486}
+{"at":10369,"ms":228,"tool":"click","args":["e2054"],"chars":2965}
+{"at":12060,"ms":182,"tool":"click","args":["e2150"],"chars":4119}
+{"at":15785,"ms":169,"tool":"type","args":["e2225","49.90"],"chars":4137}
+{"at":16039,"ms":169,"tool":"type","args":["e2232","200"],"chars":4136}
+{"at":17824,"ms":249,"tool":"click","args":["e2241"],"chars":10062}

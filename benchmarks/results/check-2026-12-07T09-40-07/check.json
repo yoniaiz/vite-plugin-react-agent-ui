@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "limits": {
+    "Base UI + bridge (run)": 3,
+    "Ark UI + bridge (run)": 3,
+    "Demo + plugin (run, see_app)": 4,
+    "Actual A1": 8
+  },
+  "rows": [
+    {
+      "label": "Base UI + bridge (run)",
+      "calls": 2,
+      "limit": 3,
+      "correct": true,
+      "cost": 0.0148825
+    },
+    {
+      "label": "Ark UI + bridge (run)",
+      "calls": 2,
+      "limit": 3,
+      "correct": true,
+      "cost": 0.015089599999999998
+    },
+    {
+      "label": "Demo + plugin (run, see_app)",
+      "calls": 3,
+      "limit": 4,
+      "correct": true,
+      "cost": 0.0233582
+    },
+    {
+      "label": "Actual A1",
+      "calls": 4,
+      "limit": 8,
+      "correct": true,
+      "cost": 0.0348739
+    }
+  ],
+  "cost": 0.1774232,
+  "checkCosts": 0.089219
+}

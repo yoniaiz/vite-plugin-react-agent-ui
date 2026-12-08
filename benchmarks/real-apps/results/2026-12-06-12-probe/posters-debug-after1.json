@@ -1,0 +1,24 @@
+{
+ "calls": [
+  {
+   "ms": 468,
+   "r": "{\"ok\":true,\"value\":1,\"steps\":[{\"step\":1,\"target\":\"/products\",\"did\":\"went to \\\"/products\\\" (ProductList) through the app's router\"}],\"values\":{}}"
+  },
+  {
+   "ms": 1,
+   "r": "{\"has\":false,\"links\":0,\"url\":\"http://localhost:6732/#/products\"}"
+  },
+  {
+   "ms": 4008,
+   "r": "{\"has\":false,\"links\":24,\"first\":[\"Aerial Coast18.88x26.61, $29.78\",\"Aligned Parts33.64x35.8, $66.49\",\"Alone Jogger29.76x19.65, $34.95\"]}"
+  },
+  {
+   "ms": 3368,
+   "r": "{\"ok\":true,\"value\":[],\"steps\":[],\"values\":{}}"
+  },
+  {
+   "ms": 9,
+   "r": "{\"found\":[],\"message\":\"Nothing fits; add \\\"closed\\\": true to look in closed tabs, sections and table pages.\"}"
+  }
+ ]
+}

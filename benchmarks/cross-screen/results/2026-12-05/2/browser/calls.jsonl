@@ -1,0 +1,9 @@
+{"at":1934,"ms":7,"tool":"snapshot","args":[],"chars":6003}
+{"at":3214,"ms":178,"tool":"click","args":["e50"],"chars":2313}
+{"at":4531,"ms":176,"tool":"click","args":["e208"],"chars":3997}
+{"at":5840,"ms":169,"tool":"click","args":["e320"],"chars":4007}
+{"at":6217,"ms":175,"tool":"click","args":["e329"],"chars":3997}
+{"at":7754,"ms":172,"tool":"click","args":["e25"],"chars":15995}
+{"at":9020,"ms":203,"tool":"click","args":["e470"],"chars":3098}
+{"at":10331,"ms":177,"tool":"type","args":["e819","Called customer"],"chars":3136}
+{"at":11576,"ms":188,"tool":"click","args":["e824"],"chars":3149}

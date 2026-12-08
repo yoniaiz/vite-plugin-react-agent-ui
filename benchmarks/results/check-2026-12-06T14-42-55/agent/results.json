@@ -1,0 +1,60 @@
+{
+  "framework": "react-bridge-run",
+  "task": "settings",
+  "model": "sonnet",
+  "checkCost": 0.0825614,
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 9.604,
+        "tokens": 22709,
+        "cost": 0.014636900000000001,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded, using 2 tool calls: one `run` script and one `done`.\n\nThe single script made every change and pressed Save. The project is now named Atlas, with visibility set to Internal. Priya Shah is an admin, and Tom Becker is removed after confirming. In Email notifications, Deploy failures is on and Weekly digest is off. I left Slack notifications alone.\n\nNothing went wrong. I didn't check the page after saving. The script's answer showed the new values just before the save."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 10.409,
+        "tokens": 22724,
+        "cost": 0.014749100000000001,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nThe script did every change and then pressed Save. Its output showed the project name as Atlas, visibility as Internal, Priya Shah as Admin, and Tom Becker's row gone after I confirmed the removal. It also showed Deploy failures on and Weekly digest off. I didn't touch the Slack notifications.\n\nNothing went wrong. I didn't re-check the page after saving, so the save is confirmed only by the Save button press."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge (run)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1916,
+      "seconds": 9.604,
+      "tokens": 22709,
+      "cost": 0.014636900000000001,
+      "correct": "1/1"
+    },
+    {
+      "library": "Ark UI + bridge (run)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1920,
+      "seconds": 10.409,
+      "tokens": 22724,
+      "cost": 0.014749100000000001,
+      "correct": "1/1"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "task": "cross-screen",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "checkCost": 0.0033451,
+  "rounds": [
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 2875,
+        "seconds": 11.994,
+        "tokens": 32755,
+        "cost": 0.0191004,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, using 3 tool calls (two `run` calls and `done`).\n\n- **Slack notifications:** Weekly digest is now on and Deploy failures is off. I read both back before moving on. I didn't touch Email.\n- **INV-1009:** The note is set to \"Called customer\", and I pressed Save changes. The page showed no confirmation message, so I didn't see the save confirmed.\n\nNothing went wrong. The Slack toggles had no save button, so I assumed they apply as soon as you flip them."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Demo + plugin (run, see_app)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 2875,
+      "seconds": 11.994,
+      "tokens": 32755,
+      "cost": 0.0191004,
+      "correct": "1/1"
+    }
+  ]
+}

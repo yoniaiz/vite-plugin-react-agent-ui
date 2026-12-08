@@ -1,0 +1,11 @@
+[
+ {
+  "tool": "run",
+  "args": {
+   "script": "\nconst pick = async () => {\n  const d = await data(\"BulkAcceptButton.useListContext\")\n  const name = (r) => r.customer.first_name + \" \" + r.customer.last_name\n  const count = new Map()\n  for (const r of d.data) count.set(name(r), (count.get(name(r)) ?? 0) + 1)\n  const rows = d.data.filter((r) => r.status === \"pending\" && count.get(name(r)) === 1).slice(0, 2)\n  for (const r of rows) await toggle(name(r), true)\n  return rows.map((r) => r.id)\n}\nawait press(\"Sort by rating ascending\")\nawait press(\"Go to next page\")\nconst first = await pick()\nawait press(\"Reject\")\nawait press(\"Go to previous page\")\nconst second = await pick()\nawait press(\"Reject\")\nreturn [first, second]\n"
+  }
+ },
+ {
+  "eval": "new Promise((r) => setTimeout(r, 6000)).then(() => Object.fromEntries(window.restServer.database.getAll(\"reviews\").map((r) => [r.id, r.status])))"
+ }
+]

@@ -1,0 +1,4 @@
+[
+ {"tool":"run","args":{"script":"await press('Sort by rating ascending'); await press('Go to next page'); const d=await data('BulkAcceptButton.useListContext'); const ids=d.data.slice(0,2).map(r=>r.id); const cbs=(await find('',{kind:'checkbox'})).filter(c=>c.row); await toggle(cbs[0].target,true); await toggle(cbs[1].target,true); await press('Reject'); await press('Go to previous page'); const e=await data('BulkAcceptButton.useListContext'); const ids2=e.data.slice(0,2).map(r=>r.id); const cbs2=(await find('',{kind:'checkbox'})).filter(c=>c.row); await toggle(cbs2[0].target,true); await toggle(cbs2[1].target,true); await press('Reject'); return [ids,ids2]"}},
+ {"eval":"new Promise(r=>setTimeout(r,6000)).then(()=>Object.fromEntries(window.restServer.database.getAll('reviews').map(r=>[r.id,r.status])))"}
+]

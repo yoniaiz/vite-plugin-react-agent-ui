@@ -1,0 +1,52 @@
+{
+  "framework": "react-bridge",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1935,
+        "seconds": 10.632,
+        "tokens": 28918,
+        "cost": 0.017811300000000002,
+        "correct": true,
+        "message": "The task succeeded. I made 3 tool calls before `done`, so 4 including `done`.\n\n- **Settings changed:** The project is renamed to Atlas and visibility is Internal. Priya Shah is now an admin, and Tom Becker is removed after I confirmed the dialog. Deploy failures is on and Weekly digest is off in Email notifications. I didn't touch the Slack notifications.\n- **Checks:** The first call's answer showed each new value, so I didn't re-read the page. After pressing Save, the page showed no explicit confirmation message.\n- **Problems:** None."
+      },
+      {
+        "library": "Ark UI + bridge",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 9.293,
+        "tokens": 21348,
+        "cost": 0.015345600000000001,
+        "correct": true,
+        "message": "Succeeded, using 2 tool calls: one `operate` call and one `done` call.\n\nThe `operate` call ran all the steps and saved. Its answer showed these values:\n- The project name is Atlas.\n- Visibility is Internal.\n- Priya Shah is now an admin.\n- Tom Becker is gone from the member list after I confirmed the removal.\n- Email Deploy failures is on and Weekly digest is off.\n\nI left the Slack notifications untouched. Nothing went wrong. I didn't reopen the page after saving, so the answer from that one call is my only check."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 1935,
+      "seconds": 10.632,
+      "tokens": 28918,
+      "cost": 0.017811300000000002,
+      "correct": "1/1"
+    },
+    {
+      "library": "Ark UI + bridge",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1920,
+      "seconds": 9.293,
+      "tokens": 21348,
+      "cost": 0.015345600000000001,
+      "correct": "1/1"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+ {"tool":"see_screen","args":{}},
+ {"tool":"run","args":{"script":"return 1"}},
+ {"tool":"run","args":{"script":"return 2"}},
+ {"tool":"run","args":{"script":"await press(\"Add Task\"); return 1"}},
+ {"tool":"run","args":{"script":"await key ? 1 : 1; return (await see()).length"}}
+]

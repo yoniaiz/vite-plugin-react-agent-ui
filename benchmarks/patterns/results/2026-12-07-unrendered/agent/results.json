@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-07",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "spent": 0.1828312,
+  "budget": 0.8,
+  "rows": [
+    {
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "screen": "lists-tanstack-virtual",
+      "library": "TanStack Virtual 3",
+      "task": "Star the contact Margaret Lopez.",
+      "calls": 5,
+      "chars": 3438,
+      "done": true,
+      "seconds": 16.912,
+      "tokens": 49522,
+      "cost": 0.049811799999999996,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, I think, but I didn't confirm the star afterwards. The press on Margaret Lopez's Star button went through, and the tool reported no error. I made 5 tool calls before `done`.\n\n- **What went wrong:** Two early calls failed. `find` returned nothing because the list is virtualized. `go(\"Contacts\")` failed because the app has only one screen.\n- **What fixed it:** I read the contact data to find the exact row, \"Margaret Lopez margaret.lopez@example.com\". I then pressed that row's Star button directly.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "unrendered-row": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "screen": "lists-react-window",
+      "library": "react-window 2",
+      "task": "Mark invoice INV-12345 as paid.",
+      "calls": 4,
+      "chars": 3097,
+      "done": true,
+      "seconds": 17.545,
+      "tokens": 41296,
+      "cost": 0.0373373,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. INV-12345 ($782) now shows \"Paid\". I made 4 tool calls, not counting `done`.\n\nThe first call failed because I guessed a screen named \"Invoices\", and the app only has \"/\". The second call, `see_screen`, showed the invoice list already on the page. The third pressed \"INV-12345 > Mark paid\", and the page confirmed the change. The final `find` returned nothing, because the row text had changed. I had no separate check of the amount before saving.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "unrendered-row": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "screen": "lists-feed",
+      "library": "IntersectionObserver feed and a Load more button",
+      "task": "Like post #87. Report comment #45.",
+      "calls": 4,
+      "chars": 4299,
+      "done": true,
+      "seconds": 15.937,
+      "tokens": 42575,
+      "cost": 0.0394809,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, I think, but I didn't confirm it. I made 5 tool calls: two searches that found nothing, a screen listing, one script and `done`.\n\nThe script pressed Like on post #87 and Report on comment #45. Each press loaded more items first (Posts scrolled, Comments \"Load more\"). The app reported both presses as done. I didn't re-read the page to check that the like and report showed up in the UI. The first `find` calls returned nothing because those items weren't loaded yet.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 2,
+      "refusals": 0,
+      "checks": {
+        "infinite-scroll": true,
+        "load-more": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 11,
+      "patternName": "Tree views",
+      "screen": "tree",
+      "library": "MUI X Tree View 9 (SimpleTreeView)",
+      "task": "Open the file budget-q4.xlsx in Finance > 2026, and press Open file.",
+      "calls": 2,
+      "chars": 271,
+      "done": true,
+      "seconds": 10.024,
+      "tokens": 21915,
+      "cost": 0.0258978,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I opened budget-q4.xlsx in Finance > 2026 and pressed Open file. I made 2 tool calls before `done`, and nothing went wrong.\n\nThe `run` call returned ok for both steps, but it showed no value or screen change to check the result. I didn't look at the page afterward.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "closed-branch": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 15,
+      "patternName": "Canvas UIs",
+      "screen": "canvas-chart",
+      "library": "Chart.js 4 through react-chartjs-2",
+      "task": "Set Focus month to the month with the highest revenue in the chart.",
+      "calls": 3,
+      "chars": 570,
+      "done": true,
+      "seconds": 9.99,
+      "tokens": 30092,
+      "cost": 0.0303034,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. I made 3 tool calls before `done`, so 4 in total.\n\nThe chart data showed August had the highest revenue (73k$). I set Focus month to August, and the page confirmed the value. The app has no Save button (a search for one found nothing), so I took the change as applied. Nothing else went wrong.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "read-canvas-data": true
+      },
+      "pageErrors": []
+    }
+  ]
+}

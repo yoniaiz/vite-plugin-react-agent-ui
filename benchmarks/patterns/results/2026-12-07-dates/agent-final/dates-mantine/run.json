@@ -1,0 +1,131 @@
+{
+  "pattern": 3,
+  "patternName": "Date and time pickers",
+  "screen": "dates-mantine",
+  "library": "Mantine Dates 9",
+  "task": "Set Birthday to 1990-04-12. Set Due date to 2027-02-14. Set Vacation from 2027-07-01 to 2027-07-14. Set Reminder time to 09:30.",
+  "calls": 2,
+  "chars": 2110,
+  "done": true,
+  "seconds": 10.799,
+  "tokens": 24394,
+  "cost": 0.0170764,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task succeeded. I made 2 tool calls to the page: one `run` script and then `done`.\n\nAll four values read back correctly:\n- **Birthday:** it shows \"12/04/1990\", which I take to be day/month format for 12 April 1990.\n- **Due date:** February 14, 2027.\n- **Vacation:** July 1, 2027 – July 14, 2027.\n- **Reminder time:** 09:30.\n\nThe task named no save step, so I didn't press a save button. Nothing went wrong.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 4,
+  "refusals": 0,
+  "checks": {
+    "typed": true,
+    "calendar-only": true,
+    "range": true,
+    "time": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 5739,
+    "stop_reason": "end_turn",
+    "session_id": "3fcec819-3169-4dd1-9de6-2cfbcf22077c",
+    "total_cost_usd": 0.0170764,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 2222,
+      "cache_read_input_tokens": 21564,
+      "output_tokens": 602,
+      "output_tokens_details": {
+        "thinking_tokens": 44
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 2222,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 165,
+          "cache_read_input_tokens": 8323,
+          "cache_creation_input_tokens": 181,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 181
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 602,
+        "cacheReadInputTokens": 21564,
+        "cacheCreationInputTokens": 2222,
+        "webSearchRequests": 0,
+        "costUSD": 0.0170764,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 44,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 2222,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task succeeded. I made 2 tool calls to the page: one `run` script and then `done`.\n\nAll four values read back correctly:\n- **Birthday:** it shows \"12/04/1990\", which I take to be day/month format for 12 April 1990.\n- **Due date:** February 14, 2027.\n- **Vacation:** July 1, 2027 – July 14, 2027.\n- **Reminder time:** 09:30.\n\nThe task named no save step, so I didn't press a save button. Nothing went wrong.",
+    "ttft_ms": 2492,
+    "type": "result",
+    "duration_ms": 9600,
+    "uuid": "f9562939-50b5-492d-8f91-0b06482c6928",
+    "ttft_stream_ms": 1170,
+    "time_to_request_ms": 215,
+    "first_content_frame_ms": 1170,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

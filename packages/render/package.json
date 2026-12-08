@@ -1,0 +1,42 @@
+{
+  "name": "@agent-ui/render",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./mount": "./src/mount.tsx",
+    "./transform": "./src/transform.ts",
+    "./kept": "./src/kept.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@agent-ui/box": "workspace:*",
+    "@agent-ui/code-reader": "workspace:*",
+    "@agent-ui/markup": "workspace:*",
+    "magic-string": "^1.4.5",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "vite": "catalog:"
+  },
+  "devDependencies": {
+    "@mantine/core": "^9.9.0",
+    "@mantine/hooks": "^9.9.0",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "^7.18.7",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

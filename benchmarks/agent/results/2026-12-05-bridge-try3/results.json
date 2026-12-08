@@ -1,0 +1,100 @@
+{
+  "framework": "react-bridge",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 2344,
+        "seconds": 13.476,
+        "tokens": 29522,
+        "cost": 0.032707299999999995,
+        "correct": true,
+        "message": "Succeeded, using 3 tool calls (two `operate`, one `done`).\n\nAll requested changes were made and saved:\n- The project is renamed to Atlas.\n- Visibility is Internal.\n- Priya Shah is an admin.\n- Tom Becker is removed, with the confirmation dialog accepted.\n- Email notifications have Deploy failures on and Weekly digest off. I left Slack alone.\n\nThe one hiccup: the first `operate` call stopped at the Tom Becker removal dialog. I resent the remaining steps in a second call. I didn't re-check the page after saving, so the save is confirmed only by the Save press and the final values `operate` returned."
+      },
+      {
+        "library": "Ark UI + bridge",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 8.986,
+        "tokens": 21452,
+        "cost": 0.0284504,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `operate` call with all the steps, then `done`.\n\nThe `operate` answer showed each change taking effect:\n- The project name is Atlas.\n- Visibility is Internal.\n- Priya Shah is now an admin.\n- Tom Becker is gone from the members list, after I confirmed the removal dialog.\n- Deploy failures is on and Weekly digest is off.\n\nI left the Slack notifications alone. I pressed Save in the same call, and the answer showed the button pressed but no \"saved\" message. Nothing went wrong, and I didn't check the page again after saving."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 2344,
+        "seconds": 13.694,
+        "tokens": 29513,
+        "cost": 0.0196576,
+        "correct": true,
+        "message": "Succeeded, using 3 tool calls (not counting `done`).\n\nAll the requested changes went through, and I pressed Save at the end:\n- The project is renamed to Atlas.\n- Visibility is Internal.\n- Priya Shah is now an admin.\n- Tom Becker is removed.\n- Deploy failures is on and Weekly digest is off.\n\nI didn't touch the Slack notifications.\n\nThe first batch stopped at the Tom Becker removal, because a confirmation dialog was open. I confirmed it and resent the remaining steps.\n\nI didn't check the page again after saving. The save step reported no error, but it showed no confirmation either."
+      },
+      {
+        "library": "Ark UI + bridge",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 8.906,
+        "tokens": 21454,
+        "cost": 0.0155107,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `operate` call with all the steps, then `done`.\n\nEvery step took, and the answer showed the new values:\n- The project name is Atlas.\n- Visibility is Internal.\n- Priya Shah is now Admin.\n- Tom Becker is removed. I confirmed the dialog.\n- Email Deploy failures is on, and Weekly digest is off. I didn't touch the Slack notifications.\n\nI pressed Save in the last step. The page showed no explicit \"saved\" message, so I'm going by the button press having run without an error. Nothing went wrong, and nothing was hard."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 8.934,
+        "tokens": 21447,
+        "cost": 0.0154785,
+        "correct": true,
+        "message": "Succeeded, using 2 tool calls: one `operate` call that did every step and saved, then `done`.\n\nThe `operate` answer showed each value after the change:\n- The project name reads Atlas.\n- Visibility reads Internal.\n- Priya Shah's row reads Admin.\n- Tom Becker's row is gone after I confirmed the removal.\n- In Email notifications, Deploy failures is on and Weekly digest is off.\n\nI didn't touch the Slack notifications. I also didn't re-check the page after pressing Save, so the save itself is unconfirmed beyond the button press. Nothing went wrong."
+      },
+      {
+        "library": "Ark UI + bridge",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 8.759,
+        "tokens": 21454,
+        "cost": 0.0155107,
+        "correct": true,
+        "message": "Succeeded, with 2 tool calls: one `operate` call and one `done` call.\n\nThe `operate` call ran every step and then saved.\n- The project is renamed to Atlas.\n- Visibility is Internal.\n- Priya Shah is now an admin.\n- Tom Becker is removed. I confirmed the dialog.\n- Email notifications: Deploy failures is on and Weekly digest is off. I didn't touch Slack.\n\nThe step answers showed each change taking effect before the save. I didn't reload the page afterward to check the saved state, and the answer didn't show a separate save confirmation. Nothing went wrong."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 2344,
+      "seconds": 13.476,
+      "tokens": 29513,
+      "cost": 0.0196576,
+      "correct": "3/3"
+    },
+    {
+      "library": "Ark UI + bridge",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1920,
+      "seconds": 8.906,
+      "tokens": 21454,
+      "cost": 0.0155107,
+      "correct": "3/3"
+    }
+  ]
+}

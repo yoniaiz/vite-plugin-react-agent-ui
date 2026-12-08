@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-06",
+  "tools": "agent",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "actual": {
+      "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+      "clean": true,
+      "before": {
+        "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+        "clean": true
+      }
+    }
+  },
+  "setup": {
+    "actual": {
+      "file": "packages/desktop-client/vite.config.mts",
+      "link": "packages/desktop-client/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<scratchpad>/armAB/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 48,
+      "startMs": 13534,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app",
+          "see_design",
+          "wait_event"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Test Budget\\\"\",\"button \\\"Unpin sidebar\\\"\",\"link \\\"Budget\\\"\",\"link \\\"Reports\\\"\",\"link \\\"Schedules\\\"\",\"link \\\"Settings\\\"\",\"link \\\"All accounts 43,108.00\\\"\",\"link \\\"On budget 20,918.00\\\"\",\"link \\\"Bank of America 190.00\\\"\",\"link \\\"Ally Savings 7,653.00\\\"\",\"link \\\"Capital One Check",
+        "ms": 10396,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<scratchpad>/armAB"
+          ]
+        }
+      }
+    }
+  },
+  "plugin": "<scratchpad>/armAB/packages/vite-plugin",
+  "spent": 0.23038630000000002,
+  "rows": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 6,
+      "chars": 118274,
+      "done": true,
+      "seconds": 16.021,
+      "tokens": 79160,
+      "cost": 0.040400500000000006,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded, I think, but I didn't confirm that the new row appears in the list. I made 6 tool calls, counting `done`.\n\nThe Add step completed with no error, and Payee, Category, Payment and the final date were checked before saving. I didn't re-check Notes after the Date fix, though it read \"proof-operate\" earlier.\n\nThe date field takes MM/DD/YYYY. My first fill of \"2017-01-15\" was silently turned into 01/01/2017. A check caught it, and I re-entered 01/15/2017 before saving.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "76becc38-de13-45cd-93e5-0b1566549f4e",
+            "account": "eaa24e20-ab89-41d3-9aa1-0b28663860e0",
+            "payee": "08bd5def-3345-4265-8172-a35682199b2e",
+            "category": "3fbc8c43-bf81-42e2-b78a-7cfab03ced6e",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "agent",
+      "calls": 8,
+      "chars": 116960,
+      "done": true,
+      "seconds": 21.966,
+      "tokens": 100485,
+      "cost": 0.0473628,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, with some doubt. I made 7 tool calls before `done`, plus `done` itself.\n\nI added the Kroger transaction with date 01/15/2017, category Food, payment 12.34 and notes \"proof-operate\". Before saving, I checked that payee, category, payment and date held those values. After saving, the table's data contained \"proof-operate\". A text search for \"Kroger\" and \"proof-operate\" on the page found nothing, though, so I couldn't see the saved row on screen.\n\nTwo things went wrong:\n- **Date format:** the first date fill in ISO format didn't take. The field showed 01/01/2017 until I refilled it as 01/15/2017.\n- **Search:** that empty on-page search is the doubt above. The 2017 row may just be outside the visible rows.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "6a2c7ef5-0620-4f31-875a-a7bbb5def79a",
+            "account": "af259643-b947-4aeb-a917-fe197e5c6983",
+            "payee": "2c1449c0-e010-465b-8b63-8078648223c1",
+            "category": "ffaf405e-03bf-4839-96f7-c3a202a8f62d",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "agent",
+      "calls": 10,
+      "chars": 120668,
+      "done": true,
+      "seconds": 25.046,
+      "tokens": 136830,
+      "cost": 0.060109600000000006,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, with 8 tool calls (including `done`). The transaction is saved: 2017-01-15, Kroger, Food, payment 12.34 (stored as -1234), notes \"proof-operate\". I confirmed it in the table data.\n\nTwo things went wrong:\n- The first fill of the date reported \"2017-01-15\", but the field actually read 01/01/2017. I re-entered it as 01/15/2017 and checked every field before saving.\n- After saving, Kroger didn't show up in a text search. The data lookup confirmed the row exists.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "2ef7a55c-eb25-4304-a7fd-14051c3a4e8f",
+            "account": "5885caba-e383-44cd-8755-ded0f326939f",
+            "payee": "106ee3dd-6fe9-4120-8d84-91185bb99de4",
+            "category": "a7948057-3aa9-4d1d-9e82-c878c71a07c9",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    }
+  ],
+  "medians": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "calls": 8,
+      "chars": 118274,
+      "seconds": 21.966,
+      "tokens": 100485,
+      "cost": 0.0473628,
+      "correct": "3/3"
+    }
+  ]
+}

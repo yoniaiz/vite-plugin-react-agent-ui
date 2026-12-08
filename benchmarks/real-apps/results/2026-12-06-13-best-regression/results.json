@@ -1,0 +1,392 @@
+{
+  "date": "2026-12-06",
+  "tools": "agent",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "actual": {
+      "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+      "clean": true,
+      "before": {
+        "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+        "clean": true
+      }
+    },
+    "shadcn": {
+      "commit": "de00d9aecf83d50a2aba9770fdf25c4811b39281",
+      "clean": true,
+      "before": {
+        "commit": "de00d9aecf83d50a2aba9770fdf25c4811b39281",
+        "clean": true
+      }
+    },
+    "posters": {
+      "commit": "a3d683d90734b607a14e8c17c8f18fdf358e40b2",
+      "clean": true,
+      "before": {
+        "commit": "a3d683d90734b607a14e8c17c8f18fdf358e40b2",
+        "clean": true
+      }
+    }
+  },
+  "setup": {
+    "actual": {
+      "file": "packages/desktop-client/vite.config.mts",
+      "link": "packages/desktop-client/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<scratchpad>/armAC/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 58,
+      "startMs": 12873,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app",
+          "see_design",
+          "wait_event"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Test Budget\\\"\",\"button \\\"Unpin sidebar\\\"\",\"link \\\"Budget\\\"\",\"link \\\"Reports\\\"\",\"link \\\"Schedules\\\"\",\"link \\\"Settings\\\"\",\"link \\\"All accounts 43,108.00\\\"\",\"link \\\"On budget 20,918.00\\\"\",\"link \\\"Bank of America 190.00\\\"\",\"link \\\"Ally Savings 7,653.00\\\"\",\"link \\\"Capital One Check",
+        "ms": 9727,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<scratchpad>/armAC"
+          ]
+        }
+      }
+    },
+    "shadcn": {
+      "file": "vite.config.ts",
+      "link": "node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<scratchpad>/armAC/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 47,
+      "startMs": 5606,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app",
+          "see_design",
+          "wait_event"
+        ],
+        "firstAnswer": "{\"controls\":[\"link \\\"Skip to Main\\\"\",\"button \\\"Shadcn Admin Vite + ShadcnUI\\\" (closed)\",\"link \\\"Dashboard\\\"\",\"link \\\"Tasks\\\"\",\"link \\\"Apps\\\"\",\"link \\\"Chats 3\\\"\",\"link \\\"Users\\\"\",\"button \\\"Auth\\\" (closed)\",\"button \\\"Errors\\\" (closed)\",\"button \\\"Settings\\\" (closed); target \\\"Settings button\\\"\",\"link \\",
+        "ms": 2891,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<scratchpad>/armAC"
+          ]
+        }
+      }
+    },
+    "posters": {
+      "file": "examples/demo/vite.config.ts",
+      "link": "examples/demo/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<scratchpad>/armAC/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 37,
+      "startMs": 4654,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app",
+          "see_design",
+          "wait_event"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Skip to content\\\"\",\"button \\\"Close menu\\\"\",\"button \\\"English\\\"\",\"button \\\"Change Theme\\\"\",\"button \\\"Toggle light/dark mode\\\"\",\"button \\\"Refresh\\\"\",\"button \\\"Profile\\\"\",\"menu item \\\"Dashboard\\\"\",\"menu item \\\"Sales\\\"\",\"menu item \\\"Orders\\\"\",\"menu item \\\"Invoices\\\"\",\"menu item \\\"",
+        "ms": 974,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<scratchpad>/armAC"
+          ]
+        }
+      }
+    }
+  },
+  "plugin": "<scratchpad>/armAC/packages/vite-plugin",
+  "notes": true,
+  "spent": 0.6079786,
+  "rows": [
+    {
+      "app": "actual",
+      "task": "A2",
+      "kind": "cross",
+      "round": 1,
+      "tools": "agent",
+      "calls": 9,
+      "chars": 43540,
+      "done": true,
+      "seconds": 19.925,
+      "tokens": 163823,
+      "cost": 0.1366447,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, I think. I made 9 tool calls, including `done`.\n\nI added the rule in Settings > Rules: if the payee is Publix, set the category to Food. Before saving, I checked that the Payee field read \"Publix\" and the category field read \"Food\". After I saved, the rules list went from 4 rules to 5.\n\nI didn't see the new rule's text in the list. A search for \"Publix\" or \"Food\" found nothing, so the count change is my only evidence it saved.\n\nMy first `expect` failed because \"Payee\" matched both a button and a field. One `see_screen` call returned a very large output.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "count": 5,
+        "added": [
+          {
+            "id": "a2c3fc21-36f6-4048-b186-1aefee3174ea",
+            "stage": null,
+            "conditionsOp": "and",
+            "conditions": [
+              {
+                "op": "is",
+                "field": "payee",
+                "value": "6b7e119c-2dca-4fb5-bb89-492b7a0eb67b",
+                "type": "id"
+              }
+            ],
+            "actions": [
+              {
+                "op": "set",
+                "field": "category",
+                "value": "e94a405c-7567-45cb-9902-2b50b161cd70",
+                "type": "id"
+              }
+            ]
+          }
+        ],
+        "unchanged": true,
+        "visited": [
+          "http://127.0.0.1:6733/rules",
+          "http://127.0.0.1:6733/settings/rules"
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 4,
+      "chars": 17353,
+      "done": true,
+      "seconds": 13.72,
+      "tokens": 75143,
+      "cost": 0.07367190000000001,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. TASK-1815 now has status In Progress and priority High, and I saved it. Before saving, I checked that both fields showed the new values. I did not reopen the task after saving.\n\nI made 4 tool calls: 1 `see_screen`, 2 `run`, and 1 `done`. Nothing went wrong. I filtered the task list to TASK-1815, opened its row menu and chose Edit. Then I changed the two fields and saved.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "seeded": {
+          "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+          "status": "todo",
+          "label": "bug",
+          "priority": "low"
+        },
+        "submitted": [
+          {
+            "at": 1796552098860,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"title\": \"Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.\",\n  \"status\": \"in progress\",\n  \"label\": \"bug\",\n  \"priority\": \"high\"\n}",
+            "payload": {
+              "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+              "status": "in progress",
+              "label": "bug",
+              "priority": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S2",
+      "kind": "cross",
+      "round": 1,
+      "tools": "agent",
+      "calls": 4,
+      "chars": 19685,
+      "done": true,
+      "seconds": 11.254,
+      "tokens": 77181,
+      "cost": 0.0764014,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. I made 4 tool calls: see_screen, two run calls and done.\n\nI set notifications to \"Direct messages and mentions\", turned Marketing emails on and Social emails off. I checked all three values before pressing \"Update notifications\", and each read as expected. I didn't see a save confirmation message after pressing it.\n\nThe first see_screen call was on the wrong screen, the Tasks page. I opened the notifications page with `go` in the next call.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "submitted": [
+          {
+            "at": 1796552115697,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"type\": \"mentions\",\n  \"mobile\": false,\n  \"communication_emails\": false,\n  \"social_emails\": false,\n  \"marketing_emails\": true,\n  \"security_emails\": true\n}",
+            "payload": {
+              "type": "mentions",
+              "mobile": false,
+              "communication_emails": false,
+              "social_emails": false,
+              "marketing_emails": true,
+              "security_emails": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 16,
+      "chars": 40558,
+      "done": true,
+      "seconds": 54.365,
+      "tokens": 294458,
+      "cost": 0.1749738,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, but only after a workaround. I made 16 tool calls, not counting `done`.\n\nAll 11 pending one-star reviews are now rejected. Reloading the pending, rating 1 list afterwards showed none left.\n\nThe rating isn't in the row text or exposed as data, so I couldn't read it from the screen. The Add filter menu has no rating option either. I found that putting `rating` in the URL filter works. I compared counts: pending is 54, rating 1 is 11, rating 2 is 7 and rating 5 is 11. Some early calls were wasted on dead ends.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "target": [
+          58,
+          81,
+          95,
+          97,
+          102,
+          126,
+          141,
+          172,
+          224,
+          263,
+          293
+        ],
+        "missed": [],
+        "changed": []
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P2",
+      "kind": "cross",
+      "round": 1,
+      "tools": "agent",
+      "calls": 5,
+      "chars": 11179,
+      "done": true,
+      "seconds": 17.724,
+      "tokens": 75580,
+      "cost": 0.0637654,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. \"Cat Nose\" now has price 49.90 and stock 200, and the save went through. I made 5 tool calls: see_screen, two `run` calls that failed or finished the work, a final `run`, and `done`.\n\nThe first `run` script failed on the Price check. The field stores the number as 49.9, so it never reads \"49.90\". The price was already set, so I checked for 49.9 in the next script and then saved.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "poster": {
+          "id": 0,
+          "category_id": 0,
+          "reference": "Cat Nose",
+          "width": 16.61,
+          "height": 21.63,
+          "price": 49.9,
+          "thumbnail": "https://marmelab.com/posters/animals-1.jpeg",
+          "image": "https://marmelab.com/posters/animals-1.jpeg",
+          "description": "Ulterius absconditus turba accusantium animi vesper crinis ceno. Crapula alioqui valeo cerno asper pel. Credo sulum tandem amo quo apostolus antea curatio tubineus.",
+          "stock": 200,
+          "sales": 19
+        },
+        "changedFields": []
+      }
+    }
+  ],
+  "medians": [
+    {
+      "app": "actual",
+      "task": "A2",
+      "kind": "cross",
+      "calls": 9,
+      "chars": 43540,
+      "seconds": 19.925,
+      "tokens": 163823,
+      "cost": 0.1366447,
+      "correct": "1/1"
+    },
+    {
+      "app": "shadcn",
+      "task": "S1",
+      "kind": "operate",
+      "calls": 4,
+      "chars": 17353,
+      "seconds": 13.72,
+      "tokens": 75143,
+      "cost": 0.07367190000000001,
+      "correct": "1/1"
+    },
+    {
+      "app": "shadcn",
+      "task": "S2",
+      "kind": "cross",
+      "calls": 4,
+      "chars": 19685,
+      "seconds": 11.254,
+      "tokens": 77181,
+      "cost": 0.0764014,
+      "correct": "1/1"
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "calls": 16,
+      "chars": 40558,
+      "seconds": 54.365,
+      "tokens": 294458,
+      "cost": 0.1749738,
+      "correct": "1/1"
+    },
+    {
+      "app": "posters",
+      "task": "P2",
+      "kind": "cross",
+      "calls": 5,
+      "chars": 11179,
+      "seconds": 17.724,
+      "tokens": 75580,
+      "cost": 0.0637654,
+      "correct": "1/1"
+    }
+  ]
+}

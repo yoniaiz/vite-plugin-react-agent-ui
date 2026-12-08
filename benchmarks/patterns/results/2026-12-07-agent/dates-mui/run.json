@@ -1,0 +1,130 @@
+{
+  "pattern": 3,
+  "patternName": "Date and time pickers",
+  "screen": "dates-mui",
+  "library": "MUI X Date Pickers 9",
+  "task": "Set Start date to 2027-03-15. Set Delivery date to 2027-01-20. Set Meeting time to 2:30 PM.",
+  "calls": 6,
+  "chars": 3991,
+  "done": true,
+  "seconds": 18.734,
+  "tokens": 62962,
+  "cost": 0.0548067,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task succeeded, using 6 tool calls before `done`. The page showed the three values as Start date Mar 15, 2027, Delivery date Jan 20, 2027 and Meeting time 02:30 PM.\n\n- **Start date:** the fields are separate Month, Day and Year fields, so the first full-date fill failed.\n- **Month fill:** it reported \"didn't take\" even though it had set March.\n- **Delivery date:** typing \"1\" for the month was read as December, and the day and year came out wrong. Typing \"01\" fixed it.\n- **Save:** I never pressed a save button, because the task didn't name one and I didn't look for one.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 3,
+  "refusals": 0,
+  "checks": {
+    "typed-segmented": true,
+    "calendar-only": true,
+    "time": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 14539,
+    "stop_reason": "end_turn",
+    "session_id": "1fc82ae6-24b9-4f05-82d0-d09f4a37d076",
+    "total_cost_usd": 0.0548067,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 8157,
+      "cache_read_input_tokens": 53107,
+      "output_tokens": 1684,
+      "output_tokens_details": {
+        "thinking_tokens": 99
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8157,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 211,
+          "cache_read_input_tokens": 10183,
+          "cache_creation_input_tokens": 150,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 150
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 1684,
+        "cacheReadInputTokens": 53107,
+        "cacheCreationInputTokens": 8157,
+        "webSearchRequests": 0,
+        "costUSD": 0.0548067,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 99,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 8157,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task succeeded, using 6 tool calls before `done`. The page showed the three values as Start date Mar 15, 2027, Delivery date Jan 20, 2027 and Meeting time 02:30 PM.\n\n- **Start date:** the fields are separate Month, Day and Year fields, so the first full-date fill failed.\n- **Month fill:** it reported \"didn't take\" even though it had set March.\n- **Delivery date:** typing \"1\" for the month was read as December, and the day and year came out wrong. Typing \"01\" fixed it.\n- **Save:** I never pressed a save button, because the task didn't name one and I didn't look for one.",
+    "ttft_ms": 2012,
+    "type": "result",
+    "duration_ms": 17713,
+    "uuid": "2035d6a1-f0ab-4bcb-b2c3-93a2e6ab8387",
+    "ttft_stream_ms": 1023,
+    "time_to_request_ms": 272,
+    "first_content_frame_ms": 1024,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

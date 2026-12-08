@@ -1,0 +1,128 @@
+{
+  "pattern": 15,
+  "patternName": "Canvas UIs",
+  "screen": "canvas-chart",
+  "library": "Chart.js 4 through react-chartjs-2",
+  "task": "Set Focus month to the month with the highest revenue in the chart.",
+  "calls": 3,
+  "chars": 570,
+  "done": true,
+  "seconds": 9.99,
+  "tokens": 30092,
+  "cost": 0.0303034,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task succeeded. I made 3 tool calls before `done`, so 4 in total.\n\nThe chart data showed August had the highest revenue (73k$). I set Focus month to August, and the page confirmed the value. The app has no Save button (a search for one found nothing), so I took the change as applied. Nothing else went wrong.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 1,
+  "refusals": 0,
+  "checks": {
+    "read-canvas-data": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 6121,
+    "stop_reason": "end_turn",
+    "session_id": "a620daf2-bf90-4025-86e7-9dd9ed1db1af",
+    "total_cost_usd": 0.0303034,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 5568,
+      "cache_read_input_tokens": 23954,
+      "output_tokens": 562,
+      "output_tokens_details": {
+        "thinking_tokens": 46
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5568,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 105,
+          "cache_read_input_tokens": 7592,
+          "cache_creation_input_tokens": 152,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 152
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 562,
+        "cacheReadInputTokens": 23954,
+        "cacheCreationInputTokens": 5568,
+        "webSearchRequests": 0,
+        "costUSD": 0.0303034,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 46,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 5568,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task succeeded. I made 3 tool calls before `done`, so 4 in total.\n\nThe chart data showed August had the highest revenue (73k$). I set Focus month to August, and the page confirmed the value. The app has no Save button (a search for one found nothing), so I took the change as applied. Nothing else went wrong.",
+    "ttft_ms": 1487,
+    "type": "result",
+    "duration_ms": 8780,
+    "uuid": "8ce04290-4afc-44fb-ad2f-c70d3e2a2142",
+    "ttft_stream_ms": 1080,
+    "time_to_request_ms": 325,
+    "first_content_frame_ms": 1080,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

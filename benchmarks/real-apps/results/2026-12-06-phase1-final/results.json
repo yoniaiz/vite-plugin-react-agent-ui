@@ -1,0 +1,915 @@
+{
+  "date": "2026-12-06",
+  "tools": "agent",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "actual": {
+      "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+      "clean": true,
+      "before": {
+        "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+        "clean": true
+      }
+    },
+    "shadcn": {
+      "commit": "de00d9aecf83d50a2aba9770fdf25c4811b39281",
+      "clean": true,
+      "before": {
+        "commit": "de00d9aecf83d50a2aba9770fdf25c4811b39281",
+        "clean": true
+      }
+    },
+    "posters": {
+      "commit": "a3d683d90734b607a14e8c17c8f18fdf358e40b2",
+      "clean": true,
+      "before": {
+        "commit": "a3d683d90734b607a14e8c17c8f18fdf358e40b2",
+        "clean": true
+      }
+    }
+  },
+  "setup": {
+    "actual": {
+      "file": "packages/desktop-client/vite.config.mts",
+      "link": "packages/desktop-client/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 45,
+      "startMs": 14152,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Test Budget\\\"\",\"button \\\"Unpin sidebar\\\"\",\"link \\\"Budget\\\"\",\"link \\\"Reports\\\"\",\"link \\\"Schedules\\\"\",\"link \\\"Settings\\\"\",\"link \\\"All accounts 43,108.00\\\"\",\"link \\\"On budget 20,918.00\\\"\",\"link \\\"Bank of America 190.00\\\"\",\"link \\\"Ally Savings 7,653.00\\\"\",\"link \\\"Capital One Check",
+        "ms": 10422,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    },
+    "shadcn": {
+      "file": "vite.config.ts",
+      "link": "node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 47,
+      "startMs": 5913,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app"
+        ],
+        "firstAnswer": "{\"controls\":[\"link \\\"Skip to Main\\\"\",\"button \\\"Shadcn Admin Vite + ShadcnUI\\\" (closed)\",\"link \\\"Dashboard\\\"\",\"link \\\"Tasks\\\"\",\"link \\\"Apps\\\"\",\"link \\\"Chats 3\\\"\",\"link \\\"Users\\\"\",\"button \\\"Auth\\\" (closed)\",\"button \\\"Errors\\\" (closed)\",\"button \\\"Settings\\\" (closed); target \\\"Settings button\\\"\",\"link \\",
+        "ms": 2782,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    },
+    "posters": {
+      "file": "examples/demo/vite.config.ts",
+      "link": "examples/demo/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 44,
+      "startMs": 3986,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Skip to content\\\"\",\"button \\\"Close menu\\\"\",\"button \\\"English\\\"\",\"button \\\"Change Theme\\\"\",\"button \\\"Toggle light/dark mode\\\"\",\"button \\\"Refresh\\\"\",\"button \\\"Profile\\\"\",\"menu item \\\"Dashboard\\\"\",\"menu item \\\"Sales\\\"\",\"menu item \\\"Orders\\\"\",\"menu item \\\"Invoices\\\"\",\"menu item \\\"",
+        "ms": 1336,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    }
+  },
+  "plugin": null,
+  "notes": false,
+  "spent": 1.2705787,
+  "rows": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 7,
+      "chars": 7130,
+      "done": true,
+      "seconds": 17.85,
+      "tokens": 71404,
+      "cost": 0.057179999999999995,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. I made 6 tool calls, counting `done`.\n\nThe transaction is saved: 01/15/2017, Kroger, Food, payment 12.34, notes \"proof-operate\". The new row appeared in the register.\n\nOne thing went wrong. My first fill of the date as \"2017-01-15\" didn't take, and the field stayed at 01/01/2017. The first run also pressed the wrong \"Add\" button, so nothing was saved then. I caught the date problem before saving, refilled it as \"01/15/2017\", and checked all five fields. Then I pressed \"Add\".",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "3804305e-1558-49d6-b1e8-009400e85ca1",
+            "account": "bb0ac9ec-e921-47a5-85fb-4dfd74e3bcfa",
+            "payee": "8ddbddc7-6213-4723-a18e-6c5711096d0f",
+            "category": "4918bfd8-e3a6-4d15-acee-e8596916a239",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A2",
+      "kind": "cross",
+      "round": 1,
+      "tools": "agent",
+      "calls": 5,
+      "chars": 13163,
+      "done": true,
+      "seconds": 13.991,
+      "tokens": 66862,
+      "cost": 0.0603277,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. The new rule shows as \"payee is Publix set category to Food\" in Settings > Rules. Before saving, I checked that the payee field read Publix and the category field read Food.\n\nI made 5 tool calls to the app, plus the final `done` call. One early step failed because I guessed the button name wrong, so I used \"Add new rule\" instead. Nothing else went wrong.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "count": 5,
+        "added": [
+          {
+            "id": "20ccc6f3-8024-4c2b-ae67-ed8d04cf662e",
+            "stage": null,
+            "conditionsOp": "and",
+            "conditions": [
+              {
+                "op": "is",
+                "field": "payee",
+                "value": "f09be9fb-3a07-4d5b-8010-d27600739fc6",
+                "type": "id"
+              }
+            ],
+            "actions": [
+              {
+                "op": "set",
+                "field": "category",
+                "value": "ceeb9dad-bd29-45df-a1ae-f7cf88a23a36",
+                "type": "id"
+              }
+            ]
+          }
+        ],
+        "unchanged": true,
+        "visited": [
+          "http://127.0.0.1:6733/rules",
+          "http://127.0.0.1:6733/settings/rules"
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 4,
+      "chars": 9478,
+      "done": true,
+      "seconds": 12.832,
+      "tokens": 53341,
+      "cost": 0.051655099999999995,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. I made 4 tool calls: see_screen, two runs and done.\n\nI filtered the list to TASK-1815 and opened its Edit dialog. I set Status to In Progress and Priority to High. Both read back correctly before I saved. After saving, the dialog closed and the app showed a \"You submitted the following values\" confirmation.\n\nNothing went wrong. The row menu and the edit dialog's fields were not on the first screen. I got them by filtering and opening the menu inside the first run script.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "seeded": {
+          "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+          "status": "todo",
+          "label": "bug",
+          "priority": "low"
+        },
+        "submitted": [
+          {
+            "at": 1796559868613,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"title\": \"Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.\",\n  \"status\": \"in progress\",\n  \"label\": \"bug\",\n  \"priority\": \"high\"\n}",
+            "payload": {
+              "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+              "status": "in progress",
+              "label": "bug",
+              "priority": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S2",
+      "kind": "cross",
+      "round": 1,
+      "tools": "agent",
+      "calls": 4,
+      "chars": 11812,
+      "done": true,
+      "seconds": 11.96,
+      "tokens": 55379,
+      "cost": 0.0546357,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. I made 4 tool calls before `done`: `see_screen`, two `run` calls and `done`.\n\nI set notifications to \"Direct messages and mentions\", turned Marketing emails on and turned Social emails off. I checked all three values before saving. After I pressed \"Update notifications\", the page showed a confirmation of the submitted values, which included type \"mentions\".\n\nNothing went wrong. The first `see_screen` showed the Tasks page, not settings, so I used `go` to reach the Notifications settings.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "submitted": [
+          {
+            "at": 1796559885770,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"type\": \"mentions\",\n  \"mobile\": false,\n  \"communication_emails\": false,\n  \"social_emails\": false,\n  \"marketing_emails\": true,\n  \"security_emails\": true\n}",
+            "payload": {
+              "type": "mentions",
+              "mobile": false,
+              "communication_emails": false,
+              "social_emails": false,
+              "marketing_emails": true,
+              "security_emails": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 10,
+      "chars": 25434,
+      "done": true,
+      "seconds": 43.714,
+      "tokens": 159363,
+      "cost": 0.11707479999999999,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I rejected all 18 pending one-star reviews, but I didn't fully confirm the final state. I made 10 tool calls, plus `done`.\n\nI filtered by Status \"Pending\" and sorted by rating ascending. The 18 one-star reviews were the first rows, followed by two-star ones, so none were left. I selected those 18 and pressed Reject. A re-read of the page showed all 18 now with status \"rejected\".\n\n- **Stale count:** The list total still showed 62 pending after the reject. I assume that count hadn't refreshed.\n- **Slow start:** The rows don't show their rating as text. I had to read ratings from the page data, which took a few extra calls.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "target": [
+          3,
+          9,
+          60,
+          77,
+          84,
+          85,
+          95,
+          100,
+          111,
+          134,
+          144,
+          180,
+          191,
+          203,
+          227,
+          236,
+          269,
+          274
+        ],
+        "missed": [],
+        "changed": []
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P2",
+      "kind": "cross",
+      "round": 1,
+      "tools": "agent",
+      "calls": 7,
+      "chars": 12667,
+      "done": true,
+      "seconds": 61.329,
+      "tokens": 94138,
+      "cost": 0.06919520000000001,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. \"Cat Nose\" now has price 49.90 and stock 200. I used 7 tool calls before `done`. Both values read back correctly before I pressed Save, and the app returned to the poster list after saving. I didn't reopen the poster afterward to check.\n\nTwo things went wrong. The `go(\"Posters\")` and `go(\"Catalog > Posters\")` calls landed on Invoices, so I used the path `/products` instead. My first lookup of \"Cat Nose\" also failed, because the link's full name includes its size and price.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "poster": {
+          "id": 0,
+          "category_id": 0,
+          "reference": "Cat Nose",
+          "width": 31.86,
+          "height": 11.63,
+          "price": 49.9,
+          "thumbnail": "https://marmelab.com/posters/animals-1.jpeg",
+          "image": "https://marmelab.com/posters/animals-1.jpeg",
+          "description": "Turbo sumo acies capio tripudio veritas aperio vinitor utrimque minima. Calamitas spectaculum magnam amet vero minima. Vinum thymum aperio coepi demergo callide bene comptus.",
+          "stock": 200,
+          "sales": 8
+        },
+        "changedFields": []
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "agent",
+      "calls": 5,
+      "chars": 11114,
+      "done": true,
+      "seconds": 14.153,
+      "tokens": 69209,
+      "cost": 0.0442016,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The transaction saved. A new row reads \"01/15/2017 Kroger proof-operate Food 12.34\" in the Bank of America account. I made 5 tool calls: see_screen, the fill script, the date fix, the save, and done.\n\nThe date didn't take the first time. Filling \"2017-01-15\" left the field at 01/01/2017, so I re-entered it as 01/15/2017 and checked it before saving. I assumed \"this account\" meant the one already open, which was Bank of America.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "5e76b46c-6d3a-4c60-92dd-8c7a5906d986",
+            "account": "3052fc30-472f-4a24-8fa1-d0b801ef819f",
+            "payee": "02f0438b-3cfc-49d7-9921-50220c9e167a",
+            "category": "9dea3bb6-76c9-4700-9052-0bd91c74741a",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A2",
+      "kind": "cross",
+      "round": 2,
+      "tools": "agent",
+      "calls": 6,
+      "chars": 17026,
+      "done": true,
+      "seconds": 13.196,
+      "tokens": 81227,
+      "cost": 0.0519853,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. The rule \"payee is Publix, set category to Food\" is saved, and it now shows in the rules list.\n\nI made 6 tool calls in total, including `done`. I checked both fields read \"Publix\" and \"Food\" before saving. Nothing went wrong. The first `see_app` search for \"rule\" was unhelpful, so I read the full app map instead.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "count": 5,
+        "added": [
+          {
+            "id": "3caff316-a6b3-426a-b789-afac270b2be3",
+            "stage": null,
+            "conditionsOp": "and",
+            "conditions": [
+              {
+                "op": "is",
+                "field": "payee",
+                "value": "cc5ff52c-04b8-4a86-bdb1-ae2776c9d24f",
+                "type": "id"
+              }
+            ],
+            "actions": [
+              {
+                "op": "set",
+                "field": "category",
+                "value": "7e1a59b7-58fe-4c33-8044-b347de47111d",
+                "type": "id"
+              }
+            ]
+          }
+        ],
+        "unchanged": true,
+        "visited": [
+          "http://127.0.0.1:6733/rules",
+          "http://127.0.0.1:6733/settings/rules"
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "agent",
+      "calls": 4,
+      "chars": 9130,
+      "done": true,
+      "seconds": 12.413,
+      "tokens": 41256,
+      "cost": 0.0334772,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. TASK-1815 now has status In Progress and priority High, and the save went through. I made 4 tool calls, counting `done` but not the first `see_screen` call (that one is the only reason it's not 5). The first script failed at the priority step because priority is a set of radio buttons, not a select. I fixed that by turning on the \"High\" radio. I didn't re-read the dialog after saving. The app showed a \"You submitted the following values\" confirmation.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "seeded": {
+          "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+          "status": "todo",
+          "label": "bug",
+          "priority": "low"
+        },
+        "submitted": [
+          {
+            "at": 1796560056619,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"title\": \"Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.\",\n  \"status\": \"in progress\",\n  \"label\": \"bug\",\n  \"priority\": \"high\"\n}",
+            "payload": {
+              "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+              "status": "in progress",
+              "label": "bug",
+              "priority": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S2",
+      "kind": "cross",
+      "round": 2,
+      "tools": "agent",
+      "calls": 4,
+      "chars": 11702,
+      "done": true,
+      "seconds": 11.484,
+      "tokens": 55189,
+      "cost": 0.0372764,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. I made 4 tool calls: `see_screen`, two `run` calls and `done`.\n\nI set notifications to \"Direct messages and mentions\", turned marketing emails on and turned social emails off. I checked all three values before saving, then pressed \"Update notifications\". The page showed a confirmation with the submitted values.\n\nNothing went wrong. `see_screen` opened on the Tasks page, so I used a `run` call to go to Settings > Notifications and read the controls there.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "submitted": [
+          {
+            "at": 1796560072394,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"type\": \"mentions\",\n  \"mobile\": false,\n  \"communication_emails\": false,\n  \"social_emails\": false,\n  \"marketing_emails\": true,\n  \"security_emails\": true\n}",
+            "payload": {
+              "type": "mentions",
+              "mobile": false,
+              "communication_emails": false,
+              "social_emails": false,
+              "marketing_emails": true,
+              "security_emails": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "agent",
+      "calls": 9,
+      "chars": 18977,
+      "done": true,
+      "seconds": 33.801,
+      "tokens": 126805,
+      "cost": 0.0785514,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, with 9 tool calls in total. That counts the `done` call.\n\nI filtered Reviews to Pending and sorted by rating ascending. That left 12 one-star pending reviews, all on page 1. I selected those 12 and pressed Reject. The page data then showed all 12 as rejected, and no pending one-star reviews remained.\n\nTwo of my script calls failed on a data-reading mistake. They changed nothing on the page. The Reviews page has no rating filter, so I had to sort by rating and read the page data to find the one-star reviews.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "target": [
+          18,
+          30,
+          49,
+          110,
+          114,
+          117,
+          127,
+          180,
+          186,
+          187,
+          256,
+          258
+        ],
+        "missed": [],
+        "changed": []
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P2",
+      "kind": "cross",
+      "round": 2,
+      "tools": "agent",
+      "calls": 7,
+      "chars": 12809,
+      "done": true,
+      "seconds": 60.206,
+      "tokens": 94639,
+      "cost": 0.052727,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, using 7 tool calls (`done` included). I changed Cat Nose to price 49.90 and stock 200. Before saving, the script checked both values, and the save went through and returned to the list.\n\nTwo things were hard. \"Posters\" and \"Catalog > Posters\" in `go` opened Invoices, so I used `/products` instead. I also didn't reopen the saved poster to confirm the values stuck.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "poster": {
+          "id": 0,
+          "category_id": 0,
+          "reference": "Cat Nose",
+          "width": 30.35,
+          "height": 30.74,
+          "price": 49.9,
+          "thumbnail": "https://marmelab.com/posters/animals-1.jpeg",
+          "image": "https://marmelab.com/posters/animals-1.jpeg",
+          "description": "Beatae ciminatio derelinquo correptius valeo magni suasoria illum tametsi fugit. Corrumpo tonsor verecundia dignissimos caries caelum. Angulus temperantia sollicito cito neque sufficio turpis verumtamen demulceo.",
+          "stock": 200,
+          "sales": 23
+        },
+        "changedFields": []
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "agent",
+      "calls": 33,
+      "chars": 36176,
+      "done": true,
+      "seconds": 78.73,
+      "tokens": 664588,
+      "cost": 0.22684829999999997,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "**Not fully succeeded.** I made 22 tool calls, not counting `done`.\n\nI saved the Bank of America transaction with payee Kroger, category Food, payment 12.34 and notes \"proof-operate\". The date saved as **2017-01-01**, not 2017-01-15. Filling \"2017-01-15\" in the date field didn't take. The app's data confirms the saved date, payee, category, amount and notes.\n\nI tried to correct the date. The edit landed on the new blank row, which I then cancelled. After that the saved row no longer showed up as a control I could target, so I couldn't edit it. Fixing the date needs a manual edit of that row.",
+      "error": null,
+      "correct": "no",
+      "check": "fail",
+      "detail": {
+        "rows": [
+          {
+            "id": "647f89a9-d13b-403c-826c-74dd2fa061dc",
+            "account": "928b28f9-a361-42b8-92fd-525365237bdb",
+            "payee": "72c3bc6b-371a-4bcb-a640-a9b6b3d278be",
+            "category": "7ec5fe1b-6924-4bec-8554-dad1fceb660b",
+            "amount": -1234,
+            "date": "2017-01-01",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A2",
+      "kind": "cross",
+      "round": 3,
+      "tools": "agent",
+      "calls": 6,
+      "chars": 13984,
+      "done": true,
+      "seconds": 13.115,
+      "tokens": 78682,
+      "cost": 0.04704839999999999,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. I made 6 tool calls before `done`, plus `done` itself, so 7 in total.\n\nThe new rule shows in the list as \"payee is Publix set category to Food\". Before saving, I checked that the Payee field read Publix and the category field read Food. Nothing went wrong. The only slow part was working out where rules live. The first `see_app` search returned nothing useful, so I had to read the full app map.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "count": 5,
+        "added": [
+          {
+            "id": "9d6b9364-8b77-4cd9-9883-5386d741144b",
+            "stage": null,
+            "conditionsOp": "and",
+            "conditions": [
+              {
+                "op": "is",
+                "field": "payee",
+                "value": "524259f2-3bf8-4cf4-915c-93bc862f6df5",
+                "type": "id"
+              }
+            ],
+            "actions": [
+              {
+                "op": "set",
+                "field": "category",
+                "value": "d87ca556-f8bd-4d86-85e2-e7956e3ba34e",
+                "type": "id"
+              }
+            ]
+          }
+        ],
+        "unchanged": true,
+        "visited": [
+          "http://127.0.0.1:6733/rules",
+          "http://127.0.0.1:6733/settings/rules"
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "agent",
+      "calls": 6,
+      "chars": 13839,
+      "done": true,
+      "seconds": 16.011,
+      "tokens": 86652,
+      "cost": 0.052646899999999996,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. I made 6 tool calls before `done`, and 7 counting `done`.\n\nTASK-1815 now has status In Progress and priority High. I checked both values in the edit dialog before saving. After I pressed Save, the dialog closed and the app showed a \"You submitted the following values\" confirmation.\n\nNothing went wrong. The slowest part was finding the task. I filtered the list by its ID, opened the row menu, and chose Edit.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "seeded": {
+          "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+          "status": "todo",
+          "label": "bug",
+          "priority": "low"
+        },
+        "submitted": [
+          {
+            "at": 1796560300640,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"title\": \"Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.\",\n  \"status\": \"in progress\",\n  \"label\": \"bug\",\n  \"priority\": \"high\"\n}",
+            "payload": {
+              "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+              "status": "in progress",
+              "label": "bug",
+              "priority": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S2",
+      "kind": "cross",
+      "round": 3,
+      "tools": "agent",
+      "calls": 5,
+      "chars": 9793,
+      "done": true,
+      "seconds": 13.065,
+      "tokens": 65472,
+      "cost": 0.0393828,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. I made 5 tool calls: see_screen, three run calls and done.\n\nThe save went through. The confirmation showed type \"mentions\". The app now has direct messages and mentions selected, marketing emails on and social emails off. I checked each value before saving.\n\nOne run call failed. `choose` on the radio threw an error, saying the radio \"didn't open its options\". The radio had already been selected, so I dropped that step and ran the rest.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "submitted": [
+          {
+            "at": 1796560318844,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"type\": \"mentions\",\n  \"mobile\": false,\n  \"communication_emails\": false,\n  \"social_emails\": false,\n  \"marketing_emails\": true,\n  \"security_emails\": true\n}",
+            "payload": {
+              "type": "mentions",
+              "mobile": false,
+              "communication_emails": false,
+              "social_emails": false,
+              "marketing_emails": true,
+              "security_emails": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "agent",
+      "calls": 7,
+      "chars": 18577,
+      "done": true,
+      "seconds": 29.878,
+      "tokens": 101533,
+      "cost": 0.0702086,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, I think, but I only partly checked it. I made 7 tool calls, counting `done`.\n\nI filtered Reviews to pending and sorted by rating ascending. That showed 12 pending one-star reviews, all on the first page. I selected those 12 and pressed Reject. The first three rows read \"rejected\" afterwards. I didn't re-read the other nine rows, and the list still showed a total of 53 pending, which may have been stale.\n\nThere was no rating filter, so I used the sort instead.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "target": [
+          10,
+          30,
+          59,
+          63,
+          75,
+          118,
+          134,
+          137,
+          173,
+          184,
+          211,
+          299
+        ],
+        "missed": [],
+        "changed": []
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P2",
+      "kind": "cross",
+      "round": 3,
+      "tools": "agent",
+      "calls": 5,
+      "chars": 11997,
+      "done": true,
+      "seconds": 27.851,
+      "tokens": 68913,
+      "cost": 0.0434829,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. I made 5 tool calls: see_screen, two `run` calls to find and open the poster, one `run` to edit and save, and `done`.\n\nI set \"Cat Nose\" to price 49.9 and stock 200. Both fields read back correctly before I pressed Save, and the app returned to the poster list afterward. I didn't reopen the poster to confirm the saved values.\n\nThe first `run` call failed. `go(\"Posters\")` went to Invoices instead, so I used the `/products` path.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "poster": {
+          "id": 0,
+          "category_id": 0,
+          "reference": "Cat Nose",
+          "width": 39.25,
+          "height": 27.64,
+          "price": 49.9,
+          "thumbnail": "https://marmelab.com/posters/animals-1.jpeg",
+          "image": "https://marmelab.com/posters/animals-1.jpeg",
+          "description": "Urbs cribro conduco arcus infit terra aptus varietas ara. Officiis beatus succedo absorbeo ustilo sol. Patruus eum vulgus vix cupiditate curia aranea.",
+          "stock": 200,
+          "sales": 18
+        },
+        "changedFields": []
+      }
+    }
+  ],
+  "medians": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "calls": 7,
+      "chars": 11114,
+      "seconds": 17.85,
+      "tokens": 71404,
+      "cost": 0.057179999999999995,
+      "correct": "2/3"
+    },
+    {
+      "app": "actual",
+      "task": "A2",
+      "kind": "cross",
+      "calls": 6,
+      "chars": 13984,
+      "seconds": 13.196,
+      "tokens": 78682,
+      "cost": 0.0519853,
+      "correct": "3/3"
+    },
+    {
+      "app": "shadcn",
+      "task": "S1",
+      "kind": "operate",
+      "calls": 4,
+      "chars": 9478,
+      "seconds": 12.832,
+      "tokens": 53341,
+      "cost": 0.051655099999999995,
+      "correct": "3/3"
+    },
+    {
+      "app": "shadcn",
+      "task": "S2",
+      "kind": "cross",
+      "calls": 4,
+      "chars": 11702,
+      "seconds": 11.96,
+      "tokens": 55379,
+      "cost": 0.0393828,
+      "correct": "3/3"
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "calls": 9,
+      "chars": 18977,
+      "seconds": 33.801,
+      "tokens": 126805,
+      "cost": 0.0785514,
+      "correct": "3/3"
+    },
+    {
+      "app": "posters",
+      "task": "P2",
+      "kind": "cross",
+      "calls": 7,
+      "chars": 12667,
+      "seconds": 60.206,
+      "tokens": 94138,
+      "cost": 0.052727,
+      "correct": "3/3"
+    }
+  ]
+}

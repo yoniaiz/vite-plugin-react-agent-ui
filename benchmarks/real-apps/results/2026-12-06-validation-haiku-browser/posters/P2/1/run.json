@@ -1,0 +1,157 @@
+{
+  "app": "posters",
+  "task": "P2",
+  "kind": "cross",
+  "round": 1,
+  "tools": "browser",
+  "startUrl": "http://localhost:6732/#/",
+  "calls": 11,
+  "chars": 139583,
+  "done": true,
+  "seconds": 24.5,
+  "tokens": 262734,
+  "cost": 0.01006695,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "message": "Succeeded. \"Cat Nose\" now has price 49.90 and stock 200, and the app showed \"Poster updated\". The list shows Cat Nose at $49.90. I checked the stock value (200) on the form before saving but did not reopen the record to confirm it afterward.\n\nTool calls: 11 (10 browser actions plus `done`).\n\nNothing went wrong. The price field displayed \"49.9\" rather than \"49.90\", which is the same number.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "poster": {
+        "id": 0,
+        "category_id": 0,
+        "reference": "Cat Nose",
+        "width": 22.07,
+        "height": 20.86,
+        "price": 49.9,
+        "thumbnail": "https://marmelab.com/posters/animals-1.jpeg",
+        "image": "https://marmelab.com/posters/animals-1.jpeg",
+        "description": "Votum valetudo deporto cenaculum copia sumptus strues. Delinquo patria aperio aqua triduana utrum alter excepturi thymbra ventus. Cui denique cursus amo.",
+        "stock": 200,
+        "sales": 8
+      },
+      "changedFields": []
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [],
+    "visited": [
+      "http://localhost:6732/#/products",
+      "http://localhost:6732/#/products?filter=%7B%22q%22%3A%22Cat%20Nose%22%7D&order=ASC&page=1&perPage=24&sort=reference",
+      "http://localhost:6732/#/products?filter=%7B%22q%22%3A%22Cat%20Nose%22%7D&order=ASC&page=1&perPage=24&sort=reference",
+      "http://localhost:6732/#/products/0",
+      "http://localhost:6732/#/products/0/details",
+      "http://localhost:6732/#/products",
+      "http://localhost:6732/#/products?filter=%7B%22q%22%3A%22Cat%20Nose%22%7D&order=ASC&page=1&perPage=24&sort=reference"
+    ],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 22821,
+    "stop_reason": "end_turn",
+    "session_id": "a7df9f05-5c57-45fc-b7dd-b07938cf6848",
+    "total_cost_usd": 0.01006695,
+    "usage": {
+      "input_tokens": 24,
+      "cache_creation_input_tokens": 33347,
+      "cache_read_input_tokens": 227115,
+      "output_tokens": 2248,
+      "output_tokens_details": {
+        "thinking_tokens": 532
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 33347,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 149,
+          "cache_read_input_tokens": 35180,
+          "cache_creation_input_tokens": 343,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 343
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 24,
+        "outputTokens": 2248,
+        "cacheReadInputTokens": 227115,
+        "cacheCreationInputTokens": 33347,
+        "webSearchRequests": 0,
+        "costUSD": 0.01006695,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 532,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 33347,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 12,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded. \"Cat Nose\" now has price 49.90 and stock 200, and the app showed \"Poster updated\". The list shows Cat Nose at $49.90. I checked the stock value (200) on the form before saving but did not reopen the record to confirm it afterward.\n\nTool calls: 11 (10 browser actions plus `done`).\n\nNothing went wrong. The price field displayed \"49.9\" rather than \"49.90\", which is the same number.",
+    "ttft_ms": 1104,
+    "type": "result",
+    "duration_ms": 23385,
+    "uuid": "00bb216a-5e67-4ab3-be17-b77afa78a046",
+    "ttft_stream_ms": 878,
+    "time_to_request_ms": 220,
+    "first_content_frame_ms": 878,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

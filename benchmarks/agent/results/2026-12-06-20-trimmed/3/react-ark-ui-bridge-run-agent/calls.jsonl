@@ -1,0 +1,7 @@
+{"at":2118,"ms":30,"tool":"see_screen","args":[],"chars":263}
+{"at":3657,"ms":841,"tool":"run","args":["{\"script\":\"await fill(\\\"Project name\\\",\\\"Atlas\\\");await choose(\\\"Visibility\\\",\\\"Internal\\\");return find(\\\"\\\",{closed:true})\"}"],"chars":5259}
+{"at":6078,"ms":555,"tool":"run","args":["{\"script\":\"await press(\\\"Priya Shah > Actions for Priya Shah\\\");return see()\"}"],"chars":5133}
+{"at":8403,"ms":257,"tool":"run","args":["{\"script\":\"await press(\\\"Members > Actions for Priya Shah > Make admin\\\");await press(\\\"Tom Becker > Actions for Tom Becker\\\");await press(\\\"Members > Actions for Tom Becker > Remove\\\");await press(\\\"Confirm\\\");return find(\\\"Priya Shah\\\").concat(find(\\\"Tom Becker\\\"))\"}"],"chars":1152}
+{"at":12805,"ms":450,"tool":"run","args":["{\"script\":\"await press(\\\"Notifications\\\");return (await find(\\\"\\\",{closed:true})).filter(c=>c.place&&c.place.includes(\\\"Notif\\\")).map(c=>c.target+\\\"=\\\"+c.value)\"}"],"chars":433}
+{"at":15345,"ms":1214,"tool":"run","args":["{\"script\":\"await toggle(\\\"Notifications > Email > Deploy failures\\\",true);await toggle(\\\"Notifications > Email > Weekly digest\\\",false);await press(\\\"General\\\");const a=await find(\\\"\\\",{closed:true});return a.filter(c=>/Priya|Tom|Project name|Visibility|Notifications >/.test(c.target+c.row)).map(c=>c.target+\\\"|\\\"+c.row+\\\"=\\\"+c.value)\"}"],"chars":1142}
+{"at":18022,"ms":51,"tool":"run","args":["{\"script\":\"await press(\\\"Save settings\\\");return see()\"}"],"chars":668}

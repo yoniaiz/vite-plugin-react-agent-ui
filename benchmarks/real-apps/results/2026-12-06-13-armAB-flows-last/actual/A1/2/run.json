@@ -1,0 +1,251 @@
+{
+  "app": "actual",
+  "task": "A1",
+  "kind": "operate",
+  "round": 2,
+  "tools": "agent",
+  "startUrl": "http://127.0.0.1:6733/accounts/af259643-b947-4aeb-a917-fe197e5c6983",
+  "calls": 8,
+  "chars": 116960,
+  "done": true,
+  "seconds": 21.966,
+  "tokens": 100485,
+  "cost": 0.0473628,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "Succeeded, with some doubt. I made 7 tool calls before `done`, plus `done` itself.\n\nI added the Kroger transaction with date 01/15/2017, category Food, payment 12.34 and notes \"proof-operate\". Before saving, I checked that payee, category, payment and date held those values. After saving, the table's data contained \"proof-operate\". A text search for \"Kroger\" and \"proof-operate\" on the page found nothing, though, so I couldn't see the saved row on screen.\n\nTwo things went wrong:\n- **Date format:** the first date fill in ISO format didn't take. The field showed 01/01/2017 until I refilled it as 01/15/2017.\n- **Search:** that empty on-page search is the doubt above. The 2017 row may just be outside the visible rows.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "rows": [
+        {
+          "id": "6a2c7ef5-0620-4f31-875a-a7bbb5def79a",
+          "account": "af259643-b947-4aeb-a917-fe197e5c6983",
+          "payee": "2c1449c0-e010-465b-8b63-8078648223c1",
+          "category": "ffaf405e-03bf-4839-96f7-c3a202a8f62d",
+          "amount": -1234,
+          "date": "2017-01-15",
+          "schedule": null
+        }
+      ],
+      "total": 305,
+      "expectedTotal": 305
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [
+      {
+        "at": 1796551390404,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551390637,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Date",
+          "value": "2017-01-15",
+          "control": "field \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551390904,
+        "request": {
+          "step": 3,
+          "do": "fill",
+          "target": "Payee",
+          "value": "Kroger",
+          "control": "field \"Payee\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551391253,
+        "request": {
+          "step": 4,
+          "do": "fill",
+          "target": "Category",
+          "value": "Food",
+          "control": "field \"Category\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551391624,
+        "request": {
+          "step": 5,
+          "do": "fill",
+          "target": "Payment",
+          "value": "12.34",
+          "control": "field \"Payment\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551391854,
+        "request": {
+          "step": 6,
+          "do": "fill",
+          "target": "Notes",
+          "value": "proof-operate",
+          "control": "select \"Notes\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551394012,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Date",
+          "value": "01/15/2017",
+          "control": "field \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551396008,
+        "request": {
+          "step": 5,
+          "do": "press",
+          "target": "Add",
+          "control": "button \"Add\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      }
+    ],
+    "visited": [],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 16500,
+    "stop_reason": "end_turn",
+    "session_id": "3d65b4cd-9269-4027-81ce-d1eb55a88131",
+    "total_cost_usd": 0.0473628,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 5401,
+      "cache_read_input_tokens": 93428,
+      "output_tokens": 1638,
+      "output_tokens_details": {
+        "thinking_tokens": 106
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5401,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 257,
+          "cache_read_input_tokens": 12701,
+          "cache_creation_input_tokens": 136,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 136
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 1638,
+        "cacheReadInputTokens": 93428,
+        "cacheCreationInputTokens": 5401,
+        "webSearchRequests": 0,
+        "costUSD": 0.0473628,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 106,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 5401,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded, with some doubt. I made 7 tool calls before `done`, plus `done` itself.\n\nI added the Kroger transaction with date 01/15/2017, category Food, payment 12.34 and notes \"proof-operate\". Before saving, I checked that payee, category, payment and date held those values. After saving, the table's data contained \"proof-operate\". A text search for \"Kroger\" and \"proof-operate\" on the page found nothing, though, so I couldn't see the saved row on screen.\n\nTwo things went wrong:\n- **Date format:** the first date fill in ISO format didn't take. The field showed 01/01/2017 until I refilled it as 01/15/2017.\n- **Search:** that empty on-page search is the doubt above. The 2017 row may just be outside the visible rows.",
+    "ttft_ms": 1481,
+    "type": "result",
+    "duration_ms": 20833,
+    "uuid": "150db8e5-2bc0-4bf4-9845-7ecc471f81f6",
+    "ttft_stream_ms": 1076,
+    "time_to_request_ms": 222,
+    "first_content_frame_ms": 1076,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

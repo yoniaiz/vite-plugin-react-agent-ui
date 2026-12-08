@@ -1,0 +1,20 @@
+diff --git a/examples/demo/vite.config.ts b/examples/demo/vite.config.ts
+index a7d1fc4..e555665 100644
+--- a/examples/demo/vite.config.ts
++++ b/examples/demo/vite.config.ts
+@@ -3,6 +3,7 @@ import path from 'path';
+ import fs from 'fs';
+ import react from '@vitejs/plugin-react';
+ import { visualizer } from 'rollup-plugin-visualizer';
++import agentUI from '@agent-ui/vite-plugin';
+ 
+ // https://vitejs.dev/config/
+ export default defineConfig(async ({ mode }) => {
+@@ -40,6 +41,7 @@ export default defineConfig(async ({ mode }) => {
+     return {
+         plugins: [
+             react(),
++            agentUI(),
+             visualizer({
+                 open: process.env.NODE_ENV !== 'CI',
+                 filename: './dist/stats.html',

@@ -1,0 +1,275 @@
+{
+  "app": "actual",
+  "task": "A1",
+  "kind": "operate",
+  "round": 2,
+  "tools": "agent",
+  "startUrl": "http://127.0.0.1:6733/accounts/ae411432-49a1-45a7-bb36-50b2ffd9f30e",
+  "calls": 5,
+  "chars": 8739,
+  "done": true,
+  "seconds": 17.787,
+  "tokens": 63776,
+  "cost": 0.045615499999999996,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "Succeeded. I made 4 tool calls before `done`.\n\nThe saved row reads 01/15/2017, Kroger, Food, 12.34, with the note \"proof-operate\". It's in the Bank of America account, which was already open.\n\nTwo things went wrong:\n- My first script pressed \"Add\" and opened the \"Add account\" dialog by mistake. I cancelled it without creating anything.\n- The date field rejected \"2017-01-15\" and reverted it, because the app uses MM/DD/YYYY. I re-entered it as 01/15/2017.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "rows": [
+        {
+          "id": "648a7181-9d71-4be9-b01d-28435bc7f1ff",
+          "account": "ae411432-49a1-45a7-bb36-50b2ffd9f30e",
+          "payee": "e6d47c8b-25ce-4580-b146-e7553a42ccf1",
+          "category": "fd6a14fc-ba7e-42b1-8647-b7fe7954b31e",
+          "amount": -1234,
+          "date": "2017-01-15",
+          "schedule": null
+        }
+      ],
+      "total": 305,
+      "expectedTotal": 305
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [
+      {
+        "at": 1796566723562,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add account",
+          "control": "button \"Add account\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796566725574,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Modal dialog > Cancel",
+          "control": "button \"Modal dialog > Cancel\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796566728660,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796566728889,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Date",
+          "value": "2017-01-15",
+          "control": "field \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796566731714,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Date",
+          "value": "01/15/2017",
+          "control": "field \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796566732074,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Payee",
+          "value": "Kroger",
+          "control": "field \"Payee\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796566732425,
+        "request": {
+          "step": 3,
+          "do": "fill",
+          "target": "Category",
+          "value": "Food",
+          "control": "field \"Category\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796566732804,
+        "request": {
+          "step": 4,
+          "do": "fill",
+          "target": "Payment",
+          "value": "12.34",
+          "control": "field \"Payment\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796566733114,
+        "request": {
+          "step": 5,
+          "do": "fill",
+          "target": "Notes",
+          "value": "proof-operate",
+          "control": "select \"Notes\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796566733263,
+        "request": {
+          "step": 11,
+          "do": "press",
+          "target": "Add",
+          "control": "button \"Add\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      }
+    ],
+    "visited": [],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 12827,
+    "stop_reason": "end_turn",
+    "session_id": "79098314-c105-4a22-b1f5-509b9e64a439",
+    "total_cost_usd": 0.045615499999999996,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 6415,
+      "cache_read_input_tokens": 55915,
+      "output_tokens": 1434,
+      "output_tokens_details": {
+        "thinking_tokens": 51
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6415,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 179,
+          "cache_read_input_tokens": 12657,
+          "cache_creation_input_tokens": 139,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 139
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 1434,
+        "cacheReadInputTokens": 55915,
+        "cacheCreationInputTokens": 6415,
+        "webSearchRequests": 0,
+        "costUSD": 0.045615499999999996,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 51,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 6415,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded. I made 4 tool calls before `done`.\n\nThe saved row reads 01/15/2017, Kroger, Food, 12.34, with the note \"proof-operate\". It's in the Bank of America account, which was already open.\n\nTwo things went wrong:\n- My first script pressed \"Add\" and opened the \"Add account\" dialog by mistake. I cancelled it without creating anything.\n- The date field rejected \"2017-01-15\" and reverted it, because the app uses MM/DD/YYYY. I re-entered it as 01/15/2017.",
+    "ttft_ms": 2449,
+    "type": "result",
+    "duration_ms": 16551,
+    "uuid": "cc572ec3-940d-4006-a5bb-cdfb9f33af3e",
+    "ttft_stream_ms": 1021,
+    "time_to_request_ms": 93,
+    "first_content_frame_ms": 1022,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

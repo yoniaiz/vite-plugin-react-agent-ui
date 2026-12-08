@@ -1,0 +1,155 @@
+
+Running 8 tests using 1 worker
+
+  ✘  1 [chromium] › test/specs/truth.spec.ts:10:3 › answers that never mislead › a menu item that closes its menu and changes nothing fails; one that runs passes (564ms)
+  ✘  2 [chromium] › test/specs/truth.spec.ts:19:3 › answers that never mislead › a tree branch opens through its content row, and one that stays closed fails (237ms)
+  ✘  3 [chromium] › test/specs/truth.spec.ts:28:3 › answers that never mislead › a sortable column header wins over a checkbox whose row holds its word, and reports the sort (313ms)
+  ✘  4 [chromium] › test/specs/truth.spec.ts:41:3 › answers that never mislead › a press that validation blocks fails with the field's error (355ms)
+  ✘  5 [chromium] › test/specs/truth.spec.ts:50:3 › answers that never mislead › a change the page undoes a moment later is reported as not held (244ms)
+  ✓  6 [chromium] › test/specs/truth.spec.ts:57:3 › answers that never mislead › a field the next press clears is not reported as undone (352ms)
+  ✘  7 [chromium] › test/specs/truth.spec.ts:63:3 › answers that never mislead › a checkbox the app re-renders as a new element is read again before deciding (243ms)
+  ✘  8 [chromium] › test/specs/truth.spec.ts:70:3 › answers that never mislead › a combobox waits for options that are loading, picks the match, and says when none came (247ms)
+
+
+  1) [chromium] › test/specs/truth.spec.ts:10:3 › answers that never mislead › a menu item that closes its menu and changes nothing fails; one that runs passes 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      10 |   test("a menu item that closes its menu and changes nothing fails; one that runs passes", async ({ page }) => {
+      11 |     const broken = await run(page, `await press("Actions")\nawait press("Broken")`)
+    > 12 |     expect(broken.ok).toBe(false)
+         |                       ^
+      13 |     expect(broken.error?.message).toContain(`pressing "Broken" closed the menu, but nothing else on the page changed`)
+      14 |     const rename = await run(page, `await press("Actions")\nawait press("Rename")`)
+      15 |     expect(rename.ok).toBe(true)
+        at <repo>/packages/bridge/test/specs/truth.spec.ts:12:23
+
+    Error Context: test-results/truth-answers-that-never-m-6b0e4--fails-one-that-runs-passes-chromium/error-context.md
+
+  2) [chromium] › test/specs/truth.spec.ts:19:3 › answers that never mislead › a tree branch opens through its content row, and one that stays closed fails 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "it is now open"
+    Received string:    "tree item \"Reports\": pressed"
+
+      20 |     const opened = await run(page, `await press("Reports")`)
+      21 |     expect(opened.ok).toBe(true)
+    > 22 |     expect(opened.steps[0].did).toContain("it is now open")
+         |                                 ^
+      23 |     const locked = await run(page, `await press("Locked")`)
+      24 |     expect(locked.ok).toBe(false)
+      25 |     expect(locked.error?.message).toContain(`pressing "Locked" changed nothing: it is still closed`)
+        at <repo>/packages/bridge/test/specs/truth.spec.ts:22:33
+
+    Error Context: test-results/truth-answers-that-never-m-ec769-one-that-stays-closed-fails-chromium/error-context.md
+
+  3) [chromium] › test/specs/truth.spec.ts:28:3 › answers that never mislead › a sortable column header wins over a checkbox whose row holds its word, and reports the sort 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   "column header \"Total\": pressed; the column is now sorted ascending",
+    -   "column header \"Total\": pressed; the column is now sorted descending",
+    +   "checkbox \"Select all\": pressed",
+    +   "checkbox \"Select all\": pressed",
+      ]
+
+      29 |     const sorted = await run(page, `await press("Total")\nawait press("Total")`)
+      30 |     expect(sorted.ok).toBe(true)
+    > 31 |     expect(sorted.steps.map((step) => step.did)).toEqual([
+         |                                                  ^
+      32 |       `column header "Total": pressed; the column is now sorted ascending`,
+      33 |       `column header "Total": pressed; the column is now sorted descending`,
+      34 |     ])
+        at <repo>/packages/bridge/test/specs/truth.spec.ts:31:50
+
+    Error Context: test-results/truth-answers-that-never-m-4a30b-s-word-and-reports-the-sort-chromium/error-context.md
+
+  4) [chromium] › test/specs/truth.spec.ts:41:3 › answers that never mislead › a press that validation blocks fails with the field's error 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      41 |   test("a press that validation blocks fails with the field's error", async ({ page }) => {
+      42 |     const blocked = await run(page, `await fill("Code", "abc")\nawait press("Continue")`)
+    > 43 |     expect(blocked.ok).toBe(false)
+         |                        ^
+      44 |     expect(blocked.error?.message).toContain(`pressing "Continue" didn't go on: the page stayed as it was, with an invalid field: "Code" says "Use four capital letters"`)
+      45 |     const passed = await run(page, `await fill("Code", "SAVE")\nawait press("Continue")`)
+      46 |     expect(passed.ok).toBe(true)
+        at <repo>/packages/bridge/test/specs/truth.spec.ts:43:24
+
+    Error Context: test-results/truth-answers-that-never-m-c8f50-ails-with-the-field-s-error-chromium/error-context.md
+
+  5) [chromium] › test/specs/truth.spec.ts:50:3 › answers that never mislead › a change the page undoes a moment later is reported as not held 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      50 |   test("a change the page undoes a moment later is reported as not held", async ({ page }) => {
+      51 |     const result = await run(page, `await toggle("Express", true)`)
+    > 52 |     expect(result.ok).toBe(false)
+         |                       ^
+      53 |     expect(result.error?.message).toContain(`"Delivery > Express" went back to off after step 1 set it to on`)
+      54 |     expect(result.values).toEqual({ "Delivery > Express": false })
+      55 |   })
+        at <repo>/packages/bridge/test/specs/truth.spec.ts:52:23
+
+    Error Context: test-results/truth-answers-that-never-m-28eb4-ter-is-reported-as-not-held-chromium/error-context.md
+
+  6) [chromium] › test/specs/truth.spec.ts:63:3 › answers that never mislead › a checkbox the app re-renders as a new element is read again before deciding 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      63 |   test("a checkbox the app re-renders as a new element is read again before deciding", async ({ page }) => {
+      64 |     const result = await run(page, `await toggle("Gift wrap", true)`)
+    > 65 |     expect(result.ok).toBe(true)
+         |                       ^
+      66 |     expect(result.steps[0].did).toContain("turned on")
+      67 |     expect(result.values).toEqual({ "Remount > Gift wrap": true })
+      68 |   })
+        at <repo>/packages/bridge/test/specs/truth.spec.ts:65:23
+
+    Error Context: test-results/truth-answers-that-never-m-e2b47--read-again-before-deciding-chromium/error-context.md
+
+  7) [chromium] › test/specs/truth.spec.ts:70:3 › answers that never mislead › a combobox waits for options that are loading, picks the match, and says when none came 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "picked the option \"Ada Byron\""
+    Received string:    "select \"Owner > Owner\": filled \"Ada Byron\""
+
+      71 |     const picked = await run(page, `await fill("Owner", "Ada Byron")`)
+      72 |     expect(picked.ok).toBe(true)
+    > 73 |     expect(picked.steps[0].did).toContain(`picked the option "Ada Byron"`)
+         |                                 ^
+      74 |     await expect(page.getByTestId("owner")).toHaveText("Ada Byron")
+      75 |     const none = await run(page, `await fill("Owner", "Zed")`)
+      76 |     expect(none.ok).toBe(true)
+        at <repo>/packages/bridge/test/specs/truth.spec.ts:73:33
+
+    Error Context: test-results/truth-answers-that-never-m-c7047-tch-and-says-when-none-came-chromium/error-context.md
+
+  7 failed
+    [chromium] › test/specs/truth.spec.ts:10:3 › answers that never mislead › a menu item that closes its menu and changes nothing fails; one that runs passes 
+    [chromium] › test/specs/truth.spec.ts:19:3 › answers that never mislead › a tree branch opens through its content row, and one that stays closed fails 
+    [chromium] › test/specs/truth.spec.ts:28:3 › answers that never mislead › a sortable column header wins over a checkbox whose row holds its word, and reports the sort 
+    [chromium] › test/specs/truth.spec.ts:41:3 › answers that never mislead › a press that validation blocks fails with the field's error 
+    [chromium] › test/specs/truth.spec.ts:50:3 › answers that never mislead › a change the page undoes a moment later is reported as not held 
+    [chromium] › test/specs/truth.spec.ts:63:3 › answers that never mislead › a checkbox the app re-renders as a new element is read again before deciding 
+    [chromium] › test/specs/truth.spec.ts:70:3 › answers that never mislead › a combobox waits for options that are loading, picks the match, and says when none came 
+  1 passed (5.6s)

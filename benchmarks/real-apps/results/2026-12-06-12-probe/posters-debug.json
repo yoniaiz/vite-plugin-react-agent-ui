@@ -1,0 +1,7 @@
+[
+ {"tool":"run","args":{"script":"await go(\"/products\"); return 1"}},
+ {"eval":"(()=>({has: document.body.innerText.includes('Cat Nose'), links:[...document.querySelectorAll('a')].filter(a=>/x\\d/.test(a.textContent)).length, url: location.href}))()"},
+ {"eval":"new Promise(r=>setTimeout(r,4000)).then(()=>({has: document.body.innerText.includes('Cat Nose'), links:[...document.querySelectorAll('a')].filter(a=>/x\\d/.test(a.textContent)).length, first:[...document.querySelectorAll('a')].filter(a=>/x\\d/.test(a.textContent)).slice(0,3).map(a=>a.textContent)}))"},
+ {"tool":"run","args":{"script":"return (await find(\"Cat Nose\",{closed:true})).map(c=>c.target)"}},
+ {"tool":"find","args":{"text":"Cat Nose"}}
+]

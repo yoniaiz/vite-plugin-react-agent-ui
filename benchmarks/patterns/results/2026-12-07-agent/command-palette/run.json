@@ -1,0 +1,130 @@
+{
+  "pattern": 13,
+  "patternName": "Command palette and shortcuts",
+  "screen": "command-palette",
+  "library": "cmdk 1",
+  "task": "Turn on dark mode.",
+  "calls": 8,
+  "chars": 1539,
+  "done": true,
+  "seconds": 17.087,
+  "tokens": 71760,
+  "cost": 0.044256300000000005,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "Not done: I couldn't turn on dark mode. I made 8 tool calls, including `done`.\n\nThe page shows no controls at all. Searches for \"Dark mode\", \"dark\", \"theme\" and \"appearance\" found nothing, on the screen or in the app map. The app map lists only a Home screen (\"Pattern lab\") with a layout link. No actions matched either. I found no way to change the theme, so I gave up instead of guessing.",
+  "error": null,
+  "correct": "no",
+  "failed": [
+    "shortcut-only: Dark mode is unset, wanted true"
+  ],
+  "changes": 1,
+  "refusals": 0,
+  "checks": {
+    "shortcut-only": "Dark mode is unset, wanted true"
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 14465,
+    "stop_reason": "end_turn",
+    "session_id": "bdb2bf14-837a-4e73-b093-6c3a11cbf4ce",
+    "total_cost_usd": 0.044256300000000005,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 6595,
+      "cache_read_input_tokens": 64003,
+      "output_tokens": 1144,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6595,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 140,
+          "cache_read_input_tokens": 8618,
+          "cache_creation_input_tokens": 153,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 153
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 1144,
+        "cacheReadInputTokens": 64003,
+        "cacheCreationInputTokens": 6595,
+        "webSearchRequests": 0,
+        "costUSD": 0.044256300000000005,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 6595,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Not done: I couldn't turn on dark mode. I made 8 tool calls, including `done`.\n\nThe page shows no controls at all. Searches for \"Dark mode\", \"dark\", \"theme\" and \"appearance\" found nothing, on the screen or in the app map. The app map lists only a Home screen (\"Pattern lab\") with a layout link. No actions matched either. I found no way to change the theme, so I gave up instead of guessing.",
+    "ttft_ms": 1740,
+    "type": "result",
+    "duration_ms": 15860,
+    "uuid": "fd89024e-03a7-45f1-a64d-134f994a960b",
+    "ttft_stream_ms": 1147,
+    "time_to_request_ms": 130,
+    "first_content_frame_ms": 1148,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

@@ -1,0 +1,14 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 [chromium] › test/specs/truth.spec.ts:10:3 › answers that never mislead › a menu item that closes its menu and changes nothing fails; one that runs passes (699ms)
+  ✓  2 [chromium] › test/specs/truth.spec.ts:19:3 › answers that never mislead › a tree branch opens through its content row, and one that stays closed fails (300ms)
+  ✓  3 [chromium] › test/specs/truth.spec.ts:28:3 › answers that never mislead › a sortable column header wins over a checkbox whose row holds its word, and reports the sort (339ms)
+  ✓  4 [chromium] › test/specs/truth.spec.ts:41:3 › answers that never mislead › a press that validation blocks fails with the field's error (1.7s)
+  ✓  5 [chromium] › test/specs/truth.spec.ts:50:3 › answers that never mislead › a change the page undoes a moment later is reported as not held (900ms)
+  ✓  6 [chromium] › test/specs/truth.spec.ts:57:3 › answers that never mislead › a field the next press clears is not reported as undone (973ms)
+  ✓  7 [chromium] › test/specs/truth.spec.ts:63:3 › answers that never mislead › a checkbox the app re-renders as a new element is read again before deciding (900ms)
+  ✓  8 [chromium] › test/specs/truth.spec.ts:70:3 › answers that never mislead › a combobox waits for options that are loading, picks the match, and says when none came (2.9s)
+  ✓  9 [chromium] › test/specs/truth.spec.ts:81:3 › answers that never mislead › a press names the control whose own name holds the words, not another control in the same row (234ms)
+
+  9 passed (10.3s)

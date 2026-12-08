@@ -1,0 +1,31 @@
+{
+  "name": "@agent-ui/box",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@jitl/quickjs-asmjs-mjs-release-sync": "^0.32.0",
+    "quickjs-emscripten-core": "^0.32.0",
+    "sucrase": "^3.35.1"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:"
+  }
+}

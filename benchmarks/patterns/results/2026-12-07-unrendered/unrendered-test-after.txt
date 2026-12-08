@@ -1,0 +1,18 @@
+✔ TanStack Virtual: a contact 1,235 rows down is starred from the task's words (11212.868583ms)
+✔ TanStack Virtual: rows are named by their text, and see_screen says the list shows only the rows in view (1249.22675ms)
+✔ TanStack Virtual: data() reads the module-level contacts (2179.667166ms)
+✔ react-window: invoice 2,345 of 3,000 is paid, and the step says which row it reached (9938.146083ms)
+✔ react-window: see_screen says which rows of 3,000 are on the page (1254.989333ms)
+✔ IntersectionObserver feed: post 87 is liked, loading more as it scrolls (4356.300584ms)
+✔ Load more: comment 45 is reported, and the feed beside it is left alone (4378.749708ms)
+✔ Load more pressed by hand waits while it reads Loading… (4443.937417ms)
+✔ MUI X tree: a file under two closed branches is opened by its path (5856.002792ms)
+✔ Chart.js: data() reads the chart's data prop, found by its words (3525.700375ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48745.954834

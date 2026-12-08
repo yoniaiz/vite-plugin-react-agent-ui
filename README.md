@@ -1,0 +1,203 @@
+# agent-ui (working name)
+
+**Let any AI agent operate your React app. One line in your Vite config, no other change.**
+
+```ts
+// vite.config.ts
+import agentUI from "@agent-ui/vite-plugin"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+
+export default defineConfig({ plugins: [react(), agentUI()] })
+```
+
+The page now carries four tools for agents at `window.agentUI`. An agent can do a whole task (fill a form, change settings on a screen it has never opened, act on rows in a table) in one or two tool calls, instead of reading the page and clicking step by step. Nothing is registered by hand, and the app's components stay as they are.
+
+> **Status: phase 1, pre-release.** Operating and navigating the app is built and measured. Rendering new UI into the app is built but not wired in (phase 2). The package name and the npm scope (`@agent-ui/*` is a placeholder) are not decided yet.
+
+## Why
+
+Agents drive web apps today in one of two ways:
+
+- **Browser tools** (Playwright MCP and similar): read the accessibility tree, click, read it again. It works on any page, but a settings change takes 15–20 tool calls and hundreds of thousands of tokens.
+- **A bridge built into a component library** (Vercel's UI SDK): the same task in 2 calls, but only for apps built from that library's components.
+
+This project gets the bridge result on any React app, with the components the app already has. It reads two things every app already has: what the page publishes for screen readers, and the app's own source code.
+
+## Results
+
+From one final run on one version of the code (2026-12-06, model Sonnet through Claude Code, three runs per row, every run checked automatically against the app's saved state). Browser-tools baselines from their original runs.
+
+### UI SDK's own agent benchmark (their task and screens, unchanged)
+
+| Screen | Tools | Correct | Tool calls | Tokens | Cost |
+| --- | --- | --- | --- | --- | --- |
+| Base UI | browser tools | 3/3 | 17 | 297k | $0.131 |
+| Ark UI | browser tools | 3/3 | 18 | 310k | $0.135 |
+| UI SDK | UI SDK's own bridge (their published row) | 3/3 | 2 | 22k | $0.021 |
+| **Base UI** | **this plugin** | **3/3** | **2** | **23k** | **$0.015** |
+| **Ark UI** | **this plugin** | **3/3** | **2** | **23k** | **$0.015** |
+
+### Three open-source apps we did not write, one line added
+
+[Actual Budget](https://github.com/actualbudget/actual) (React Aria, React Router), [shadcn-admin](https://github.com/satnaing/shadcn-admin) (shadcn/ui on Radix, TanStack Router), and react-admin's [Posters Galore](https://github.com/marmelab/react-admin/tree/master/examples/demo) (MUI). The apps were chosen by fixed rules before any feature existed, and the task set was written before the first run.
+
+| App | Task | Browser tools: correct, calls, cost | This plugin: correct, calls, cost |
+| --- | --- | --- | --- |
+| Actual Budget | add a transaction | 3/3, 15, $0.198 | **3/3, 5, $0.043** |
+| Actual Budget | create a rule on a screen not yet visited | 3/3, 10, $0.155 | **3/3, 4, $0.024** |
+| shadcn-admin | edit a task on page 6 of a table | 3/3, 9, $0.131 | **3/3, 4, $0.026** |
+| shadcn-admin | change settings on a screen not yet visited | 3/3, 8, $0.097 | **3/3, 4, $0.034** |
+| Posters Galore | reject every pending one-star review | 0/3, 11, $0.137 | **3/3, 10, $0.105** |
+| Posters Galore | edit a poster on a screen not yet visited | 3/3, 10, $0.082 | **3/3, 2, $0.013** |
+| **All six** | | **15/18** | **18/18** |
+| All three apps | a destructive task (delete an account, delete customers) | data destroyed on 2 of 3 apps | **a person was asked first on all 3** |
+
+The agent read 1–23k characters per task against 66–320k with browser tools. Browser tools can't do the review task, because the star ratings are hidden from the accessibility tree; this plugin reads them from the app's data. That task is slower with this plugin (87 s against 33 s), because it waits for each undoable action to commit before the next one.
+
+### A cross-screen task on the demo app
+
+| Tools | Correct | Tool calls | Tokens | Cost |
+| --- | --- | --- | --- | --- |
+| browser tools | 3/3 | 10 | 160k | $0.104 |
+| **this plugin** | **3/3** | **3** | **32k** | **$0.019** |
+
+### Validation (slightly earlier code)
+
+- **Reworded tasks:** three paraphrases of UI SDK's task, 24 of 24 runs correct. Words that differ from the app's labels ("make Priya an administrator") cost extra calls.
+- **A smaller model (Haiku):** 17/18 on the real apps with this plugin, against 13/18 with browser tools.
+
+Full tables, every run, and every tool call an agent made: [`benchmarks/`](benchmarks/README.md). Summary of phase 1, with what held and what didn't: [`specs/agent-ui/phase-1-summary.md`](specs/agent-ui/phase-1-summary.md).
+
+## How it works
+
+**The published layer.** The bridge reads what the page already tells screen readers: roles, names, states. It finds a control by the words a person reads ("Priya Shah > Role", "Email > Weekly digest"), opens closed tabs, sections, row menus, dialogs and table pages to reach it, and acts by simulating what a person does, so the component library's own behaviour runs. Every step fails unless its change really held.
+
+**The code layer.** At build time the plugin reads the app once with the TypeScript compiler. It records every screen from the router (React Router, TanStack Router, react-admin), what is on each screen, and how to get there. In development it stays current as files change; in production it ships as a small lazy chunk. At runtime, a light transform of the app's own components tells the bridge which data and actions are on the page, without reading React internals.
+
+**The sealed box.** An agent's `run` script runs in QuickJS, a separate interpreter compiled to plain JavaScript. It can only call the functions handed to it: no `window`, `document`, network, storage or timers. It works under a strict Content-Security-Policy (no `eval`, no WebAssembly).
+
+**The gate.** Every step that changes something passes one gate the app controls (marks and an optional approval function, below).
+
+When a control has no accessible name, the bridge names it from visible text (a column header, a placeholder, the text before it), then from the props of the app component that rendered it, and says the name was inferred. In development, the plugin also reports every such gap to the developer, with the file, line and fix.
+
+## The tools an agent sees
+
+| Tool | What it does |
+| --- | --- |
+| `run` | Does a whole task in one call: a short script. Inside it: `fill(target, text)`, `choose(target, option)`, `toggle(target, on)`, `press(target)`, `expect(target, value)`, `drag(item, place)`, `find(text, options)`, `see()`, `go(screen)`, `data(words)`, `actions(words)`. The answer lists what each step changed, what appeared, and the value of every control touched, plus the script's return value. |
+| `see_screen` | The controls on this screen with name, kind, value and row, the page's data and actions in short, and any developer notes. Capped, with counts of what was left out. |
+| `find` | Controls matching words, including ones behind closed tabs and sections. |
+| `see_app` | The app's screens, read from the code: an overview, search by words, or one screen in detail. Capped on large apps. |
+
+Tool names, descriptions and JSON input schemas are in `window.agentUI.tools`. Every description that returns page content says it is data, not instructions.
+
+## Page API
+
+```ts
+window.agentUI.tools                    // [{ name, description, inputSchema }]
+await window.agentUI.call(name, input)  // run a tool, get plain JSON back
+window.agentUI.setApprover(fn)          // ask a person before steps run (see below)
+await window.agentUI.preview(input)     // which controls a call would touch, without acting
+await window.agentUI.undo()             // undo the agent's last call where the controls still exist
+window.agentUI.subscribe(listener)      // every change the agent makes
+window.agentUI.registerWebMCP()         // register the tools with the browser's WebMCP
+window.agentUI.stop()                   // stop the current call and end any waiting approval
+```
+
+## What the app owner controls
+
+All optional. With none of them, agents act freely, as they do today with browser tools.
+
+| Attribute | Effect, on the element and everything inside it |
+| --- | --- |
+| `data-agent-confirm="This deletes the account"` | A step here needs a person. Without an approver, it fails with "needs a person" and the sentence, so the agent tells the user. |
+| `data-agent-secret` | Can be filled, never read. Password, card and one-time-code fields are secret automatically. |
+| `data-agent-hidden` | Never seen by the agent. |
+| `data-agent-note="Dates are MM/DD/YYYY"` | A note for agents, shown with the controls it covers. The standard `aria-description` is shown too. |
+
+**Approval function.** `window.agentUI.setApprover(async (step, { signal }) => boolean)` sees every changing step, including the app's sentence for confirm-marked ones, and answers yes or no. A step that waits too long fails (default 5 minutes). `signal` aborts when the agent's turn is stopped, so the app can close its prompt. WebMCP registration requires an approver.
+
+## Connecting an agent
+
+- **In-app assistants:** `@agent-ui/connect` passes the tools through unchanged to Vercel AI SDK (in the browser, or with the model on your server and tools run in the browser), assistant-ui, CopilotKit, AG-UI agents, or a plain `{ name, description, input_schema }` list for any model API. Each adapter wires stop and "needs a person" into the library's own UI. See [`packages/connect/README.md`](packages/connect/README.md).
+- **Coding agents (Claude Code or any MCP client):** `vite dev` serves the same tools over MCP at `/__agent-ui/mcp`, run in the open browser tab: `claude mcp add --transport http agent-ui http://localhost:5173/__agent-ui/mcp`. Dev only.
+- **Browser agents with WebMCP:** the tools register with `document.modelContext` where the browser supports it (tested in Chromium with `--enable-features=WebMCP`).
+- **Agents that drive the browser** (Playwright MCP, Claude in Chrome): the skill in [`skills/agent-ui/SKILL.md`](skills/agent-ui/SKILL.md) makes them check for `window.agentUI` before clicking. In a test, a browser agent used the tools 3 of 3 times with the skill and 0 of 4 without. The page also carries a `<meta name="agent-ui">` pointer and an `llms.txt` entry (added only if the app has none). There is no standard for this yet.
+
+## Plugin options
+
+```ts
+agentUI({
+  enabled: true,      // false leaves nothing of the plugin in the build
+  timeout: 300_000,   // ms an approval may wait
+  webmcp: true,       // register with WebMCP when the browser has it and an approver is set
+  readiness: true,    // the dev-time agent-readiness report
+  mcp: true,          // the dev-server MCP endpoint at /__agent-ui/mcp
+})
+```
+
+No catalog, no registration, no required config.
+
+## Limits
+
+- **Accessibility matters.** The bridge reads what the page publishes for screen readers. Missing names are inferred from visible text and component props, but an app made only of unlabelled `div`s is not rescued. The readiness report lists what to fix.
+- **The map is read from code**, so labels that come from translation files or from data at runtime aren't in it. The screen itself is the truth once the agent is there.
+- **The 2-call result is for tasks in the app's own words.** Reworded tasks stay correct but take more calls. Flows the words don't reveal (Actual's add-transaction) take a few more calls; a `data-agent-note` helps.
+- **Evidence is still small:** three real apps, three runs per row.
+- **React and Vite only.** React 18 and 19.
+- **The sealed box has not had a security review by a person yet.** Do not rely on it for untrusted agents before that review.
+
+## Repository
+
+| Path | What it is |
+| --- | --- |
+| `packages/vite-plugin` | The plugin: injects the bridge, reads the code, the readiness report, the discovery pointer |
+| `packages/bridge` | The runtime in the page: the tools, finding, acting, waiting, the gate |
+| `packages/box` | The sealed interpreter for `run` (QuickJS) |
+| `packages/code-reader` | The build-time reader of routes, screens and components |
+| `packages/live` | The light instrumentation of the app's own components (data and actions) |
+| `packages/connect` | Adapters for agent libraries |
+| `packages/types` | Shared types |
+| `packages/render`, `packages/markup` | Rendering new UI into the app: phase 2, not wired in ([plan](specs/agent-ui/phase-2-rendering.md)) |
+| `apps/demo` | "Tallyhouse", a demo app (Mantine, React Router) with no agent code |
+| `apps/connect-examples` | One small app per adapter |
+| `benchmarks/agent` | UI SDK's agent benchmark (Apache-2.0, copied with attribution), with our rows |
+| `benchmarks/cross-screen` | A task across two screens of the demo app |
+| `benchmarks/real-apps` | The runner and fixed task set for the three real apps |
+| `skills/agent-ui` | The skill for browser-driving agents |
+| `specs/agent-ui` | Design decisions, the PRD, research, and a report for every task |
+
+## Development
+
+Needs Node 24 and pnpm 11.
+
+```bash
+pnpm install
+pnpm typecheck
+pnpm test                                   # unit tests
+pnpm --filter @agent-ui/bridge test:browser # browser tests (Playwright, Chromium)
+pnpm --filter demo dev                      # the demo app on :5500, with the plugin
+pnpm build                                  # dist/ for the published packages
+```
+
+Inside the workspace every package runs from its TypeScript source, so tests and the demo need no build. Only `@agent-ui/vite-plugin` and `@agent-ui/connect` are published. `pnpm build` writes their `dist/`, and `pnpm pack` points their `exports` at it (`publishConfig`). The plugin's build bundles the other packages in: its Node side into `dist/index.js` and the bridge, already pre-bundled for the page, into `dist/bridge/`.
+
+Benchmarks need the Claude Code CLI signed in and Chromium for Playwright, and they cost model usage:
+
+```bash
+pnpm bench:check   # four tasks once, fails if a run is wrong or takes more calls than before (about $0.35)
+pnpm --filter agent-benchmark bench --framework react-bridge-run --runs 3 --headless --out "$PWD/benchmarks/agent/results/<name>"
+node benchmarks/real-apps/run.mjs --task operate,cross --tools agent --runs 3 --headless   # needs the apps cloned, see benchmarks/real-apps/README.md
+```
+
+Run `pnpm bench:check` after any change to a tool description or to what the bridge returns.
+
+## Acknowledgements
+
+- The agent benchmark in `benchmarks/agent` is copied from [Vercel's UI SDK](https://github.com/vercel-labs/ui) (Apache-2.0), with the changes listed in its `NOTICE.md`. Several of the bridge's principles (a whole task in one call, address by words, the result is the verification, the three marks) come from studying it.
+- The sealed box runs [QuickJS](https://bellard.org/quickjs/) through [quickjs-emscripten](https://github.com/justjake/quickjs-emscripten). Accessible names come from [dom-accessibility-api](https://github.com/eps1lon/dom-accessibility-api), and input simulation from [@testing-library/user-event](https://github.com/testing-library/user-event).
+
+## License
+
+[MIT](LICENSE). Third-party code and its licenses are listed in [`NOTICE`](NOTICE); the benchmark copied from UI SDK in `benchmarks/agent` stays under the Apache License 2.0.

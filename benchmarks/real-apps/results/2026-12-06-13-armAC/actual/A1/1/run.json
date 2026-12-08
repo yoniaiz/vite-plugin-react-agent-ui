@@ -1,0 +1,244 @@
+{
+  "app": "actual",
+  "task": "A1",
+  "kind": "operate",
+  "round": 1,
+  "tools": "agent",
+  "startUrl": "http://127.0.0.1:6733/accounts/0ac4de9c-7159-483f-bed9-4d300a8a799a",
+  "calls": 12,
+  "chars": 115735,
+  "done": true,
+  "seconds": 29.413,
+  "tokens": 154767,
+  "cost": 0.08772169999999999,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task succeeded. I made 10 tool calls in total, counting `done`.\n\nThe saved transaction has date 2017-01-15, notes \"proof-operate\" and amount -12.34. It also has a payee and a category ID. I didn't check that those IDs are Kroger and Food. During entry the app accepted \"Kroger\" as the payee and picked \"Food\" as the category.\n\nConfirming the save was hard. After pressing Add, the `find` lookups returned nothing, and the form fields showed reset values, with Category \"Categorize\" and Payment \"0.00\". I read the table data to confirm the row exists. A blank draft row is also still open.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "rows": [
+        {
+          "id": "be6c3893-eb30-4382-9852-80c9fb660a3f",
+          "account": "0ac4de9c-7159-483f-bed9-4d300a8a799a",
+          "payee": "024c14d4-149c-413e-b966-2b91315fd9dc",
+          "category": "59b3f231-cf58-4a5b-9c1e-3ff3d59691b8",
+          "amount": -1234,
+          "date": "2017-01-15",
+          "schedule": null
+        }
+      ],
+      "total": 305,
+      "expectedTotal": 305
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [
+      {
+        "at": 1796551473423,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551473683,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Date",
+          "value": "01/15/2017",
+          "control": "field \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551473982,
+        "request": {
+          "step": 3,
+          "do": "fill",
+          "target": "Payee",
+          "value": "Kroger",
+          "control": "field \"Payee\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551474325,
+        "request": {
+          "step": 4,
+          "do": "fill",
+          "target": "Notes",
+          "value": "proof-operate",
+          "control": "select \"Notes\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551474648,
+        "request": {
+          "step": 5,
+          "do": "fill",
+          "target": "Category",
+          "value": "Food",
+          "control": "field \"Category\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551474976,
+        "request": {
+          "step": 6,
+          "do": "fill",
+          "target": "Payment",
+          "value": "12.34",
+          "control": "field \"Payment\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551475082,
+        "request": {
+          "step": 8,
+          "do": "press",
+          "target": "Add",
+          "control": "button \"Add\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      }
+    ],
+    "visited": [],
+    "loads": [],
+    "pageErrors": [],
+    "note": {
+      "tag": "div",
+      "testid": null,
+      "text": "To add a transaction, press Add New: a draft row opens at the top of the register. Press each of its cells (Date, Payee, Notes, Category, Payment) to type into it, then press the row's Add button; dates are typed as MM/DD/YYYY.",
+      "holds": "Bank of America190.00 ImportAdd New FilterDatePayeeNotesCategoryPaymentDeposit✓01/02/2017(No payee)UtilitiesUpcoming1,90"
+    }
+  },
+  "cli": {
+    "duration_api_ms": 22631,
+    "stop_reason": "end_turn",
+    "session_id": "36526723-b0c1-4ffb-9e6c-e9c641c03c3e",
+    "total_cost_usd": 0.08772169999999999,
+    "usage": {
+      "input_tokens": 26,
+      "cache_creation_input_tokens": 12922,
+      "cache_read_input_tokens": 139617,
+      "output_tokens": 2202,
+      "output_tokens_details": {
+        "thinking_tokens": 214
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 12922,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 206,
+          "cache_read_input_tokens": 14919,
+          "cache_creation_input_tokens": 179,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 179
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 26,
+        "outputTokens": 2202,
+        "cacheReadInputTokens": 139617,
+        "cacheCreationInputTokens": 12922,
+        "webSearchRequests": 0,
+        "costUSD": 0.08772169999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 214,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 12922,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 13,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task succeeded. I made 10 tool calls in total, counting `done`.\n\nThe saved transaction has date 2017-01-15, notes \"proof-operate\" and amount -12.34. It also has a payee and a category ID. I didn't check that those IDs are Kroger and Food. During entry the app accepted \"Kroger\" as the payee and picked \"Food\" as the category.\n\nConfirming the save was hard. After pressing Add, the `find` lookups returned nothing, and the form fields showed reset values, with Category \"Categorize\" and Payment \"0.00\". I read the table data to confirm the row exists. A blank draft row is also still open.",
+    "ttft_ms": 1498,
+    "type": "result",
+    "duration_ms": 27756,
+    "uuid": "a7592aaf-9e59-45c5-9f60-a7966fb9c84e",
+    "ttft_stream_ms": 1106,
+    "time_to_request_ms": 207,
+    "first_content_frame_ms": 1107,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

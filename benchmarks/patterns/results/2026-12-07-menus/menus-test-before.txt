@@ -1,0 +1,176 @@
+✖ Radix: a submenu path moves the file from the task's words, and the step says each level it opened (6603.357417ms)
+✖ Radix: a row's context menu is opened with a right click when its menu button doesn't hold the item (2098.507209ms)
+✖ Radix: a button shown only by CSS :hover fails, says why, and changes nothing (2143.620667ms)
+✖ MUI: a Pin button React renders on mouse enter is pressed by pointing at the row (2293.4255ms)
+✖ MUI: find() points at the row that holds the name, so the Pin button React renders on hover is listed (1233.843334ms)
+✖ MUI: the note's context menu opens with a right click on its heading (1996.542083ms)
+✖ cmdk: see_screen shows the ⌘K hint, and key() opens the palette so the command runs (1177.470333ms)
+✖ cmdk: a press that finds nothing names the shortcut the page shows (1989.68025ms)
+✖ TanStack Virtual: find() scrolls the list to a contact further down and puts it back (1227.536334ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 0
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21110.499958
+
+✖ failing tests:
+
+test at menus.test.mjs:69:1
+✖ Radix: a submenu path moves the file from the task's words, and the step says each level it opened (6603.357417ms)
+  AssertionError [ERR_ASSERTION]: Line 1: press "notes.txt > Move to > Archive" failed: nothing is called "notes.txt > Move to > Archive": the menu "More actions" holds "Rename", "Move to ▸". On screen now, around it: button "notes.txt 4 KB Inbox > Download", button "notes.txt 4 KB Inbox > More actions"; its text reads "notes.txt 4 KB Inbox".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/menus.test.mjs:71:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at menus.test.mjs:76:1
+✖ Radix: a row's context menu is opened with a right click when its menu button doesn't hold the item (2098.507209ms)
+  AssertionError [ERR_ASSERTION]: Line 1: press "logo.png > Duplicate" failed: nothing is called "logo.png > Duplicate": the menu "More actions" holds "Rename", "Move to ▸". On screen now, around it: button "logo.png 88 KB Inbox > Download", button "logo.png 88 KB Inbox > More actions"; its text reads "logo.png 88 KB Inbox".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/menus.test.mjs:78:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at menus.test.mjs:83:1
+✖ Radix: a button shown only by CSS :hover fails, says why, and changes nothing (2143.620667ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /"Share" in "budget\.xlsx 640 KB Inbox" shows only while a mouse is over it \(a CSS :hover rule\)/. Input:
+  
+  'Line 1: press "budget.xlsx > Share" failed: nothing is called "budget.xlsx > Share": the menu "More actions" holds "Rename", "Move to ▸". On screen now, around it: button "budget.xlsx 640 KB Inbox > Download", button "budget.xlsx 640 KB Inbox > More actions"; its text reads "budget.xlsx 640 KB Inbox".'
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/menus.test.mjs:86:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Line 1: press "budget.xlsx > Share" failed: nothing is called "budget.xlsx > Share": the menu "More actions" holds "Rename", "Move to ▸". On screen now, around it: button "budget.xlsx 640 KB Inbox > Download", button "budget.xlsx 640 KB Inbox > More actions"; its text reads "budget.xlsx 640 KB Inbox".',
+    expected: /"Share" in "budget\.xlsx 640 KB Inbox" shows only while a mouse is over it \(a CSS :hover rule\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at menus.test.mjs:90:1
+✖ MUI: a Pin button React renders on mouse enter is pressed by pointing at the row (2293.4255ms)
+  AssertionError [ERR_ASSERTION]: Line 1: press "Grace Hopper > Pin" failed: nothing on the page is called "Grace Hopper > Pin".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/menus.test.mjs:92:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at menus.test.mjs:97:1
+✖ MUI: find() points at the row that holds the name, so the Pin button React renders on hover is listed (1233.843334ms)
+  AssertionError [ERR_ASSERTION]: {"found":[],"message":"Nothing fits; add \"closed\": true to look in closed tabs, sections and table pages."}
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/menus.test.mjs:99:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at menus.test.mjs:103:1
+✖ MUI: the note's context menu opens with a right click on its heading (1996.542083ms)
+  AssertionError [ERR_ASSERTION]: Line 1: press "Team note > Highlight" failed: nothing on the page is called "Team note > Highlight".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/menus.test.mjs:105:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at menus.test.mjs:110:1
+✖ cmdk: see_screen shows the ⌘K hint, and key() opens the palette so the command runs (1177.470333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'the keys "⌘ K" are shown in "Press ⌘ K to open the command menu."'
+  - ]
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/menus.test.mjs:112:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'the keys "⌘ K" are shown in "Press ⌘ K to open the command menu."' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at menus.test.mjs:119:1
+✖ cmdk: a press that finds nothing names the shortcut the page shows (1989.68025ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /The page shows keyboard shortcuts: the keys "⌘ K" are shown in "Press ⌘ K to open the command menu\."/. Input:
+  
+  'Line 1: press "Toggle dark mode" failed: nothing on the page is called "Toggle dark mode".'
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/menus.test.mjs:121:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Line 1: press "Toggle dark mode" failed: nothing on the page is called "Toggle dark mode".',
+    expected: /The page shows keyboard shortcuts: the keys "⌘ K" are shown in "Press ⌘ K to open the command menu\."/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at menus.test.mjs:124:1
+✖ TanStack Virtual: find() scrolls the list to a contact further down and puts it back (1227.536334ms)
+  AssertionError [ERR_ASSERTION]: {"found":[],"lists":["a list shows only the rows in view; a step that names another row scrolls to it"],"message":"Nothing fits; add \"closed\": true to look in closed tabs, sections and table pages."}
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/menus.test.mjs:126:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

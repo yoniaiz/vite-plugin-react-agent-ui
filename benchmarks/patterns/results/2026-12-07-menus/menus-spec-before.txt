@@ -1,0 +1,297 @@
+
+Running 14 tests using 1 worker
+
+[1/14] [chromium] › test/specs/menus.spec.ts:12:3 › menus and keys: menu paths, right click, hover, key() › a menu path opens each level, a submenu that opens on hover included, and the item runs
+  1) [chromium] › test/specs/menus.spec.ts:12:3 › menus and keys: menu paths, right click, hover, key() › a menu path opens each level, a submenu that opens on hover included, and the item runs 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: press \"beta.txt > Move to > Archive\" failed: nothing is called \"beta.txt > Move to > Archive\": the menu \"More\" in Files holds \"Rename\", \"Move to\", \"Label\". On screen now, around it: button \"alpha.txt > Files > More\", button \"beta.txt > Files > More\", button \"gamma.txt > Files > More\"; its text reads \"alpha.txt beta.txt gamma.txt\"."
+
+      12 |   test("a menu path opens each level, a submenu that opens on hover included, and the item runs", async ({ page }) => {
+      13 |     const result = await run(page, `await press("beta.txt > Move to > Archive")`)
+    > 14 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      15 |     expect(result.steps[0].did).toMatch(/: opened the menu "More", then "Move to", pressed$/)
+      16 |     expect(await stored(page, "__moved")).toEqual({ "beta.txt": "Archive" })
+      17 |   })
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:14:35
+
+    Error Context: test-results/menus-menus-and-keys-menu--9ac53--included-and-the-item-runs-chromium/error-context.md
+
+
+[2/14] [chromium] › test/specs/menus.spec.ts:19:3 › menus and keys: menu paths, right click, hover, key() › a path that names the row's menu button too is followed the same way
+  2) [chromium] › test/specs/menus.spec.ts:19:3 › menus and keys: menu paths, right click, hover, key() › a path that names the row's menu button too is followed the same way 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: press \"alpha.txt > More > Move to > Shared\" failed: nothing is called \"alpha.txt > More > Move to > Shared\": the menu \"More\" in Files holds \"Rename\", \"Move to\", \"Label\". On screen now, around it: button \"alpha.txt > Files > More\", button \"beta.txt > Files > More\", button \"gamma.txt > Files > More\"; its text reads \"alpha.txt beta.txt gamma.txt\"."
+
+      19 |   test("a path that names the row's menu button too is followed the same way", async ({ page }) => {
+      20 |     const result = await run(page, `await press("alpha.txt > More > Move to > Shared")`)
+    > 21 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      22 |     expect(await stored(page, "__moved")).toEqual({ "alpha.txt": "Shared" })
+      23 |   })
+      24 |
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:21:35
+
+    Error Context: test-results/menus-menus-and-keys-menu--ea592-oo-is-followed-the-same-way-chromium/error-context.md
+
+
+[3/14] [chromium] › test/specs/menus.spec.ts:25:3 › menus and keys: menu paths, right click, hover, key() › a submenu that opens only on click is opened by clicking its item
+  3) [chromium] › test/specs/menus.spec.ts:25:3 › menus and keys: menu paths, right click, hover, key() › a submenu that opens only on click is opened by clicking its item 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: press \"gamma.txt > Label > Urgent\" failed: nothing is called \"gamma.txt > Label > Urgent\": the menu \"More\" in Files holds \"Rename\", \"Move to\", \"Label\". On screen now, around it: button \"alpha.txt > Files > More\", button \"beta.txt > Files > More\", button \"gamma.txt > Files > More\"; its text reads \"alpha.txt beta.txt gamma.txt\"."
+
+      25 |   test("a submenu that opens only on click is opened by clicking its item", async ({ page }) => {
+      26 |     const result = await run(page, `await press("gamma.txt > Label > Urgent")`)
+    > 27 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      28 |     expect(result.steps[0].did).toMatch(/opened the menu "More", then "Label", pressed$/)
+      29 |     expect(await stored(page, "__labelled")).toBe("gamma.txt")
+      30 |   })
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:27:35
+
+    Error Context: test-results/menus-menus-and-keys-menu--31c14-opened-by-clicking-its-item-chromium/error-context.md
+
+
+[4/14] [chromium] › test/specs/menus.spec.ts:32:3 › menus and keys: menu paths, right click, hover, key() › an item deep in a path that only closes the menu fails, and a missing item says what the submenu holds
+  4) [chromium] › test/specs/menus.spec.ts:32:3 › menus and keys: menu paths, right click, hover, key() › an item deep in a path that only closes the menu fails, and a missing item says what the submenu holds 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "closed the menu, but nothing else on the page changed"
+    Received string:    "Line 1: press \"alpha.txt > Move to > Nowhere\" failed: nothing is called \"alpha.txt > Move to > Nowhere\": the menu \"More\" in Files holds \"Rename\", \"Move to\", \"Label\". On screen now, around it: button \"alpha.txt > Files > More\", button \"beta.txt > Files > More\", button \"gamma.txt > Files > More\"; its text reads \"alpha.txt beta.txt gamma.txt\"."
+
+      32 |   test("an item deep in a path that only closes the menu fails, and a missing item says what the submenu holds", async ({ page }) => {
+      33 |     const nowhere = await run(page, `await press("alpha.txt > Move to > Nowhere")`)
+    > 34 |     expect(nowhere.error?.message).toContain(`closed the menu, but nothing else on the page changed`)
+         |                                    ^
+      35 |     const missing = await run(page, `await press("alpha.txt > Move to > Trash")`)
+      36 |     expect(missing.error?.message).toContain(`the menu "Move to" holds "Archive", "Shared", "Nowhere"`)
+      37 |     expect(await page.locator("[role=menu]").count()).toBe(0)
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:34:36
+
+    Error Context: test-results/menus-menus-and-keys-menu--3ce2d-says-what-the-submenu-holds-chromium/error-context.md
+
+
+[5/14] [chromium] › test/specs/menus.spec.ts:40:3 › menus and keys: menu paths, right click, hover, key() › a row with no menu button opens its context menu with a right click
+  5) [chromium] › test/specs/menus.spec.ts:40:3 › menus and keys: menu paths, right click, hover, key() › a row with no menu button opens its context menu with a right click 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: press \"Roadmap > Duplicate\" failed: nothing on the page is called \"Roadmap > Duplicate\"."
+
+      40 |   test("a row with no menu button opens its context menu with a right click", async ({ page }) => {
+      41 |     const result = await run(page, `await press("Roadmap > Duplicate")`)
+    > 42 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      43 |     expect(result.steps[0].did).toMatch(/opened the menu of "Roadmap note" with a right click, pressed$/)
+      44 |     expect(await stored(page, "__copied")).toEqual(["Roadmap"])
+      45 |   })
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:42:35
+
+    Error Context: test-results/menus-menus-and-keys-menu--93c71-ext-menu-with-a-right-click-chromium/error-context.md
+
+
+[6/14] [chromium] › test/specs/menus.spec.ts:47:3 › menus and keys: menu paths, right click, hover, key() › a control rendered only while the pointer is over its row is reached by pointing at the row
+  6) [chromium] › test/specs/menus.spec.ts:47:3 › menus and keys: menu paths, right click, hover, key() › a control rendered only while the pointer is over its row is reached by pointing at the row 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: press \"Alan Turing > Pin\" failed: nothing on the page is called \"Alan Turing > Pin\"."
+
+      47 |   test("a control rendered only while the pointer is over its row is reached by pointing at the row", async ({ page }) => {
+      48 |     const result = await run(page, `await press("Alan Turing > Pin")`)
+    > 49 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      50 |     expect(result.steps[0].did).toMatch(/moved the pointer over "Alan Turing Member", pressed$/)
+      51 |     expect(await stored(page, "__pinned")).toEqual(["Alan Turing"])
+      52 |   })
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:49:35
+
+    Error Context: test-results/menus-menus-and-keys-menu--364fe-ched-by-pointing-at-the-row-chromium/error-context.md
+
+
+[7/14] [chromium] › test/specs/menus.spec.ts:54:3 › menus and keys: menu paths, right click, hover, key() › find() points at the row that holds the text, and with closed: true lists its context menu
+  7) [chromium] › test/specs/menus.spec.ts:54:3 › menus and keys: menu paths, right click, hover, key() › find() points at the row that holds the text, and with closed: true lists its context menu 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   StringMatching /^button "Pin" row "Ada Lovelace Member".* \(behind the pointer over "Ada Lovelace Member"\)$/,
+    - ]
+    + Array []
+
+      54 |   test("find() points at the row that holds the text, and with closed: true lists its context menu", async ({ page }) => {
+      55 |     const pin = await call<FindResult>(page, "find", { text: "Ada Lovelace" })
+    > 56 |     expect(pin.found).toEqual([expect.stringMatching(/^button "Pin" row "Ada Lovelace Member".* \(behind the pointer over "Ada Lovelace Member"\)$/)])
+         |                       ^
+      57 |     const menu = await call<FindResult>(page, "find", { text: "Groceries", closed: true })
+      58 |     expect(menu.found.map((line) => line.replace(/ \(behind .*/, "").split(" ")[0])).toEqual(["menu", "menu"])
+      59 |     expect(menu.found[0]).toContain(`(behind the menu a right click on "Groceries note" opens)`)
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:56:23
+
+    Error Context: test-results/menus-menus-and-keys-menu--c6876-true-lists-its-context-menu-chromium/error-context.md
+
+
+[8/14] [chromium] › test/specs/menus.spec.ts:63:3 › menus and keys: menu paths, right click, hover, key() › a control shown only by a CSS :hover rule fails and says why
+  8) [chromium] › test/specs/menus.spec.ts:63:3 › menus and keys: menu paths, right click, hover, key() › a control shown only by a CSS :hover rule fails and says why 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "\"Share\" in \"report.pdf\" shows only while a mouse is over it (a CSS :hover rule)"
+    Received string:    "Line 1: press \"report.pdf > Share\" failed: nothing on the page is called \"report.pdf > Share\"."
+
+      63 |   test("a control shown only by a CSS :hover rule fails and says why", async ({ page }) => {
+      64 |     const result = await run(page, `await press("report.pdf > Share")`)
+    > 65 |     expect(result.error?.message).toContain(`"Share" in "report.pdf" shows only while a mouse is over it (a CSS :hover rule)`)
+         |                                   ^
+      66 |     expect(await stored(page, "__shared")).toBeNull()
+      67 |   })
+      68 |
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:65:35
+
+    Error Context: test-results/menus-menus-and-keys-menu--ddd0c-ver-rule-fails-and-says-why-chromium/error-context.md
+
+
+[9/14] [chromium] › test/specs/menus.spec.ts:69:3 › menus and keys: menu paths, right click, hover, key() › key() presses a shortcut, the answer says what opened, and Escape closes it
+  9) [chromium] › test/specs/menus.spec.ts:69:3 › menus and keys: menu paths, right click, hover, key() › key() presses a shortcut, the answer says what opened, and Escape closes it 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: ReferenceError: 'key' is not defined."
+
+      69 |   test("key() presses a shortcut, the answer says what opened, and Escape closes it", async ({ page }) => {
+      70 |     const result = await run(page, `await key("Meta+K")\nawait press("Dark mode")`)
+    > 71 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      72 |     expect(result.steps[0]).toMatchObject({ target: "Meta+K", did: "pressed Meta+K" })
+      73 |     expect(result.steps[0].changes).toContainEqual(expect.stringContaining(`opened dialog "Commands"`))
+      74 |     expect(await stored(page, "__dark")).toBe(true)
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:71:35
+
+    Error Context: test-results/menus-menus-and-keys-menu--f38a6-opened-and-Escape-closes-it-chromium/error-context.md
+
+
+[10/14] [chromium] › test/specs/menus.spec.ts:81:3 › menus and keys: menu paths, right click, hover, key() › key() on a control that needs a person asks for one, and a sequence stops when focus moves onto one
+  10) [chromium] › test/specs/menus.spec.ts:81:3 › menus and keys: menu paths, right click, hover, key() › key() on a control that needs a person asks for one, and a sequence stops when focus moves onto one 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "needs a person: Resets every theme."
+    Received string:    "Line 1: ReferenceError: 'key' is not defined."
+
+      82 |     await page.getByRole("button", { name: "Reset themes" }).focus()
+      83 |     const refused = await run(page, `await key("Enter")`)
+    > 84 |     expect(refused.error?.message).toContain("needs a person: Resets every theme.")
+         |                                    ^
+      85 |     await page.getByRole("textbox", { name: "Theme name" }).focus()
+      86 |     const stopped = await run(page, `await key("Tab Enter")`)
+      87 |     expect(stopped.error?.message).toContain(`stopped after pressing Tab, before Enter: focus is now on button "Theme > Reset themes", which needs a person; use press on it instead`)
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:84:36
+
+    Error Context: test-results/menus-menus-and-keys-menu--ee838-s-when-focus-moves-onto-one-chromium/error-context.md
+
+
+[11/14] [chromium] › test/specs/menus.spec.ts:91:3 › menus and keys: menu paths, right click, hover, key() › key() with a name that isn't a key says how to name keys
+  11) [chromium] › test/specs/menus.spec.ts:91:3 › menus and keys: menu paths, right click, hover, key() › key() with a name that isn't a key says how to name keys 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "key \"Hyper+K\" failed: \"Hyper+K\" isn't a key"
+    Received string:    "Line 1: ReferenceError: 'key' is not defined."
+
+      91 |   test("key() with a name that isn't a key says how to name keys", async ({ page }) => {
+      92 |     const result = await run(page, `await key("Hyper+K")`)
+    > 93 |     expect(result.error?.message).toContain(`key "Hyper+K" failed: "Hyper+K" isn't a key`)
+         |                                   ^
+      94 |   })
+      95 |
+      96 |   test("see_screen lists <kbd> hints and aria-keyshortcuts as facts, and a step that finds nothing names them", async ({ page }) => {
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:93:35
+
+    Error Context: test-results/menus-menus-and-keys-menu--c2d7a-a-key-says-how-to-name-keys-chromium/error-context.md
+
+
+[12/14] [chromium] › test/specs/menus.spec.ts:96:3 › menus and keys: menu paths, right click, hover, key() › see_screen lists <kbd> hints and aria-keyshortcuts as facts, and a step that finds nothing names them
+  12) [chromium] › test/specs/menus.spec.ts:96:3 › menus and keys: menu paths, right click, hover, key() › see_screen lists <kbd> hints and aria-keyshortcuts as facts, and a step that finds nothing names them 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: ["the keys \"⌘ K\" are shown in \"Press ⌘ K for commands.\"", "button \"Switch theme\" has the shortcut \"Alt+Shift+D\""]
+    Received: undefined
+
+       96 |   test("see_screen lists <kbd> hints and aria-keyshortcuts as facts, and a step that finds nothing names them", async ({ page }) => {
+       97 |     const screen = await call<ScreenResult>(page, "see_screen")
+    >  98 |     expect(screen.keys).toEqual([`the keys "⌘ K" are shown in "Press ⌘ K for commands."`, `button "Switch theme" has the shortcut "Alt+Shift+D"`])
+          |                         ^
+       99 |     const result = await run(page, `await press("Dark mode")`)
+      100 |     expect(result.error?.message).toContain(`The page shows keyboard shortcuts: the keys "⌘ K" are shown in "Press ⌘ K for commands."`)
+      101 |     const found = await call<FindResult>(page, "find", { text: "Dark mode" })
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:98:25
+
+    Error Context: test-results/menus-menus-and-keys-menu--e74e7-at-finds-nothing-names-them-chromium/error-context.md
+
+
+[13/14] [chromium] › test/specs/menus.spec.ts:109:3 › find scrolls lists › find() reaches a row further down a virtualized list, says how far, and puts the list back
+  13) [chromium] › test/specs/menus.spec.ts:109:3 › find scrolls lists › find() reaches a row further down a virtualized list, says how far, and puts the list back 
+
+    Error: expect(received).toContainEqual(expected) // deep equality
+
+    Expected value: StringMatching /target "Task 1500 Ana > Tasks > Archive" \(behind the list "Tasks", \d+ screens down\)$/
+    Received array: []
+
+      109 |   test("find() reaches a row further down a virtualized list, says how far, and puts the list back", async ({ page }) => {
+      110 |     const found = await call<FindResult>(page, "find", { text: "Task 1500" })
+    > 111 |     expect(found.found).toContainEqual(expect.stringMatching(/target "Task 1500 Ana > Tasks > Archive" \(behind the list "Tasks", \d+ screens down\)$/))
+          |                         ^
+      112 |     expect(await page.getByTestId("tasks").evaluate((el) => el.scrollTop)).toBe(0)
+      113 |     const items = await run(page, `return (await find("Task 1500")).map((item) => item.target)`)
+      114 |     expect(items.value).toContain("Task 1500 Ana > Tasks > Archive")
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:111:25
+
+    Error Context: test-results/menus-find-scrolls-lists-f-465a6--far-and-puts-the-list-back-chromium/error-context.md
+
+
+[14/14] [chromium] › test/specs/menus.spec.ts:117:3 › find scrolls lists › find() that fits nothing says how far it scrolled
+  14) [chromium] › test/specs/menus.spec.ts:117:3 › find scrolls lists › find() that fits nothing says how far it scrolled 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Scrolled the list \"Tasks\" to its end"
+    Received string:    "Nothing fits; add \"closed\": true to look in closed tabs, sections and table pages."
+
+      118 |     const found = await call<FindResult>(page, "find", { text: "Task 9999" })
+      119 |     expect(found.found).toEqual([])
+    > 120 |     expect(found.message).toContain(`Scrolled the list "Tasks" to its end`)
+          |                           ^
+      121 |   })
+      122 | })
+      123 |
+        at <repo>/packages/bridge/test/specs/menus.spec.ts:120:27
+
+    Error Context: test-results/menus-find-scrolls-lists-f-3f8d8-ng-says-how-far-it-scrolled-chromium/error-context.md
+
+
+  14 failed
+    [chromium] › test/specs/menus.spec.ts:12:3 › menus and keys: menu paths, right click, hover, key() › a menu path opens each level, a submenu that opens on hover included, and the item runs 
+    [chromium] › test/specs/menus.spec.ts:19:3 › menus and keys: menu paths, right click, hover, key() › a path that names the row's menu button too is followed the same way 
+    [chromium] › test/specs/menus.spec.ts:25:3 › menus and keys: menu paths, right click, hover, key() › a submenu that opens only on click is opened by clicking its item 
+    [chromium] › test/specs/menus.spec.ts:32:3 › menus and keys: menu paths, right click, hover, key() › an item deep in a path that only closes the menu fails, and a missing item says what the submenu holds 
+    [chromium] › test/specs/menus.spec.ts:40:3 › menus and keys: menu paths, right click, hover, key() › a row with no menu button opens its context menu with a right click 
+    [chromium] › test/specs/menus.spec.ts:47:3 › menus and keys: menu paths, right click, hover, key() › a control rendered only while the pointer is over its row is reached by pointing at the row 
+    [chromium] › test/specs/menus.spec.ts:54:3 › menus and keys: menu paths, right click, hover, key() › find() points at the row that holds the text, and with closed: true lists its context menu 
+    [chromium] › test/specs/menus.spec.ts:63:3 › menus and keys: menu paths, right click, hover, key() › a control shown only by a CSS :hover rule fails and says why 
+    [chromium] › test/specs/menus.spec.ts:69:3 › menus and keys: menu paths, right click, hover, key() › key() presses a shortcut, the answer says what opened, and Escape closes it 
+    [chromium] › test/specs/menus.spec.ts:81:3 › menus and keys: menu paths, right click, hover, key() › key() on a control that needs a person asks for one, and a sequence stops when focus moves onto one 
+    [chromium] › test/specs/menus.spec.ts:91:3 › menus and keys: menu paths, right click, hover, key() › key() with a name that isn't a key says how to name keys 
+    [chromium] › test/specs/menus.spec.ts:96:3 › menus and keys: menu paths, right click, hover, key() › see_screen lists <kbd> hints and aria-keyshortcuts as facts, and a step that finds nothing names them 
+    [chromium] › test/specs/menus.spec.ts:109:3 › find scrolls lists › find() reaches a row further down a virtualized list, says how far, and puts the list back 
+    [chromium] › test/specs/menus.spec.ts:117:3 › find scrolls lists › find() that fits nothing says how far it scrolled 

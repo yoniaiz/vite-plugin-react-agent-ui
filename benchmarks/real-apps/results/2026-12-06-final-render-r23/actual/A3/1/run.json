@@ -1,0 +1,158 @@
+{
+  "app": "actual",
+  "task": "A3",
+  "kind": "render",
+  "round": 1,
+  "tools": "agent",
+  "startUrl": "http://127.0.0.1:6733/budget",
+  "calls": 18,
+  "chars": 29541,
+  "done": true,
+  "seconds": 138.686,
+  "tokens": 383983,
+  "cost": 0.17328469999999999,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task did not succeed. The side panel never appeared, so there are no \"Post today\" buttons, and nothing was posted. I made 15 tool calls.\n\nEvery `render` call timed out after 15 seconds with \"view did not finish rendering\". That included a trivial `<Text>hi</Text>` view and a modal. I don't know why. My own views may also have had problems, but the trivial one rules that out as the only cause.\n\nI did find the data and the action I would have used:\n- **Data:** `SchedulesTable.schedules` holds four schedules (Internet bill, Phone bills, Utilities, Wedding).\n- **Action:** `SchedulesTable.onAction(\"post-transaction\", id)`. I never ran it, so I can't confirm that name is right.\n\nPayee names also didn't resolve. Two schedules showed raw payee IDs and the other two have no payee.",
+  "error": null,
+  "correct": "no",
+  "check": {
+    "status": "fail",
+    "detail": [
+      {
+        "check": "appeared",
+        "ok": false,
+        "detail": {
+          "buttons": 0,
+          "text": null
+        }
+      }
+    ]
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [
+      {
+        "at": 1796555922119,
+        "request": {
+          "step": 1,
+          "do": "go",
+          "target": "/schedules",
+          "control": "screen \"/schedules\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      }
+    ],
+    "visited": [
+      "http://127.0.0.1:6733/schedules"
+    ],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 43969,
+    "stop_reason": "end_turn",
+    "session_id": "da5f075f-0b9c-4b06-8cc5-a732076a244e",
+    "total_cost_usd": 0.17328469999999999,
+    "usage": {
+      "input_tokens": 34,
+      "cache_creation_input_tokens": 20466,
+      "cache_read_input_tokens": 357927,
+      "output_tokens": 5556,
+      "output_tokens_details": {
+        "thinking_tokens": 541
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 20466,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 281,
+          "cache_read_input_tokens": 27649,
+          "cache_creation_input_tokens": 374,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 374
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 34,
+        "outputTokens": 5556,
+        "cacheReadInputTokens": 357927,
+        "cacheCreationInputTokens": 20466,
+        "webSearchRequests": 0,
+        "costUSD": 0.17328469999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 541,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 20466,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 19,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task did not succeed. The side panel never appeared, so there are no \"Post today\" buttons, and nothing was posted. I made 15 tool calls.\n\nEvery `render` call timed out after 15 seconds with \"view did not finish rendering\". That included a trivial `<Text>hi</Text>` view and a modal. I don't know why. My own views may also have had problems, but the trivial one rules that out as the only cause.\n\nI did find the data and the action I would have used:\n- **Data:** `SchedulesTable.schedules` holds four schedules (Internet bill, Phone bills, Utilities, Wedding).\n- **Action:** `SchedulesTable.onAction(\"post-transaction\", id)`. I never ran it, so I can't confirm that name is right.\n\nPayee names also didn't resolve. Two schedules showed raw payee IDs and the other two have no payee.",
+    "ttft_ms": 1344,
+    "type": "result",
+    "duration_ms": 137554,
+    "uuid": "4bc8ff36-c420-45a1-a3fe-ce1b02927c5a",
+    "ttft_stream_ms": 847,
+    "time_to_request_ms": 106,
+    "first_content_frame_ms": 848,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

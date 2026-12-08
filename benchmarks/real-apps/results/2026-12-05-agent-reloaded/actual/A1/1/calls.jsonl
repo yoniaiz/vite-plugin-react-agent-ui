@@ -1,0 +1,23 @@
+{"at":2851,"ms":409,"tool":"run","args":["{\"script\":\"const [add] = await find(\\\"Add New Transaction\\\"); if (add) await press(add.target); await fill(\\\"Date\\\",\\\"2017-01-15\\\"); await fill(\\\"Payee\\\",\\\"Kroger\\\"); await fill(\\\"Category\\\",\\\"Food\\\"); await fill(\\\"Payment\\\",\\\"12.34\\\"); await fill(\\\"Notes\\\",\\\"proof-operate\\\"); const [save]=await find(\\\"Save\\\",{kind:\\\"button\\\"}); if(save) await press(save.target); return see();\"}"],"chars":133}
+{"at":4444,"ms":9,"tool":"see_screen","args":[],"chars":1101}
+{"at":5793,"ms":43,"tool":"run","args":["{\"script\":\"await press(\\\"Add New\\\"); return see();\"}"],"chars":446}
+{"at":7255,"ms":10,"tool":"see_screen","args":[],"chars":1188}
+{"at":8749,"ms":252,"tool":"run","args":["{\"script\":\"const [a]=await find(\\\"Add New\\\",{kind:\\\"button\\\"}); await press(a.target); return see();\"}"],"chars":3241}
+{"at":10215,"ms":13,"tool":"find","args":["{\"kind\":\"field\"}"],"chars":61}
+{"at":12678,"ms":42,"tool":"run","args":["{\"script\":\"const f=await find(\\\"\\\",{kind:\\\"field\\\"}); return f;\"}"],"chars":164}
+{"at":14524,"ms":220,"tool":"run","args":["{\"script\":\"const f=await find(\\\"\\\",{closed:true}); return f.slice(30).map(x=>x.kind+\\\"|\\\"+x.name+\\\"|\\\"+x.value+\\\"|\\\"+x.target+\\\"|\\\"+x.row);\"}"],"chars":4295}
+{"at":17532,"ms":216,"tool":"run","args":["{\"script\":\"await press(\\\"Sunday, January 15, 2017\\\"); return (await find(\\\"\\\",{kind:\\\"field\\\"})).concat(await find(\\\"\\\",{kind:\\\"combobox\\\"}));\"}"],"chars":382}
+{"at":19613,"ms":9,"tool":"see_screen","args":[],"chars":1188}
+{"at":21924,"ms":443,"tool":"run","args":["{\"script\":\"await fill(\\\"field\\\",\\\"01/15/2017\\\"); return see();\"}"],"chars":3321}
+{"at":24648,"ms":165,"tool":"run","args":["{\"script\":\"await fill(\\\"field\\\",\\\"\\\"); const f=await find(\\\"\\\",{kind:\\\"field\\\",closed:true}); return f.map(x=>x.name+\\\"=\\\"+x.value+\\\"|\\\"+x.place);\"}"],"chars":179}
+{"at":27029,"ms":367,"tool":"run","args":["{\"script\":\"await press(\\\"Add New\\\"); const f=await find(\\\"\\\",{kind:\\\"field\\\"}); const g=await find(\\\"\\\",{closed:true}); return [f, g.filter(x=>x.row||x.place).slice(0,30)];\"}"],"chars":1157}
+{"at":29530,"ms":149,"tool":"run","args":["{\"script\":\"await fill(\\\"01/01/2017\\\",\\\"01/15/2017\\\"); return await find(\\\"\\\",{kind:\\\"field\\\"});\"}"],"chars":353}
+{"at":32655,"ms":24,"tool":"run","args":["{\"script\":\"const f=await find(\\\"\\\",{kind:\\\"field\\\"}); const g=await find(\\\"Add\\\"); return [f,g];\"}"],"chars":304}
+{"at":36357,"ms":572,"tool":"run","args":["{\"script\":\"await press(\\\"Add New\\\"); const f=await find(\\\"\\\",{kind:\\\"field\\\"}); const out=[]; for (const t of [\\\"field 2\\\",\\\"Add > field\\\",\\\"01/01/2017\\\",\\\"Date field\\\"]) { try { await fill(t,\\\"01/15/2017\\\"); out.push(\\\"ok \\\"+t); break;} catch(e){ out.push(t+\\\": \\\"+String(e.message).slice(0,150)); } } return out;\"}"],"chars":800}
+{"at":38506,"ms":2,"tool":"see_app","args":["{\"text\":\"Payee\"}"],"chars":110}
+{"at":42231,"ms":100,"tool":"run","args":["{\"script\":\"await press(\\\"Add New\\\"); const a=await find(\\\"Payee\\\"); const b=await find(\\\"Category\\\"); const c=await find(\\\"\\\",{kind:\\\"combobox\\\"}); const d=await find(\\\"\\\",{kind:\\\"textbox\\\"}); return [a,b,c,d];\"}"],"chars":305}
+{"at":46305,"ms":390,"tool":"run","args":["{\"script\":\"await press(\\\"Add New\\\"); const r=[]; const f=await find(\\\"\\\",{kind:\\\"field\\\"}); r.push(f.length); try{await press(\\\"Payee\\\");}catch(e){r.push(e.message.slice(0,200))} r.push((await find(\\\"\\\",{kind:\\\"field\\\"})).length); r.push((await find(\\\"\\\",{closed:true})).slice(25,45).map(x=>x.kind+\\\":\\\"+x.name)); return r;\"}"],"chars":559}
+{"at":51056,"ms":775,"tool":"run","args":["{\"script\":\"await press(\\\"Add New\\\"); const r=[]; for (const n of [\\\"Date\\\",\\\"Payee\\\",\\\"Notes\\\",\\\"Category\\\",\\\"Payment\\\"]) r.push(await find(n,{closed:true})); return r;\"}"],"chars":515}
+{"at":56134,"ms":574,"tool":"run","args":["{\"script\":\"await press(\\\"Add New\\\"); const out=[]; const f=await find(\\\"\\\",{kind:\\\"field\\\"}); out.push(f.length); for (const t of [\\\"Date > field\\\",\\\"✓ > field\\\",\\\"Cancel > field\\\",\\\"Test Budget > field\\\",\\\"Bank of America > field\\\"]) { try { await fill(t,\\\"01/15/2017\\\"); out.push(\\\"ok \\\"+t); break;} catch(e){ out.push(t+\\\": \\\"+String(e.message).slice(0,80)); } } return out;\"}"],"chars":373}
+{"at":58306,"ms":2,"tool":"find","args":["{\"kind\":\"field\"}"],"chars":90}
+{"at":59871,"ms":1,"tool":"see_screen","args":[],"chars":90}

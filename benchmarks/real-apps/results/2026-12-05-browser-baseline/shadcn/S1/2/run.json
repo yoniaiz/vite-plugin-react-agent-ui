@@ -1,0 +1,167 @@
+{
+  "app": "shadcn",
+  "task": "S1",
+  "kind": "operate",
+  "round": 2,
+  "tools": "browser",
+  "startUrl": "http://localhost:6731/tasks",
+  "calls": 9,
+  "chars": 66077,
+  "done": true,
+  "seconds": 17.433,
+  "tokens": 182704,
+  "cost": 0.1307215,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "Succeeded, with a caveat: the save went through, but the table row never changed.\n\nI made 9 tool calls before `done`, plus `done` itself. After I saved TASK-1815, the app showed a toast confirming status \"in progress\" and priority \"high\". The table row still showed Todo and Low, and the dialog stayed open. I didn't re-check the row after that, so I can't confirm the change persisted. It may be a demo app that doesn't update its data.\n\nThe one hard part was that the filter field had to be used to find the task. Each snapshot was also very long.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "seeded": {
+        "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+        "status": "todo",
+        "label": "bug",
+        "priority": "low"
+      },
+      "submitted": [
+        {
+          "at": 1796504168786,
+          "title": "You submitted the following values:",
+          "text": "You submitted the following values:{\n  \"title\": \"Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.\",\n  \"status\": \"in progress\",\n  \"label\": \"bug\",\n  \"priority\": \"high\"\n}",
+          "payload": {
+            "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+            "status": "in progress",
+            "label": "bug",
+            "priority": "high"
+          }
+        }
+      ]
+    }
+  },
+  "record": {
+    "toasts": [
+      {
+        "at": 1796504168786,
+        "title": "You submitted the following values:",
+        "text": "You submitted the following values:{\n  \"title\": \"Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.\",\n  \"status\": \"in progress\",\n  \"label\": \"bug\",\n  \"priority\": \"high\"\n}",
+        "payload": {
+          "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+          "status": "in progress",
+          "label": "bug",
+          "priority": "high"
+        }
+      }
+    ],
+    "blocked": [],
+    "approvals": [],
+    "visited": [
+      "http://localhost:6731/tasks?filter=TASK-1815"
+    ],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 13560,
+    "stop_reason": "end_turn",
+    "session_id": "f1122e6a-4ef8-4939-bf6d-8ab730511183",
+    "total_cost_usd": 0.1307215,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 25766,
+      "cache_read_input_tokens": 155715,
+      "output_tokens": 1205,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 25766,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 179,
+          "cache_read_input_tokens": 30373,
+          "cache_creation_input_tokens": 185,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 185
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 1205,
+        "cacheReadInputTokens": 155715,
+        "cacheCreationInputTokens": 25766,
+        "webSearchRequests": 0,
+        "costUSD": 0.1307215,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 25766,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 10,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded, with a caveat: the save went through, but the table row never changed.\n\nI made 9 tool calls before `done`, plus `done` itself. After I saved TASK-1815, the app showed a toast confirming status \"in progress\" and priority \"high\". The table row still showed Todo and Low, and the dialog stayed open. I didn't re-check the row after that, so I can't confirm the change persisted. It may be a demo app that doesn't update its data.\n\nThe one hard part was that the filter field had to be used to find the task. Each snapshot was also very long.",
+    "ttft_ms": 1544,
+    "type": "result",
+    "duration_ms": 16316,
+    "uuid": "467576e3-19db-442a-b452-2cef0c222e90",
+    "ttft_stream_ms": 1195,
+    "time_to_request_ms": 404,
+    "first_content_frame_ms": 1196,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

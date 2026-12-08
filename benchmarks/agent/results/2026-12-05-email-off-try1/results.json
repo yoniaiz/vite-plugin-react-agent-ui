@@ -1,0 +1,101 @@
+{
+  "framework": "react-bridge-compare",
+  "task": "email-off",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 4,
+        "chars": 1448,
+        "seconds": 10.704,
+        "tokens": 35330,
+        "cost": 0.0318249,
+        "correct": true,
+        "message": "Succeeded. I made 4 tool calls before `done`, and `done` was a fifth.\n\nThe first call failed because I sent an empty search text. The second listed the Email switches. The third turned off Weekly digest and Mentions, confirmed Deploy failures was already off, and pressed \"Save settings\". All three Email switches read off before saving. I didn't touch the Slack notifications or anything else."
+      },
+      {
+        "library": "Base UI + bridge (steps)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1262,
+        "seconds": 10.008,
+        "tokens": 27580,
+        "cost": 0.0279387,
+        "correct": true,
+        "message": "Succeeded. I made 3 tool calls before `done`, so 4 including it.\n\nWeekly digest and Mentions were on in the Email notifications. I turned both off. Deploy failures was already off. The call verified all three as off before it pressed Save. The Slack notifications and everything else are unchanged. Nothing went wrong."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1855,
+        "seconds": 10.398,
+        "tokens": 28679,
+        "cost": 0.0172273,
+        "correct": true,
+        "message": "Succeeded. I made 3 tool calls before `done`, so 4 including it.\n\nFirst I listed the switches. Email \"Weekly digest\" and \"Mentions\" were on, and \"Deploy failures\" was already off. I turned off the first two, confirmed all three Email switches read off, and confirmed Slack \"Deploy failures\" still read on. Then I pressed \"Save settings\". Nothing went wrong.\n\nThe Slack \"New members\" switch (off) was in the first listing and I didn't touch it. I didn't re-read it after saving, and I didn't see a save confirmation message."
+      },
+      {
+        "library": "Base UI + bridge (steps)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1262,
+        "seconds": 9.561,
+        "tokens": 27703,
+        "cost": 0.0155754,
+        "correct": true,
+        "message": "Succeeded. I made 3 tool calls before `done`, plus `done` itself, so 4 in total.\n\nI turned off the two Email switches that were on, \"Weekly digest\" and \"Mentions\". \"Deploy failures\" was already off. The Slack settings and everything else were unchanged. The `operate` call confirmed all three Email switches read off, and then it pressed \"Save settings\".\n\nI used `find` first to see which Email switches were on, because the task didn't say which ones. Nothing else went wrong."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1064,
+        "seconds": 8.039,
+        "tokens": 20842,
+        "cost": 0.0129562,
+        "correct": true,
+        "message": "Succeeded. I used 2 tool calls: one `run` and one `done`.\n\n- **Changes:** The email switches for Weekly digest and Mentions were on, and I turned both off. Deploy failures was already off.\n- **Left alone:** I didn't touch the Slack notifications or any other settings.\n- **Save:** I pressed Save in the same script. The page reported both switches as off.\n- **Problems:** None."
+      },
+      {
+        "library": "Base UI + bridge (steps)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1262,
+        "seconds": 9.674,
+        "tokens": 27584,
+        "cost": 0.0149272,
+        "correct": true,
+        "message": "Succeeded. I made 3 tool calls before `done`, plus `done` itself, so 4 in total.\n\nWeekly digest and Mentions were on in the Email notifications, and I turned both off. Deploy failures was already off. The tool's reply showed all three off, and I pressed \"Save settings\" right after. I didn't touch the Slack notifications or anything else. Nothing went wrong."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge (run)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 1448,
+      "seconds": 10.398,
+      "tokens": 28679,
+      "cost": 0.0172273,
+      "correct": "3/3"
+    },
+    {
+      "library": "Base UI + bridge (steps)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 1262,
+      "seconds": 9.674,
+      "tokens": 27584,
+      "cost": 0.0155754,
+      "correct": "3/3"
+    }
+  ]
+}

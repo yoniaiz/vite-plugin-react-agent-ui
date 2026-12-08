@@ -1,0 +1,101 @@
+{
+  "framework": "react-bridge-compare",
+  "task": "email-off",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1667,
+        "seconds": 8.177,
+        "tokens": 21320,
+        "cost": 0.0265964,
+        "correct": true,
+        "message": "Succeeded, using 2 tool calls (not counting `done`).\n\nThe `run` script turned off the two Email notification switches that were on, Weekly digest and Mentions. Deploy failures was already off. It then pressed Save. The script's read-back showed all three Email switches off. I didn't touch the Slack notifications or any other settings.\n\nNothing went wrong. I didn't look at the page again after the save."
+      },
+      {
+        "library": "Base UI + bridge (steps)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1262,
+        "seconds": 9.568,
+        "tokens": 27680,
+        "cost": 0.0153811,
+        "correct": true,
+        "message": "Succeeded. I made 3 tool calls before `done`, plus `done` itself, so 4 in all.\n\nWeekly digest and Mentions were on in Email notifications, and I turned both off. Deploy failures was already off. The check showed all three Email switches off. I left the Slack notifications alone, then pressed Save settings.\n\nI used `find` first to see which Email switches were on, because the task didn't say which ones. Nothing went wrong."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 2402,
+        "seconds": 8.088,
+        "tokens": 21971,
+        "cost": 0.014439800000000001,
+        "correct": true,
+        "message": "Succeeded. I used 2 tool calls: one `run` and one `done`.\n\nThe Email section had two switches on, Weekly digest and Mentions. I turned both off. Deploy failures was already off. In the same script I checked that all three read off, then pressed \"Save settings\". I didn't touch the Slack notifications or anything else.\n\nNothing went wrong. I didn't look at the page again after saving."
+      },
+      {
+        "library": "Base UI + bridge (steps)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1262,
+        "seconds": 9.503,
+        "tokens": 27634,
+        "cost": 0.014988600000000001,
+        "correct": true,
+        "message": "Succeeded. I made 3 tool calls in total, plus `done`.\n\nWeekly digest and Mentions were the two email switches that were on. I turned both off. Deploy failures was already off. I didn't touch the Slack notifications. All three email switches read off before I pressed Save settings, and the save went through.\n\nNothing went wrong."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 2137,
+        "seconds": 10.158,
+        "tokens": 21881,
+        "cost": 0.0167513,
+        "correct": true,
+        "message": "I turned off the two Email notifications that were on, Weekly digest and Mentions, and saved the settings. Deploy failures was already off. I checked that all three read off before pressing Save settings. I didn't re-check the page after saving. Slack and everything else were left alone.\n\nI made 4 tool calls: one to turn the switches off, one to verify and save, one to finish the task, and one more. Nothing went wrong."
+      },
+      {
+        "library": "Base UI + bridge (steps)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1262,
+        "seconds": 9.424,
+        "tokens": 27637,
+        "cost": 0.0150186,
+        "correct": true,
+        "message": "The task succeeded. I made 3 tool calls to change the settings, plus the required `done` call, so 4 in total.\n\nWeekly digest and Mentions were on in Email notifications, so I turned both off. Deploy failures was already off. All three read off before I pressed Save settings, and I left the Slack notifications alone. Nothing went wrong."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge (run)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 2137,
+      "seconds": 8.177,
+      "tokens": 21881,
+      "cost": 0.0167513,
+      "correct": "3/3"
+    },
+    {
+      "library": "Base UI + bridge (steps)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 1262,
+      "seconds": 9.503,
+      "tokens": 27637,
+      "cost": 0.0150186,
+      "correct": "3/3"
+    }
+  ]
+}

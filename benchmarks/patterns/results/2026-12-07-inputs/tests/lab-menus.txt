@@ -1,0 +1,17 @@
+✔ Radix: a submenu path moves the file from the task's words, and the step says each level it opened (6432.833375ms)
+✔ Radix: a row's context menu is opened with a right click when its menu button doesn't hold the item (2282.638667ms)
+✔ Radix: a button shown only by CSS :hover fails, says why, and changes nothing (2209.667167ms)
+✔ MUI: a Pin button React renders on mouse enter is pressed by pointing at the row (2590.862833ms)
+✔ MUI: find() points at the row that holds the name, so the Pin button React renders on hover is listed (1224.526ms)
+✔ MUI: the note's context menu opens with a right click on its heading (2545.915625ms)
+✔ cmdk: see_screen shows the ⌘K hint, and key() opens the palette so the command runs (3240.56075ms)
+✔ cmdk: a press that finds nothing names the shortcut the page shows (1995.047666ms)
+✔ TanStack Virtual: find() scrolls the list to a contact further down and puts it back (5316.434959ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28106.864125

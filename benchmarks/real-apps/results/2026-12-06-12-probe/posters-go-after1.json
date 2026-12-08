@@ -1,0 +1,36 @@
+{
+ "calls": [
+  {
+   "ms": 70,
+   "r": "{\"note\":\"This map is read from the app's code, so it is approximate: labels that come from translations or from data are not listed by name, and the screen itself is the truth once you are there. Search it with text, or ask for one screen. In run, go(path) moves to a screen through the app's own router.\",\"screen\":[\"/invoices InvoiceList\",\"Go: go(\\\"/invoices\\\")\",\"Headings: Posters Galore, Invoice {record.id}, Date  , Order\",\"Controls: button (no label), button (no label), button (no label)\",\"Order: textbox (no label), link {productsById[item.product_id].reference} (from data)\",\"Links: → /products/:id\",\"Texts: \\\"Invoice\\\", \\\"&nbsp;\\\", \\\"Date\\\", \\\"resources.invoices.fields.customer_id\\\", \\\"resources.invoices.fields.address\\\"\",\"Not listed by name: 19 labels from data, 4 from translations\"]}"
+  },
+  {
+   "ms": 1,
+   "r": "{\"note\":\"This map is read from the app's code, so it is approximate: labels that come from translations or from data are not listed by name, and the screen itself is the truth once you are there. Search it with text, or ask for one screen. In run, go(path) moves to a screen through the app's own router.\",\"screen\":[\"/products ProductList\",\"Go: go(\\\"/products\\\")\",\"Controls: button (no label), button (no label), button (no label), button (no label), textbox \\\"resources.products.filters.best_sellers\\\", textbox \\\"resources.products.filters.average_sellers\\\", textbox \\\"resources.products.filters.low_sellers\\\", textbox \\\"resources.products.filters.never_sold\\\", textbox \\\"resources.products.filters.no_stock\\\", textbox \\\"resources.products.filters.low_stock\\\", textbox \\\"resources.products.filters.average_stock\\\", textbox \\\"resources.products.filters.enough_stock\\\", textbox {humanize(record.name)} (from data), textbox (no label)\",\"Texts: \\\"resources.products.filters.sales\\\", \\\"resources.products.filters.stock\\\", \\\"resources.products.filters.categories\\\"\",\"Not listed by name: 3 labels from data\"]}"
+  },
+  {
+   "ms": 401,
+   "r": "{\"ok\":true,\"value\":1,\"steps\":[{\"step\":1,\"target\":\"Posters\",\"did\":\"went to \\\"/products\\\" (ProductList) through the app's router\"}],\"values\":{}}"
+  },
+  {
+   "ms": 9,
+   "r": "{\"ok\":true,\"value\":1,\"steps\":[{\"step\":1,\"target\":\"/products\",\"did\":\"went to \\\"/products\\\" (ProductList) through the app's router\"}],\"values\":{}}"
+  },
+  {
+   "ms": 967,
+   "r": "{\"ok\":true,\"value\":1,\"steps\":[{\"step\":1,\"target\":\"/\",\"did\":\"went to \\\"/\\\" (DashboardComponent) through the app's router\"}],\"values\":{}}"
+  },
+  {
+   "ms": 163,
+   "r": "{\"ok\":true,\"value\":1,\"steps\":[{\"step\":1,\"target\":\"/products\",\"did\":\"went to \\\"/products\\\" (ProductList) through the app's router\"}],\"values\":{}}"
+  },
+  {
+   "ms": 3353,
+   "r": "{\"ok\":true,\"value\":0,\"steps\":[],\"values\":{}}"
+  },
+  {
+   "ms": 3176,
+   "r": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"Posters > Cat Nose 31.86x11.63, $20.78\\\" failed: nothing on the page is called \\\"Posters > Cat Nose 31.86x11.63, $20.78\\\". Looked through 5 more pages of the table. On screen now, appeared in this call: link \\\"Posters > Feather Ball 28.36x37.46, $64.40\\\", link \\\"Posters > Fog Pond 12.54x31.88, $25.98\\\", link \\\"Posters > Foggy Beach 11.8x38.86, $30.12\\\", link \\\"Posters > Forgotten Strawberries 37.14x21.78, $49.77\\\", link \\\"Posters > Fort Point 32.84x17.49, $28.85\\\", link \\\"Posters > Fresh Stream 22.98x26.2, $39.75\\\", link \\\"Posters > Fuzzy Forks 19.11x18.01, $21.78\\\", link \\\"Posters > Fuzzy Phone 26.47x33.64, $48.91\\\", link \\\"Posters > Gray Day 37.33x22.94, $49.84\\\", link \\\"Posters > Green Basket 10.86x34.99, $22.94\\\", link \\\"Posters > Green Birds 16.44x30.65, $25.31\\\", link \\\"Posters > Green Grass 38.11x30.62, $60.35\\\", link \\\"Posters > Handlebar Moustache 21.35x39.53, $45.29\\\", link \\\"Posters > Hands Clap 32.91x24.83, $45.85\\\" and 10 more.\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}"
+  }
+ ]
+}

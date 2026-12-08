@@ -1,0 +1,8 @@
+| Idea | From | How to measure |
+| --- | --- | --- |
+| Read the page once per step and reuse it, instead of a full `querySelectorAll("*")` plus accessible-name pass on every look, row-menu try and revealed place | 02 | `operate` ms for the benchmark task (now about 2 s) and for one step on a 1,000-row list; browser tests stay green |
+| When the target has a place path, open closed places whose names match a path segment first, and stop the ambiguity search once the other places can't hold that path | 02 | Places opened per step and `operate` ms on the benchmark task and on "nowhere" targets; ambiguity tests still refuse |
+| Shorten the `operate` answer: drop `did` text that repeats the label, and per-step changes that repeat `values` | 02 | Text read (now 1.9k chars), tokens, calls and correctness over 3 benchmark runs |
+| Type long values with `user.paste` (one input event) instead of key by key, when the field has no key handlers that matter | 02 | Fill ms for a 20-char and a 500-char value on Base UI and Ark UI fields; value saved and change callbacks still fire |
+| Try a cheaper model (Haiku) with the same descriptions, since the task now takes one planned call | 02 | Calls, correctness and cost per run for `--model haiku` vs `sonnet` on the two bridge rows, 3 runs each |
+| A small set of task paraphrases (the words models wrote in try1: "Role", "Confirm", "Email notifications" and similar) run as a first-call success check, so description and rule changes aren't tuned to one prompt | 02 | Share of paraphrased tasks done in one `operate` call, before and after each change; model cost per set |

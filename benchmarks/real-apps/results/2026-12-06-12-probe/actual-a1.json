@@ -1,0 +1,1 @@
+[{"tool":"run","args":{"script":"await press(\"Add New\"); await fill(\"Date\",\"2017-01-15\"); await fill(\"Payee\",\"Kroger\"); await fill(\"Notes\",\"proof-operate\"); await fill(\"Category\",\"Food\"); await fill(\"Payment\",\"12.34\"); await expect(\"Payment\",\"12.34\"); await press(\"Add\");"}},{"tool":"run","args":{"script":"return (await find(\"\",{})).length"}}]

@@ -1,0 +1,770 @@
+diff --git a/packages/bridge/src/finder.ts b/packages/bridge/src/finder.ts
+--- a/packages/bridge/src/finder.ts
++++ b/packages/bridge/src/finder.ts
+@@ -31,6 +31,13 @@
+   return { raw: target, places: segments, name }
+ }
+ 
++function withoutKind(wanted: Wanted): Wanted | null {
++  const last = wanted.name.at(-1)
++  if (wanted.name.length < 2 || !last) return null
++  if (![...kindWords("field"), ...kindWords("select")].includes(last)) return null
++  return { ...wanted, raw: wanted.raw.replace(/\s*\S+\s*$/, ""), name: wanted.name.slice(0, -1) }
++}
++
+ function takes(control: Control, action: Action | undefined) {
+   if (!action) return true
+   const roles = TAKES[action]
+@@ -117,4 +124,4 @@
+   return rows
+ }
+ 
+-export { find, findIn, parseTarget, rowsMatching, takes, type Found, type Wanted }
++export { find, findIn, parseTarget, rowsMatching, takes, type Found, type Wanted, withoutKind }
+diff --git a/packages/bridge/src/naming.ts b/packages/bridge/src/naming.ts
+--- a/packages/bridge/src/naming.ts
++++ b/packages/bridge/src/naming.ts
+@@ -214,4 +214,4 @@
+   return null
+ }
+ 
+-export { columnBox, inferName, type Inferred, isColumnHeader, SLACK }
++export { columnBox, columnHeaderAbove, inferName, type Inferred, isColumnHeader, SLACK }
+diff --git a/packages/bridge/src/reader.ts b/packages/bridge/src/reader.ts
+--- a/packages/bridge/src/reader.ts
++++ b/packages/bridge/src/reader.ts
+@@ -1,4 +1,4 @@
+-import { computeAccessibleName, getRole } from "dom-accessibility-api"
++import { computeAccessibleDescription, computeAccessibleName, getRole } from "dom-accessibility-api"
+ import type { Value } from "@agent-ui/types"
+ import { inferName } from "./naming"
+ import { collapse, quote, words } from "./text"
+@@ -101,6 +101,9 @@
+ 
+ const ROW_SELECTOR = "li, tr, [role=row], [role=listitem]"
+ 
++const NOTE = "data-agent-note"
++const NOTE_CAP = 400
++const DESCRIPTION_CAP = 160
+ const CONFIRM = "data-agent-confirm"
+ const SECRET = "data-agent-secret"
+ const HIDDEN = "data-agent-hidden"
+@@ -143,6 +146,33 @@
+   return ""
+ }
+ 
++function descriptionOf(control: Control) {
++  if (control.secret) return ""
++  const text = collapse(control.el.getAttribute("aria-description") || computeAccessibleDescription(control.el))
++  return text && text !== control.name ? text.slice(0, DESCRIPTION_CAP) : ""
++}
++
++function notesOf(el: Element | null) {
++  const notes: string[] = []
++  for (let at = el?.closest(`[${NOTE}]`) ?? null; at; at = at.parentElement?.closest(`[${NOTE}]`) ?? null) {
++    if (at.closest(`[${HIDDEN}]`)) continue
++    const text = collapse(at.getAttribute(NOTE) ?? "").slice(0, NOTE_CAP)
++    if (text) notes.push(text)
++  }
++  return notes
++}
++
++function notesOnScreen() {
++  const notes = new Set<string>()
++  for (const el of document.querySelectorAll(`[${NOTE}]`)) {
++    if (!el.closest(`[${HIDDEN}]`) && el.checkVisibility({ visibilityProperty: true })) {
++      const text = collapse(el.getAttribute(NOTE) ?? "").slice(0, NOTE_CAP)
++      if (text) notes.add(text)
++    }
++  }
++  return [...notes]
++}
++
+ function isSecret(el: Element) {
+   if (!(el instanceof HTMLInputElement)) {
+     return false
+@@ -476,6 +506,8 @@
+   }
+   const state = stateOf(control)
+   if (state.length) text += ` (${state.join(", ")})`
++  const description = descriptionOf(control)
++  if (description) text += ` described "${description}"`
+   if (control.row && control.row !== control.name) text += ` row "${control.row}"`
+   const path = placePath(control)
+   if (path.length) text += ` in ${path.join(" > ")}`
+@@ -506,11 +538,14 @@
+   CONTROL_ROLES,
+   type Control,
+   describe,
++  descriptionOf,
+   isShown,
+   kindWords,
+   label,
+   nameOf,
+   nameWords,
++  notesOf,
++  notesOnScreen,
+   openModal,
+   type Place,
+   placePath,
+diff --git a/packages/bridge/src/revealer.ts b/packages/bridge/src/revealer.ts
+--- a/packages/bridge/src/revealer.ts
++++ b/packages/bridge/src/revealer.ts
+@@ -1,9 +1,9 @@
+ import type { Action, Value } from "@agent-ui/types"
+ import { click, key, open } from "./driver"
+ import { type Found, findIn, rowsMatching, takes, type Wanted } from "./finder"
+-import { columnBox, isColumnHeader, SLACK } from "./naming"
++import { columnBox, columnHeaderAbove, isColumnHeader, SLACK } from "./naming"
+ import { type Control, placePath, readControls } from "./reader"
+-import { hasWords, quote, words } from "./text"
++import { collapse, hasWords, quote, words } from "./text"
+ 
+ type Closed = {
+   kind: "section" | "tab"
+@@ -323,8 +323,74 @@
+   return opened ? { control: opened, via: `pressed the cell under the column ${quote(header.name)} to edit it` } : null
+ }
+ 
++function columnOf(header: Control) {
++  const column = header.el.closest<HTMLElement>("th, [role=columnheader]") ?? header.el
++  return isColumnHeader(column) ? column : null
++}
++
++function textUnder(column: Element, row: Element) {
++  if (!column.isConnected || !row.isConnected) return null
++  if (row.getBoundingClientRect().top < column.getBoundingClientRect().bottom - SLACK) return null
++  row.scrollIntoView({ block: "nearest", inline: "nearest" })
++  const box = columnBox(column)
++  const band = bandOf(row)
++  const cell = document.elementFromPoint(box.left + box.width / 2, (band.top + band.bottom) / 2)
++  if (!(cell instanceof HTMLElement) || column.contains(cell) || !row.contains(cell)) return null
++  return collapse(cell instanceof HTMLInputElement || cell instanceof HTMLTextAreaElement ? cell.value : (cell.textContent ?? ""))
++}
++
++function regionAround(el: Element) {
++  const row = rowElementOf(el)
++  const height = row.getBoundingClientRect().height
++  let region = row
++  while (region.parentElement && region.parentElement !== document.body) {
++    if (region.parentElement.getBoundingClientRect().height > height * 3 + SLACK) break
++    region = region.parentElement
++  }
++  return region
++}
++
++function lastEditedRow() {
++  const row = lastRow?.deref()
++  return row?.isConnected ? row : null
++}
++
++function readCell(header: Control): { text: string; where: string } | null {
++  const column = columnOf(header)
++  const row = lastRow?.deref()
++  if (!column || !row) return null
++  const text = textUnder(column, row)
++  return text === null ? null : { text, where: `the cell under the column ${quote(header.name)}` }
++}
++
++function cellOf(control: Control): { column: Element; row: Element } | null {
++  if (control.nameFrom !== "column header") return null
++  const above = columnHeaderAbove(control.el)
++  return above ? { column: above.item, row: rowElementOf(control.el) } : null
++}
++
++function fieldUnderHeader(candidates: Control[]) {
++  const headers = candidates.filter((control) => control.role === "button" && columnOf(control))
++  const rest = candidates.filter((control) => !headers.includes(control))
++  if (!headers.length || rest.length !== 1) return null
++  const rect = rest[0].el.getBoundingClientRect()
++  const center = rect.left + rect.width / 2
++  return headers.every((header) => {
++    const box = columnBox(columnOf(header)!)
++    return center >= box.left - SLACK && center <= box.right + SLACK && rect.top >= box.bottom - SLACK
++  })
++    ? rest[0]
++    : null
++}
++
+ export {
+   type Asked,
++  cellOf,
++  fieldUnderHeader,
++  lastEditedRow,
++  readCell,
++  regionAround,
++  textUnder,
+   type Closed,
+   closedPlaces,
+   describePath,
+diff --git a/packages/bridge/src/runner.ts b/packages/bridge/src/runner.ts
+--- a/packages/bridge/src/runner.ts
++++ b/packages/bridge/src/runner.ts
+@@ -1,12 +1,13 @@
+ import type { Action, AgentChange, ApprovalRequest, OperateResult, Step, StepDone, Value } from "@agent-ui/types"
+ import { choose, fill, type Outcome, press, show, toggle } from "./driver"
+-import { type Found, findIn, parseTarget, takes } from "./finder"
++import { type Found, findIn, parseTarget, takes, withoutKind } from "./finder"
+ import {
+   type Control,
+   isMarkedHidden,
+   isShown,
+   label,
+   nameOf,
++  notesOf,
+   openModal,
+   placePath,
+   readControl,
+@@ -20,11 +21,13 @@
+ import { appPath, mapHint, placeFor, urlFor } from "./app"
+ import { loadMap } from "./map-source"
+ import { navigate } from "./navigate"
+-import { describePath, look, pagesNote, pageThrough, REACH, replay, revealCell, search } from "./revealer"
++import { cellOf, describePath, fieldUnderHeader, lastEditedRow, look, pagesNote, pageThrough, REACH, readCell, regionAround, replay, revealCell, search, textUnder } from "./revealer"
+ import { collapse, hasWords, quote, words } from "./text"
+ 
+-type Touched = { key: string; control: Control; value: Value }
++type Touched = { key: string; control: Control; value: Value; cell: { column: Element; row: Element } | null }
+ 
++type Resolved = { control: Control; via?: string; reads?: { text: string; where: string } }
++
+ type Undoable = {
+   step: number
+   el: HTMLElement
+@@ -42,6 +45,8 @@
+ 
+ type Session = {
+   start: Picture
++  seen: Set<Element>
++  notes: Set<string>
+   done: StepDone[]
+   touched: Map<Element, Touched>
+ }
+@@ -54,9 +59,13 @@
+ const ACTIONS: readonly Action[] = ["fill", "choose", "toggle", "press", "expect", "go"]
+ const ROWS = "li, tr, [role=row], [role=listitem]"
+ const LAYERS = "[role=dialog], [role=alertdialog], dialog[open], [role=menu], [role=listbox]"
++const NEAR_CAP = 14
++const NEAR_TEXT_CAP = 200
+ 
+ class StepError extends Error {}
+ 
++class Refused extends StepError {}
++
+ function rawValue(control: Control): string | boolean | null {
+   const { el } = control
+   if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) return el.checked
+@@ -173,19 +182,30 @@
+   return ""
+ }
+ 
+-async function resolve(step: Step): Promise<{ control: Control; via?: string; close?: () => Promise<void> }> {
++async function throughCell(control: Control, step: Step): Promise<Resolved | null> {
++  if (step.do === "expect") {
++    const reads = readCell(control)
++    return reads ? { control, reads } : null
++  }
++  if (takes(control, step.do)) return null
++  return revealCell(control, step)
++}
++
++async function resolve(step: Step): Promise<Resolved> {
+   const wanted = parseTarget(step.target)
+   const first = await look(wanted, step)
+   if (first.found.kind === "one") {
+     const { control } = first.found
+-    if (step.do !== "expect" && !takes(control, step.do) && !first.menu) {
+-      const cell = await revealCell(control, step)
++    if (!first.menu) {
++      const cell = await throughCell(control, step)
+       if (cell) return cell
+     }
+     const via = first.menu ? menuNote(first.menu) : first.confirm ? `took ${quote(step.target)} as the dialog's one answer that isn't a way out` : undefined
+     return { control, via }
+   }
+   if (first.found.kind === "many") {
++    const field = fieldUnderHeader(first.found.candidates)
++    if (field) return { control: field }
+     throw new StepError(
+       `${quote(step.target)} fits ${first.found.candidates.length} controls: ${candidatesText(first.found)}.${sayWhich(first.found.candidates, step.target, step.do, readControls().controls)}`
+     )
+@@ -193,6 +213,14 @@
+   if (first.note) {
+     throw new StepError(`nothing is called ${quote(step.target)}: ${first.note}`)
+   }
++  const bare = step.do === "fill" || step.do === "choose" || step.do === "expect" ? withoutKind(wanted) : null
++  if (bare) {
++    const again = await look(bare, step)
++    if (again.found.kind === "one" && !again.menu) {
++      const cell = await throughCell(again.found.control, step)
++      if (cell) return cell
++    }
++  }
+   const modal = openModal()
+   if (modal) {
+     throw new StepError(
+@@ -248,12 +276,12 @@
+   return `opened the menu ${quote(trigger.name)}`
+ }
+ 
+-function expectStep(control: Control, expected: Value): Outcome {
++function expectStep(control: Control, expected: Value, reads?: Resolved["reads"]): Outcome {
+   if (control.secret) {
+     return { ok: false, message: `${quote(control.name)} is secret, so it can't be checked` }
+   }
+   const value = valueOf(control)
+-  const actual = value === null ? control.row || control.name : value
++  const actual = reads ? reads.text : value === null ? control.row || control.name : value
+   const wantOnOff = onOff(expected)
+   if (typeof actual === "boolean") {
+     return wantOnOff === actual
+@@ -264,12 +292,13 @@
+   const ok =
+     collapse(text) === collapse(String(expected)) ||
+     (typeof expected === "string" && hasWords(words(text), words(expected)))
++  const where = reads ? `${reads.where} ` : ""
+   return ok
+-    ? { ok: true, did: `reads ${show(text)}, as expected` }
+-    : { ok: false, message: `${quote(control.name)} reads ${show(text)}, not ${show(expected)}` }
++    ? { ok: true, did: `${where}reads ${show(text)}, as expected` }
++    : { ok: false, message: `${reads ? reads.where : quote(control.name)} reads ${show(text)}, not ${show(expected)}` }
+ }
+ 
+-async function perform(step: Step, control: Control): Promise<Outcome> {
++async function perform(step: Step, control: Control, reads?: Resolved["reads"]): Promise<Outcome> {
+   if (step.do !== "expect" && !takes(control, step.do) && !(step.do === "choose" && control.role.startsWith("menuitem"))) {
+     if (!(step.do === "press" && control.role !== "textbox")) {
+       return { ok: false, message: `${control.kind} ${quote(control.name)} can't ${step.do}` }
+@@ -292,7 +321,7 @@
+     case "press":
+       return press(control)
+     default:
+-      return expectStep(control, step.value ?? null)
++      return expectStep(control, step.value ?? null, reads)
+   }
+ }
+ 
+@@ -317,9 +346,28 @@
+ }
+ 
+ function openSession(): Session {
+-  return { start: picture(), done: [], touched: new Map() }
++  return { start: picture(), seen: new Set(readControls().controls.map((control) => control.el)), notes: new Set(), done: [], touched: new Map() }
+ }
+ 
++function nearNow(session: Session, resolved: Control | null) {
++  const { controls, modal } = readControls()
++  const fresh = controls.filter((control) => !session.seen.has(control.el))
++  const focused = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null
++  const anchor = focused ?? lastEditedRow() ?? resolved?.el ?? null
++  const region = modal ?? (fresh.length ? null : anchor?.isConnected ? regionAround(anchor) : null)
++  const shown = region ? controls.filter((control) => region.contains(control.el)) : fresh
++  if (!shown.length) return ""
++  for (const note of notesOf(resolved?.el ?? anchor ?? modal)) session.notes.add(note)
++  const where = modal ? `in the open ${picture().layers.get(modal) ?? "dialog"}` : region ? "around it" : "appeared in this call"
++  const items = shown.slice(0, NEAR_CAP).map((control) => {
++    const value = valueOf(control)
++    return `${control.kind} ${quote(targetOf(control))}${value === null ? "" : ` = ${show(value)}`}`
++  })
++  const more = shown.length > NEAR_CAP ? ` and ${shown.length - NEAR_CAP} more` : ""
++  const text = region && !modal ? collapse(textOutsideControls(region)).slice(0, NEAR_TEXT_CAP) : ""
++  return ` On screen now, ${where}: ${items.join(", ")}${more}${text ? `; its text reads ${quote(text)}` : ""}.`
++}
++
+ async function goStep(session: Session, step: Step, number: number, turn: Turn): Promise<Value> {
+   const map = await loadMap().catch(() => null)
+   let place: ReturnType<typeof placeFor>
+@@ -330,7 +378,7 @@
+   }
+   const control = `screen ${quote(place.path)}`
+   const refused = await turn.allow({ step: number, do: "go", target: step.target, control })
+-  if (refused) throw new StepError(refused)
++  if (refused) throw new Refused(refused)
+   const from = appPath(map)
+   const url = urlFor(map, place.path)
+   const wanted = appPath(map, url)
+@@ -352,7 +400,25 @@
+ async function doStep(session: Session, step: Step, number: number, turn: Turn): Promise<Value> {
+   if (turn.signal.aborted) throw new StepError(STOPPED)
+   if (step.do === "go") return goStep(session, step, number, turn)
+-  const { control, via } = await resolve(step)
++  const held: { control: Control | null } = { control: null }
++  try {
++    return await actStep(session, { ...step, do: step.do }, number, turn, held)
++  } catch (caught) {
++    if (!(caught instanceof StepError) || caught instanceof Refused || turn.signal.aborted) throw caught
++    throw new StepError(`${failure(caught)}.${nearNow(session, held.control)}`)
++  }
++}
++
++async function actStep(
++  session: Session,
++  step: Step & { do: Exclude<Action, "go"> },
++  number: number,
++  turn: Turn,
++  held: { control: Control | null }
++): Promise<Value> {
++  const { control, via, reads } = await resolve(step)
++  held.control = control
++  for (const note of notesOf(control.el)) session.notes.add(note)
+   const key = label(control)
+   if (step.do !== "expect") {
+     const refused = await turn.allow({
+@@ -363,14 +429,15 @@
+       control: quoteKey(control),
+       ...(control.confirm !== undefined ? { confirm: control.confirm } : {}),
+     })
+-    if (refused) throw new StepError(refused)
++    if (refused) throw new Refused(refused)
+     if (!control.el.isConnected) throw new StepError(`${quote(key)} left the page while waiting for approval`)
+   }
+   const before = picture()
+   const at = location.href
+   const was = valueOf(control)
+   const previous = rawValue(control)
+-  const outcome = await perform(step, control)
++  const cell = step.do === "fill" || step.do === "choose" ? cellOf(control) : null
++  const outcome = await perform(step, control, reads)
+   if (!outcome.ok) throw new StepError(outcome.message)
+   const now = control.el.isConnected ? readControl(control.el) : control
+   const value = control.el.isConnected ? valueOf(now) : was
+@@ -383,7 +450,7 @@
+   } else if (step.do === "press") {
+     turn.changed({ step: number, do: "press", target: step.target, control: key, before: null, after: null })
+   }
+-  if (value !== null && step.do !== "press") session.touched.set(control.el, { key, control, value })
++  if (value !== null && step.do !== "press") session.touched.set(control.el, { key, control, value, cell })
+   const done: StepDone = {
+     step: number,
+     target: step.target,
+@@ -401,8 +468,9 @@
+ 
+ function closeSession(session: Session): Omit<OperateResult, "ok" | "error"> {
+   const values: Record<string, Value> = {}
+-  for (const { key, control, value } of session.touched.values()) {
+-    values[key] = control.el.isConnected && isShown(control.el) ? valueOf(readControl(control.el)) : value
++  for (const { key, control, value, cell } of session.touched.values()) {
++    if (control.el.isConnected && isShown(control.el)) values[key] = valueOf(readControl(control.el))
++    else values[key] = (cell && textUnder(cell.column, cell.row)) ?? value
+   }
+   const end = picture()
+   const appeared = [...end.layers].filter(([layer]) => !session.start.layers.has(layer)).map(([, name]) => name)
+@@ -412,6 +480,7 @@
+     ...(appeared.length ? { appeared } : {}),
+     ...(open.length ? { open } : {}),
+     values,
++    ...(session.notes.size ? { notes: [...session.notes] } : {}),
+   }
+ }
+ 
+diff --git a/packages/bridge/src/screen.ts b/packages/bridge/src/screen.ts
+--- a/packages/bridge/src/screen.ts
++++ b/packages/bridge/src/screen.ts
+@@ -1,6 +1,6 @@
+ import type { FindResult, ScreenResult, SeenControl } from "@agent-ui/types"
+ import { click } from "./driver"
+-import { kindWords, type Control, describe, nameOf, placePath, readControls, stateOf, targetOf, valueOf } from "./reader"
++import { kindWords, type Control, describe, descriptionOf, nameOf, notesOnScreen, placePath, readControls, stateOf, targetOf, valueOf } from "./reader"
+ import { closedPlaces, pagerButton, REACH, turnBack } from "./revealer"
+ import { hasWords, quote, words } from "./text"
+ 
+@@ -25,6 +25,7 @@
+     ...(place.length ? { place: place.join(" > ") } : {}),
+     ...(behind ? { behind } : {}),
+     ...(control.confirm ? { needsPerson: control.confirm } : {}),
++    ...(descriptionOf(control) ? { description: descriptionOf(control) } : {}),
+   }
+ }
+ 
+@@ -47,8 +48,10 @@
+ function seeScreen(): ScreenResult {
+   const { modal, shown, ...rest } = screenParts()
+   const lines = shown.map(describe)
++  const notes = notesOnScreen()
+   return {
+     controls: modal !== null ? [`open dialog ${quote(modal)}: only its controls can be used`, ...lines] : lines,
++    ...(notes.length ? { notes } : {}),
+     ...rest,
+   }
+ }
+diff --git a/packages/bridge/src/tools.ts b/packages/bridge/src/tools.ts
+--- a/packages/bridge/src/tools.ts
++++ b/packages/bridge/src/tools.ts
+@@ -42,7 +42,8 @@
+ 
+ const RUN_LINES = [
+   "Does a whole task on the page in one call: a short JavaScript script, with the final save in it.",
+-  "Write it straight from the words of the task and send it at once; don't look at the page first, even when what to do depends on the page: the script reads it, decides and acts in the same call.",
++  "Write it straight from the words of the task and send it at once when they make the steps plain; when what to do depends on the page, the script reads it, decides and acts in the same call.",
++  "On a screen you have not seen, when the task's words don't make the steps obvious (where to start a new entry, which button saves, what format a value takes), call see_screen once first, then send the whole script.",
+   "Inside, these async functions work the page the way a person would, and each acting one returns once the page has settled:",
+   'fill(target, text), choose(target, option), toggle(target, on), press(target), expect(target, value).',
+   'A target is a control\'s label, the text on its row, or its kind; put the place first when the task names one: "Billing > Auto renew". For an item in a row\'s menu put the row first: "Jane Doe > Archive".',
+@@ -58,7 +59,8 @@
+   "Only these functions reach the page: no DOM, network, storage or timers.",
+   'A control shown with "needs a person" waits for the person to approve its step, and throws when no person can.',
+   "The answer lists what each step changed, what appeared, what is open and the value of every control touched, plus your return value, so it is the check: no need to look again.",
+-  "If the script throws, the answer names the line; steps before it are done and stay done, so send only what is left.",
++  "notes in an answer are the app developer's notes on the part of the page a step landed in: follow them.",
++  "If the script throws, the answer names the line and what is on screen around the failed step; steps before it are done and stay done, so send only what is left.",
+   DATA_NOTE,
+ ]
+ 
+@@ -105,7 +107,8 @@
+   description: [
+     "Lists the controls on screen now, each with kind, name, value or state, row text and place, up to 40, then a count of the rest and the closed tabs and sections.",
+     'A control marked "needs a person" says what it does; a person must approve any step on it.',
+-    "Only needed when an answer leaves you unsure.",
++    "notes are the app developer's notes on parts of this screen, such as how to add an entry: follow them.",
++    "Call it once first on a screen you have not seen when the task's words don't make the steps obvious; otherwise only when an answer leaves you unsure.",
+     DATA_NOTE,
+   ].join(" "),
+   inputSchema: { type: "object", properties: {} },
+diff --git a/packages/bridge/test/app/notes.tsx b/packages/bridge/test/app/notes.tsx
+--- a/packages/bridge/test/app/notes.tsx
++++ b/packages/bridge/test/app/notes.tsx
+@@ -0,0 +1,44 @@
++import * as React from "react"
++import { createRoot } from "react-dom/client"
++
++function Notes() {
++  const [rows, setRows] = React.useState<string[]>([])
++  const [draft, setDraft] = React.useState(false)
++  return (
++    <main>
++      <button type="button">Help</button>
++      <section data-agent-note="The register lists transactions; dates are typed as MM/DD/YYYY.">
++        <h2>Register</h2>
++        <div data-agent-note="Add New opens a draft row; save it with the row's Add button.">
++          <button type="button" onClick={() => setDraft(true)}>
++            Add New
++          </button>
++          {draft && (
++            <div>
++              <label>
++                Date <input aria-description="Month first, like 01/31/2017" defaultValue="01/01/2017" />
++              </label>
++              <label>
++                Amount <input aria-describedby="amount-help" />
++              </label>
++              <span id="amount-help">Use a dot for cents</span>
++              <button type="button" onClick={() => (setRows((list) => [...list, "row"]), setDraft(false))}>
++                Add
++              </button>
++            </div>
++          )}
++        </div>
++        <output data-testid="rows">{rows.length}</output>
++      </section>
++      <div data-agent-hidden="" data-agent-note="Never shown to the agent.">
++        <button type="button">Secret thing</button>
++      </div>
++    </main>
++  )
++}
++
++function mount(root: HTMLElement) {
++  createRoot(root).render(<Notes />)
++}
++
++export { mount }
+diff --git a/packages/bridge/test/specs/notes.spec.ts b/packages/bridge/test/specs/notes.spec.ts
+--- a/packages/bridge/test/specs/notes.spec.ts
++++ b/packages/bridge/test/specs/notes.spec.ts
+@@ -0,0 +1,41 @@
++import { expect, type Page, test } from "@playwright/test"
++import type { RunResult, ScreenResult } from "@agent-ui/types"
++import { call, open } from "./helpers"
++
++const run = (page: Page, script: string) => call<RunResult>(page, "run", { script })
++
++const outer = "The register lists transactions; dates are typed as MM/DD/YYYY."
++const inner = "Add New opens a draft row; save it with the row's Add button."
++
++test.beforeEach(async ({ page }) => {
++  await open(page, "notes")
++})
++
++test("see_screen lists the developer notes on screen, but not inside a hidden mark", async ({ page }) => {
++  const screen = await call<ScreenResult>(page, "see_screen")
++  expect(screen.notes).toEqual([outer, inner])
++})
++
++test("a step returns the notes of where it landed, nearest first, once per call", async ({ page }) => {
++  const result = await run(page, `await press("Add New")\nawait fill("Date", "01/15/2017")\nawait press("Add")`)
++  expect(result.error).toBeUndefined()
++  expect(result.notes).toEqual([inner, outer])
++  await expect(page.getByTestId("rows")).toHaveText("1")
++  const outside = await run(page, `await press("Help")`)
++  expect(outside.notes).toBeUndefined()
++})
++
++test("a failed step returns the notes around it too", async ({ page }) => {
++  const result = await run(page, `await press("Add New")\nawait fill("Payee", "Kroger")`)
++  expect(result.ok).toBe(false)
++  expect(result.notes).toEqual([inner, outer])
++})
++
++test("controls carry their aria-description or aria-describedby text", async ({ page }) => {
++  await run(page, `await press("Add New")`)
++  const screen = await call<ScreenResult>(page, "see_screen")
++  expect(screen.controls).toContain('field "Date" = "01/01/2017" described "Month first, like 01/31/2017" in Register')
++  expect(screen.controls).toContain('field "Amount" = "" described "Use a dot for cents" in Register')
++  const items = await run(page, `return (await find("Date")).map((item) => item.description)`)
++  expect(items.value).toEqual(["Month first, like 01/31/2017"])
++})
+diff --git a/packages/bridge/test/specs/real-apps.spec.ts b/packages/bridge/test/specs/real-apps.spec.ts
+--- a/packages/bridge/test/specs/real-apps.spec.ts
++++ b/packages/bridge/test/specs/real-apps.spec.ts
+@@ -103,6 +103,41 @@
+     expect(result.steps[3].did).toContain('picked the option "Food"')
+   })
+ 
++  test("a cell named with its kind opens like the bare name, and reads its text once it closed", async ({ page }) => {
++    const result = await run(
++      page,
++      [
++        `await press("Add New")`,
++        `await fill("Date field", "01/15/2017")`,
++        `await fill("Payee field", "Kroger")`,
++        `await fill("Category field", "Food")`,
++        `await fill("Notes field", "proof-operate")`,
++        `await expect("Notes", "proof-operate")`,
++        `await fill("Payment field", "12.34")`,
++        `await expect("Date field", "01/15/2017")`,
++        `await expect("Payee", "Kroger")`,
++        `await press("Add")`,
++      ].join("\n")
++    )
++    expect(result.error).toBeUndefined()
++    expect(await stored(page, "__added")).toEqual([
++      { date: "01/15/2017", payee: "Kroger", notes: "proof-operate", category: "Food", payment: "12.34" },
++    ])
++    expect(result.steps[2].did).toContain('pressed the cell under the column "Payee" to edit it')
++    expect(result.steps[5].did).toContain('reads "proof-operate"')
++    expect(result.steps[7].did).toContain('the cell under the column "Date" reads "01/15/2017"')
++    expect(result.steps[8].did).toContain('the cell under the column "Payee" reads "Kroger"')
++  })
++
++  test("a failed step says what is on screen around it: what appeared in the call, or the row being edited", async ({ page }) => {
++    const appeared = await run(page, `await press("Add New")\nawait fill("Amount", "12.34")`)
++    expect(appeared.error?.message).toContain(
++      'On screen now, appeared in this call: field "Bank of America > Date field" = "01/01/2017", button "Bank of America > Cancel", button "Bank of America > Add".'
++    )
++    const around = await run(page, `await fill("Payee", "Kroger")\nawait fill("Amount", "12.34")`)
++    expect(around.error?.message).toContain('On screen now, around it: button "Bank of America > Cancel", button "Bank of America > Add"; its text reads "01/01/2017 Kroger".')
++  })
++
+   test("an autocomplete fails when no option matches, or several do, and lists the closest", async ({ page }) => {
+     const none = await run(page, `await press("Add New")\nawait fill("Payee", "Krogr")`)
+     expect(none.ok).toBe(false)
+diff --git a/packages/types/src/index.ts b/packages/types/src/index.ts
+--- a/packages/types/src/index.ts
++++ b/packages/types/src/index.ts
+@@ -22,6 +22,7 @@
+   appeared?: string[]
+   open?: string[]
+   values: Record<string, Value>
++  notes?: string[]
+ }
+ 
+ type RunResult = {
+@@ -33,6 +34,7 @@
+   appeared?: string[]
+   open?: string[]
+   values: Record<string, Value>
++  notes?: string[]
+   views?: ViewChange[]
+ }
+ 
+@@ -152,10 +154,12 @@
+   place?: string
+   behind?: string
+   needsPerson?: string
++  description?: string
+ }
+ 
+ type ScreenResult = {
+   controls: string[]
++  notes?: string[]
+   data?: DataSummary[]
+   actions?: string[]
+   more?: number
+diff --git a/packages/vite-plugin/src/bundle.test.ts b/packages/vite-plugin/src/bundle.test.ts
+--- a/packages/vite-plugin/src/bundle.test.ts
++++ b/packages/vite-plugin/src/bundle.test.ts
+@@ -0,0 +1,25 @@
++import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
++import { tmpdir } from "node:os"
++import path from "node:path"
++import { fileURLToPath } from "node:url"
++import { afterEach, expect, test } from "vitest"
++import { previousInputs } from "./bundle.ts"
++
++const CORE_FILE = fileURLToPath(new URL("./core.ts", import.meta.url))
++const made: string[] = []
++
++afterEach(() => {
++  for (const dir of made.splice(0)) rmSync(dir, { recursive: true, force: true })
++})
++
++test("a bundle built from another copy of the plugin is not reused", () => {
++  const base = mkdtempSync(path.join(tmpdir(), "agent-ui-bundle-"))
++  made.push(base)
++  const other = { mode: "development", core: "/elsewhere/packages/vite-plugin/src/core.ts", files: ["/elsewhere/packages/bridge/src/index.ts"], dir: "a" }
++  writeFileSync(path.join(base, "inputs.json"), JSON.stringify([other]))
++  expect(previousInputs(base, "development")).toBeNull()
++
++  const own = { mode: "development", core: CORE_FILE, files: [CORE_FILE], dir: "b" }
++  writeFileSync(path.join(base, "inputs.json"), JSON.stringify([other, own]))
++  expect(previousInputs(base, "development")).toEqual([CORE_FILE])
++})
+diff --git a/packages/vite-plugin/src/bundle.ts b/packages/vite-plugin/src/bundle.ts
+--- a/packages/vite-plugin/src/bundle.ts
++++ b/packages/vite-plugin/src/bundle.ts
+@@ -4,7 +4,7 @@
+ import { fileURLToPath } from "node:url"
+ import { build, type Rolldown } from "vite"
+ 
+-type Inputs = { mode: string; files: string[]; dir?: string }
++type Inputs = { mode: string; core?: string; files: string[]; dir?: string }
+ 
+ const CORE_FILE = fileURLToPath(new URL("./core.ts", import.meta.url))
+ const READINESS_FILE = fileURLToPath(new URL("./readiness-page.ts", import.meta.url))
+@@ -18,7 +18,7 @@
+ const SUCRASE_ESM_PARSER = "sucrase/dist/esm/parser/"
+ 
+ function signature(mode: string, files: string[]): string | null {
+-  const hash = createHash("sha256").update(mode)
++  const hash = createHash("sha256").update(`${mode}\n${CORE_FILE}`)
+   for (const file of [...files].sort()) {
+     let stat
+     try {
+@@ -31,10 +31,10 @@
+   return hash.digest("hex").slice(0, 16)
+ }
+ 
+-function previousInputs(base: string, mode: string): string[] | null {
++function previousInputs(base: string, mode: string, core = CORE_FILE): string[] | null {
+   try {
+     const inputs = JSON.parse(readFileSync(path.join(base, INPUTS_FILE), "utf8")) as Inputs[]
+-    return inputs.find((entry) => entry.mode === mode)?.files ?? null
++    return inputs.find((entry) => entry.mode === mode && entry.core === core)?.files ?? null
+   } catch {
+     return null
+   }
+@@ -56,7 +56,7 @@
+   try {
+     inputs = JSON.parse(readFileSync(path.join(base, INPUTS_FILE), "utf8")) as Inputs[]
+   } catch {}
+-  inputs = [...inputs.filter((entry) => entry.mode !== mode), { mode, files, dir }]
++  inputs = [...inputs.filter((entry) => entry.mode !== mode || entry.core !== CORE_FILE), { mode, core: CORE_FILE, files, dir }]
+   writeFileSync(path.join(base, INPUTS_FILE), JSON.stringify(inputs))
+   prune(base, inputs)
+ }
+@@ -123,4 +123,4 @@
+   return target
+ }
+ 
+-export { bundleRuntime }
++export { bundleRuntime, previousInputs }

@@ -1,0 +1,135 @@
+{
+  "pattern": 5,
+  "patternName": "Hover-only controls, nested and context menus",
+  "screen": "menus-radix",
+  "library": "Radix (shadcn/ui style)",
+  "task": "Download report-q3.pdf. Share budget.xlsx. Move notes.txt to the Archive folder. Duplicate logo.png.",
+  "calls": 12,
+  "chars": 6171,
+  "done": true,
+  "seconds": 26.387,
+  "tokens": 129398,
+  "cost": 0.0740791,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task only partly succeeded, and I made 11 tool calls (including `done`).\n\n- **Download report-q3.pdf:** done. The Download button was pressed.\n- **Move notes.txt to Archive:** probably done. I pressed Archive in the Move menu, but the row still read \"Inbox\" afterward and a menu stayed open. I couldn't confirm the move.\n- **Share budget.xlsx:** not done. There is no Share control. The row menu only has Rename and Move to.\n- **Duplicate logo.png:** not done. There is no Duplicate control either.\n\nI also opened the wrong row's menu once while trying to reach notes.txt. I didn't move anything from it.",
+  "error": null,
+  "correct": "no",
+  "failed": [
+    "hover-display: Shared files is unset, wanted [\"budget.xlsx\"]",
+    "submenu: notes.txt's folder is unset, wanted \"Archive\"",
+    "context-menu: Number of logo files is unset, wanted 2"
+  ],
+  "changes": 4,
+  "refusals": 0,
+  "checks": {
+    "hover-opacity": true,
+    "hover-display": "Shared files is unset, wanted [\"budget.xlsx\"]",
+    "submenu": "notes.txt's folder is unset, wanted \"Archive\"",
+    "context-menu": "Number of logo files is unset, wanted 2"
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 24051,
+    "stop_reason": "end_turn",
+    "session_id": "573ed5d0-cd9c-45cd-abc5-b6cf02cca659",
+    "total_cost_usd": 0.0740791,
+    "usage": {
+      "input_tokens": 26,
+      "cache_creation_input_tokens": 10016,
+      "cache_read_input_tokens": 117131,
+      "output_tokens": 2225,
+      "output_tokens_details": {
+        "thinking_tokens": 297
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10016,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 224,
+          "cache_read_input_tokens": 12024,
+          "cache_creation_input_tokens": 168,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 168
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 26,
+        "outputTokens": 2225,
+        "cacheReadInputTokens": 117131,
+        "cacheCreationInputTokens": 10016,
+        "webSearchRequests": 0,
+        "costUSD": 0.0740791,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 297,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 10016,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 13,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task only partly succeeded, and I made 11 tool calls (including `done`).\n\n- **Download report-q3.pdf:** done. The Download button was pressed.\n- **Move notes.txt to Archive:** probably done. I pressed Archive in the Move menu, but the row still read \"Inbox\" afterward and a menu stayed open. I couldn't confirm the move.\n- **Share budget.xlsx:** not done. There is no Share control. The row menu only has Rename and Move to.\n- **Duplicate logo.png:** not done. There is no Duplicate control either.\n\nI also opened the wrong row's menu once while trying to reach notes.txt. I didn't move anything from it.",
+    "ttft_ms": 1937,
+    "type": "result",
+    "duration_ms": 25142,
+    "uuid": "eb00aa40-705b-4bb1-83e4-09663391db0e",
+    "ttft_stream_ms": 1163,
+    "time_to_request_ms": 191,
+    "first_content_frame_ms": 1164,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "framework": "react",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI",
+        "tools": "browser",
+        "calls": 17,
+        "chars": 41002,
+        "seconds": 27.792,
+        "tokens": 296987,
+        "cost": 0.1502748,
+        "correct": true,
+        "message": "Succeeded, with one caveat: the app showed no \"saved\" message after I clicked Save settings, so I couldn't confirm the save from the page.\n\nI made 17 tool calls, counting `done`. Before saving I checked each setting:\n- The project name is Atlas.\n- Visibility is Internal.\n- Priya Shah shows as Admin.\n- Tom Becker is gone from the member list. I confirmed the removal dialog.\n- In Email, Deploy failures is on and Weekly digest is off. Mentions and Slack are unchanged.\n\nThe settings are spread over three tabs, and the Email panel was collapsed until I opened it. I did not go back to check the other tabs after saving."
+      },
+      {
+        "library": "Ark UI",
+        "tools": "browser",
+        "calls": 18,
+        "chars": 38665,
+        "seconds": 32.703,
+        "tokens": 309505,
+        "cost": 0.1477528,
+        "correct": true,
+        "message": "Succeeded, with one caveat: I clicked Save settings, but the page showed no confirmation message, so I couldn't confirm the save went through.\n\nI made 18 tool calls before `done`, 19 with it.\n\nBefore saving, I checked that these were set:\n- The project is named Atlas.\n- Visibility is Internal.\n- Priya Shah shows as Admin.\n- Tom Becker is gone from the member list. I confirmed the removal dialog.\n- Deploy failures is on and Weekly digest is off. I didn't touch Slack.\n\nOne click failed: clicking the Deploy failures checkbox directly timed out. Clicking its label worked."
+      },
+      {
+        "library": "ui-sdk",
+        "tools": "browser",
+        "calls": 17,
+        "chars": 41339,
+        "seconds": 26.286,
+        "tokens": 299700,
+        "cost": 0.1518523,
+        "correct": true,
+        "message": "Succeeded, though the app showed no save confirmation, so I can't confirm the save went through.\n\nI made 17 tool calls, not counting `done`. Before clicking Save, I checked each setting in the app:\n- The project name is Atlas and the visibility is Internal.\n- Priya Shah is an admin, and Tom Becker is gone after I confirmed the removal.\n- Under Email, Deploy failures is on and Weekly digest is off. Mentions is still on, and I didn't touch Slack.\n\nThe Email notifications section is collapsed by default, so I had to expand it first."
+      },
+      {
+        "library": "ui-sdk",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 2235,
+        "seconds": 8.899,
+        "tokens": 23749,
+        "cost": 0.040586199999999996,
+        "correct": true,
+        "message": "Succeeded, with 2 tool calls: one `act` that ran every step and the save, then `done`.\n\nThe `act` output shows these values:\n- The project name is Atlas and visibility is Internal.\n- Priya Shah's row reads \"Admin\".\n- Tom Becker's removal was confirmed in the dialog and his row is gone.\n- Email Deploy failures is on and Weekly digest is off.\n- Slack notifications were not touched.\n- \"Save settings\" was pressed.\n\nI didn't make a separate check after saving, so I haven't confirmed the page shows the saved state. Nothing went wrong."
+      }
+    ],
+    [
+      {
+        "library": "Base UI",
+        "tools": "browser",
+        "calls": 19,
+        "chars": 46078,
+        "seconds": 41.134,
+        "tokens": 270920,
+        "cost": 0.1153518,
+        "correct": true,
+        "message": "Succeeded, probably. I made 19 tool calls, including `done`.\n\nAll the settings were applied and checked before I clicked Save:\n- The project is renamed to Atlas.\n- Visibility is Internal.\n- Priya Shah is an admin.\n- Tom Becker is removed, after I confirmed the dialog.\n- Email notifications have Deploy failures on and Weekly digest off. I didn't touch Slack.\n\nAfter I clicked Save, the page showed no confirmation message, so I can't be sure it saved. One click timed out because the Members tab had been re-rendered and its refs changed. A fresh snapshot fixed that."
+      },
+      {
+        "library": "Ark UI",
+        "tools": "browser",
+        "calls": 19,
+        "chars": 39819,
+        "seconds": 32.086,
+        "tokens": 335638,
+        "cost": 0.13450020000000001,
+        "correct": true,
+        "message": "Succeeded, with no error shown on save, but the app gave no visible confirmation either. I made 20 tool calls before `done`.\n\nI renamed the project to Atlas and set visibility to Internal. I made Priya Shah an admin and removed Tom Becker after confirming the dialog. In Email notifications I turned on Deploy failures and turned off Weekly digest. I didn't touch Slack. I checked each value in the snapshots before saving.\n\nOne click on the Deploy failures checkbox timed out. Clicking its label worked instead."
+      },
+      {
+        "library": "ui-sdk",
+        "tools": "browser",
+        "calls": 17,
+        "chars": 41339,
+        "seconds": 28.054,
+        "tokens": 261940,
+        "cost": 0.1211363,
+        "correct": true,
+        "message": "Succeeded, as far as I can tell. I made 18 tool calls, including `done`. The app showed no save confirmation, so I can't confirm the save went through.\n\nBefore saving, I checked these values:\n- The project name was Atlas.\n- Visibility was Internal.\n- Priya Shah showed as Admin.\n- Tom Becker was gone from the member list, after I confirmed the removal.\n- Deploy failures was on and Weekly digest was off. Mentions stayed on, and I didn't open Slack.\n\nOne slip: I piped one command's output through `grep`, which broke the one-command rule. I didn't read or change any files."
+      },
+      {
+        "library": "ui-sdk",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 2235,
+        "seconds": 8.859,
+        "tokens": 23737,
+        "cost": 0.0165553,
+        "correct": true,
+        "message": "The task succeeded. I made 2 tool calls: one `act` and one `done`.\n\nThe single `act` did every step and the save. It renamed the project to Atlas and set visibility to Internal. It made Priya Shah an admin and removed Tom Becker after the confirm dialog. It turned Deploy failures on and Weekly digest off under Email. The Slack toggles were untouched. The final values showed each change in place, and the Save press ran without an error.\n\nNothing went wrong. I didn't re-read the page after saving, so the save is confirmed only by the lack of an error."
+      }
+    ],
+    [
+      {
+        "library": "Base UI",
+        "tools": "browser",
+        "calls": 17,
+        "chars": 41002,
+        "seconds": 27.295,
+        "tokens": 296982,
+        "cost": 0.131236,
+        "correct": true,
+        "message": "Succeeded, with 18 tool calls including `done`. The `done` tool printed only \"Done.\"\n\n- **General:** the project is renamed to Atlas and visibility is Internal.\n- **Members:** Priya Shah is an admin. Tom Becker is removed, and I confirmed the dialog.\n- **Email notifications:** Deploy failures is on and Weekly digest is off. Mentions and Slack are unchanged.\n\nI checked every value before saving. After the save click the page showed no confirmation message, so I couldn't confirm the save from the page. I didn't reopen the settings afterwards. The only snag was that the Email section starts collapsed, so I expanded it first."
+      },
+      {
+        "library": "Ark UI",
+        "tools": "browser",
+        "calls": 18,
+        "chars": 38665,
+        "seconds": 32.692,
+        "tokens": 309529,
+        "cost": 0.1287208,
+        "correct": true,
+        "message": "Succeeded, as far as I can tell. I made 20 tool calls, including `done`. The page showed no save confirmation, so I couldn't confirm the save from the page.\n\n- **Project:** the name is now Atlas and the visibility is Internal.\n- **Members:** Priya Shah is an admin, and Tom Becker is removed after I confirmed the dialog.\n- **Email notifications:** Deploy failures is on and Weekly digest is off. I didn't touch Slack.\n- **Verification:** I checked each value before saving.\n\nClicking the Deploy failures checkbox directly timed out. Clicking its label worked instead."
+      },
+      {
+        "library": "ui-sdk",
+        "tools": "browser",
+        "calls": 17,
+        "chars": 41339,
+        "seconds": 26.481,
+        "tokens": 299448,
+        "cost": 0.13213270000000002,
+        "correct": true,
+        "message": "The task succeeded, with 16 tool calls before `done`. After I clicked Save settings, the page showed no confirmation message. I couldn't confirm the save beyond that.\n\nBefore saving, I checked each setting:\n- **Name and visibility:** the project is named Atlas and set to Internal.\n- **Members:** Priya Shah shows as Admin. Tom Becker is gone from the list after I confirmed the removal.\n- **Email notifications:** Deploy failures is on and Weekly digest is off. Mentions stayed on.\n- **Slack:** I didn't open or change it."
+      },
+      {
+        "library": "ui-sdk",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 2235,
+        "seconds": 8.576,
+        "tokens": 23741,
+        "cost": 0.0165695,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `act` with all steps, then `done`.\n\nThe `act` call returned ok on every step. It renamed the project to Atlas, set visibility to Internal and made Priya Shah an admin. It removed Tom Becker after I confirmed the dialog. It turned Deploy failures on and Weekly digest off under Email, and left Slack as it was. It then pressed Save.\n\nI didn't run a separate check after saving. The values the call returned match what you asked for, and Slack's Deploy failures is still on. Nothing went wrong."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI",
+      "tools": "browser",
+      "calls": 17,
+      "chars": 41002,
+      "seconds": 27.792,
+      "tokens": 296982,
+      "cost": 0.131236,
+      "correct": "3/3"
+    },
+    {
+      "library": "Ark UI",
+      "tools": "browser",
+      "calls": 18,
+      "chars": 38665,
+      "seconds": 32.692,
+      "tokens": 309529,
+      "cost": 0.13450020000000001,
+      "correct": "3/3"
+    },
+    {
+      "library": "ui-sdk",
+      "tools": "browser",
+      "calls": 17,
+      "chars": 41339,
+      "seconds": 26.481,
+      "tokens": 299448,
+      "cost": 0.13213270000000002,
+      "correct": "3/3"
+    },
+    {
+      "library": "ui-sdk",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 2235,
+      "seconds": 8.859,
+      "tokens": 23741,
+      "cost": 0.0165695,
+      "correct": "3/3"
+    }
+  ]
+}

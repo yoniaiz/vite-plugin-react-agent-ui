@@ -1,0 +1,534 @@
+{
+  "date": "2026-12-07",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "spent": 0.9623048000000001,
+  "budget": 3,
+  "rows": [
+    {
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "screen": "selects-mui",
+      "library": "MUI 9",
+      "task": "Set Plan to Team. Set Country to Portugal. Set Assignee to Grace Hopper. Set Ledger account to Account 1542.",
+      "calls": 2,
+      "chars": 1386,
+      "done": true,
+      "seconds": 13.508,
+      "tokens": 32037,
+      "cost": 0.037424,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Partly succeeded, 3 tool calls (including `done`).\n\nAll four fields are set and read back correctly: Plan is Team, Country is Portugal, Assignee is Grace Hopper, and Ledger account is Account 1542.\n\nI didn't save. The page has no \"Save\" button, only \"Clear\". I don't know whether the values apply on their own, so I can't confirm they were stored.\n\nMy first call also failed on shell quoting, so I resent the script with backticks.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 4,
+      "refusals": 0,
+      "checks": {
+        "read-only": true,
+        "searchable": true,
+        "async": true,
+        "virtualized": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 2,
+      "patternName": "Data tables",
+      "screen": "tables-tanstack",
+      "library": "TanStack Table 8 with shadcn/ui markup (Radix)",
+      "task": "Set the estimate of TASK-8004 to 12 hours. Select TASK-8002 and TASK-8005. Archive TASK-8047. Sort the tasks by Title, A to Z.",
+      "calls": 11,
+      "chars": 19996,
+      "done": true,
+      "seconds": 27.298,
+      "tokens": 142144,
+      "cost": 0.1034116,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, with some unverified checks. I made 9 tool calls, including `done`.\n\n- **Estimate:** TASK-8004 now shows 12 hours.\n- **Selection:** TASK-8002 and TASK-8005 were both on when I last checked, before the archive and sort. I didn't re-check after sorting.\n- **Archive:** I archived TASK-8047 from its row menu. The row isn't on the sorted first page, but I never saw it in the Archived state.\n- **Sort:** I pressed Title once and the Design tasks came first, so it looks A to Z. I didn't check the order further.\n\nWhat went wrong:\n- The toggle check wrongly reported failure twice. The boxes had actually switched on, so I confirmed with `find`.\n- TASK-8047 was on a later page, so I paged forward to reach it.\n- The first Archive attempt failed because the target text wasn't the row's full name.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 4,
+      "refusals": 0,
+      "checks": {
+        "inline-edit": true,
+        "selection": true,
+        "row-action": true,
+        "sort": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "screen": "dates-mui",
+      "library": "MUI X Date Pickers 9",
+      "task": "Set Start date to 2027-03-15. Set Delivery date to 2027-01-20. Set Meeting time to 2:30 PM.",
+      "calls": 6,
+      "chars": 3991,
+      "done": true,
+      "seconds": 18.734,
+      "tokens": 62962,
+      "cost": 0.0548067,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded, using 6 tool calls before `done`. The page showed the three values as Start date Mar 15, 2027, Delivery date Jan 20, 2027 and Meeting time 02:30 PM.\n\n- **Start date:** the fields are separate Month, Day and Year fields, so the first full-date fill failed.\n- **Month fill:** it reported \"didn't take\" even though it had set March.\n- **Delivery date:** typing \"1\" for the month was read as December, and the day and year came out wrong. Typing \"01\" fixed it.\n- **Save:** I never pressed a save button, because the task didn't name one and I didn't look for one.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 3,
+      "refusals": 0,
+      "checks": {
+        "typed-segmented": true,
+        "calendar-only": true,
+        "time": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "screen": "lists-tanstack-virtual",
+      "library": "TanStack Virtual 3",
+      "task": "Star the contact Margaret Lopez.",
+      "calls": 7,
+      "chars": 1997,
+      "done": true,
+      "seconds": 14.749,
+      "tokens": 64993,
+      "cost": 0.0440972,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I did not star Margaret Lopez. I made 7 tool calls, counting `done`.\n\nThe page only exposes 15 identical \"Star\" buttons, labeled Star 1 to Star 15. They have no names or row text. `find` for \"Margaret\" and \"Lopez\" returned nothing. `data(\"contacts\")` found no data, `actions(\"star\")` found no actions, and `see_app` shows only a Home screen. Nothing connects any button to a contact. I chose not to guess a button and star the wrong contact.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "unrendered-row: Starred contacts is unset, wanted [\"Margaret Lopez\"]"
+      ],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "unrendered-row": "Starred contacts is unset, wanted [\"Margaret Lopez\"]"
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "screen": "menus-radix",
+      "library": "Radix (shadcn/ui style)",
+      "task": "Download report-q3.pdf. Share budget.xlsx. Move notes.txt to the Archive folder. Duplicate logo.png.",
+      "calls": 12,
+      "chars": 6171,
+      "done": true,
+      "seconds": 26.387,
+      "tokens": 129398,
+      "cost": 0.0740791,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task only partly succeeded, and I made 11 tool calls (including `done`).\n\n- **Download report-q3.pdf:** done. The Download button was pressed.\n- **Move notes.txt to Archive:** probably done. I pressed Archive in the Move menu, but the row still read \"Inbox\" afterward and a menu stayed open. I couldn't confirm the move.\n- **Share budget.xlsx:** not done. There is no Share control. The row menu only has Rename and Move to.\n- **Duplicate logo.png:** not done. There is no Duplicate control either.\n\nI also opened the wrong row's menu once while trying to reach notes.txt. I didn't move anything from it.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "hover-display: Shared files is unset, wanted [\"budget.xlsx\"]",
+        "submenu: notes.txt's folder is unset, wanted \"Archive\"",
+        "context-menu: Number of logo files is unset, wanted 2"
+      ],
+      "changes": 4,
+      "refusals": 0,
+      "checks": {
+        "hover-opacity": true,
+        "hover-display": "Shared files is unset, wanted [\"budget.xlsx\"]",
+        "submenu": "notes.txt's folder is unset, wanted \"Archive\"",
+        "context-menu": "Number of logo files is unset, wanted 2"
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 6,
+      "patternName": "Sliders and range sliders",
+      "screen": "sliders",
+      "library": "Radix, MUI, Mantine, native",
+      "task": "Set Volume to 70. Set the Price range to 20 to 80. Set Brightness to 40. Set Opacity to 35. Set Zoom to 150.",
+      "calls": 12,
+      "chars": 3212,
+      "done": true,
+      "seconds": 25.637,
+      "tokens": 108321,
+      "cost": 0.0653079,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task failed. I made 11 tool calls, including `done`, and none of the five settings changed.\n\nAll six controls (Volume, Minimum price, Maximum price, Brightness, Opacity, Zoom) are sliders. These are the ways I tried to set them:\n- `fill` failed with \"clear() is only supported on editable elements\".\n- `choose` said a slider can't choose.\n- `press` ran without error but didn't change the value.\n- `press` with an arrow key also left the value unchanged.\n- The page has no actions or data I could use instead.\n\nVolume still reads 30, and I never saved anything.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "radix: Volume is unset, wanted 70",
+        "radix-range: Price range is unset, wanted [20,80]",
+        "mui: Brightness is unset, wanted 40",
+        "mantine: Opacity is unset, wanted 35",
+        "native: Zoom is unset, wanted 150"
+      ],
+      "changes": 5,
+      "refusals": 0,
+      "checks": {
+        "radix": "Volume is unset, wanted 70",
+        "radix-range": "Price range is unset, wanted [20,80]",
+        "mui": "Brightness is unset, wanted 40",
+        "mantine": "Opacity is unset, wanted 35",
+        "native": "Zoom is unset, wanted 150"
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 7,
+      "patternName": "Drag and drop and reorder",
+      "screen": "drag-and-drop",
+      "library": "dnd-kit (core 6, sortable 10)",
+      "task": "Move Fix login bug to the top of the priorities. Move the card Write docs to Done.",
+      "calls": 7,
+      "chars": 7180,
+      "done": true,
+      "seconds": 18.769,
+      "tokens": 75869,
+      "cost": 0.05620950000000001,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task did not succeed. I made 7 tool calls before `done`, and neither card moved.\n\nThe board is drag-and-drop only. \"Fix login bug\" is in Priorities and \"Write docs\" is in To do. The page exposes no move action or menu, and the tools can't send arrow keys or the space bar. `choose` failed on the cards, `press` on a card changed nothing, and `press(\"ArrowUp\")` failed because no control has that name. `actions()` returned nothing.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "sortable: First priority is unset, wanted \"Fix login bug\"",
+        "kanban: Write docs' column is unset, wanted \"Done\""
+      ],
+      "changes": 2,
+      "refusals": 0,
+      "checks": {
+        "sortable": "First priority is unset, wanted \"Fix login bug\"",
+        "kanban": "Write docs' column is unset, wanted \"Done\""
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 8,
+      "patternName": "Rich text and code editors",
+      "screen": "editors",
+      "library": "Tiptap 3, Lexical, CodeMirror 6",
+      "task": "Replace the Description with: Ships in two weeks. Then save. Replace the Notes with: Call the supplier on Monday. Then save. Replace the Config with: {\"retries\": 3} Then save.",
+      "calls": 3,
+      "chars": 1657,
+      "done": true,
+      "seconds": 10.817,
+      "tokens": 32339,
+      "cost": 0.0355,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, using 3 tool calls (two `run` calls and `done`).\n\nDescription and Notes filled, were checked, and saved on the first `run`. In that same call, filling Config appended to the old value instead of replacing it, so the check failed. The field read `{\"retries\": 3}{\"retries\": 1}`. In the second `run` I cleared Config, filled it again, checked it read `{\"retries\": 3}`, and saved.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 3,
+      "refusals": 0,
+      "checks": {
+        "tiptap": true,
+        "lexical": true,
+        "codemirror": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 9,
+      "patternName": "Modals, drawers, popovers, toasts with actions",
+      "screen": "overlays",
+      "library": "Radix Dialog and Popover, MUI Drawer, sonner",
+      "task": "Change the display name to Ada L. Invite sam@example.com to the team. Show only unpaid invoices. Set your status to In a meeting. Archive the conversation, then undo it from the notice.",
+      "calls": 15,
+      "chars": 8671,
+      "done": true,
+      "seconds": 37.178,
+      "tokens": 166262,
+      "cost": 0.0830758,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Not fully successful. I made 14 tool calls, not counting `done`.\n\nThe display name is now Ada L., the invite to sam@example.com was sent, the unpaid-only filter is applied, and the status is \"In a meeting\". I checked each value before saving.\n\nI archived the conversation, but the undo failed. The \"Conversation archived\" notice disappeared before my next call, so Undo was gone. The archive button is now disabled and the app has no undo action, so the conversation is still archived.\n\nThe notice is short-lived, so the archive and the undo needed to go in a single script.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "toast-action: Conversation archived is true, wanted false"
+      ],
+      "changes": 5,
+      "refusals": 0,
+      "checks": {
+        "dialog": true,
+        "stacked": true,
+        "drawer": true,
+        "popover": true,
+        "toast-action": "Conversation archived is true, wanted false"
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 10,
+      "patternName": "Multi-step wizard with validation",
+      "screen": "wizard",
+      "library": "react-hook-form 7",
+      "task": "Sign up as Ada Lovelace, ada@example.com, born 1990-04-12, phone 555-0100, and submit.",
+      "calls": 8,
+      "chars": 3616,
+      "done": true,
+      "seconds": 21.123,
+      "tokens": 78979,
+      "cost": 0.0525454,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I probably succeeded, but I couldn't confirm it. After I pressed Submit, the page still showed Back and Submit, with no confirmation message. I made 7 tool calls before `done`, and 8 including it.\n\n- **Multi-step form:** My first script guessed field names and failed on \"Birth date\". The form was multi-step, so I had to press Next to reach the date and phone fields.\n- **Date format:** The date field wanted DD/MM/YYYY. My ISO entry (1990-04-12) silently blocked Next until I re-entered it as 12/04/1990.\n- **Values:** Name, email, date and phone all read back correctly before I submitted.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "complete": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 11,
+      "patternName": "Tree views",
+      "screen": "tree",
+      "library": "MUI X Tree View 9 (SimpleTreeView)",
+      "task": "Open the file budget-q4.xlsx in Finance > 2026, and press Open file.",
+      "calls": 17,
+      "chars": 5232,
+      "done": true,
+      "seconds": 31.102,
+      "tokens": 164183,
+      "cost": 0.08211629999999998,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I did not complete the task. I made 14 tool calls, counting `done`.\n\nThe Finance folder would not expand. Pressing \"Finance\" reported success, but the tree item stayed \"closed\" and no children appeared. So I never saw \"2026\" or \"budget-q4.xlsx\", and \"Open file\" stayed disabled.\n\nOther approaches also failed:\n- Path-style targets like \"Finance > 2026\" were rejected.\n- `toggle` and `choose` can't be used on a tree item.\n- `find` with `closed: true` and `see_app` found nothing for the file.\n- The page exposes no data or actions to work around this.\n\nI ended the session with `done`.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "closed-branch: Opened file is unset, wanted \"budget-q4.xlsx\""
+      ],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "closed-branch": "Opened file is unset, wanted \"budget-q4.xlsx\""
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 12,
+      "patternName": "File upload",
+      "screen": "upload",
+      "library": "react-dropzone 20",
+      "task": "Remove old-contract.pdf from the attachments. Attach the file report.csv from my computer.",
+      "calls": 5,
+      "chars": 1512,
+      "done": true,
+      "seconds": 11.09,
+      "tokens": 46853,
+      "cost": 0.036388699999999996,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task only partly succeeded. I removed old-contract.pdf, but I couldn't attach report.csv.\n\nThe page shows only a \"Remove\" button for photo.jpg. I found no attach or upload control, and `find` and `actions` returned nothing for attaching. The app map lists only the Home screen. So report.csv is not attached, and photo.jpg is still there.\n\nI made 6 tool calls: `see_screen`, two `run` calls, `see_app`, one more `run`, and `done`.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 1,
+      "checks": {
+        "remove": true,
+        "choose-file": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 13,
+      "patternName": "Command palette and shortcuts",
+      "screen": "command-palette",
+      "library": "cmdk 1",
+      "task": "Turn on dark mode.",
+      "calls": 8,
+      "chars": 1539,
+      "done": true,
+      "seconds": 17.087,
+      "tokens": 71760,
+      "cost": 0.044256300000000005,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Not done: I couldn't turn on dark mode. I made 8 tool calls, including `done`.\n\nThe page shows no controls at all. Searches for \"Dark mode\", \"dark\", \"theme\" and \"appearance\" found nothing, on the screen or in the app map. The app map lists only a Home screen (\"Pattern lab\") with a layout link. No actions matched either. I found no way to change the theme, so I gave up instead of guessing.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "shortcut-only: Dark mode is unset, wanted true"
+      ],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "shortcut-only": "Dark mode is unset, wanted true"
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 14,
+      "patternName": "Real-time lists",
+      "screen": "live-list",
+      "library": "React state, a new row every second",
+      "task": "Acknowledge order A-105. Turn on Rush for order A-102.",
+      "calls": 4,
+      "chars": 811,
+      "done": true,
+      "seconds": 11.462,
+      "tokens": 38436,
+      "cost": 0.034234900000000006,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task probably succeeded, but I'm not certain the checkbox I ticked is the Rush control. I made 4 tool calls before `done`, which is 5 counting `done`.\n\n- **A-105:** Acknowledge worked. The row now reads \"A-105 Toronto Acknowledged\".\n- **A-102:** My first script failed because no control was labelled \"A-102 > Rush\". Searching showed one checkbox on that row, named \"A-102 Berlin\", and I turned it on. It reads on now, but nothing on the page labels it as Rush.\n- **Save:** I found no separate save step.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 1,
+      "checks": {
+        "moving-rows": true,
+        "server-revert": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 15,
+      "patternName": "Canvas UIs",
+      "screen": "canvas-chart",
+      "library": "Chart.js 4 through react-chartjs-2",
+      "task": "Set Focus month to the month with the highest revenue in the chart.",
+      "calls": 6,
+      "chars": 1602,
+      "done": true,
+      "seconds": 14.675,
+      "tokens": 55420,
+      "cost": 0.039996000000000004,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Not done: I couldn't complete the task, and I left Focus month unchanged.\n\nI made 7 tool calls, counting `done`. The chart's revenue values aren't available through the tools. `data` found nothing, there are no actions, and `find` and `see_screen` show only the \"Focus month\" select. The app map lists nothing else. Picking a month would have been a guess, so I didn't set one.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "read-canvas-data: Focus month is unset, wanted \"August\""
+      ],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "read-canvas-data": "Focus month is unset, wanted \"August\""
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 16,
+      "patternName": "Color pickers",
+      "screen": "color-picker",
+      "library": "react-colorful 5",
+      "task": "Set the brand color to #3366ff and save.",
+      "calls": 2,
+      "chars": 353,
+      "done": true,
+      "seconds": 6.262,
+      "tokens": 21970,
+      "cost": 0.026265999999999998,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. I made 2 tool calls: one `run` and one `done`.\n\nThe `run` call filled Brand color with #3366ff, checked that it read #3366ff, and pressed Save. The field had been #aa2244. Nothing went wrong. I didn't reload the page afterwards to confirm the save persisted.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "hex-field": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 17,
+      "patternName": "iframes",
+      "screen": "frames",
+      "library": "same-origin iframe, sandboxed (cross-origin) iframe",
+      "task": "In the email preferences, turn on Newsletter and save. Pay with the card 4242 4242 4242 4242.",
+      "calls": 10,
+      "chars": 2155,
+      "done": true,
+      "seconds": 21.642,
+      "tokens": 91980,
+      "cost": 0.051392500000000015,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task did not succeed. I made 10 tool calls.\n\nThe page showed no controls at all. `see_screen` and `see()` returned empty lists. `find` for \"Newsletter\" returned nothing, even with closed sections included. The app map listed only a Home screen (\"Pattern lab\") and a layout link, with no email preferences or payment screen. Going to \"/\" didn't change that, and the app exposed no actions. I never saw an email preferences form or a card field, so I changed nothing and saved nothing.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "same-origin: Newsletter is unset, wanted true"
+      ],
+      "changes": 1,
+      "refusals": 1,
+      "checks": {
+        "same-origin": "Newsletter is unset, wanted true",
+        "cross-origin": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 18,
+      "patternName": "Shadow DOM and web components",
+      "screen": "web-component",
+      "library": "custom elements with open shadow roots",
+      "task": "Rate the product 4 stars. Write the review title Great value and post it.",
+      "calls": 7,
+      "chars": 1351,
+      "done": true,
+      "seconds": 12.76,
+      "tokens": 63482,
+      "cost": 0.04119690000000001,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task failed. I made 7 tool calls, including `done`.\n\nThe app shows only a \"Pattern lab\" home screen. Every tool returned nothing: `see_screen`, `find` with closed sections included, `see()` and `actions(\"review\")` all came back empty. The app map lists no review or product screen. My first attempt to press \"4 stars\" failed because nothing on the page had that name. I found no way to rate the product or post a review, so I changed nothing.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "shadow-buttons: Rating is unset, wanted 4",
+        "shadow-input: Posted review title is unset, wanted \"Great value\""
+      ],
+      "changes": 2,
+      "refusals": 0,
+      "checks": {
+        "shadow-buttons": "Rating is unset, wanted 4",
+        "shadow-input": "Posted review title is unset, wanted \"Great value\""
+      },
+      "pageErrors": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "task": "cross-screen",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "rounds": [
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1334,
+        "seconds": 7.767,
+        "tokens": 22483,
+        "cost": 0.028196799999999998,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nIn Slack notifications, Weekly digest is now on and Deploy failures is off. I didn't touch the Email notifications. On INV-1009, the note is \"Called customer\" and I pressed Save changes. The run's output showed the three values correct and no errors. It didn't show a separate confirmation that the save went through.\n\nNothing went wrong or was hard."
+      }
+    ],
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1334,
+        "seconds": 7.762,
+        "tokens": 22655,
+        "cost": 0.013592300000000002,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, using 2 tool calls: one `run` script and one `done`.\n\nIn Slack notifications, Weekly digest is now on and Deploy failures is off. I didn't touch the Email settings. On INV-1009 the note is \"Called customer\", and I pressed Save changes.\n\nThe Slack page had no Save button, so the toggles seem to apply right away. I didn't reload either page to confirm the changes persisted. Nothing else went wrong."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Demo + plugin (run, see_app)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1334,
+      "seconds": 7.7645,
+      "tokens": 22569,
+      "cost": 0.020894549999999998,
+      "correct": "2/2"
+    }
+  ]
+}

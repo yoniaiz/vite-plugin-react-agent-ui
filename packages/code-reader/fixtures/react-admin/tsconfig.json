@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": {
+      "react-admin": ["../stubs/react-admin.d.ts"],
+      "react-router": ["../stubs/react-router.d.ts"]
+    }
+  },
+  "include": ["src"]
+}

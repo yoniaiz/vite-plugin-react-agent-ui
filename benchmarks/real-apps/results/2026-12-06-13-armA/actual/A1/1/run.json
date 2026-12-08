@@ -1,0 +1,251 @@
+{
+  "app": "actual",
+  "task": "A1",
+  "kind": "operate",
+  "round": 1,
+  "tools": "agent",
+  "startUrl": "http://127.0.0.1:6733/accounts/332dddde-9ec7-45e0-985a-d00945c75fb5",
+  "calls": 10,
+  "chars": 117843,
+  "done": true,
+  "seconds": 24.101,
+  "tokens": 140493,
+  "cost": 0.0833641,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task succeeded. The transaction (2017-01-15, Kroger, Food, payment 12.34, notes \"proof-operate\") is saved. I confirmed it in the table's data. I made 9 tool calls before `done`, and 10 including it.\n\nProblems along the way:\n- The date field showed 01/01/2017 even though the fill reported success. I refilled it as 01/15/2017, and then it read correctly.\n- After saving, the new row didn't show up in the on-screen search. I had to check the table data to confirm it was there.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "rows": [
+        {
+          "id": "dfbe0d36-ed12-44ab-8272-64d031644517",
+          "account": "332dddde-9ec7-45e0-985a-d00945c75fb5",
+          "payee": "54cccd7c-f9cc-4d94-8b7a-c5300606a6f5",
+          "category": "c7c569a7-9a0f-4fdd-b7a1-4ea1dcdb951b",
+          "amount": -1234,
+          "date": "2017-01-15",
+          "schedule": null
+        }
+      ],
+      "total": 305,
+      "expectedTotal": 305
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [
+      {
+        "at": 1796551256489,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551256723,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Date",
+          "value": "2017-01-15",
+          "control": "field \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551256986,
+        "request": {
+          "step": 3,
+          "do": "fill",
+          "target": "Payee",
+          "value": "Kroger",
+          "control": "field \"Payee\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551257299,
+        "request": {
+          "step": 4,
+          "do": "fill",
+          "target": "Notes",
+          "value": "proof-operate",
+          "control": "select \"Notes\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551257551,
+        "request": {
+          "step": 5,
+          "do": "fill",
+          "target": "Category",
+          "value": "Food",
+          "control": "field \"Category\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551257958,
+        "request": {
+          "step": 6,
+          "do": "fill",
+          "target": "Payment",
+          "value": "12.34",
+          "control": "field \"Payment\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551261644,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Date",
+          "value": "01/15/2017",
+          "control": "field \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796551265502,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add",
+          "control": "button \"Add\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      }
+    ],
+    "visited": [],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 18291,
+    "stop_reason": "end_turn",
+    "session_id": "aba8af55-f7ce-4b35-ab7a-04fcdc9eb1e2",
+    "total_cost_usd": 0.0833641,
+    "usage": {
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 13089,
+      "cache_read_input_tokens": 125541,
+      "output_tokens": 1841,
+      "output_tokens_details": {
+        "thinking_tokens": 111
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 13089,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 173,
+          "cache_read_input_tokens": 15117,
+          "cache_creation_input_tokens": 148,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 148
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 1841,
+        "cacheReadInputTokens": 125541,
+        "cacheCreationInputTokens": 13089,
+        "webSearchRequests": 0,
+        "costUSD": 0.0833641,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 111,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 13089,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task succeeded. The transaction (2017-01-15, Kroger, Food, payment 12.34, notes \"proof-operate\") is saved. I confirmed it in the table's data. I made 9 tool calls before `done`, and 10 including it.\n\nProblems along the way:\n- The date field showed 01/01/2017 even though the fill reported success. I refilled it as 01/15/2017, and then it read correctly.\n- After saving, the new row didn't show up in the on-screen search. I had to check the table data to confirm it was there.",
+    "ttft_ms": 1693,
+    "type": "result",
+    "duration_ms": 23029,
+    "uuid": "2fea6b68-b16b-42dc-8519-fb91eb8ca437",
+    "ttft_stream_ms": 1293,
+    "time_to_request_ms": 397,
+    "first_content_frame_ms": 1294,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

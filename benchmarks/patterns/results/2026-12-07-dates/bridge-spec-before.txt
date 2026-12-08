@@ -1,0 +1,167 @@
+
+Running 8 tests using 1 worker
+
+[1/8] [chromium] › test/specs/dates.spec.ts:12:3 › dates, times and the rest of selects › a group of date spinbuttons is one date field: filled segment by segment in the field's order, read back as one value
+  1) [chromium] › test/specs/dates.spec.ts:12:3 › dates, times and the rest of selects › a group of date spinbuttons is one date field: filled segment by segment in the field's order, read back as one value 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: "date field \"Starts on\" in Dates"
+    Received array: ["number field \"Day\" = \"Empty\" in Dates > Starts on", "number field \"Month\" = \"Empty\" in Dates > Starts on", "number field \"Year\" = \"Empty\" in Dates > Starts on", "number field \"Hour\" = \"Empty\" in Dates > Wake up", "number field \"Minute\" = \"Empty\" in Dates > Wake up", "number field \"AM/PM\" = \"Empty\" in Dates > Wake up", "button \"Delivery\" (closed) in Dates", "select \"Tier\" = \"Select...\" in Dates", "field \"Snippet\" = \"old snippet\" in Dates"]
+
+      12 |   test("a group of date spinbuttons is one date field: filled segment by segment in the field's order, read back as one value", async ({ page }) => {
+      13 |     const screen = await call<ScreenResult>(page, "see_screen")
+    > 14 |     expect(screen.controls).toContain(`date field "Starts on" in Dates`)
+         |                             ^
+      15 |     expect(screen.controls.some((line) => line.startsWith("number field"))).toBe(false)
+      16 |     const result = await run(page, `await fill("Starts on", "2027-03-15")\nawait expect("Starts on", "March 15, 2027")`)
+      17 |     expect(result.error?.message).toBeUndefined()
+        at <repo>/packages/bridge/test/specs/dates.spec.ts:14:29
+
+    Error Context: test-results/dates-dates-times-and-the--7644b-rder-read-back-as-one-value-chromium/error-context.md
+
+
+[2/8] [chromium] › test/specs/dates.spec.ts:22:3 › dates, times and the rest of selects › a numeric date is read in the field's own order
+  2) [chromium] › test/specs/dates.spec.ts:22:3 › dates, times and the rest of selects › a numeric date is read in the field's own order 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: fill \"Starts on\" failed: nothing on the page is called \"Starts on\"."
+
+      22 |   test("a numeric date is read in the field's own order", async ({ page }) => {
+      23 |     const result = await run(page, `await fill("Starts on", "03/04/2027")`)
+    > 24 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      25 |     expect(await stored(page, "__date")).toBe("2027-04-03")
+      26 |   })
+      27 |
+        at <repo>/packages/bridge/test/specs/dates.spec.ts:24:35
+
+    Error Context: test-results/dates-dates-times-and-the--c1177-ad-in-the-field-s-own-order-chromium/error-context.md
+
+
+[3/8] [chromium] › test/specs/dates.spec.ts:28:3 › dates, times and the rest of selects › a time field takes a 12-hour time, meridiem included
+  3) [chromium] › test/specs/dates.spec.ts:28:3 › dates, times and the rest of selects › a time field takes a 12-hour time, meridiem included 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: fill \"Wake up\" failed: nothing on the page is called \"Wake up\"."
+
+      28 |   test("a time field takes a 12-hour time, meridiem included", async ({ page }) => {
+      29 |     const result = await run(page, `await fill("Wake up", "6:05 PM")`)
+    > 30 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      31 |     expect(result.steps[0].did).toBe(`time field "Dates > Wake up": filled "6:05 PM"; it reads "06:05 PM"`)
+      32 |     expect(await stored(page, "__time")).toBe("18:05")
+      33 |   })
+        at <repo>/packages/bridge/test/specs/dates.spec.ts:30:35
+
+    Error Context: test-results/dates-dates-times-and-the--7a1fd-hour-time-meridiem-included-chromium/error-context.md
+
+
+[4/8] [chromium] › test/specs/dates.spec.ts:35:3 › dates, times and the rest of selects › words that aren't a date fail before anything is typed
+  4) [chromium] › test/specs/dates.spec.ts:35:3 › dates, times and the rest of selects › words that aren't a date fail before anything is typed 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "\"next week\" doesn't read as a date for date field \"Starts on\""
+    Received string:    "Line 1: fill \"Starts on\" failed: nothing on the page is called \"Starts on\"."
+
+      35 |   test("words that aren't a date fail before anything is typed", async ({ page }) => {
+      36 |     const result = await run(page, `await fill("Starts on", "next week")`)
+    > 37 |     expect(result.error?.message).toContain(`"next week" doesn't read as a date for date field "Starts on"`)
+         |                                   ^
+      38 |     expect(await stored(page, "__date")).toBeNull()
+      39 |   })
+      40 |
+        at <repo>/packages/bridge/test/specs/dates.spec.ts:37:35
+
+    Error Context: test-results/dates-dates-times-and-the--3f50f-il-before-anything-is-typed-chromium/error-context.md
+
+
+[5/8] [chromium] › test/specs/dates.spec.ts:41:3 › dates, times and the rest of selects › a button that opens a calendar is filled by walking to the month with its wordless arrows, pressing the day and OK
+  5) [chromium] › test/specs/dates.spec.ts:41:3 › dates, times and the rest of selects › a button that opens a calendar is filled by walking to the month with its wordless arrows, pressing the day and OK 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: fill \"Delivery\" failed: button \"Delivery\" can't fill. On screen now, around it: button \"Dates > Delivery\"; its text reads \"Delivery\"."
+
+      41 |   test("a button that opens a calendar is filled by walking to the month with its wordless arrows, pressing the day and OK", async ({ page }) => {
+      42 |     const result = await run(page, `await fill("Delivery", "2027-03-15")\nawait expect("Delivery", "2027-03-15")`)
+    > 43 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      44 |     expect(result.steps[0].did).toBe(`button "Dates > Delivery": opened its calendar and picked 2027-03-15, then pressed "OK"; it reads "March 15, 2027"`)
+      45 |     expect(await stored(page, "__delivery")).toBe("2027-03-15")
+      46 |     await expect(page.getByRole("dialog")).toHaveCount(0)
+        at <repo>/packages/bridge/test/specs/dates.spec.ts:43:35
+
+    Error Context: test-results/dates-dates-times-and-the--44f11-ows-pressing-the-day-and-OK-chromium/error-context.md
+
+
+[6/8] [chromium] › test/specs/dates.spec.ts:49:3 › dates, times and the rest of selects › native date and time inputs are fields, set in their own format
+  6) [chromium] › test/specs/dates.spec.ts:49:3 › dates, times and the rest of selects › native date and time inputs are fields, set in their own format 
+
+    Error: expect(received).toContainEqual(expected) // deep equality
+
+    Expected value: StringMatching /^field "Remind at"/
+    Received array: ["number field \"Day\" = \"Empty\" in Dates > Starts on", "number field \"Month\" = \"Empty\" in Dates > Starts on", "number field \"Year\" = \"Empty\" in Dates > Starts on", "number field \"Hour\" = \"Empty\" in Dates > Wake up", "number field \"Minute\" = \"Empty\" in Dates > Wake up", "number field \"AM/PM\" = \"Empty\" in Dates > Wake up", "button \"Delivery\" (closed) in Dates", "select \"Tier\" = \"Select...\" in Dates", "field \"Snippet\" = \"old snippet\" in Dates"]
+
+      49 |   test("native date and time inputs are fields, set in their own format", async ({ page }) => {
+      50 |     const screen = await call<ScreenResult>(page, "see_screen")
+    > 51 |     expect(screen.controls).toContainEqual(expect.stringMatching(/^field "Remind at"/))
+         |                             ^
+      52 |     const result = await run(page, `await fill("Due", "March 15, 2027")\nawait fill("Remind at", "2:30 PM")\nawait expect("Remind at", "14:30")`)
+      53 |     expect(result.error?.message).toBeUndefined()
+      54 |     expect(result.steps.map((step) => step.did)).toEqual([
+        at <repo>/packages/bridge/test/specs/dates.spec.ts:51:29
+
+    Error Context: test-results/dates-dates-times-and-the--f00fc-lds-set-in-their-own-format-chromium/error-context.md
+
+
+[7/8] [chromium] › test/specs/dates.spec.ts:62:3 › dates, times and the rest of selects › a combobox whose input is too small to click opens through the box around it
+  7) [chromium] › test/specs/dates.spec.ts:62:3 › dates, times and the rest of selects › a combobox whose input is too small to click opens through the box around it 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: choose \"Tier\" failed: \"Tier\" didn't open its options. On screen now, around it: select \"Dates > Tier\" = \"Select...\"."
+
+      62 |   test("a combobox whose input is too small to click opens through the box around it", async ({ page }) => {
+      63 |     const result = await run(page, `await choose("Tier", "Pro")`)
+    > 64 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      65 |     expect(result.steps[0].did).toBe(`select "Dates > Tier": chose "Pro"`)
+      66 |     expect(await stored(page, "__tier")).toBe("Pro")
+      67 |   })
+        at <repo>/packages/bridge/test/specs/dates.spec.ts:64:35
+
+    Error Context: test-results/dates-dates-times-and-the--07378-s-through-the-box-around-it-chromium/error-context.md
+
+
+[8/8] [chromium] › test/specs/dates.spec.ts:69:3 › dates, times and the rest of selects › an editor that ignores clearing is replaced by select-all and paste
+  8) [chromium] › test/specs/dates.spec.ts:69:3 › dates, times and the rest of selects › an editor that ignores clearing is replaced by select-all and paste 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: fill \"Snippet\" failed: filling \"Snippet\" didn't take: it reads \"old snippetnew snippet\". On screen now, around it: field \"Dates > Snippet\" = \"old snippetnew snippet\"; its text reads \"old snippetnew snippet\"."
+
+      69 |   test("an editor that ignores clearing is replaced by select-all and paste", async ({ page }) => {
+      70 |     const result = await run(page, `await fill("Snippet", "new snippet")`)
+    > 71 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      72 |     expect(result.steps[0].did).toBe(`field "Dates > Snippet": filled "new snippet"`)
+      73 |     await expect(page.getByRole("textbox", { name: "Snippet" })).toHaveText("new snippet")
+      74 |   })
+        at <repo>/packages/bridge/test/specs/dates.spec.ts:71:35
+
+    Error Context: test-results/dates-dates-times-and-the--4745f-ced-by-select-all-and-paste-chromium/error-context.md
+
+
+  8 failed
+    [chromium] › test/specs/dates.spec.ts:12:3 › dates, times and the rest of selects › a group of date spinbuttons is one date field: filled segment by segment in the field's order, read back as one value 
+    [chromium] › test/specs/dates.spec.ts:22:3 › dates, times and the rest of selects › a numeric date is read in the field's own order 
+    [chromium] › test/specs/dates.spec.ts:28:3 › dates, times and the rest of selects › a time field takes a 12-hour time, meridiem included 
+    [chromium] › test/specs/dates.spec.ts:35:3 › dates, times and the rest of selects › words that aren't a date fail before anything is typed 
+    [chromium] › test/specs/dates.spec.ts:41:3 › dates, times and the rest of selects › a button that opens a calendar is filled by walking to the month with its wordless arrows, pressing the day and OK 
+    [chromium] › test/specs/dates.spec.ts:49:3 › dates, times and the rest of selects › native date and time inputs are fields, set in their own format 
+    [chromium] › test/specs/dates.spec.ts:62:3 › dates, times and the rest of selects › a combobox whose input is too small to click opens through the box around it 
+    [chromium] › test/specs/dates.spec.ts:69:3 › dates, times and the rest of selects › an editor that ignores clearing is replaced by select-all and paste 

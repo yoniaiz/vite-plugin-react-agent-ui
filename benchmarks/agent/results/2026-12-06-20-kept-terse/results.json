@@ -1,0 +1,59 @@
+{
+  "framework": "react-bridge-run",
+  "task": "paraphrase-terse",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 4,
+        "chars": 3103,
+        "seconds": 19.323,
+        "tokens": 39975,
+        "cost": 0.0388324,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded, using 4 tool calls before `done`.\n\nAll the requested changes were made and saved:\n- The project name is Atlas.\n- Visibility is Internal.\n- Priya Shah is now an admin.\n- Tom Becker was removed, and I confirmed the removal.\n- Email Deploy failures is on and Weekly digest is off.\n- Slack was left unchanged.\n\nThe first script failed. `choose` doesn't work on a member row's role, which sits in a row menu. I switched to pressing \"Priya Shah > Make admin\" and it worked. The save step came right after checks that the email toggles read as set. I didn't re-read the name or visibility after the save."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 5,
+        "chars": 2947,
+        "seconds": 20.906,
+        "tokens": 47673,
+        "cost": 0.03969930000000001,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded. I made 5 tool calls to operate the page, plus 1 `done` call, so 6 in total.\n\nThe first script failed at Priya Shah's role. The role is changed from a row menu, not a select. I then used \"Make admin\" in her row menu. The other steps worked: name Atlas, visibility Internal, Tom Becker removed with confirmation, Deploy failures on, Weekly digest off. I pressed Save last, and the page showed no error. I did not touch Slack.\n\nI did not reload the page to check that the saved settings persisted."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge (run)",
+      "tools": "agent",
+      "calls": 4,
+      "chars": 3103,
+      "seconds": 19.323,
+      "tokens": 39975,
+      "cost": 0.0388324,
+      "correct": "1/1"
+    },
+    {
+      "library": "Ark UI + bridge (run)",
+      "tools": "agent",
+      "calls": 5,
+      "chars": 2947,
+      "seconds": 20.906,
+      "tokens": 47673,
+      "cost": 0.03969930000000001,
+      "correct": "1/1"
+    }
+  ]
+}

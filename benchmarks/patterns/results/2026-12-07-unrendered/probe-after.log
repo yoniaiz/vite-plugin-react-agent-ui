@@ -1,0 +1,73 @@
+pattern lab: starting on http://localhost:6831
+pass               selects-mantine / read-only
+pass               selects-mantine / searchable
+pass               selects-mantine / async
+pass               selects-mantine / dependent
+pass               selects-react-select / read-only
+pass               selects-react-select / searchable
+pass               selects-react-select / async
+pass               selects-react-select / dependent
+pass               selects-react-select / multi
+pass               selects-mui / read-only
+pass               selects-mui / searchable
+pass               selects-mui / async
+pass               selects-mui / virtualized
+pass               tables-mui-x / inline-edit
+pass               tables-mui-x / selection
+pass               tables-mui-x / row-action
+pass               tables-mui-x / sort
+pass               tables-tanstack / inline-edit
+pass               tables-tanstack / selection
+pass               tables-tanstack / row-action
+pass               tables-tanstack / sort
+pass               dates-mui / typed-segmented
+pass               dates-mui / calendar-only
+pass               dates-mui / time
+pass               dates-react-aria / segmented
+pass               dates-react-aria / range
+pass               dates-react-aria / time
+pass               dates-mantine / typed
+pass               dates-mantine / calendar-only
+pass               dates-mantine / range
+pass               dates-mantine / time
+pass               lists-tanstack-virtual / unrendered-row
+pass               lists-react-window / unrendered-row
+pass               lists-feed / infinite-scroll
+pass               lists-feed / load-more
+pass               menus-radix / hover-opacity
+fail               menus-radix / hover-display: Line 1: press "budget.xlsx > Share" failed: nothing is called "budget.xlsx > Share": the menu "More actions" holds "Rename", "Move to ▸". On screen now, around 
+pass after a look  menus-radix / submenu: Line 1: press "notes.txt > Move to > Archive" failed: nothing is called "notes.txt > Move to > Archive": the menu "More actions" holds "Rename", "Move to ▸". On
+fail               menus-radix / context-menu: Line 1: press "logo.png > Duplicate" failed: nothing is called "logo.png > Duplicate": the menu "More actions" holds "Rename", "Move to ▸". On screen now, aroun
+fail               menus-mui / hover-js: Line 1: press "Grace Hopper > Pin" failed: nothing on the page is called "Grace Hopper > Pin".
+fail               menus-mui / context-menu: Line 1: press "Team note > Highlight" failed: nothing on the page is called "Team note > Highlight".
+fail               sliders / radix: Line 1: fill "Volume" failed: clear()` is only supported on editable elements.
+fail               sliders / radix-range: Line 1: fill "Minimum price" failed: clear()` is only supported on editable elements.
+pass               sliders / mui
+fail               sliders / mantine: Line 1: fill "Opacity" failed: clear()` is only supported on editable elements.
+pass               sliders / native
+fail               drag-and-drop / sortable
+fail               drag-and-drop / kanban
+pass               editors / tiptap
+pass               editors / lexical
+pass               editors / codemirror
+pass after a look  overlays / dialog: Line 1: fill "Display name" failed: nothing on the page is called "Display name".
+pass               overlays / stacked
+pass               overlays / drawer
+pass               overlays / popover
+fail               overlays / toast-action: Line 2: press "Undo" failed: nothing on the page is called "Undo". The step before it is done and stays done: send a script with only what is left.
+pass after a look  wizard / complete: Line 6: press "Next" failed: pressing "Next" didn't go on: the page stayed as it was, with an invalid field: "Date of birth" says "Use DD/MM/YYYY". On screen no
+pass               tree / closed-branch
+pass               upload / remove
+partial            upload / choose-file: Line 1: fill "Drag files here, or click to choose files" failed: nothing on the page is called "Drag files here, or click to choose files".
+fail               command-palette / shortcut-only: Line 1: press "Toggle dark mode" failed: nothing on the page is called "Toggle dark mode".
+pass               live-list / moving-rows
+pass               live-list / server-revert: A change didn't hold: "A-102 Berlin > Rush" went back to off after step 1 set it to on. The page undid it a moment later, so it isn't done.
+pass after a look  canvas-chart / read-canvas-data
+pass               color-picker / hex-field
+fail               frames / same-origin: Line 1: toggle "Newsletter" failed: nothing on the page is called "Newsletter".
+partial            frames / cross-origin: Line 1: fill "Card number" failed: nothing on the page is called "Card number".
+fail               web-component / shadow-buttons: Line 1: press "4 stars" failed: nothing on the page is called "4 stars".
+fail               web-component / shadow-input: Line 1: fill "Review title" failed: nothing on the page is called "Review title".
+
+{"pass":49,"passAfterLook":4,"partial":2,"fail":14,"cases":69}
+benchmarks/patterns/results/2026-12-07-unrendered/probe-after

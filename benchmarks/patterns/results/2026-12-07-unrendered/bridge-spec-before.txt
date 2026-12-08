@@ -1,0 +1,209 @@
+
+Running 10 tests using 1 worker
+
+[1/10] [chromium] › test/specs/unrendered.spec.ts:12:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a row of a virtualized list with no ARIA is reached by scrolling, and the rows are named by their text
+  1) [chromium] › test/specs/unrendered.spec.ts:12:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a row of a virtualized list with no ARIA is reached by scrolling, and the rows are named by their text 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: press \"Task 1500 > Archive\" failed: nothing on the page is called \"Task 1500 > Archive\"."
+
+      12 |   test("a row of a virtualized list with no ARIA is reached by scrolling, and the rows are named by their text", async ({ page }) => {
+      13 |     const result = await run(page, `await press("Task 1500 > Archive")`)
+    > 14 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      15 |     expect(result.steps[0].did).toMatch(/^button "Task 1500 Ana > Tasks > Archive": scrolled the list "Tasks" \d+ screens down, pressed$/)
+      16 |     expect(await stored(page, "__archived")).toEqual([1500])
+      17 |   })
+        at <repo>/packages/bridge/test/specs/unrendered.spec.ts:14:35
+
+    Error Context: test-results/unrendered-what-isn-t-rend-fc621-ows-are-named-by-their-text-chromium/error-context.md
+
+
+[2/10] [chromium] › test/specs/unrendered.spec.ts:19:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a target that isn't in the list says how far it scrolled, and the list goes back to where it was
+  2) [chromium] › test/specs/unrendered.spec.ts:19:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a target that isn't in the list says how far it scrolled, and the list goes back to where it was 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Scrolled the list \"Tasks\" to its end"
+    Received string:    "Line 1: press \"Task 9999 > Archive\" failed: nothing on the page is called \"Task 9999 > Archive\"."
+
+      19 |   test("a target that isn't in the list says how far it scrolled, and the list goes back to where it was", async ({ page }) => {
+      20 |     const result = await run(page, `await press("Task 9999 > Archive")`)
+    > 21 |     expect(result.error?.message).toContain(`Scrolled the list "Tasks" to its end`)
+         |                                   ^
+      22 |     expect(result.error?.message).toContain("then back.")
+      23 |     expect(await page.getByTestId("tasks").evaluate((el) => el.scrollTop)).toBe(0)
+      24 |   })
+        at <repo>/packages/bridge/test/specs/unrendered.spec.ts:21:35
+
+    Error Context: test-results/unrendered-what-isn-t-rend-a1205-t-goes-back-to-where-it-was-chromium/error-context.md
+
+
+[3/10] [chromium] › test/specs/unrendered.spec.ts:26:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a list that publishes aria-setsize says which rows are on the page, and the step says which row it reached
+  3) [chromium] › test/specs/unrendered.spec.ts:26:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a list that publishes aria-setsize says which rows are on the page, and the step says which row it reached 
+
+    Error: expect(received).toContainEqual(expected) // deep equality
+
+    Matcher error: received value must not be null nor undefined
+
+    Received has value: undefined
+
+      26 |   test("a list that publishes aria-setsize says which rows are on the page, and the step says which row it reached", async ({ page }) => {
+      27 |     const screen = await call<ScreenResult>(page, "see_screen")
+    > 28 |     expect(screen.lists).toContainEqual(expect.stringMatching(/^rows 1-\d+ of 3,000 are on the page in "Invoices"; a step that names another reaches it$/))
+         |                          ^
+      29 |     const found = await call<FindResult>(page, "find", { text: "INV-22500" })
+      30 |     expect(found.lists?.length).toBeGreaterThan(0)
+      31 |     const result = await run(page, `await press("INV-22500 > Pay")`)
+        at <repo>/packages/bridge/test/specs/unrendered.spec.ts:28:26
+
+    Error Context: test-results/unrendered-what-isn-t-rend-352e6-p-says-which-row-it-reached-chromium/error-context.md
+
+
+[4/10] [chromium] › test/specs/unrendered.spec.ts:37:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an infinite list loads more as it scrolls, waiting while it is busy
+  4) [chromium] › test/specs/unrendered.spec.ts:37:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an infinite list loads more as it scrolls, waiting while it is busy 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: press \"Update #95 > Like\" failed: nothing on the page is called \"Update #95 > Like\"."
+
+      37 |   test("an infinite list loads more as it scrolls, waiting while it is busy", async ({ page }) => {
+      38 |     const result = await run(page, `await press("Update #95 > Like")`)
+    > 39 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      40 |     expect(result.steps[0].did).toMatch(/^button "Update # 95 > Updates > Like": scrolled the list "Updates" \d+ screens? down, loading more 4 times, pressed$/)
+      41 |     expect(await stored(page, "__liked")).toBe(95)
+      42 |   })
+        at <repo>/packages/bridge/test/specs/unrendered.spec.ts:39:35
+
+    Error Context: test-results/unrendered-what-isn-t-rend-ae098-ls-waiting-while-it-is-busy-chromium/error-context.md
+
+
+[5/10] [chromium] › test/specs/unrendered.spec.ts:44:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a Load more button is pressed until the row shows, waiting while it reads Loading…, and another section's Show more is left alone
+  5) [chromium] › test/specs/unrendered.spec.ts:44:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a Load more button is pressed until the row shows, waiting while it reads Loading…, and another section's Show more is left alone 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: press \"Comment #35 > Flag\" failed: nothing on the page is called \"Comment #35 > Flag\"."
+
+      44 |   test("a Load more button is pressed until the row shows, waiting while it reads Loading…, and another section's Show more is left alone", async ({ page }) => {
+      45 |     const result = await run(page, `await press("Comment #35 > Flag")`)
+    > 46 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      47 |     expect(result.steps[0].did).toBe(`button "Comment # 35 > Comments > Flag": pressed "Load more" 3 times, pressed`)
+      48 |     expect(await stored(page, "__flagged")).toBe(35)
+      49 |     expect(await stored(page, "__photos")).toBeNull()
+        at <repo>/packages/bridge/test/specs/unrendered.spec.ts:46:35
+
+    Error Context: test-results/unrendered-what-isn-t-rend-e3c8a-n-s-Show-more-is-left-alone-chromium/error-context.md
+
+
+[6/10] [chromium] › test/specs/unrendered.spec.ts:52:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › pressing Load more by hand waits until it is ready again
+  6) [chromium] › test/specs/unrendered.spec.ts:52:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › pressing Load more by hand waits until it is ready again 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 2: press \"Load more\" failed: nothing on the page is called \"Load more\". The step before it is done and stays done: send a script with only what is left."
+
+      52 |   test("pressing Load more by hand waits until it is ready again", async ({ page }) => {
+      53 |     const result = await run(page, `await press("Load more")\nawait press("Load more")\nawait press("Comment #30 > Flag")`)
+    > 54 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      55 |     expect(await stored(page, "__flagged")).toBe(30)
+      56 |   })
+      57 |
+        at <repo>/packages/bridge/test/specs/unrendered.spec.ts:54:35
+
+    Error Context: test-results/unrendered-what-isn-t-rend-ca37a-its-until-it-is-ready-again-chromium/error-context.md
+
+
+[7/10] [chromium] › test/specs/unrendered.spec.ts:58:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a tree item under closed branches is reached by its path, and branches are places
+  7) [chromium] › test/specs/unrendered.spec.ts:58:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a tree item under closed branches is reached by its path, and branches are places 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: ArrayContaining ["tree item \"Projects\"", "tree item \"Archive\""]
+    Received: undefined
+
+      58 |   test("a tree item under closed branches is reached by its path, and branches are places", async ({ page }) => {
+      59 |     const screen = await call<ScreenResult>(page, "see_screen")
+    > 60 |     expect(screen.closed).toEqual(expect.arrayContaining([`tree item "Projects"`, `tree item "Archive"`]))
+         |                           ^
+      61 |     const result = await run(page, `await press("Projects > Atlas > notes.md")`)
+      62 |     expect(result.error?.message).toBeUndefined()
+      63 |     expect(result.steps[0].did).toBe(`tree item "Files > Projects > Atlas > notes.md": opened tree item "Projects" > tree item "Atlas", pressed`)
+        at <repo>/packages/bridge/test/specs/unrendered.spec.ts:60:27
+
+    Error Context: test-results/unrendered-what-isn-t-rend-46a80-ath-and-branches-are-places-chromium/error-context.md
+
+
+[8/10] [chromium] › test/specs/unrendered.spec.ts:67:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an open branch is named by its own row, not by its children
+  8) [chromium] › test/specs/unrendered.spec.ts:67:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an open branch is named by its own row, not by its children 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: "tree item \"Projects\" (open) in Files"
+    Received array: ["tree item \"Projects\" (closed) in Files", "tree item \"Archive\" (closed) in Files"]
+
+      68 |     await run(page, `await press("Projects")`)
+      69 |     const found = await call<FindResult>(page, "find", { kind: "tree item" })
+    > 70 |     expect(found.found).toContain(`tree item "Projects" (open) in Files`)
+         |                         ^
+      71 |     expect(found.found).toContain(`tree item "Atlas" (closed) in Files > Projects`)
+      72 |   })
+      73 |
+        at <repo>/packages/bridge/test/specs/unrendered.spec.ts:70:25
+
+    Error Context: test-results/unrendered-what-isn-t-rend-df8d9-own-row-not-by-its-children-chromium/error-context.md
+
+
+[9/10] [chromium] › test/specs/unrendered.spec.ts:74:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an option far down a virtualized listbox is reached by typing its first letters
+  9) [chromium] › test/specs/unrendered.spec.ts:74:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an option far down a virtualized listbox is reached by typing its first letters 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: choose \"Fruit\" failed: in \"Fruit\" there is no option \"Yak\". Its options, closest first: \"Option 1\", \"Option 2\", \"Option 3\", \"Option 4\", \"Option 5\", \"Option 6\", \"Option 7\", \"Option 8\", \"Option 9\", \"Option 10\", \"Option 11\", \"Option 12\", \"Option 13\", \"Option 14\". On screen now, appeared in this call: option \"Pick > Fruit > Option 1\" = off, option \"Pick > Fruit > Option 2\" = off, option \"Pick > Fruit > Option 3\" = off, option \"Pick > Fruit > Option 4\" = off, option \"Pick > Fruit > Option 5\" = off, option \"Pick > Fruit > Option 6\" = off, option \"Pick > Fruit > Option 7\" = off, option \"Pick > Fruit > Option 8\" = off, option \"Pick > Fruit > Option 9\" = off, option \"Pick > Fruit > Option 10\" = off, option \"Pick > Fruit > Option 11\" = off, option \"Pick > Fruit > Option 12\" = off, option \"Pick > Fruit > Option 13\" = off, option \"Pick > Fruit > Option 14\" = off."
+
+      74 |   test("an option far down a virtualized listbox is reached by typing its first letters", async ({ page }) => {
+      75 |     const result = await run(page, `await choose("Fruit", "Yak")`)
+    > 76 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      77 |     expect(await stored(page, "__fruit")).toBe("Yak")
+      78 |   })
+      79 |
+        at <repo>/packages/bridge/test/specs/unrendered.spec.ts:76:35
+
+    Error Context: test-results/unrendered-what-isn-t-rend-4c68d-by-typing-its-first-letters-chromium/error-context.md
+
+
+[10/10] [chromium] › test/specs/unrendered.spec.ts:80:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › data() reads an array the app keeps at module level
+  10) [chromium] › test/specs/unrendered.spec.ts:80:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › data() reads an array the app keeps at module level 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: no data on the page matches \"items\". Data here: Tasks.useScroll, Invoices.useScroll, Picker.useScroll."
+
+      80 |   test("data() reads an array the app keeps at module level", async ({ page }) => {
+      81 |     const result = await run(page, `const tasks = await data("items")\nreturn tasks.length`)
+    > 82 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      83 |     expect(result.value).toBe(2000)
+      84 |   })
+      85 | })
+        at <repo>/packages/bridge/test/specs/unrendered.spec.ts:82:35
+
+    Error Context: test-results/unrendered-what-isn-t-rend-ca5f0-e-app-keeps-at-module-level-chromium/error-context.md
+
+
+  10 failed
+    [chromium] › test/specs/unrendered.spec.ts:12:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a row of a virtualized list with no ARIA is reached by scrolling, and the rows are named by their text 
+    [chromium] › test/specs/unrendered.spec.ts:19:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a target that isn't in the list says how far it scrolled, and the list goes back to where it was 
+    [chromium] › test/specs/unrendered.spec.ts:26:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a list that publishes aria-setsize says which rows are on the page, and the step says which row it reached 
+    [chromium] › test/specs/unrendered.spec.ts:37:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an infinite list loads more as it scrolls, waiting while it is busy 
+    [chromium] › test/specs/unrendered.spec.ts:44:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a Load more button is pressed until the row shows, waiting while it reads Loading…, and another section's Show more is left alone 
+    [chromium] › test/specs/unrendered.spec.ts:52:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › pressing Load more by hand waits until it is ready again 
+    [chromium] › test/specs/unrendered.spec.ts:58:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a tree item under closed branches is reached by its path, and branches are places 
+    [chromium] › test/specs/unrendered.spec.ts:67:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an open branch is named by its own row, not by its children 
+    [chromium] › test/specs/unrendered.spec.ts:74:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an option far down a virtualized listbox is reached by typing its first letters 
+    [chromium] › test/specs/unrendered.spec.ts:80:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › data() reads an array the app keeps at module level 

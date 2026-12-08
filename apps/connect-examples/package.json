@@ -1,0 +1,37 @@
+{
+  "name": "connect-examples",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ag-ui/client": "1.0.5",
+    "@agent-ui/connect": "workspace:*",
+    "@ai-sdk/openai": "3.0.147",
+    "@ai-sdk/provider": "4.0.40",
+    "@ai-sdk/react": "^4.0.196",
+    "@assistant-ui/react": "^0.15.38",
+    "@assistant-ui/react-ai-sdk": "^1.4.25",
+    "@copilotkit/react-core": "^1.91.0",
+    "@copilotkit/runtime": "1.91.0",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@openrouter/ai-sdk-provider": "3.1.0",
+    "ai": "^7.1.1",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "rxjs": "7.8.1"
+  },
+  "devDependencies": {
+    "@agent-ui/vite-plugin": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

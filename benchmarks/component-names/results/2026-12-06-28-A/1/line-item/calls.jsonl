@@ -1,0 +1,3 @@
+{"at":2575,"ms":345,"tool":"run","args":["{\"script\":\"const items = await find(\\\"\\\", {}); return items.map(i=>({t:i.target,k:i.kind,n:i.name,r:i.row,p:i.place}));\"}"],"chars":1321}
+{"at":6235,"ms":4,"tool":"see_screen","args":[],"chars":4057}
+{"at":7824,"ms":12,"tool":"run","args":["{\"script\":\"await act(\\\"removeLineItem\\\",\\\"line-2\\\"); return (await find(\\\"Description\\\")).map(i=>i.value);\"}"],"chars":148}

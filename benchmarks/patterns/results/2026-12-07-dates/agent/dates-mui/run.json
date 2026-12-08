@@ -1,0 +1,130 @@
+{
+  "pattern": 3,
+  "patternName": "Date and time pickers",
+  "screen": "dates-mui",
+  "library": "MUI X Date Pickers 9",
+  "task": "Set Start date to 2027-03-15. Set Delivery date to 2027-01-20. Set Meeting time to 2:30 PM.",
+  "calls": 2,
+  "chars": 1135,
+  "done": true,
+  "seconds": 9.838,
+  "tokens": 23139,
+  "cost": 0.030054,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task succeeded, with one caveat. I made 2 tool calls before `done`, which makes 3 counting `done`.\n\nAll three fields hold the right values: Start date is 03/15/2027, Delivery date is 01/20/2027 and Meeting time is 02:30 PM. A check in the script confirmed each one.\n\nMy script ended with a press on \"Save\", and that failed because the page has no Save button. The fields had already been set and checked by then, so I assumed nothing more was needed. I didn't look for another way to save.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 3,
+  "refusals": 0,
+  "checks": {
+    "typed-segmented": true,
+    "calendar-only": true,
+    "time": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 5238,
+    "stop_reason": "end_turn",
+    "session_id": "10caa572-c0ff-47a7-a88d-f07653396547",
+    "total_cost_usd": 0.030054,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 5729,
+      "cache_read_input_tokens": 16860,
+      "output_tokens": 544,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5729,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 168,
+          "cache_read_input_tokens": 7746,
+          "cache_creation_input_tokens": 159,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 159
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 544,
+        "cacheReadInputTokens": 16860,
+        "cacheCreationInputTokens": 5729,
+        "webSearchRequests": 0,
+        "costUSD": 0.030054,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 5729,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task succeeded, with one caveat. I made 2 tool calls before `done`, which makes 3 counting `done`.\n\nAll three fields hold the right values: Start date is 03/15/2027, Delivery date is 01/20/2027 and Meeting time is 02:30 PM. A check in the script confirmed each one.\n\nMy script ended with a press on \"Save\", and that failed because the page has no Save button. The fields had already been set and checked by then, so I assumed nothing more was needed. I didn't look for another way to save.",
+    "ttft_ms": 1948,
+    "type": "result",
+    "duration_ms": 8693,
+    "uuid": "0d76a785-f09d-4f20-aadb-944ed9063e8d",
+    "ttft_stream_ms": 926,
+    "time_to_request_ms": 175,
+    "first_content_frame_ms": 928,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

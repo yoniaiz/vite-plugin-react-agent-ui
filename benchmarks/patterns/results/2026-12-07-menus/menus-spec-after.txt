@@ -1,0 +1,18 @@
+
+Running 14 tests using 1 worker
+
+[1/14] [chromium] › test/specs/menus.spec.ts:12:3 › menus and keys: menu paths, right click, hover, key() › a menu path opens each level, a submenu that opens on hover included, and the item runs
+[2/14] [chromium] › test/specs/menus.spec.ts:19:3 › menus and keys: menu paths, right click, hover, key() › a path that names the row's menu button too is followed the same way
+[3/14] [chromium] › test/specs/menus.spec.ts:25:3 › menus and keys: menu paths, right click, hover, key() › a submenu that opens only on click is opened by clicking its item
+[4/14] [chromium] › test/specs/menus.spec.ts:32:3 › menus and keys: menu paths, right click, hover, key() › an item deep in a path that only closes the menu fails, and a missing item says what the submenu holds
+[5/14] [chromium] › test/specs/menus.spec.ts:40:3 › menus and keys: menu paths, right click, hover, key() › a row with no menu button opens its context menu with a right click
+[6/14] [chromium] › test/specs/menus.spec.ts:47:3 › menus and keys: menu paths, right click, hover, key() › a control rendered only while the pointer is over its row is reached by pointing at the row
+[7/14] [chromium] › test/specs/menus.spec.ts:54:3 › menus and keys: menu paths, right click, hover, key() › find() points at the row that holds the text, and with closed: true lists its context menu
+[8/14] [chromium] › test/specs/menus.spec.ts:63:3 › menus and keys: menu paths, right click, hover, key() › a control shown only by a CSS :hover rule fails and says why
+[9/14] [chromium] › test/specs/menus.spec.ts:69:3 › menus and keys: menu paths, right click, hover, key() › key() presses a shortcut, the answer says what opened, and Escape closes it
+[10/14] [chromium] › test/specs/menus.spec.ts:81:3 › menus and keys: menu paths, right click, hover, key() › key() on a control that needs a person asks for one, and a sequence stops when focus moves onto one
+[11/14] [chromium] › test/specs/menus.spec.ts:91:3 › menus and keys: menu paths, right click, hover, key() › key() with a name that isn't a key says how to name keys
+[12/14] [chromium] › test/specs/menus.spec.ts:96:3 › menus and keys: menu paths, right click, hover, key() › see_screen lists <kbd> hints and aria-keyshortcuts as facts, and a step that finds nothing names them
+[13/14] [chromium] › test/specs/menus.spec.ts:109:3 › find scrolls lists › find() reaches a row further down a virtualized list, says how far, and puts the list back
+[14/14] [chromium] › test/specs/menus.spec.ts:117:3 › find scrolls lists › find() that fits nothing says how far it scrolled
+  14 passed (29.9s)

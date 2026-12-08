@@ -1,0 +1,118 @@
+{
+ "app": "shadcn",
+ "screens": {
+  "/": {
+   "ms": 19,
+   "url": "http://localhost:6731/",
+   "entries": []
+  },
+  "/tasks": {
+   "ms": 29,
+   "url": "http://localhost:6731/tasks",
+   "entries": [
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "button-name",
+     "element": "<button type=\"button\" role=\"combobox\" class=\"flex items-center\">",
+     "near": "Tasks",
+     "at": "Tasks (src/features/tasks/index.tsx:13:1)",
+     "fix": "add aria-label=\"Chevron down\" (on the component that renders it, if a library draws the element)"
+    }
+   ]
+  },
+  "/users": {
+   "ms": 20,
+   "url": "http://localhost:6731/users",
+   "entries": [
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "button-name",
+     "element": "<button type=\"button\" role=\"combobox\" class=\"flex items-center\">",
+     "near": "User List",
+     "at": "Users (src/features/users/index.tsx:16:1)",
+     "fix": "add aria-label=\"Chevron down\" (on the component that renders it, if a library draws the element)"
+    }
+   ]
+  },
+  "/apps": {
+   "ms": 18,
+   "url": "http://localhost:6731/apps",
+   "entries": [
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "button-name",
+     "element": "<button type=\"button\" role=\"combobox\" class=\"flex items-center\">",
+     "near": "App Integrations",
+     "at": "Apps (src/features/apps/index.tsx:32:1)",
+     "fix": "add aria-label=\"Chevron down\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "button-name",
+     "element": "<button type=\"button\" role=\"combobox\" class=\"flex items-center\">",
+     "near": "App Integrations",
+     "at": "Apps (src/features/apps/index.tsx:32:1)",
+     "fix": "add aria-label=\"Sliders horizontal Chevron down\" (on the component that renders it, if a library draws the element)"
+    }
+   ]
+  },
+  "/chats": {
+   "ms": 22,
+   "url": "http://localhost:6731/chats",
+   "entries": [
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "button-name",
+     "element": "<button class=\"inline-flex items-center\">",
+     "near": "Inbox",
+     "at": "Chats (src/features/chats/index.tsx:33:1)",
+     "fix": "add aria-label=\"Square pen\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "code",
+     "rule": "control-has-associated-label",
+     "element": "<button",
+     "at": "src/features/chats/index.tsx:125:21",
+     "fix": "put text inside it, or add aria-label=\"…\""
+    }
+   ]
+  },
+  "/settings": {
+   "ms": 18,
+   "url": "http://localhost:6731/settings",
+   "entries": []
+  },
+  "/settings/account": {
+   "ms": 18,
+   "url": "http://localhost:6731/settings/account",
+   "entries": []
+  },
+  "/settings/appearance": {
+   "ms": 18,
+   "url": "http://localhost:6731/settings/appearance",
+   "entries": []
+  },
+  "/settings/notifications": {
+   "ms": 18,
+   "url": "http://localhost:6731/settings/notifications",
+   "entries": []
+  },
+  "/settings/display": {
+   "ms": 25,
+   "url": "http://localhost:6731/settings/display",
+   "entries": []
+  },
+  "/help-center": {
+   "ms": 22,
+   "url": "http://localhost:6731/help-center",
+   "entries": []
+  }
+ },
+ "startMs": 2579
+}

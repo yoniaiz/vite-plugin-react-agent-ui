@@ -1,0 +1,24 @@
+✔ MUI X DatePicker: a sectioned date field takes the whole date and reads it back (7245.082167ms)
+✔ MUI X MobileDatePicker: its sectioned field takes the date (3181.373084ms)
+✔ MUI X TimePicker: hours, minutes and meridiem from one time (3185.136125ms)
+✔ React Aria DatePicker: segments typed as one date (2864.7465ms)
+✔ React Aria DateRangePicker: start and end from one value, both verified (3070.932708ms)
+✔ React Aria DateRangePicker: one date for a range fails and says why (1973.66725ms)
+✔ React Aria DateRangePicker: each end in its own step, both verified (3146.484708ms)
+✔ React Aria TimeField: a 12-hour time (2835.053875ms)
+✔ React Aria calendar popover: the calendar button picks the day by its full-date name (2431.992084ms)
+✔ Mantine DatePickerInput: a calendar-only picker is walked to the month and the day pressed (3423.970833ms)
+✔ Mantine DatePickerInput range: two days pressed, both verified (3624.25225ms)
+✔ Mantine DatePickerInput range: start and end as two steps, as the agent wrote them (3572.921792ms)
+✔ Mantine TimeInput: a native time input is a field, set in its own format (2714.112375ms)
+✔ react-select isSearchable=false: opened through its box, the option picked (2803.042417ms)
+✔ react-select: the value doesn't carry the live region's words (3524.658625ms)
+✔ CodeMirror: the old text is replaced, not appended to (3427.814458ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53289.222291

@@ -1,0 +1,39 @@
+{
+  "task": "cross-screen",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "checkCost": 0.0824254,
+  "rounds": [
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1789,
+        "seconds": 8.384,
+        "tokens": 23564,
+        "cost": 0.0307307,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nIn the Slack notifications, Weekly digest is now on and Deploy failures is off. I didn't touch the Email notifications. On INV-1009 the note is \"Called customer\", and I pressed \"Save changes\". The script checked each value before the save. I didn't reload the invoice afterwards to confirm the save went through. Nothing went wrong."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Demo + plugin (run, see_app)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1789,
+      "seconds": 8.384,
+      "tokens": 23564,
+      "cost": 0.0307307,
+      "correct": "1/1"
+    }
+  ]
+}

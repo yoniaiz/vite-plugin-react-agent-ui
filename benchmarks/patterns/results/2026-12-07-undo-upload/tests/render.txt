@@ -1,0 +1,162 @@
+$ playwright test
+[WebServer] [plugin rolldown:vite-resolve] Module "module" has been externalized for browser compatibility, imported by "<repo>/node_modules/.pnpm/@jitl+quickjs-asmjs-mjs-release-sync@0.32.0/node_modules/@jitl/quickjs-asmjs-mjs-release-sync/dist/index.mjs". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Running 22 tests using 1 worker
+
+  ✓   1 [dev] › test/specs/panel.spec.ts:98:1 › a summary card of the demo's own components renders in the panel, in the app's style, without changing the page (768ms)
+  ✓   2 [dev] › test/specs/panel.spec.ts:140:1 › each class of mistake comes back as a message and nothing renders (381ms)
+[WebServer] 5:50:39 PM [vite] (client) [console.error] Error: TypeError: cannot read property 'toFixed' of undefined
+[WebServer]     at http://localhost:6140/@fs<repo>/packages/box/src/box.ts:492:11
+[WebServer]     at enter (http://localhost:6140/@fs<repo>/packages/box/src/box.ts:175:11)
+[WebServer]     at callBoxFunction (http://localhost:6140/@fs<repo>/packages/box/src/box.ts:485:10)
+[WebServer]     at wrapper (http://localhost:6140/@fs<repo>/packages/box/src/box.ts:512:11)
+[WebServer]     at component (http://localhost:6140/@fs<repo>/packages/box/src/box.ts:528:32)
+[WebServer]     at Guarded (http://localhost:6140/@fs<repo>/packages/render/src/urls.ts:250:35)
+[WebServer]     at Object.react_stack_bottom_frame (http://localhost:6140/@fs<repo>/packages/render/node_modules/.vite-demo-default/deps/react-dom_client.js?v=36e39c20:12860:12)
+[WebServer]     at renderWithHooks (http://localhost:6140/@fs<repo>/packages/render/node_modules/.vite-demo-default/deps/react-dom_client.js?v=36e39c20:4211:19)
+[WebServer]     at updateFunctionComponent (http://localhost:6140/@fs<repo>/packages/render/node_modules/.vite-demo-default/deps/react-dom_client.js?v=36e39c20:5563:16)
+[WebServer]     at beginWork (http://localhost:6140/@fs<repo>/packages/render/node_modules/.vite-demo-default/deps/react-dom_client.js?v=36e39c20:6134:20)
+[WebServer] 
+[WebServer] The above error occurred in the <Totals> component.
+[WebServer] 
+[WebServer] React will try to recreate this component tree from scratch using the error boundary you provided, ViewBoundary.
+[WebServer] 
+  ✓   3 [dev] › test/specs/panel.spec.ts:163:1 › a component that throws shows the error state, the agent gets the message, the app keeps working, and the view can be replaced (623ms)
+  ✓   4 [dev] › test/specs/panel.spec.ts:193:1 › an empty view and an overflowing view are reported as such (493ms)
+  ✓   5 [dev] › test/specs/panel.spec.ts:218:1 › a second view is a second tab, undo removes, close hides, and a modal is the same frame (679ms)
+  ✓   6 [dev] › test/specs/panel.spec.ts:255:1 › rendered UI reads the app's theme and navigates with the app's router (604ms)
+  ✓   7 [dev] › test/specs/panel.spec.ts:269:1 › the strict content security policy is in force and nothing is blocked (495ms)
+  ✓   8 [prod-csp] › test/specs/panel.spec.ts:98:1 › a summary card of the demo's own components renders in the panel, in the app's style, without changing the page (281ms)
+  ✓   9 [prod-csp] › test/specs/panel.spec.ts:140:1 › each class of mistake comes back as a message and nothing renders (162ms)
+  ✓  10 [prod-csp] › test/specs/panel.spec.ts:163:1 › a component that throws shows the error state, the agent gets the message, the app keeps working, and the view can be replaced (369ms)
+  ✓  11 [prod-csp] › test/specs/panel.spec.ts:193:1 › an empty view and an overflowing view are reported as such (246ms)
+  ✓  12 [prod-csp] › test/specs/panel.spec.ts:218:1 › a second view is a second tab, undo removes, close hides, and a modal is the same frame (442ms)
+  ✓  13 [prod-csp] › test/specs/panel.spec.ts:255:1 › rendered UI reads the app's theme and navigates with the app's router (317ms)
+  ✓  14 [prod-csp] › test/specs/panel.spec.ts:269:1 › the strict content security policy is in force and nothing is blocked (319ms)
+5:50:48 PM [vite] (client) [console.error] Error: Error: @mantine/core: MantineProvider was not found in component tree, make sure you have it in your app
+    at http://localhost:6150/@fs<repo>/packages/box/src/box.ts:492:11
+    at enter (http://localhost:6150/@fs<repo>/packages/box/src/box.ts:175:11)
+    at callBoxFunction (http://localhost:6150/@fs<repo>/packages/box/src/box.ts:485:10)
+    at wrapper (http://localhost:6150/@fs<repo>/packages/box/src/box.ts:512:11)
+    at component (http://localhost:6150/@fs<repo>/packages/box/src/box.ts:528:32)
+    at Guarded (http://localhost:6150/@fs<repo>/packages/render/src/urls.ts:250:35)
+    at Object.react_stack_bottom_frame (http://localhost:6150/@fs<repo>/packages/render/node_modules/.vite-demo-render-wrap/deps/react-dom_client.js?v=2badd64e:12860:12)
+    at renderWithHooks (http://localhost:6150/@fs<repo>/packages/render/node_modules/.vite-demo-render-wrap/deps/react-dom_client.js?v=2badd64e:4211:19)
+    at updateFunctionComponent (http://localhost:6150/@fs<repo>/packages/render/node_modules/.vite-demo-render-wrap/deps/react-dom_client.js?v=2badd64e:5563:16)
+    at beginWork (http://localhost:6150/@fs<repo>/packages/render/node_modules/.vite-demo-render-wrap/deps/react-dom_client.js?v=2badd64e:6134:20)
+
+The above error occurred in the <ThemeProbe> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ViewBoundary.
+
+5:50:48 PM [vite] (client) [console.error] Error: Error: useLocation() may be used only in the context of a <Router> component.
+    at http://localhost:6150/@fs<repo>/packages/box/src/box.ts:492:11
+    at enter (http://localhost:6150/@fs<repo>/packages/box/src/box.ts:175:11)
+    at callBoxFunction (http://localhost:6150/@fs<repo>/packages/box/src/box.ts:485:10)
+    at wrapper (http://localhost:6150/@fs<repo>/packages/box/src/box.ts:512:11)
+    at component (http://localhost:6150/@fs<repo>/packages/box/src/box.ts:528:32)
+    at Guarded (http://localhost:6150/@fs<repo>/packages/render/src/urls.ts:250:35)
+    at Object.react_stack_bottom_frame (http://localhost:6150/@fs<repo>/packages/render/node_modules/.vite-demo-render-wrap/deps/react-dom_client.js?v=2badd64e:12860:12)
+    at renderWithHooks (http://localhost:6150/@fs<repo>/packages/render/node_modules/.vite-demo-render-wrap/deps/react-dom_client.js?v=2badd64e:4211:19)
+    at updateFunctionComponent (http://localhost:6150/@fs<repo>/packages/render/node_modules/.vite-demo-render-wrap/deps/react-dom_client.js?v=2badd64e:5563:16)
+    at beginWork (http://localhost:6150/@fs<repo>/packages/render/node_modules/.vite-demo-render-wrap/deps/react-dom_client.js?v=2badd64e:6134:20)
+
+The above error occurred in the <RouterProbe> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ViewBoundary.
+
+  ✓  15 [mount] › test/specs/mount.spec.ts:52:3 › demo with the render-wrap mount: theme no, router no (2.9s)
+5:50:50 PM [vite] (client) [console.error] Error: Error: useLocation() may be used only in the context of a <Router> component.
+    at http://localhost:6151/@fs<repo>/packages/box/src/box.ts:492:11
+    at enter (http://localhost:6151/@fs<repo>/packages/box/src/box.ts:175:11)
+    at callBoxFunction (http://localhost:6151/@fs<repo>/packages/box/src/box.ts:485:10)
+    at wrapper (http://localhost:6151/@fs<repo>/packages/box/src/box.ts:512:11)
+    at component (http://localhost:6151/@fs<repo>/packages/box/src/box.ts:528:32)
+    at Guarded (http://localhost:6151/@fs<repo>/packages/render/src/urls.ts:250:35)
+    at Object.react_stack_bottom_frame (http://localhost:6151/@fs<repo>/packages/render/node_modules/.vite-demo-render/deps/react-dom_client.js?v=2badd64e:12860:12)
+    at renderWithHooks (http://localhost:6151/@fs<repo>/packages/render/node_modules/.vite-demo-render/deps/react-dom_client.js?v=2badd64e:4211:19)
+    at updateFunctionComponent (http://localhost:6151/@fs<repo>/packages/render/node_modules/.vite-demo-render/deps/react-dom_client.js?v=2badd64e:5563:16)
+    at beginWork (http://localhost:6151/@fs<repo>/packages/render/node_modules/.vite-demo-render/deps/react-dom_client.js?v=2badd64e:6134:20)
+
+The above error occurred in the <RouterProbe> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ViewBoundary.
+
+  ✓  16 [mount] › test/specs/mount.spec.ts:52:3 › demo with the render mount: theme yes, router no (2.6s)
+  ✓  17 [mount] › test/specs/mount.spec.ts:52:3 › demo with the routes mount: theme yes, router yes (3.1s)
+5:50:55 PM [vite] (client) [console.error] Error: Error: @mantine/core: MantineProvider was not found in component tree, make sure you have it in your app
+    at http://localhost:6153/@fs<repo>/packages/box/src/box.ts:492:11
+    at enter (http://localhost:6153/@fs<repo>/packages/box/src/box.ts:175:11)
+    at callBoxFunction (http://localhost:6153/@fs<repo>/packages/box/src/box.ts:485:10)
+    at wrapper (http://localhost:6153/@fs<repo>/packages/box/src/box.ts:512:11)
+    at component (http://localhost:6153/@fs<repo>/packages/box/src/box.ts:528:32)
+    at Guarded (http://localhost:6153/@fs<repo>/packages/render/src/urls.ts:250:35)
+    at Object.react_stack_bottom_frame (http://localhost:6153/@fs<repo>/packages/render/node_modules/.vite-fixture-render-wrap/deps/react-dom_client.js?v=b541a690:12860:12)
+    at renderWithHooks (http://localhost:6153/@fs<repo>/packages/render/node_modules/.vite-fixture-render-wrap/deps/react-dom_client.js?v=b541a690:4211:19)
+    at updateFunctionComponent (http://localhost:6153/@fs<repo>/packages/render/node_modules/.vite-fixture-render-wrap/deps/react-dom_client.js?v=b541a690:5563:16)
+    at beginWork (http://localhost:6153/@fs<repo>/packages/render/node_modules/.vite-fixture-render-wrap/deps/react-dom_client.js?v=b541a690:6134:20)
+
+The above error occurred in the <ThemeProbe> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ViewBoundary.
+
+5:50:55 PM [vite] (client) [console.error] Error: Error: useLocation() may be used only in the context of a <Router> component.
+    at http://localhost:6153/@fs<repo>/packages/box/src/box.ts:492:11
+    at enter (http://localhost:6153/@fs<repo>/packages/box/src/box.ts:175:11)
+    at callBoxFunction (http://localhost:6153/@fs<repo>/packages/box/src/box.ts:485:10)
+    at wrapper (http://localhost:6153/@fs<repo>/packages/box/src/box.ts:512:11)
+    at component (http://localhost:6153/@fs<repo>/packages/box/src/box.ts:528:32)
+    at Guarded (http://localhost:6153/@fs<repo>/packages/render/src/urls.ts:250:35)
+    at Object.react_stack_bottom_frame (http://localhost:6153/@fs<repo>/packages/render/node_modules/.vite-fixture-render-wrap/deps/react-dom_client.js?v=b541a690:12860:12)
+    at renderWithHooks (http://localhost:6153/@fs<repo>/packages/render/node_modules/.vite-fixture-render-wrap/deps/react-dom_client.js?v=b541a690:4211:19)
+    at updateFunctionComponent (http://localhost:6153/@fs<repo>/packages/render/node_modules/.vite-fixture-render-wrap/deps/react-dom_client.js?v=b541a690:5563:16)
+    at beginWork (http://localhost:6153/@fs<repo>/packages/render/node_modules/.vite-fixture-render-wrap/deps/react-dom_client.js?v=b541a690:6134:20)
+
+The above error occurred in the <RouterProbe> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ViewBoundary.
+
+  ✓  18 [mount] › test/specs/mount.spec.ts:52:3 › fixture with the render-wrap mount: theme no, router no (1.4s)
+5:50:56 PM [vite] (client) [console.error] Error: Error: @mantine/core: MantineProvider was not found in component tree, make sure you have it in your app
+    at http://localhost:6154/@fs<repo>/packages/box/src/box.ts:492:11
+    at enter (http://localhost:6154/@fs<repo>/packages/box/src/box.ts:175:11)
+    at callBoxFunction (http://localhost:6154/@fs<repo>/packages/box/src/box.ts:485:10)
+    at wrapper (http://localhost:6154/@fs<repo>/packages/box/src/box.ts:512:11)
+    at component (http://localhost:6154/@fs<repo>/packages/box/src/box.ts:528:32)
+    at Guarded (http://localhost:6154/@fs<repo>/packages/render/src/urls.ts:250:35)
+    at Object.react_stack_bottom_frame (http://localhost:6154/@fs<repo>/packages/render/node_modules/.vite-fixture-render/deps/react-dom_client.js?v=b541a690:12860:12)
+    at renderWithHooks (http://localhost:6154/@fs<repo>/packages/render/node_modules/.vite-fixture-render/deps/react-dom_client.js?v=b541a690:4211:19)
+    at updateFunctionComponent (http://localhost:6154/@fs<repo>/packages/render/node_modules/.vite-fixture-render/deps/react-dom_client.js?v=b541a690:5563:16)
+    at beginWork (http://localhost:6154/@fs<repo>/packages/render/node_modules/.vite-fixture-render/deps/react-dom_client.js?v=b541a690:6134:20)
+
+The above error occurred in the <ThemeProbe> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ViewBoundary.
+
+5:50:56 PM [vite] (client) [console.error] Error: Error: useLocation() may be used only in the context of a <Router> component.
+    at http://localhost:6154/@fs<repo>/packages/box/src/box.ts:492:11
+    at enter (http://localhost:6154/@fs<repo>/packages/box/src/box.ts:175:11)
+    at callBoxFunction (http://localhost:6154/@fs<repo>/packages/box/src/box.ts:485:10)
+    at wrapper (http://localhost:6154/@fs<repo>/packages/box/src/box.ts:512:11)
+    at component (http://localhost:6154/@fs<repo>/packages/box/src/box.ts:528:32)
+    at Guarded (http://localhost:6154/@fs<repo>/packages/render/src/urls.ts:250:35)
+    at Object.react_stack_bottom_frame (http://localhost:6154/@fs<repo>/packages/render/node_modules/.vite-fixture-render/deps/react-dom_client.js?v=b541a690:12860:12)
+    at renderWithHooks (http://localhost:6154/@fs<repo>/packages/render/node_modules/.vite-fixture-render/deps/react-dom_client.js?v=b541a690:4211:19)
+    at updateFunctionComponent (http://localhost:6154/@fs<repo>/packages/render/node_modules/.vite-fixture-render/deps/react-dom_client.js?v=b541a690:5563:16)
+    at beginWork (http://localhost:6154/@fs<repo>/packages/render/node_modules/.vite-fixture-render/deps/react-dom_client.js?v=b541a690:6134:20)
+
+The above error occurred in the <RouterProbe> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ViewBoundary.
+
+  ✓  19 [mount] › test/specs/mount.spec.ts:52:3 › fixture with the render mount: theme no, router no (1.4s)
+  ✓  20 [mount] › test/specs/mount.spec.ts:52:3 › fixture with the routes mount: theme yes, router yes (1.6s)
+  ✓  21 [mount] › test/specs/mount.spec.ts:52:3 › demo with the routes + render mount: theme yes, router yes (2.7s)
+  ✓  22 [mount] › test/specs/mount.spec.ts:52:3 › fixture with the routes + render mount: theme yes, router yes (1.6s)
+
+  22 passed (30.8s)

@@ -1,0 +1,272 @@
+
+Running 14 tests using 1 worker
+
+[1/14] [chromium] › test/specs/inputs.spec.ts:13:3 › sliders, radio groups and native selects › a Radix slider is set with its keys and reads its number back
+  1) [chromium] › test/specs/inputs.spec.ts:13:3 › sliders, radio groups and native selects › a Radix slider is set with its keys and reads its number back 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: fill \"Volume\" failed: clear()` is only supported on editable elements."
+
+      13 |   test("a Radix slider is set with its keys and reads its number back", async ({ page }) => {
+      14 |     const result = await run(page, `await fill("Volume", "70")`)
+    > 15 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      16 |     expect(result.steps[0].did).toContain("70")
+      17 |     expect(await stored(page, "__volume")).toBe(70)
+      18 |   })
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:15:35
+
+    Error Context: test-results/inputs-sliders-radio-group-0fdd0-s-and-reads-its-number-back-chromium/error-context.md
+
+
+[2/14] [chromium] › test/specs/inputs.spec.ts:20:3 › sliders, radio groups and native selects › a number given as text with a unit sets the slider, and its value text is read back
+  2) [chromium] › test/specs/inputs.spec.ts:20:3 › sliders, radio groups and native selects › a number given as text with a unit sets the slider, and its value text is read back 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: fill \"Retention\" failed: clear()` is only supported on editable elements."
+
+      20 |   test("a number given as text with a unit sets the slider, and its value text is read back", async ({ page }) => {
+      21 |     const result = await run(page, `await fill("Retention", "90 days")`)
+    > 22 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      23 |     expect(await stored(page, "__retention")).toBe(90)
+      24 |   })
+      25 |
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:22:35
+
+    Error Context: test-results/inputs-sliders-radio-group-b19c3-its-value-text-is-read-back-chromium/error-context.md
+
+
+[3/14] [chromium] › test/specs/inputs.spec.ts:26:3 › sliders, radio groups and native selects › both thumbs of a range slider are set from one step
+  3) [chromium] › test/specs/inputs.spec.ts:26:3 › sliders, radio groups and native selects › both thumbs of a range slider are set from one step 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: fill \"Price\" failed: \"Price\" fits 2 controls: slider \"Radix > Minimum price\", slider \"Radix > Maximum price\". Name it by its target, like \"Radix > Minimum price\"."
+
+      26 |   test("both thumbs of a range slider are set from one step", async ({ page }) => {
+      27 |     const result = await run(page, `await fill("Price", "20 to 80")`)
+    > 28 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      29 |     expect(await stored(page, "__price")).toEqual([20, 80])
+      30 |   })
+      31 |
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:28:35
+
+    Error Context: test-results/inputs-sliders-radio-group-53867-lider-are-set-from-one-step-chromium/error-context.md
+
+
+[4/14] [chromium] › test/specs/inputs.spec.ts:32:3 › sliders, radio groups and native selects › each thumb of a range slider is set by its own name, the higher one first when they would cross
+  4) [chromium] › test/specs/inputs.spec.ts:32:3 › sliders, radio groups and native selects › each thumb of a range slider is set by its own name, the higher one first when they would cross 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: fill \"Price\" failed: \"Price\" fits 2 controls: slider \"Radix > Minimum price\", slider \"Radix > Maximum price\". Name it by its target, like \"Radix > Minimum price\"."
+
+      32 |   test("each thumb of a range slider is set by its own name, the higher one first when they would cross", async ({ page }) => {
+      33 |     const result = await run(page, `await fill("Price", "95 to 100")`)
+    > 34 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      35 |     expect(await stored(page, "__price")).toEqual([95, 100])
+      36 |     const again = await run(page, `await fill("Minimum price", "40")\nawait fill("Maximum price", "60")`)
+      37 |     expect(again.error?.message).toBeUndefined()
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:34:35
+
+    Error Context: test-results/inputs-sliders-radio-group-c7b70-first-when-they-would-cross-chromium/error-context.md
+
+
+[5/14] [chromium] › test/specs/inputs.spec.ts:41:3 › sliders, radio groups and native selects › a value off the slider's steps fails and says where it landed
+  5) [chromium] › test/specs/inputs.spec.ts:41:3 › sliders, radio groups and native selects › a value off the slider's steps fails and says where it landed 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /steps of 5/
+    Received string:  "Line 1: fill \"Minimum price\" failed: clear()` is only supported on editable elements."
+
+      41 |   test("a value off the slider's steps fails and says where it landed", async ({ page }) => {
+      42 |     const result = await run(page, `await fill("Minimum price", "22")`)
+    > 43 |     expect(result.error?.message).toMatch(/steps of 5/)
+         |                                   ^
+      44 |     expect(result.error?.message).toMatch(/\b(20|25)\b/)
+      45 |   })
+      46 |
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:43:35
+
+    Error Context: test-results/inputs-sliders-radio-group-f7c2f-ls-and-says-where-it-landed-chromium/error-context.md
+
+
+[6/14] [chromium] › test/specs/inputs.spec.ts:47:3 › sliders, radio groups and native selects › a value outside the slider's range fails before moving it
+  6) [chromium] › test/specs/inputs.spec.ts:47:3 › sliders, radio groups and native selects › a value outside the slider's range fails before moving it 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /0 to 100/
+    Received string:  "Line 1: fill \"Volume\" failed: clear()` is only supported on editable elements."
+
+      47 |   test("a value outside the slider's range fails before moving it", async ({ page }) => {
+      48 |     const result = await run(page, `await fill("Volume", "150")`)
+    > 49 |     expect(result.error?.message).toMatch(/0 to 100/)
+         |                                   ^
+      50 |     expect(await stored(page, "__volume")).toBeNull()
+      51 |   })
+      52 |
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:49:35
+
+    Error Context: test-results/inputs-sliders-radio-group-9c028-ange-fails-before-moving-it-chromium/error-context.md
+
+
+[7/14] [chromium] › test/specs/inputs.spec.ts:53:3 › sliders, radio groups and native selects › a Base UI slider is set
+[8/14] [chromium] › test/specs/inputs.spec.ts:59:3 › sliders, radio groups and native selects › an MUI slider with steps of 10 is set, and an off-step value says so
+  7) [chromium] › test/specs/inputs.spec.ts:59:3 › sliders, radio groups and native selects › an MUI slider with steps of 10 is set, and an off-step value says so 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /steps of 10/
+    Received string:  "Line 1: fill \"Brightness\" failed: filling \"Brightness\" didn't take: it reads \"50\". On screen now, around it: slider \"MUI > Brightness\" = \"50\"; its text reads \"Brightness\"."
+
+      62 |     expect(await stored(page, "__brightness")).toBe(40)
+      63 |     const off = await run(page, `await fill("Brightness", "45")`)
+    > 64 |     expect(off.error?.message).toMatch(/steps of 10/)
+         |                                ^
+      65 |   })
+      66 |
+      67 |   test("a Mantine slider is set", async ({ page }) => {
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:64:32
+
+    Error Context: test-results/inputs-sliders-radio-group-a98c6-d-an-off-step-value-says-so-chromium/error-context.md
+
+
+[9/14] [chromium] › test/specs/inputs.spec.ts:67:3 › sliders, radio groups and native selects › a Mantine slider is set
+  8) [chromium] › test/specs/inputs.spec.ts:67:3 › sliders, radio groups and native selects › a Mantine slider is set 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: fill \"Opacity\" failed: clear()` is only supported on editable elements."
+
+      67 |   test("a Mantine slider is set", async ({ page }) => {
+      68 |     const result = await run(page, `await fill("Opacity", "35")`)
+    > 69 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      70 |     expect(await stored(page, "__opacity")).toBe(35)
+      71 |   })
+      72 |
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:69:35
+
+    Error Context: test-results/inputs-sliders-radio-group-ee97a-cts-a-Mantine-slider-is-set-chromium/error-context.md
+
+
+[10/14] [chromium] › test/specs/inputs.spec.ts:73:3 › sliders, radio groups and native selects › a native range input is set, and an off-step value says where it landed
+  9) [chromium] › test/specs/inputs.spec.ts:73:3 › sliders, radio groups and native selects › a native range input is set, and an off-step value says where it landed 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /steps of 10/
+    Received string:  "Line 1: fill \"Zoom\" failed: filling \"Zoom\" didn't take: it reads \"160\". On screen now, around it: slider \"Native > Zoom\" = \"160\"; its text reads \"Zoom\"."
+
+      76 |     expect(await stored(page, "__zoom")).toBe(150)
+      77 |     const off = await run(page, `await fill("Zoom", "155")`)
+    > 78 |     expect(off.error?.message).toMatch(/steps of 10/)
+         |                                ^
+      79 |   })
+      80 |
+      81 |   test("a radio group is chosen by its name and the option's label, on Radix, MUI, Base UI and native radios", async ({ page }) => {
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:78:32
+
+    Error Context: test-results/inputs-sliders-radio-group-c1c53--value-says-where-it-landed-chromium/error-context.md
+
+
+[11/14] [chromium] › test/specs/inputs.spec.ts:81:3 › sliders, radio groups and native selects › a radio group is chosen by its name and the option's label, on Radix, MUI, Base UI and native radios
+  10) [chromium] › test/specs/inputs.spec.ts:81:3 › sliders, radio groups and native selects › a radio group is chosen by its name and the option's label, on Radix, MUI, Base UI and native radios 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 1: choose \"Plan\" failed: nothing on the page is called \"Plan\"."
+
+      81 |   test("a radio group is chosen by its name and the option's label, on Radix, MUI, Base UI and native radios", async ({ page }) => {
+      82 |     const result = await run(page, `await choose("Plan", "Team")\nawait choose("Size", "Large")\nawait choose("Theme", "Dark")\nawait choose("Delivery", "Express")`)
+    > 83 |     expect(result.error?.message).toBeUndefined()
+         |                                   ^
+      84 |     expect(await stored(page, "__plan")).toBe("team")
+      85 |     expect(await stored(page, "__size")).toBe("l")
+      86 |     expect(await stored(page, "__theme")).toBe("dark")
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:83:35
+
+    Error Context: test-results/inputs-sliders-radio-group-b5bdf-I-Base-UI-and-native-radios-chromium/error-context.md
+
+
+[12/14] [chromium] › test/specs/inputs.spec.ts:90:3 › sliders, radio groups and native selects › a radio is also pressed or turned on by its label, and a missing option lists the group's options
+  11) [chromium] › test/specs/inputs.spec.ts:90:3 › sliders, radio groups and native selects › a radio is also pressed or turned on by its label, and a missing option lists the group's options 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "\"Free\""
+    Received string:    "Line 1: choose \"Plan\" failed: nothing on the page is called \"Plan\". On screen now, around it: radio \"Radios > Size > Small\" = on, radio \"Radios > Size > Medium\" = off, radio \"Radios > Size > Large\" = off; its text reads \"Small Medium Large\"."
+
+      94 |     expect(await stored(page, "__size")).toBe("s")
+      95 |     const missing = await run(page, `await choose("Plan", "Gold")`)
+    > 96 |     expect(missing.error?.message).toContain(`"Free"`)
+         |                                    ^
+      97 |     expect(missing.error?.message).toContain(`"Enterprise"`)
+      98 |   })
+      99 |
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:96:36
+
+    Error Context: test-results/inputs-sliders-radio-group-99072-n-lists-the-group-s-options-chromium/error-context.md
+
+
+[13/14] [chromium] › test/specs/inputs.spec.ts:100:3 › sliders, radio groups and native selects › a native select and a native multiple select are chosen, and an option is taken off the multiple one
+  12) [chromium] › test/specs/inputs.spec.ts:100:3 › sliders, radio groups and native selects › a native select and a native multiple select are chosen, and an option is taken off the multiple one 
+
+    Error: expect(received).toBeUndefined()
+
+    Received: "Line 4: toggle \"Toppings > Cheese\" failed: option \"Cheese\" can't toggle. On screen now, around it: list \"Native > Toppings\" = \"Cheese, Olives, Basil\", option \"Native > Toppings > Cheese\" = off, option \"Native > Toppings > Olives\" = off, option \"Native > Toppings > Basil\" = off; its text reads \"Toppings\". The 3 steps before it are done and stay done: send a script with only what is left."
+
+      100 |   test("a native select and a native multiple select are chosen, and an option is taken off the multiple one", async ({ page }) => {
+      101 |     const result = await run(page, `await choose("Country", "Japan")\nawait choose("Toppings", "Olives")\nawait choose("Toppings", "Basil")\nawait toggle("Toppings > Cheese", false)\nawait expect("Toppings", "Olives, Basil")`)
+    > 102 |     expect(result.error?.message).toBeUndefined()
+          |                                   ^
+      103 |     expect(await stored(page, "__country")).toBe("jp")
+      104 |     expect(await stored(page, "__toppings")).toEqual(["olives", "basil"])
+      105 |   })
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:102:35
+
+    Error Context: test-results/inputs-sliders-radio-group-1372c--taken-off-the-multiple-one-chromium/error-context.md
+
+
+[14/14] [chromium] › test/specs/inputs.spec.ts:107:3 › sliders, radio groups and native selects › a signature pad needs a person: see_screen says so and a step on it fails with why
+  13) [chromium] › test/specs/inputs.spec.ts:107:3 › sliders, radio groups and native selects › a signature pad needs a person: see_screen says so and a step on it fails with why 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /signature pad[^\]]*needs a person/
+    Received string:  "{\"controls\":[\"option \\\"Cheese\\\" in Native > Toppings\",\"option \\\"Olives\\\" in Native > Toppings\",\"option \\\"Basil\\\" in Native > Toppings\",\"slider \\\"Volume\\\" = \\\"30\\\" in Radix\",\"slider \\\"Minimum price\\\" = \\\"10\\\" in Radix\",\"slider \\\"Maximum price\\\" = \\\"90\\\" in Radix\",\"slider \\\"Retention\\\" = \\\"30 days\\\" in Radix\",\"slider \\\"Contrast\\\" = \\\"20\\\" in Base UI\",\"slider \\\"Brightness\\\" = \\\"60\\\" in MUI\",\"slider \\\"Opacity\\\" = \\\"100\\\" in Mantine\",\"slider \\\"Zoom\\\" = \\\"100\\\" in Native\",\"select \\\"Country\\\" = \\\"France\\\" options \\\"France\\\", \\\"Japan\\\", \\\"Portugal\\\" in Native\",\"list \\\"Toppings\\\" = \\\"Cheese\\\" options \\\"Cheese\\\", \\\"Olives\\\", \\\"Basil\\\" in Native\",\"radio \\\"Standard\\\" on in Native > Delivery\",\"radio \\\"Express\\\" off in Native > Delivery\",\"radio \\\"Pickup\\\" off in Native > Delivery\",\"radio \\\"Free\\\" on in Radios > Plan\",\"radio \\\"Team\\\" off in Radios > Plan\",\"radio \\\"Enterprise\\\" off in Radios > Plan\",\"radio \\\"Small\\\" off in Radios > Size\",\"radio \\\"Medium\\\" on in Radios > Size\",\"radio \\\"Large\\\" off in Radios > Size\",\"radio \\\"• Light\\\" on in Radios > Theme\",\"radio \\\"Dark\\\" off in Radios > Theme\",\"radio \\\"System\\\" off in Radios > Theme\",\"field \\\"Full name\\\" = \\\"\\\" in Agreement\",\"button \\\"Submit agreement\\\" in Agreement\"]}"
+
+      107 |   test("a signature pad needs a person: see_screen says so and a step on it fails with why", async ({ page }) => {
+      108 |     const screen = await call<ScreenResult>(page, "see_screen")
+    > 109 |     expect(JSON.stringify(screen)).toMatch(/signature pad[^\]]*needs a person/)
+          |                                    ^
+      110 |     const result = await run(page, `await fill("Sign here", "Ada Lovelace")`)
+      111 |     expect(result.error?.message).toMatch(/needs a person/)
+      112 |     expect(result.error?.message).toMatch(/sign/i)
+        at <repo>/packages/bridge/test/specs/inputs.spec.ts:109:36
+
+    Error Context: test-results/inputs-sliders-radio-group-dfc0f-a-step-on-it-fails-with-why-chromium/error-context.md
+
+
+  13 failed
+    [chromium] › test/specs/inputs.spec.ts:13:3 › sliders, radio groups and native selects › a Radix slider is set with its keys and reads its number back 
+    [chromium] › test/specs/inputs.spec.ts:20:3 › sliders, radio groups and native selects › a number given as text with a unit sets the slider, and its value text is read back 
+    [chromium] › test/specs/inputs.spec.ts:26:3 › sliders, radio groups and native selects › both thumbs of a range slider are set from one step 
+    [chromium] › test/specs/inputs.spec.ts:32:3 › sliders, radio groups and native selects › each thumb of a range slider is set by its own name, the higher one first when they would cross 
+    [chromium] › test/specs/inputs.spec.ts:41:3 › sliders, radio groups and native selects › a value off the slider's steps fails and says where it landed 
+    [chromium] › test/specs/inputs.spec.ts:47:3 › sliders, radio groups and native selects › a value outside the slider's range fails before moving it 
+    [chromium] › test/specs/inputs.spec.ts:59:3 › sliders, radio groups and native selects › an MUI slider with steps of 10 is set, and an off-step value says so 
+    [chromium] › test/specs/inputs.spec.ts:67:3 › sliders, radio groups and native selects › a Mantine slider is set 
+    [chromium] › test/specs/inputs.spec.ts:73:3 › sliders, radio groups and native selects › a native range input is set, and an off-step value says where it landed 
+    [chromium] › test/specs/inputs.spec.ts:81:3 › sliders, radio groups and native selects › a radio group is chosen by its name and the option's label, on Radix, MUI, Base UI and native radios 
+    [chromium] › test/specs/inputs.spec.ts:90:3 › sliders, radio groups and native selects › a radio is also pressed or turned on by its label, and a missing option lists the group's options 
+    [chromium] › test/specs/inputs.spec.ts:100:3 › sliders, radio groups and native selects › a native select and a native multiple select are chosen, and an option is taken off the multiple one 
+    [chromium] › test/specs/inputs.spec.ts:107:3 › sliders, radio groups and native selects › a signature pad needs a person: see_screen says so and a step on it fails with why 
+  1 passed (31.1s)

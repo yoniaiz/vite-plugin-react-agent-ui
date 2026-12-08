@@ -1,0 +1,5 @@
+{"at":2203,"ms":51,"tool":"see_screen","args":[],"chars":263}
+{"at":3688,"ms":699,"tool":"run","args":["{\"script\":\"await fill(\\\"Project name\\\",\\\"Atlas\\\");await choose(\\\"Visibility\\\",\\\"Internal\\\");return find(\\\"\\\",{closed:true})\"}"],"chars":5259}
+{"at":5787,"ms":628,"tool":"run","args":["{\"script\":\"await press(\\\"Members > Actions for Priya Shah\\\");return see()\"}"],"chars":5130}
+{"at":8606,"ms":998,"tool":"run","args":["{\"script\":\"await press(\\\"Members > Actions for Priya Shah > Make admin\\\");await press(\\\"Members > Actions for Tom Becker > Remove\\\");await press(\\\"Confirm\\\");await toggle(\\\"Notifications > Email > Deploy failures\\\",true);await toggle(\\\"Notifications > Email > Weekly digest\\\",false);return find(\\\"\\\",{closed:true}).filter(c=>/Priya|Tom|Deploy|Weekly|Slack/.test(c.target+c.row)).map(c=>c.target+\\\"|\\\"+c.row+\\\"|\\\"+c.value)\"}"],"chars":1563}
+{"at":13332,"ms":513,"tool":"run","args":["{\"script\":\"await expect(\\\"General > Project name\\\",\\\"Atlas\\\");await expect(\\\"General > Visibility\\\",\\\"Internal\\\");await press(\\\"Save settings\\\")\"}"],"chars":460}

@@ -1,0 +1,52 @@
+{
+  "framework": "react-bridge",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge",
+        "tools": "agent",
+        "calls": 7,
+        "chars": 3410,
+        "seconds": 23.621,
+        "tokens": 55469,
+        "cost": 0.0460348,
+        "correct": true,
+        "message": "Succeeded, using 6 tool calls before `done`.\n\nThe project is renamed to Atlas and its visibility is Internal. Priya Shah is an admin. Tom Becker is removed, after I confirmed the dialog. Email Deploy failures is on and Weekly digest is off. I left Slack alone and pressed Save settings.\n\nTwo things went wrong:\n- My first batch failed at the Priya step, because member roles are set through each row's menu (\"Make admin\"), not a field.\n- \"Confirm\" didn't match the dialog's button, which was labelled \"Remove\".\n\nI didn't re-check the page after saving. The save call returned no error."
+      },
+      {
+        "library": "Ark UI + bridge",
+        "tools": "agent",
+        "calls": 5,
+        "chars": 3479,
+        "seconds": 23.732,
+        "tokens": 47066,
+        "cost": 0.04319630000000001,
+        "correct": true,
+        "message": "Succeeded, using 5 `operate` calls and 1 `done` call, 6 tool calls in all.\n\nEverything was set and checked before saving. The project is named Atlas and its visibility is Internal. Priya Shah is now an admin, and Tom Becker was removed after I confirmed the dialog. In Email notifications, Deploy failures is on and Weekly digest is off. I didn't touch the Slack settings.\n\nThree guesses at control names failed. \"Priya Shah > Role\" didn't exist, because the role change is in her row menu as \"Make admin\". \"Confirm\" didn't exist either, because the dialog button is \"Remove\". I also made one wasted call by sending the later steps before the dialog was closed."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge",
+      "tools": "agent",
+      "calls": 7,
+      "chars": 3410,
+      "seconds": 23.621,
+      "tokens": 55469,
+      "cost": 0.0460348,
+      "correct": "1/1"
+    },
+    {
+      "library": "Ark UI + bridge",
+      "tools": "agent",
+      "calls": 5,
+      "chars": 3479,
+      "seconds": 23.732,
+      "tokens": 47066,
+      "cost": 0.04319630000000001,
+      "correct": "1/1"
+    }
+  ]
+}

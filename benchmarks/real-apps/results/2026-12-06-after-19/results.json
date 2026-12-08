@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-06",
+  "tools": "agent",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "posters": {
+      "commit": "a3d683d90734b607a14e8c17c8f18fdf358e40b2",
+      "clean": true,
+      "before": {
+        "commit": "a3d683d90734b607a14e8c17c8f18fdf358e40b2",
+        "clean": true
+      }
+    }
+  },
+  "setup": {
+    "posters": {
+      "file": "examples/demo/vite.config.ts",
+      "link": "examples/demo/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 47,
+      "startMs": 4669,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Skip to content\\\"\",\"button \\\"Close menu\\\"\",\"button \\\"English\\\"\",\"button \\\"Change Theme\\\"\",\"button \\\"Toggle light/dark mode\\\"\",\"button \\\"Refresh\\\"\",\"button \\\"Profile\\\"\",\"menu item \\\"Dashboard\\\"\",\"menu item \\\"Sales\\\"\",\"menu item \\\"Orders\\\"\",\"menu item \\\"Invoices\\\"\",\"menu item \\\"",
+        "ms": 1421,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    }
+  },
+  "plugin": null,
+  "notes": false,
+  "spent": 0.24151599999999998,
+  "rows": [
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 5,
+      "chars": 11315,
+      "done": true,
+      "seconds": 21.249,
+      "tokens": 66911,
+      "cost": 0.046030999999999996,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, using 4 tool calls before `done`. I filtered the reviews list to pending with one star, which gave 14 reviews. I selected all 14 and pressed Reject. The page data then showed all 14 as rejected. The one oddity was that the notice read \"Review approved\" even though the statuses changed to rejected.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "target": [
+          24,
+          29,
+          58,
+          65,
+          90,
+          91,
+          96,
+          97,
+          101,
+          267,
+          288,
+          291,
+          317,
+          332
+        ],
+        "missed": [],
+        "changed": []
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "agent",
+      "calls": 8,
+      "chars": 17464,
+      "done": true,
+      "seconds": 29.156,
+      "tokens": 98274,
+      "cost": 0.0702217,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I'm not sure the task succeeded. I made 8 tool calls, counting `done`.\n\nI filtered to Pending reviews and sorted by rating. I selected the ten 1-star rows (ids 20, 49, 72, 73, 114, 184, 239, 264, 277, 311) and pressed Reject.\n\nThe result is unclear:\n- The notice read \"Review approved\", not \"rejected\".\n- After the action the list still showed 53 pending rows, with the same ten 1-star reviews at the top.\n\nThe list may not have refreshed, or the Reject button may have approved them instead. I didn't re-check the statuses before calling `done`.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "target": [
+          20,
+          49,
+          72,
+          73,
+          114,
+          184,
+          239,
+          264,
+          277,
+          311
+        ],
+        "missed": [],
+        "changed": []
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "agent",
+      "calls": 5,
+      "chars": 9533,
+      "done": true,
+      "seconds": 21.379,
+      "tokens": 64977,
+      "cost": 0.0427659,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, with 4 tool calls plus `done`. I rejected all 8 pending one-star reviews (ids 37, 12, 151, 303, 139, 199, 325 and 80).\n\nI filtered the list to pending reviews with a rating of 1 by going to a URL with that filter. Then I selected all 8 and pressed Reject. The page data afterwards showed all 8 as rejected.\n\nThe first call, which sorted by rating, wasn't needed. The reject notice read \"Review approved\", but the data shows the status as rejected.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "target": [
+          12,
+          37,
+          80,
+          139,
+          151,
+          199,
+          303,
+          325
+        ],
+        "missed": [],
+        "changed": []
+      }
+    }
+  ],
+  "medians": [
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "calls": 5,
+      "chars": 11315,
+      "seconds": 21.379,
+      "tokens": 66911,
+      "cost": 0.046030999999999996,
+      "correct": "3/3"
+    }
+  ]
+}

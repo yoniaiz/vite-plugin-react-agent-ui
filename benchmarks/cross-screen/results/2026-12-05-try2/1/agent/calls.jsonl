@@ -1,0 +1,1 @@
+{"at":2602,"ms":1632,"tool":"run","args":["{\"script\":\"await go(\\\"Slack notifications\\\");await toggle(\\\"Slack > Weekly digest\\\",true);await toggle(\\\"Slack > Deploy failures\\\",false);await go(\\\"Invoices\\\");await press(\\\"INV-1009\\\");await fill(\\\"Note\\\",\\\"Called customer\\\");await press(\\\"Save\\\");\"}"],"chars":1334}

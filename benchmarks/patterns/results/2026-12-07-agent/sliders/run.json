@@ -1,0 +1,138 @@
+{
+  "pattern": 6,
+  "patternName": "Sliders and range sliders",
+  "screen": "sliders",
+  "library": "Radix, MUI, Mantine, native",
+  "task": "Set Volume to 70. Set the Price range to 20 to 80. Set Brightness to 40. Set Opacity to 35. Set Zoom to 150.",
+  "calls": 12,
+  "chars": 3212,
+  "done": true,
+  "seconds": 25.637,
+  "tokens": 108321,
+  "cost": 0.0653079,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task failed. I made 11 tool calls, including `done`, and none of the five settings changed.\n\nAll six controls (Volume, Minimum price, Maximum price, Brightness, Opacity, Zoom) are sliders. These are the ways I tried to set them:\n- `fill` failed with \"clear() is only supported on editable elements\".\n- `choose` said a slider can't choose.\n- `press` ran without error but didn't change the value.\n- `press` with an arrow key also left the value unchanged.\n- The page has no actions or data I could use instead.\n\nVolume still reads 30, and I never saved anything.",
+  "error": null,
+  "correct": "no",
+  "failed": [
+    "radix: Volume is unset, wanted 70",
+    "radix-range: Price range is unset, wanted [20,80]",
+    "mui: Brightness is unset, wanted 40",
+    "mantine: Opacity is unset, wanted 35",
+    "native: Zoom is unset, wanted 150"
+  ],
+  "changes": 5,
+  "refusals": 0,
+  "checks": {
+    "radix": "Volume is unset, wanted 70",
+    "radix-range": "Price range is unset, wanted [20,80]",
+    "mui": "Brightness is unset, wanted 40",
+    "mantine": "Opacity is unset, wanted 35",
+    "native": "Zoom is unset, wanted 150"
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 22902,
+    "stop_reason": "end_turn",
+    "session_id": "502ba5f1-7828-47b5-982c-6fc5987a0519",
+    "total_cost_usd": 0.0653079,
+    "usage": {
+      "input_tokens": 24,
+      "cache_creation_input_tokens": 8514,
+      "cache_read_input_tokens": 97639,
+      "output_tokens": 2144,
+      "output_tokens_details": {
+        "thinking_tokens": 235
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8514,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 195,
+          "cache_read_input_tokens": 10527,
+          "cache_creation_input_tokens": 163,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 163
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 24,
+        "outputTokens": 2144,
+        "cacheReadInputTokens": 97639,
+        "cacheCreationInputTokens": 8514,
+        "webSearchRequests": 0,
+        "costUSD": 0.0653079,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 235,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 8514,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 13,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task failed. I made 11 tool calls, including `done`, and none of the five settings changed.\n\nAll six controls (Volume, Minimum price, Maximum price, Brightness, Opacity, Zoom) are sliders. These are the ways I tried to set them:\n- `fill` failed with \"clear() is only supported on editable elements\".\n- `choose` said a slider can't choose.\n- `press` ran without error but didn't change the value.\n- `press` with an arrow key also left the value unchanged.\n- The page has no actions or data I could use instead.\n\nVolume still reads 30, and I never saved anything.",
+    "ttft_ms": 1950,
+    "type": "result",
+    "duration_ms": 24480,
+    "uuid": "7768e2fa-1464-47af-9848-6c9276b6699b",
+    "ttft_stream_ms": 964,
+    "time_to_request_ms": 206,
+    "first_content_frame_ms": 965,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

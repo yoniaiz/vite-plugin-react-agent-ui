@@ -1,0 +1,39 @@
+{
+  "task": "cross-screen",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "checkCost": 0.0033451,
+  "rounds": [
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1838,
+        "seconds": 11.151,
+        "tokens": 31646,
+        "cost": 0.0175822,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, with 3 tool calls: the two task scripts plus `done`.\n\n- **Slack notifications:** Weekly digest is now on and Deploy failures is off. I read both back before finishing. I didn't touch the Email notifications. The page had no Save button for these switches, so I assumed they save when toggled.\n- **INV-1009:** The note is set to \"Called customer\". I pressed \"Save changes\", and the page showed no error. I didn't re-open the invoice afterward to confirm it was saved.\n\nNothing went wrong."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Demo + plugin (run, see_app)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 1838,
+      "seconds": 11.151,
+      "tokens": 31646,
+      "cost": 0.0175822,
+      "correct": "1/1"
+    }
+  ]
+}

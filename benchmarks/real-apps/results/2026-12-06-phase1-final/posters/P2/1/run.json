@@ -1,0 +1,288 @@
+{
+  "app": "posters",
+  "task": "P2",
+  "kind": "cross",
+  "round": 1,
+  "tools": "agent",
+  "startUrl": "http://localhost:6732/#/",
+  "calls": 7,
+  "chars": 12667,
+  "done": true,
+  "seconds": 61.329,
+  "tokens": 94138,
+  "cost": 0.06919520000000001,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task succeeded. \"Cat Nose\" now has price 49.90 and stock 200. I used 7 tool calls before `done`. Both values read back correctly before I pressed Save, and the app returned to the poster list after saving. I didn't reopen the poster afterward to check.\n\nTwo things went wrong. The `go(\"Posters\")` and `go(\"Catalog > Posters\")` calls landed on Invoices, so I used the path `/products` instead. My first lookup of \"Cat Nose\" also failed, because the link's full name includes its size and price.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "poster": {
+        "id": 0,
+        "category_id": 0,
+        "reference": "Cat Nose",
+        "width": 31.86,
+        "height": 11.63,
+        "price": 49.9,
+        "thumbnail": "https://marmelab.com/posters/animals-1.jpeg",
+        "image": "https://marmelab.com/posters/animals-1.jpeg",
+        "description": "Turbo sumo acies capio tripudio veritas aperio vinitor utrimque minima. Calamitas spectaculum magnam amet vero minima. Vinum thymum aperio coepi demergo callide bene comptus.",
+        "stock": 200,
+        "sales": 8
+      },
+      "changedFields": []
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [
+      {
+        "at": 1796559947709,
+        "request": {
+          "step": 1,
+          "do": "go",
+          "target": "Posters",
+          "control": "screen \"/invoices\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796559953617,
+        "request": {
+          "step": 1,
+          "do": "go",
+          "target": "Catalog > Posters",
+          "control": "screen \"/invoices\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796559969959,
+        "request": {
+          "step": 1,
+          "do": "go",
+          "target": "/products",
+          "control": "screen \"/products\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796559985453,
+        "request": {
+          "step": 1,
+          "do": "go",
+          "target": "/products",
+          "control": "screen \"/products\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796559996101,
+        "request": {
+          "step": 2,
+          "do": "press",
+          "target": "Posters > Cat Nose 31.86x11.63, $20.78",
+          "control": "link \"Posters > Cat Nose 31.86x11.63, $20.78\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796559998232,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Details",
+          "control": "tab \"Poster \"Cat Nose\" > Details\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796559998900,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Price",
+          "value": "49.90",
+          "control": "number field \"Poster \"Cat Nose\" > Price\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796559999474,
+        "request": {
+          "step": 3,
+          "do": "fill",
+          "target": "Stock",
+          "value": "200",
+          "control": "number field \"Poster \"Cat Nose\" > Stock\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796559999716,
+        "request": {
+          "step": 6,
+          "do": "press",
+          "target": "Save",
+          "control": "button \"Poster \"Cat Nose\" > Save\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      }
+    ],
+    "visited": [
+      "http://localhost:6732/#/invoices",
+      "http://localhost:6732/#/invoices?filter=%7B%7D&order=DESC&page=2&perPage=25&sort=date",
+      "http://localhost:6732/#/invoices?filter=%7B%7D&order=DESC&page=3&perPage=25&sort=date",
+      "http://localhost:6732/#/invoices?filter=%7B%7D&order=DESC&page=2&perPage=25&sort=date",
+      "http://localhost:6732/#/invoices?filter=%7B%7D&order=DESC&page=1&perPage=25&sort=date",
+      "http://localhost:6732/#/invoices",
+      "http://localhost:6732/#/invoices?filter=%7B%7D&order=DESC&page=2&perPage=25&sort=date",
+      "http://localhost:6732/#/invoices?filter=%7B%7D&order=DESC&page=3&perPage=25&sort=date",
+      "http://localhost:6732/#/invoices?filter=%7B%7D&order=DESC&page=2&perPage=25&sort=date",
+      "http://localhost:6732/#/invoices?filter=%7B%7D&order=DESC&page=1&perPage=25&sort=date",
+      "http://localhost:6732/#/products",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=2&perPage=24&sort=reference",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=3&perPage=24&sort=reference",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=4&perPage=24&sort=reference",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=5&perPage=24&sort=reference",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=6&perPage=24&sort=reference",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=5&perPage=24&sort=reference",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=4&perPage=24&sort=reference",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=3&perPage=24&sort=reference",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=2&perPage=24&sort=reference",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=1&perPage=24&sort=reference",
+      "http://localhost:6732/#/products",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=2&perPage=24&sort=reference",
+      "http://localhost:6732/#/products/0",
+      "http://localhost:6732/#/products/0/details",
+      "http://localhost:6732/#/products",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=2&perPage=24&sort=reference"
+    ],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 12770,
+    "stop_reason": "end_turn",
+    "session_id": "c37e91bf-921a-42ae-a68a-e1bd50449ddf",
+    "total_cost_usd": 0.06919520000000001,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 12234,
+      "cache_read_input_tokens": 80672,
+      "output_tokens": 1216,
+      "output_tokens_details": {
+        "thinking_tokens": 20
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 12234,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 176,
+          "cache_read_input_tokens": 14271,
+          "cache_creation_input_tokens": 139,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 139
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 1216,
+        "cacheReadInputTokens": 80672,
+        "cacheCreationInputTokens": 12234,
+        "webSearchRequests": 0,
+        "costUSD": 0.06919520000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 20,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 12234,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task succeeded. \"Cat Nose\" now has price 49.90 and stock 200. I used 7 tool calls before `done`. Both values read back correctly before I pressed Save, and the app returned to the poster list after saving. I didn't reopen the poster afterward to check.\n\nTwo things went wrong. The `go(\"Posters\")` and `go(\"Catalog > Posters\")` calls landed on Invoices, so I used the path `/products` instead. My first lookup of \"Cat Nose\" also failed, because the link's full name includes its size and price.",
+    "ttft_ms": 1709,
+    "type": "result",
+    "duration_ms": 60069,
+    "uuid": "4909bbd9-58e4-4754-a96b-235df7ce43a1",
+    "ttft_stream_ms": 1310,
+    "time_to_request_ms": 304,
+    "first_content_frame_ms": 1311,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

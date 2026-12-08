@@ -1,0 +1,12 @@
+{
+  "name": "patterns-benchmark",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "probe": "node probe.mjs",
+    "agent": "node agent-run.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:"
+  }
+}

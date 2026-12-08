@@ -1,0 +1,6 @@
+[
+ {"tool":"run","args":{"script":"const s = await see(); return { checkboxes: s.filter(c=>c.kind==\"checkbox\").length, first: s.filter(c=>c.kind==\"checkbox\").slice(0,2).map(c=>[c.target.slice(0,60),c.nameFrom]) }"}},
+ {"tool":"run","args":{"script":"const r = await data(\"reviews\"); const list = r.data ?? r; return { keys: Object.keys(r).slice(0,12), n: list.length, oneStar: list.filter(x=>x.rating===1).length }"}},
+ {"tool":"see_screen","args":{}},
+ {"tool":"run","args":{"script":"await toggle(\"Select all\", true); return (await see()).filter(c=>c.kind==\"checkbox\").map(c=>c.value).filter(Boolean).length"}}
+]

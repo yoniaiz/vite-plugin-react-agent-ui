@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-07",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "spent": 0.0531617,
+  "budget": 0.6,
+  "rows": [
+    {
+      "pattern": 2,
+      "patternName": "Data tables",
+      "screen": "tables-mui-x",
+      "library": "MUI X DataGrid 9 (community)",
+      "task": "Change the amount of order 1002 to 250. Select orders 1003 and 1007. Archive order 1046. Sort the orders by Amount, highest first.",
+      "calls": 3,
+      "chars": 5301,
+      "done": true,
+      "seconds": 15.052,
+      "tokens": 36041,
+      "cost": 0.024221200000000002,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, using 3 tool calls (not counting `done`). I made one extra call because the first sort press sorted ascending.\n\n- Order 1002's amount is now 250.\n- Orders 1003 and 1007 are selected.\n- Order 1046 is archived (Archived shows yes).\n- The table is sorted by Amount, highest first. The top row is 489.\n\nI didn't re-read the checkboxes or the 1002 amount after the sort. The first call's output confirmed them.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 4,
+      "refusals": 0,
+      "checks": {
+        "inline-edit": true,
+        "selection": true,
+        "row-action": true,
+        "sort": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 2,
+      "patternName": "Data tables",
+      "screen": "tables-tanstack",
+      "library": "TanStack Table 8 with shadcn/ui markup (Radix)",
+      "task": "Set the estimate of TASK-8004 to 12 hours. Select TASK-8002 and TASK-8005. Archive TASK-8047. Sort the tasks by Title, A to Z.",
+      "calls": 3,
+      "chars": 6173,
+      "done": true,
+      "seconds": 12.832,
+      "tokens": 37742,
+      "cost": 0.028940499999999997,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task probably succeeded, but I didn't confirm every part. I made 3 tool calls, counting `done`, plus one script that failed partway.\n\n- **Estimate:** TASK-8004 now reads 12.\n- **Selection:** TASK-8002 and TASK-8005 are selected.\n- **Archive:** TASK-8047's row now shows \"Yes\". I assumed that column means archived, and I didn't check what the column is.\n- **Sort:** I pressed the Title header once. \"Design…\" rows came first, so it looks A to Z. I didn't check the order further down.\n\nThe first script failed because I guessed a \"Sort\" control that doesn't exist. The steps before it had already taken effect, so I only had to press the Title header.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 4,
+      "refusals": 0,
+      "checks": {
+        "inline-edit": true,
+        "selection": true,
+        "row-action": true,
+        "sort": true
+      },
+      "pageErrors": []
+    }
+  ]
+}

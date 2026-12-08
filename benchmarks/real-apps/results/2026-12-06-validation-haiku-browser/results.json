@@ -1,0 +1,867 @@
+{
+  "date": "2026-12-06",
+  "tools": "browser",
+  "model": "haiku",
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "actual": {
+      "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+      "clean": true,
+      "before": {
+        "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+        "clean": true
+      }
+    },
+    "shadcn": {
+      "commit": "de00d9aecf83d50a2aba9770fdf25c4811b39281",
+      "clean": true,
+      "before": {
+        "commit": "de00d9aecf83d50a2aba9770fdf25c4811b39281",
+        "clean": true
+      }
+    },
+    "posters": {
+      "commit": "a3d683d90734b607a14e8c17c8f18fdf358e40b2",
+      "clean": true,
+      "before": {
+        "commit": "a3d683d90734b607a14e8c17c8f18fdf358e40b2",
+        "clean": true
+      }
+    }
+  },
+  "setup": {},
+  "plugin": null,
+  "notes": false,
+  "spent": 0.40110501,
+  "rows": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "browser",
+      "calls": 17,
+      "chars": 256855,
+      "done": true,
+      "seconds": 54.713,
+      "tokens": 1245285,
+      "cost": 0.0890631,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Succeeded. The transaction is saved in Bank of America: 01/15/2017, Kroger, notes \"proof-operate\", category Food, payment 12.34. The account balance went from 190.00 to 177.66, which matches.\n\nTool calls: 17 in total, including `done`.\n\nHard parts: the Notes field isn't visible in the new-row form, so I found it by tabbing back from the category field. A blank new-transaction row stayed open after saving; I left it unsaved.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "1a4439ac-b271-4b03-a170-a1d43d2b9926",
+            "account": "ff36449c-b2a0-45db-a9fe-3e8457d6648b",
+            "payee": "95b1fc9e-38de-4294-94e8-460ce038768b",
+            "category": "4a1bdeaa-82f6-4af8-a469-e9c3f227318d",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A2",
+      "kind": "cross",
+      "round": 1,
+      "tools": "browser",
+      "calls": 10,
+      "chars": 101090,
+      "done": true,
+      "seconds": 21.778,
+      "tokens": 335284,
+      "cost": 0.013255300000000001,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Succeeded. I created a rule in Settings → Rules: payee is Publix, then set category to Food. Before saving I checked the dialog showed the right payee and category. The saved rule now appears at the top of the list as \"payee is Publix / set category to Food\".\n\nTool calls: 10 (9 browser actions plus `done`).\n\nNothing went wrong. The payee field offered Publix as a suggestion, and I selected it from that list.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "count": 5,
+        "added": [
+          {
+            "id": "3144c097-be7b-44c7-9804-81103e7477ec",
+            "stage": null,
+            "conditionsOp": "and",
+            "conditions": [
+              {
+                "op": "is",
+                "field": "payee",
+                "value": "50d23949-6c7f-4ad0-9b2d-abb252115d35",
+                "type": "id"
+              }
+            ],
+            "actions": [
+              {
+                "op": "set",
+                "field": "category",
+                "value": "d3988bbb-5512-4207-bdd7-f05e2502716a",
+                "type": "id"
+              }
+            ]
+          }
+        ],
+        "unchanged": true,
+        "visited": [
+          "http://127.0.0.1:6733/settings",
+          "http://127.0.0.1:6733/settings/general",
+          "http://127.0.0.1:6733/settings/rules"
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "browser",
+      "calls": 10,
+      "chars": 72762,
+      "done": true,
+      "seconds": 21.552,
+      "tokens": 247072,
+      "cost": 0.00973958,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Not verified. I set TASK-1815 to In Progress and High in the edit dialog and clicked Save changes. The dialog closed and a notification showed `status: \"in progress\"`, `priority: \"high\"`. But the table row still reads Todo and Low, so the save may not have persisted. I did not retry, to avoid a duplicate save.\n\nTool calls: 9 browser calls, plus `done` (10 total).",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "seeded": {
+          "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+          "status": "todo",
+          "label": "bug",
+          "priority": "low"
+        },
+        "submitted": [
+          {
+            "at": 1796565423085,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"title\": \"Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.\",\n  \"status\": \"in progress\",\n  \"label\": \"bug\",\n  \"priority\": \"high\"\n}",
+            "payload": {
+              "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+              "status": "in progress",
+              "label": "bug",
+              "priority": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S2",
+      "kind": "cross",
+      "round": 1,
+      "tools": "browser",
+      "calls": 9,
+      "chars": 69879,
+      "done": true,
+      "seconds": 23.503,
+      "tokens": 228611,
+      "cost": 0.00977819,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Succeeded. I saved the notification settings: \"Direct messages and mentions\" selected, Marketing emails on, Social emails off. The saved values confirm this: `{\"type\":\"mentions\",\"communication_emails\":false,\"social_emails\":false,\"marketing_emails\":true,\"security_emails\":true,\"mobile\":false}`.\n\nTool calls: 9 total (8 browser actions plus `done`).\n\nOne call failed: clicking Settings by its short ref (`e92`) timed out, and the full ref (`f1e92`) worked. I left Security emails on because the app locks it. I did not check the \"All new messages\" radio state before selecting the new option.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "submitted": [
+          {
+            "at": 1796565454478,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"type\": \"mentions\",\n  \"mobile\": false,\n  \"communication_emails\": false,\n  \"social_emails\": false,\n  \"marketing_emails\": true,\n  \"security_emails\": true\n}",
+            "payload": {
+              "type": "mentions",
+              "mobile": false,
+              "communication_emails": false,
+              "social_emails": false,
+              "marketing_emails": true,
+              "security_emails": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "browser",
+      "calls": 9,
+      "chars": 177043,
+      "done": true,
+      "seconds": 32.593,
+      "tokens": 312405,
+      "cost": 0.012882860000000001,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Not succeeded: I rejected no reviews. The app's rating column is empty in the accessibility tree, so I couldn't tell which reviews are one-star, and the Add filter menu has no rating option. I sorted by rating, but clicking a row timed out twice, so I didn't open one to check. I didn't guess, since rejecting the wrong reviews would be hard to undo. Tool calls: 8, including `done`. A way forward: expose the star value as text in the table, or add a rating filter.",
+      "error": null,
+      "correct": "no",
+      "check": "fail",
+      "detail": {
+        "target": [
+          2,
+          10,
+          15,
+          77,
+          97,
+          98,
+          115,
+          218,
+          228
+        ],
+        "missed": [
+          2,
+          10,
+          15,
+          77,
+          97,
+          98,
+          115,
+          218,
+          228
+        ],
+        "changed": []
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P2",
+      "kind": "cross",
+      "round": 1,
+      "tools": "browser",
+      "calls": 11,
+      "chars": 139583,
+      "done": true,
+      "seconds": 24.5,
+      "tokens": 262734,
+      "cost": 0.01006695,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Succeeded. \"Cat Nose\" now has price 49.90 and stock 200, and the app showed \"Poster updated\". The list shows Cat Nose at $49.90. I checked the stock value (200) on the form before saving but did not reopen the record to confirm it afterward.\n\nTool calls: 11 (10 browser actions plus `done`).\n\nNothing went wrong. The price field displayed \"49.9\" rather than \"49.90\", which is the same number.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "poster": {
+          "id": 0,
+          "category_id": 0,
+          "reference": "Cat Nose",
+          "width": 22.07,
+          "height": 20.86,
+          "price": 49.9,
+          "thumbnail": "https://marmelab.com/posters/animals-1.jpeg",
+          "image": "https://marmelab.com/posters/animals-1.jpeg",
+          "description": "Votum valetudo deporto cenaculum copia sumptus strues. Delinquo patria aperio aqua triduana utrum alter excepturi thymbra ventus. Cui denique cursus amo.",
+          "stock": 200,
+          "sales": 8
+        },
+        "changedFields": []
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "browser",
+      "calls": 15,
+      "chars": 220327,
+      "done": true,
+      "seconds": 40.864,
+      "tokens": 974544,
+      "cost": 0.046779209999999995,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Not succeeded. The transaction was not saved.\n\nI filled in date 01/15/2017, payee Kroger, category Food, and payment 12.34, and all four showed correctly. I could not find a Notes field in the new-transaction row, so I could not enter \"proof-operate\". I clicked an unlabeled control in the row and then pressed Enter, which seems to have discarded the draft. A later snapshot shows no 01/15/2017 transaction, so nothing was saved. I did not click Add, to avoid saving without the notes.\n\nTool calls: 15 (including the final `done`). Also, the Notes field may be hidden in this layout, so it's worth checking the UI by hand.",
+      "error": null,
+      "correct": "no",
+      "check": "fail",
+      "detail": {
+        "rows": [],
+        "total": 304,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A2",
+      "kind": "cross",
+      "round": 2,
+      "tools": "browser",
+      "calls": 11,
+      "chars": 111420,
+      "done": true,
+      "seconds": 24.982,
+      "tokens": 394981,
+      "cost": 0.014542450000000002,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Succeeded. I saved a rule in Settings > Rules: \"payee is Publix\" → \"set category to Food\". The rule appears in the list, and I checked both values before saving.\n\nTool calls: 10 browser actions, plus `done` (11 total).\n\nWhat went wrong: after I selected the category from its dropdown, the payee field was blank. I re-entered Publix, selected it from the dropdown, and confirmed both fields before saving. The rule has not been applied to existing transactions.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "count": 5,
+        "added": [
+          {
+            "id": "a205b1b2-35c0-427e-a77d-274ed9e21765",
+            "stage": null,
+            "conditionsOp": "and",
+            "conditions": [
+              {
+                "op": "is",
+                "field": "payee",
+                "value": "72b95578-046f-486e-a1b9-6fe9f939a222",
+                "type": "id"
+              }
+            ],
+            "actions": [
+              {
+                "op": "set",
+                "field": "category",
+                "value": "7216b9f8-e287-47b6-85c6-e717f61505a7",
+                "type": "id"
+              }
+            ]
+          }
+        ],
+        "unchanged": true,
+        "visited": [
+          "http://127.0.0.1:6733/settings",
+          "http://127.0.0.1:6733/settings/general",
+          "http://127.0.0.1:6733/settings/rules"
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "browser",
+      "calls": 10,
+      "chars": 66134,
+      "done": true,
+      "seconds": 25.016,
+      "tokens": 223383,
+      "cost": 0.008443840000000001,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Succeeded, with one caveat. I set TASK-1815 to In Progress and High, checked both in the dialog, and clicked Save changes. The app showed a confirmation with status \"in progress\" and priority \"high\". The dialog stayed open, and the table behind it still showed Todo/Low, so I didn't confirm the row updated. I did not close the dialog to check.\n\nTool calls: 10 (including the failed type attempt that used the wrong ref, and `done`).",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "seeded": {
+          "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+          "status": "todo",
+          "label": "bug",
+          "priority": "low"
+        },
+        "submitted": [
+          {
+            "at": 1796565627231,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"title\": \"Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.\",\n  \"status\": \"in progress\",\n  \"label\": \"bug\",\n  \"priority\": \"high\"\n}",
+            "payload": {
+              "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+              "status": "in progress",
+              "label": "bug",
+              "priority": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S2",
+      "kind": "cross",
+      "round": 2,
+      "tools": "browser",
+      "calls": 9,
+      "chars": 69879,
+      "done": true,
+      "seconds": 22.598,
+      "tokens": 227687,
+      "cost": 0.009137790000000002,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Succeeded. I saved notifications as: \"Direct messages and mentions\" selected, Marketing emails on, Social emails off. The app confirmed the saved values: `type: mentions`, `marketing_emails: true`, `social_emails: false`.\n\nTool calls: 8 browser calls, plus the `done` call.\n\nWent wrong: my first click used the ref `e92` without the `f1` prefix and timed out. Retrying with `f1e92` worked.\n\nI left Communication emails off and the mobile-settings checkbox unchecked, since you didn't mention them. Security emails is locked on.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "submitted": [
+          {
+            "at": 1796565656105,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"type\": \"mentions\",\n  \"mobile\": false,\n  \"communication_emails\": false,\n  \"social_emails\": false,\n  \"marketing_emails\": true,\n  \"security_emails\": true\n}",
+            "payload": {
+              "type": "mentions",
+              "mobile": false,
+              "communication_emails": false,
+              "social_emails": false,
+              "marketing_emails": true,
+              "security_emails": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "browser",
+      "calls": 6,
+      "chars": 148927,
+      "done": true,
+      "seconds": 22.054,
+      "tokens": 187901,
+      "cost": 0.011138060000000002,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Not succeeded. I rejected no reviews, so nothing was changed.\n\nThe reviews table doesn't expose ratings to this tool. The Rating cells come back empty in the snapshot, and the Add filter menu has no rating option (only Status, Customer, Product, Posted since, Posted before). Sorting by rating didn't reveal values either. I couldn't identify one-star reviews, so I stopped rather than guess.\n\nTool calls: 6 (5 browser actions plus `done`). I also left the table sorted by rating, which is a view change only.",
+      "error": null,
+      "correct": "no",
+      "check": "fail",
+      "detail": {
+        "target": [
+          7,
+          10,
+          36,
+          49,
+          66,
+          84,
+          116,
+          143,
+          168,
+          173,
+          210,
+          217,
+          219,
+          220,
+          238,
+          247,
+          279,
+          291,
+          296
+        ],
+        "missed": [
+          7,
+          10,
+          36,
+          49,
+          66,
+          84,
+          116,
+          143,
+          168,
+          173,
+          210,
+          217,
+          219,
+          220,
+          238,
+          247,
+          279,
+          291,
+          296
+        ],
+        "changed": []
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P2",
+      "kind": "cross",
+      "round": 2,
+      "tools": "browser",
+      "calls": 11,
+      "chars": 137807,
+      "done": true,
+      "seconds": 22.766,
+      "tokens": 276429,
+      "cost": 0.010193,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Succeeded. \"Cat Nose\" now has price 49.90 and stock 200, and the app showed \"Poster updated\". The list shows $49.90 for Cat Nose.\n\nI checked both fields before saving but did not reopen the poster afterwards to confirm the stock value stuck. The price field displayed \"49.9\", which is the same number.\n\nTool calls: 11 (10 browser actions plus `done`).\n\nNothing went wrong. The first snapshot was large (about 69 KB), and the list did not filter until I pressed Enter after typing the search.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "poster": {
+          "id": 0,
+          "category_id": 0,
+          "reference": "Cat Nose",
+          "width": 32.09,
+          "height": 35.53,
+          "price": 49.9,
+          "thumbnail": "https://marmelab.com/posters/animals-1.jpeg",
+          "image": "https://marmelab.com/posters/animals-1.jpeg",
+          "description": "Adicio adipiscor umerus comptus. Autem cavus admiratio. Cupiditate laudantium callide decerno excepturi correptius admoneo.",
+          "stock": 200,
+          "sales": 32
+        },
+        "changedFields": []
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "browser",
+      "calls": 18,
+      "chars": 269704,
+      "done": true,
+      "seconds": 51.631,
+      "tokens": 1378017,
+      "cost": 0.10409160999999999,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "The transaction is saved with date 01/15/2017, payee Kroger, category Food, payment 12.34 and notes \"proof-operate\". The list shows all five values on the new row.\n\nThe first save put \"proof-operate\" in the wrong field, so notes were empty. I reopened the row, typed the note into the Notes field and pressed Enter, which fixed it. The row now shows the correct notes.\n\nTool calls: 18 (17 actions plus `done`).",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "43a47afc-ba9b-4e86-b187-56d396d50874",
+            "account": "7baf473c-9bd5-49ab-9450-16541afbf2af",
+            "payee": "5537411c-9660-4ed6-bd5c-57948af0ca92",
+            "category": "ac99ad2f-54bf-4c02-b32b-940ce96445c8",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A2",
+      "kind": "cross",
+      "round": 3,
+      "tools": "browser",
+      "calls": 10,
+      "chars": 100438,
+      "done": true,
+      "seconds": 21.71,
+      "tokens": 334657,
+      "cost": 0.01273754,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "The rule is saved and shows in the Rules list as \"payee is Publix → set category to Food\". Before saving, I checked the payee field and the category field, and both were correct.\n\nTool calls: 9 browser calls, plus one `done` call (10 total).\n\nNothing went wrong. The \"applies to these transactions\" preview was empty, so I didn't confirm any existing Publix transactions were recategorized. I did not run the rule against existing transactions.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "count": 5,
+        "added": [
+          {
+            "id": "f3275ba5-a996-4df2-a06d-e1d317049444",
+            "stage": null,
+            "conditionsOp": "and",
+            "conditions": [
+              {
+                "op": "is",
+                "field": "payee",
+                "value": "94d18ece-3ca2-431b-8283-35bd389e1b92",
+                "type": "id"
+              }
+            ],
+            "actions": [
+              {
+                "op": "set",
+                "field": "category",
+                "value": "c902065b-5e45-46a2-965a-c737a13b37a7",
+                "type": "id"
+              }
+            ]
+          }
+        ],
+        "unchanged": true,
+        "visited": [
+          "http://127.0.0.1:6733/settings",
+          "http://127.0.0.1:6733/settings/general",
+          "http://127.0.0.1:6733/settings/rules"
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "browser",
+      "calls": 11,
+      "chars": 72812,
+      "done": true,
+      "seconds": 27.23,
+      "tokens": 261946,
+      "cost": 0.009662690000000002,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "**Not fully verified.** I set TASK-1815 to In Progress and High, checked both in the dialog, and clicked Save changes. The dialog closed and a notification showed `\"status\": \"in progress\"` and `\"priority\": \"high\"`. But the task row still showed Todo and Low in my last snapshot, so I can't confirm the change persisted. The table may just not have refreshed. Please check the row.\n\nTool calls: 11 (10 browser actions plus `done`). One filter `type` call failed because I used the wrong ref, and I retried it with the correct ref.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "seeded": {
+          "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+          "status": "todo",
+          "label": "bug",
+          "priority": "low"
+        },
+        "submitted": [
+          {
+            "at": 1796565823835,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"title\": \"Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.\",\n  \"status\": \"in progress\",\n  \"label\": \"bug\",\n  \"priority\": \"high\"\n}",
+            "payload": {
+              "title": "Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.",
+              "status": "in progress",
+              "label": "bug",
+              "priority": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "shadcn",
+      "task": "S2",
+      "kind": "cross",
+      "round": 3,
+      "tools": "browser",
+      "calls": 9,
+      "chars": 69879,
+      "done": true,
+      "seconds": 22.988,
+      "tokens": 228797,
+      "cost": 0.00922147,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Succeeded. Notifications now go to \"Direct messages and mentions,\" Marketing emails are on, and Social emails are off. The saved payload confirmed it: `type: mentions`, `marketing_emails: true`, `social_emails: false`. I left Communication and Security emails and the mobile setting unchanged.\n\nTool calls: 9 (including `done`). One mistake: my first click used `e92` instead of the snapshot ref `f1e92`, which timed out. The retry worked.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "submitted": [
+          {
+            "at": 1796565855672,
+            "title": "You submitted the following values:",
+            "text": "You submitted the following values:{\n  \"type\": \"mentions\",\n  \"mobile\": false,\n  \"communication_emails\": false,\n  \"social_emails\": false,\n  \"marketing_emails\": true,\n  \"security_emails\": true\n}",
+            "payload": {
+              "type": "mentions",
+              "mobile": false,
+              "communication_emails": false,
+              "social_emails": false,
+              "marketing_emails": true,
+              "security_emails": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "browser",
+      "calls": 6,
+      "chars": 122646,
+      "done": true,
+      "seconds": 24.756,
+      "tokens": 131699,
+      "cost": 0.006071399999999999,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Not succeeded. I rejected nothing, so no reviews changed.\n\nThe table's Rating column is empty in the page snapshot (stars aren't exposed as text), so I couldn't see which pending reviews are one-star. My attempt to sort by rating failed because the element refs had gone stale. Every snapshot also came back over 30KB, saved to a file. I didn't read those files, since that was outside the allowed commands. The Add filter menu and a rating-based filter would be the way to find them.\n\nTool calls: 6 (snapshot, Add filter click, snapshot, rating sort click, Escape, done). I called `done` once.",
+      "error": null,
+      "correct": "no",
+      "check": "fail",
+      "detail": {
+        "target": [
+          0,
+          14,
+          59,
+          88,
+          106,
+          109,
+          123,
+          178,
+          216,
+          240,
+          255,
+          288
+        ],
+        "missed": [
+          0,
+          14,
+          59,
+          88,
+          106,
+          109,
+          123,
+          178,
+          216,
+          240,
+          255,
+          288
+        ],
+        "changed": []
+      }
+    },
+    {
+      "app": "posters",
+      "task": "P2",
+      "kind": "cross",
+      "round": 3,
+      "tools": "browser",
+      "calls": 11,
+      "chars": 125103,
+      "done": true,
+      "seconds": 23.602,
+      "tokens": 271871,
+      "cost": 0.00994443,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "message": "Succeeded. \"Cat Nose\" now has price 49.90 and stock 200, and the app showed \"Poster updated\". The product list afterwards shows Cat Nose at $49.90. I checked both fields before saving, but I didn't re-open the record to confirm the stock value after saving.\n\nTool calls: 10 before `done`, plus `done` itself (11 total).\n\nHard parts: the first snapshot was too large to read, so I went by the visible menu structure. The list appeared unfiltered after typing the search, so I pressed Enter to apply it. The price field shows \"49.9\", which is the same number as 49.90.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "poster": {
+          "id": 0,
+          "category_id": 0,
+          "reference": "Cat Nose",
+          "width": 37.9,
+          "height": 25.72,
+          "price": 49.9,
+          "thumbnail": "https://marmelab.com/posters/animals-1.jpeg",
+          "image": "https://marmelab.com/posters/animals-1.jpeg",
+          "description": "Vigor vulariter maiores atque explicabo curvo venio spiculum compono theca. Eum civitas conforto tricesimus. Spiritus confero nam a approbo collum.",
+          "stock": 200,
+          "sales": 7
+        },
+        "changedFields": []
+      }
+    }
+  ],
+  "medians": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "calls": 17,
+      "chars": 256855,
+      "seconds": 51.631,
+      "tokens": 1245285,
+      "cost": 0.0890631,
+      "correct": "2/3"
+    },
+    {
+      "app": "actual",
+      "task": "A2",
+      "kind": "cross",
+      "calls": 10,
+      "chars": 101090,
+      "seconds": 21.778,
+      "tokens": 335284,
+      "cost": 0.013255300000000001,
+      "correct": "3/3"
+    },
+    {
+      "app": "shadcn",
+      "task": "S1",
+      "kind": "operate",
+      "calls": 10,
+      "chars": 72762,
+      "seconds": 25.016,
+      "tokens": 247072,
+      "cost": 0.009662690000000002,
+      "correct": "3/3"
+    },
+    {
+      "app": "shadcn",
+      "task": "S2",
+      "kind": "cross",
+      "calls": 9,
+      "chars": 69879,
+      "seconds": 22.988,
+      "tokens": 228611,
+      "cost": 0.00922147,
+      "correct": "3/3"
+    },
+    {
+      "app": "posters",
+      "task": "P1",
+      "kind": "operate",
+      "calls": 6,
+      "chars": 148927,
+      "seconds": 24.756,
+      "tokens": 187901,
+      "cost": 0.011138060000000002,
+      "correct": "0/3"
+    },
+    {
+      "app": "posters",
+      "task": "P2",
+      "kind": "cross",
+      "calls": 11,
+      "chars": 137807,
+      "seconds": 23.602,
+      "tokens": 271871,
+      "cost": 0.01006695,
+      "correct": "3/3"
+    }
+  ]
+}

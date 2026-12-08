@@ -1,0 +1,2 @@
+{"at":2652,"ms":325,"tool":"run","args":["{\"script\":\"const items = await see(); const rows = items.filter(i=>/remove|delete/i.test(i.name)); return rows.map(r=>({t:r.target,n:r.name,row:r.row}));\"}"],"chars":254}
+{"at":4286,"ms":59,"tool":"run","args":["{\"script\":\"await press(\\\"Remove 2\\\");\"}"],"chars":101}

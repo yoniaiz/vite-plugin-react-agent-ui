@@ -1,0 +1,15 @@
+✔ MUI X DataGrid: an editable cell is filled from the task's words (6660.231042ms)
+✔ MUI X DataGrid: row checkboxes keep their label, with the row as place (3883.242166ms)
+✔ MUI X DataGrid: a row menu on a later page is reached by paging (5295.829792ms)
+✔ MUI X DataGrid: choose sorts a column to the direction asked (2831.0395ms)
+✔ TanStack Table: Radix row checkboxes from the task's words (2749.479708ms)
+✔ TanStack Table: Previous/Next beside "Page 1 of 6" pages to the row menu (2379.445875ms)
+✔ real-time list: a repeated label in a row resolves to that row's control (2682.43775ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26747.335791

@@ -1,0 +1,129 @@
+{
+  "pattern": 12,
+  "patternName": "File upload",
+  "screen": "upload",
+  "library": "react-dropzone 20",
+  "task": "Remove old-contract.pdf from the attachments. Attach the file report.csv from my computer.",
+  "calls": 5,
+  "chars": 1512,
+  "done": true,
+  "seconds": 11.09,
+  "tokens": 46853,
+  "cost": 0.036388699999999996,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task only partly succeeded. I removed old-contract.pdf, but I couldn't attach report.csv.\n\nThe page shows only a \"Remove\" button for photo.jpg. I found no attach or upload control, and `find` and `actions` returned nothing for attaching. The app map lists only the Home screen. So report.csv is not attached, and photo.jpg is still there.\n\nI made 6 tool calls: `see_screen`, two `run` calls, `see_app`, one more `run`, and `done`.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 1,
+  "refusals": 1,
+  "checks": {
+    "remove": true,
+    "choose-file": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 8548,
+    "stop_reason": "end_turn",
+    "session_id": "0a3fd9bf-933b-4517-b94c-0ee26f4ac833",
+    "total_cost_usd": 0.036388699999999996,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 6128,
+      "cache_read_input_tokens": 39927,
+      "output_tokens": 786,
+      "output_tokens_details": {
+        "thinking_tokens": 33
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6128,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 162,
+          "cache_read_input_tokens": 8148,
+          "cache_creation_input_tokens": 156,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 156
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 786,
+        "cacheReadInputTokens": 39927,
+        "cacheCreationInputTokens": 6128,
+        "webSearchRequests": 0,
+        "costUSD": 0.036388699999999996,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 33,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 6128,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task only partly succeeded. I removed old-contract.pdf, but I couldn't attach report.csv.\n\nThe page shows only a \"Remove\" button for photo.jpg. I found no attach or upload control, and `find` and `actions` returned nothing for attaching. The app map lists only the Home screen. So report.csv is not attached, and photo.jpg is still there.\n\nI made 6 tool calls: `see_screen`, two `run` calls, `see_app`, one more `run`, and `done`.",
+    "ttft_ms": 1383,
+    "type": "result",
+    "duration_ms": 9876,
+    "uuid": "93ab5a37-910f-4b1c-88a7-b663cd033a66",
+    "ttft_stream_ms": 1012,
+    "time_to_request_ms": 208,
+    "first_content_frame_ms": 1013,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

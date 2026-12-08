@@ -1,0 +1,50 @@
+$ playwright test
+
+Running 39 tests using 2 workers
+
+  ✓   2 [chromium] › test/specs/discovery.spec.ts:27:3 › discovery pointer › dev: the page carries the meta pointer and a describedby link, and /llms.txt says how to use the tools (514ms)
+  ✓   3 [chromium] › test/specs/discovery.spec.ts:47:3 › discovery pointer › dev: an app's own llms.txt is served untouched and gets no extra link (428ms)
+  ✓   1 [chromium] › test/specs/adapters.spec.ts:48:5 › plain tool list › a tool call runs in the page and its result goes back to the model (1.4s)
+  ✓   5 [chromium] › test/specs/adapters.spec.ts:57:5 › plain tool list › a step that needs a person asks in the chat, and Allow lets it run (586ms)
+  ✓   4 [chromium] › test/specs/discovery.spec.ts:59:3 › discovery pointer › build: llms.txt is written only when the app has none, and the built page carries the pointer (996ms)
+  -   7 [chromium] › test/specs/real-model.spec.ts:68:3 › real model: plain tool list
+  -   8 [chromium] › test/specs/real-model.spec.ts:68:3 › real model: AI SDK, model on the server
+  -   9 [chromium] › test/specs/real-model.spec.ts:68:3 › real model: AI SDK, agent in the page
+  -  10 [chromium] › test/specs/real-model.spec.ts:68:3 › real model: assistant-ui
+  -  11 [chromium] › test/specs/real-model.spec.ts:68:3 › real model: CopilotKit
+  -  12 [chromium] › test/specs/real-model.spec.ts:68:3 › real model: AG-UI
+  -  13 [chromium] › test/specs/real-model.spec.ts:87:1 › real model: MCP endpoint, agent outside the page
+  ✓   6 [chromium] › test/specs/adapters.spec.ts:67:5 › plain tool list › Deny refuses the step and the model hears it (661ms)
+  ✓  14 [chromium] › test/specs/webmcp.spec.ts:49:3 › WebMCP through the 03 stand-in › the tools register once the app sets an approver, and a call changes the app (1.2s)
+  ✓  15 [chromium] › test/specs/adapters.spec.ts:76:5 › plain tool list › stopping the turn ends the waiting approval (957ms)
+  ✓  16 [chromium] › test/specs/webmcp.spec.ts:63:3 › WebMCP through the 03 stand-in › a confirm-marked step from the browser's agent is asked with the app's sentence, and a no keeps the app as it was (375ms)
+  ✓  17 [chromium] › test/specs/adapters.spec.ts:48:5 › AI SDK, model on the server › a tool call runs in the page and its result goes back to the model (1.4s)
+  ✓  18 [chromium] › test/specs/webmcp-real.spec.ts:46:3 › WebMCP in this machine's Chromium, the real document.modelContext › the browser lists the page's tools and runs one (1.2s)
+  ✓  19 [chromium] › test/specs/adapters.spec.ts:57:5 › AI SDK, model on the server › a step that needs a person asks in the chat, and Allow lets it run (686ms)
+  ✓  21 [chromium] › test/specs/adapters.spec.ts:67:5 › AI SDK, model on the server › Deny refuses the step and the model hears it (520ms)
+  ✓  20 [chromium] › test/specs/webmcp-real.spec.ts:58:3 › WebMCP in this machine's Chromium, the real document.modelContext › the page's own executeTool reaches the bridge the same way (1.1s)
+  ✓  22 [chromium] › test/specs/adapters.spec.ts:76:5 › AI SDK, model on the server › stopping the turn ends the waiting approval (1.0s)
+  -  23 [chromium] › test/specs/adapters.spec.ts:90:10 › AI SDK, model on the server › an event from a rendered view is pushed to the agent
+  ✓  24 [chromium] › test/specs/adapters.spec.ts:48:5 › AI SDK, agent in the page › a tool call runs in the page and its result goes back to the model (1.4s)
+  ✓  25 [chromium] › test/specs/adapters.spec.ts:48:5 › assistant-ui › a tool call runs in the page and its result goes back to the model (1.5s)
+  ✓  26 [chromium] › test/specs/adapters.spec.ts:57:5 › assistant-ui › a step that needs a person asks in the chat, and Allow lets it run (673ms)
+  ✓  27 [chromium] › test/specs/adapters.spec.ts:67:5 › assistant-ui › Deny refuses the step and the model hears it (624ms)
+  ✓  28 [chromium] › test/specs/adapters.spec.ts:76:5 › assistant-ui › stopping the turn ends the waiting approval (1.1s)
+  -  29 [chromium] › test/specs/adapters.spec.ts:90:10 › assistant-ui › an event from a rendered view is pushed to the agent
+  ✓  30 [chromium] › test/specs/adapters.spec.ts:48:5 › AG-UI › a tool call runs in the page and its result goes back to the model (1.2s)
+  ✓  31 [chromium] › test/specs/adapters.spec.ts:57:5 › AG-UI › a step that needs a person asks in the chat, and Allow lets it run (560ms)
+  ✓  32 [chromium] › test/specs/adapters.spec.ts:67:5 › AG-UI › Deny refuses the step and the model hears it (518ms)
+  ✓  33 [chromium] › test/specs/adapters.spec.ts:76:5 › AG-UI › stopping the turn ends the waiting approval (1.0s)
+  -  34 [chromium] › test/specs/adapters.spec.ts:90:10 › AG-UI › an event from a rendered view is pushed to the agent
+[WebServer] 5:11:09 PM [vite] (client) [console.warn] Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+  ✓  35 [chromium] › test/specs/adapters.spec.ts:48:5 › CopilotKit › a tool call runs in the page and its result goes back to the model (1.6s)
+[WebServer] 5:11:11 PM [vite] (client) [console.warn] Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+  ✓  36 [chromium] › test/specs/adapters.spec.ts:57:5 › CopilotKit › a step that needs a person asks in the chat, and Allow lets it run (781ms)
+[WebServer] 5:11:11 PM [vite] (client) [console.warn] Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+  ✓  37 [chromium] › test/specs/adapters.spec.ts:67:5 › CopilotKit › Deny refuses the step and the model hears it (748ms)
+[WebServer] 5:11:12 PM [vite] (client) [console.warn] Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+  ✓  38 [chromium] › test/specs/adapters.spec.ts:76:5 › CopilotKit › stopping the turn ends the waiting approval (1.2s)
+  -  39 [chromium] › test/specs/adapters.spec.ts:90:10 › CopilotKit › an event from a rendered view is pushed to the agent
+
+  11 skipped
+  28 passed (23.8s)

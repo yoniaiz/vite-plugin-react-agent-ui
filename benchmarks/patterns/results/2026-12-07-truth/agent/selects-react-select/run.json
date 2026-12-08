@@ -1,0 +1,138 @@
+{
+  "pattern": 1,
+  "patternName": "Selects and comboboxes",
+  "screen": "selects-react-select",
+  "library": "react-select 5",
+  "task": "Set Plan to Team. Set Country to Portugal. Set Assignee to Grace Hopper. Set Shipping country to Japan and City to Osaka. Add the tags Urgent and Billing.",
+  "calls": 9,
+  "chars": 3402,
+  "done": false,
+  "seconds": 20.947,
+  "tokens": 87468,
+  "cost": 0.05622980000000001,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "I couldn't finish this task. I made 9 tool calls, and none of the fields were set or saved.\n\nThe five dropdowns (Plan, Country, Assignee, Shipping country, Tags) are custom selects. The page's tools can't read their options.\n- `choose` said there was no option \"Team\" in Plan.\n- `fill` didn't take.\n- `press` focused the Plan select but opened no menu.\n- `find` and `see` listed no options.\n- `data` and `actions` returned nothing.\n\nThe app map was little help. I also never found a City field. I didn't call `done`.",
+  "error": null,
+  "correct": "no",
+  "failed": [
+    "read-only: Plan is unset, wanted \"Team\"",
+    "searchable: Country is unset, wanted \"Portugal\"",
+    "async: Assignee is unset, wanted \"Grace Hopper\"",
+    "dependent: Shipping country and City is [null,null], wanted [\"Japan\",\"Osaka\"]",
+    "multi: Tags is [], wanted [\"Billing\",\"Urgent\"]"
+  ],
+  "changes": 5,
+  "refusals": 0,
+  "checks": {
+    "read-only": "Plan is unset, wanted \"Team\"",
+    "searchable": "Country is unset, wanted \"Portugal\"",
+    "async": "Assignee is unset, wanted \"Grace Hopper\"",
+    "dependent": "Shipping country and City is [null,null], wanted [\"Japan\",\"Osaka\"]",
+    "multi": "Tags is [], wanted [\"Billing\",\"Urgent\"]"
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 17959,
+    "stop_reason": "end_turn",
+    "session_id": "bddca982-178f-4ff2-a0ea-c02810ba03d7",
+    "total_cost_usd": 0.05622980000000001,
+    "usage": {
+      "input_tokens": 20,
+      "cache_creation_input_tokens": 7916,
+      "cache_read_input_tokens": 77858,
+      "output_tokens": 1674,
+      "output_tokens_details": {
+        "thinking_tokens": 123
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 7916,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 187,
+          "cache_read_input_tokens": 9719,
+          "cache_creation_input_tokens": 373,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 373
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 20,
+        "outputTokens": 1674,
+        "cacheReadInputTokens": 77858,
+        "cacheCreationInputTokens": 7916,
+        "webSearchRequests": 0,
+        "costUSD": 0.05622980000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 123,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 7916,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 10,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I couldn't finish this task. I made 9 tool calls, and none of the fields were set or saved.\n\nThe five dropdowns (Plan, Country, Assignee, Shipping country, Tags) are custom selects. The page's tools can't read their options.\n- `choose` said there was no option \"Team\" in Plan.\n- `fill` didn't take.\n- `press` focused the Plan select but opened no menu.\n- `find` and `see` listed no options.\n- `data` and `actions` returned nothing.\n\nThe app map was little help. I also never found a City field. I didn't call `done`.",
+    "ttft_ms": 1977,
+    "type": "result",
+    "duration_ms": 19857,
+    "uuid": "61e37af6-e040-4192-ab65-920ab5d7dd52",
+    "ttft_stream_ms": 992,
+    "time_to_request_ms": 82,
+    "first_content_frame_ms": 994,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

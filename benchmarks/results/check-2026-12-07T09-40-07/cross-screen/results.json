@@ -1,0 +1,39 @@
+{
+  "task": "cross-screen",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "checkCost": 0.0033451,
+  "rounds": [
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 2996,
+        "seconds": 14.225,
+        "tokens": 41077,
+        "cost": 0.0233582,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, using 4 tool calls in total (including `done`).\n\n- **Slack notifications:** Weekly digest is now on and Deploy failures is now off. I didn't touch Email.\n- **INV-1009:** I set the note to \"Called customer\" and pressed Save changes. The page showed the note with that value afterward, but I didn't see a separate save confirmation.\n\nMy first call failed on a shell quoting error, so I resent it."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Demo + plugin (run, see_app)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 2996,
+      "seconds": 14.225,
+      "tokens": 41077,
+      "cost": 0.0233582,
+      "correct": "1/1"
+    }
+  ]
+}

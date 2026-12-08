@@ -1,0 +1,100 @@
+{
+  "framework": "react-bridge",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 9.25,
+        "tokens": 21591,
+        "cost": 0.0285366,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `operate` call with all the steps, then `done`.\n\nThe `operate` answer showed every change took before the save step ran:\n- The project name now reads Atlas.\n- Visibility is Internal.\n- Priya Shah is now an admin.\n- Tom Becker's row is gone after I confirmed the removal.\n- Deploy failures is on and Weekly digest is off.\n\nI didn't touch the Slack notifications. Nothing went wrong. I didn't re-check the page after pressing Save, so I haven't seen a save confirmation."
+      },
+      {
+        "library": "Ark UI + bridge",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 9.849,
+        "tokens": 21607,
+        "cost": 0.028633,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `operate` call that ran all the steps, and `done`.\n\nThe `operate` answer showed every change took:\n- The project is renamed to Atlas.\n- Visibility is Internal.\n- Priya Shah is now an admin.\n- Tom Becker is removed, and I confirmed the dialog.\n- Deploy failures is on and Weekly digest is off.\n- I left Slack alone.\n\nI pressed Save as the last step. Nothing went wrong. I didn't take a separate look at the page afterward, so the saved state rests on the `operate` answer alone."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 8.875,
+        "tokens": 21592,
+        "cost": 0.0153841,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `operate` call with all the steps, then `done`.\n\nThe `operate` answer showed each change took effect before it pressed Save:\n- The project name is now Atlas.\n- Visibility is Internal.\n- Priya Shah is an Admin.\n- Tom Becker is removed, after I confirmed the dialog.\n- Email Deploy failures is on, and Weekly digest is off.\n\nI didn't touch the Slack notifications. Nothing went wrong. I didn't check the page after Save, so I can't confirm a saved message appeared."
+      },
+      {
+        "library": "Ark UI + bridge",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 8.618,
+        "tokens": 21629,
+        "cost": 0.0156647,
+        "correct": true,
+        "message": "The task succeeded, using 2 tool calls: one `operate` call and one `done` call.\n\nThe `operate` call's answer showed every change applied before the save step:\n- **Name and visibility:** the project name now reads Atlas and visibility reads Internal.\n- **Members:** Priya Shah is now Admin, and Tom Becker's row is gone after I confirmed the removal.\n- **Email notifications:** Deploy failures is on and Weekly digest is off. I didn't touch the Slack notifications.\n- **Save:** the save button was pressed.\n\nNothing went wrong. I didn't look at the page again after the save, so I didn't separately check that it went through."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 8.842,
+        "tokens": 21614,
+        "cost": 0.0156041,
+        "correct": true,
+        "message": "Succeeded, using 2 tool calls: one `operate` call with all the steps, then `done`.\n\nThe `operate` answer showed each change:\n- The project name changed from Apollo to Atlas.\n- Visibility changed from Private to Internal.\n- Priya Shah's row now reads Admin.\n- Tom Becker's row is gone after I confirmed the removal dialog.\n- Email notifications: Deploy failures is on and Weekly digest is off. I didn't touch the Slack notifications.\n- The settings were saved in the last step.\n\nNothing went wrong. I didn't check the page again after saving, because the `operate` answer already listed the values."
+      },
+      {
+        "library": "Ark UI + bridge",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 9.109,
+        "tokens": 21604,
+        "cost": 0.015440500000000001,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `operate` call and one `done` call.\n\nThe single `operate` call carried out every change and then saved. It reported these results:\n- The project is renamed to Atlas.\n- Visibility is Internal.\n- Priya Shah is now an admin.\n- Tom Becker is removed. I confirmed the dialog that asked.\n- Deploy failures is on and Weekly digest is off.\n- The Slack notifications were not touched.\n\nNothing went wrong. I didn't re-check the page after saving, so the save itself isn't confirmed beyond the button press."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1916,
+      "seconds": 8.875,
+      "tokens": 21592,
+      "cost": 0.0156041,
+      "correct": "3/3"
+    },
+    {
+      "library": "Ark UI + bridge",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1920,
+      "seconds": 9.109,
+      "tokens": 21607,
+      "cost": 0.0156647,
+      "correct": "3/3"
+    }
+  ]
+}

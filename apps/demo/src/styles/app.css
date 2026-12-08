@@ -1,0 +1,79 @@
+:root {
+  --app-brand: #4155f0;
+  --app-brand-soft: #eef0ff;
+  --app-radius: 12px;
+  --app-space: 20px;
+  --app-sidebar-width: 248px;
+  --app-surface: #f7f8fb;
+}
+
+body {
+  background: var(--app-surface);
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.app-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: calc(var(--app-radius) - 4px);
+  background: var(--app-brand);
+  color: white;
+  font-size: 15px;
+}
+
+.app-nav-link {
+  border-radius: calc(var(--app-radius) - 4px);
+  margin-bottom: 2px;
+}
+
+.app-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--app-space);
+}
+
+.app-page-header {
+  margin-bottom: var(--app-space);
+}
+
+.app-card {
+  border-radius: var(--app-radius);
+}
+
+.app-card-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+}
+
+.app-stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-clickable-row {
+  cursor: pointer;
+}
+
+.app-clickable-row[data-selected="true"] {
+  background: var(--app-brand-soft);
+}
+
+.app-chat {
+  height: calc(100vh - 210px);
+  min-height: 420px;
+  border-radius: var(--app-radius);
+  overflow: hidden;
+  border: 1px solid var(--mantine-color-gray-3);
+  background: white;
+}

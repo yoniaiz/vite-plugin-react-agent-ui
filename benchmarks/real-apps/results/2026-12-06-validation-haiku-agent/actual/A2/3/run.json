@@ -1,0 +1,230 @@
+{
+  "app": "actual",
+  "task": "A2",
+  "kind": "cross",
+  "round": 3,
+  "tools": "agent",
+  "startUrl": "http://127.0.0.1:6733/budget",
+  "calls": 8,
+  "chars": 19448,
+  "done": true,
+  "seconds": 20.157,
+  "tokens": 121953,
+  "cost": 0.00472592,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "message": "Succeeded. I created a rule \"payee is Publix → set category to Food\" in Settings > Rules and saved it. The saved row shows the correct text, and I checked both field values before saving.\n\nTool calls: 8 (7 before `done`, plus `done` itself).\n\nNothing went wrong. The rules list was not on the first screen, so I used the app map to find it. I did not check whether a Publix rule already existed among the four rules listed.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "count": 5,
+      "added": [
+        {
+          "id": "f6b8b346-aca1-4d8b-8217-acb2a20f492e",
+          "stage": null,
+          "conditionsOp": "and",
+          "conditions": [
+            {
+              "op": "is",
+              "field": "payee",
+              "value": "5c6c46e0-060e-42fb-83bd-0e20794fc2c2",
+              "type": "id"
+            }
+          ],
+          "actions": [
+            {
+              "op": "set",
+              "field": "category",
+              "value": "f1071130-cf64-48b8-b465-00f2dbab608a",
+              "type": "id"
+            }
+          ]
+        }
+      ],
+      "unchanged": true,
+      "visited": [
+        "http://127.0.0.1:6733/rules",
+        "http://127.0.0.1:6733/settings/rules"
+      ]
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [
+      {
+        "at": 1796565131436,
+        "request": {
+          "step": 1,
+          "do": "go",
+          "target": "/rules",
+          "control": "screen \"/rules\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796565133857,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add new rule",
+          "control": "button \"Add new rule\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796565138240,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Modal dialog > Payee",
+          "value": "Publix",
+          "control": "field \"Modal dialog > Payee\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796565138592,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Modal dialog > nothing",
+          "value": "Food",
+          "control": "field \"Modal dialog > nothing\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796565138723,
+        "request": {
+          "step": 3,
+          "do": "press",
+          "target": "Modal dialog > Save",
+          "control": "button \"Modal dialog > Save\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      }
+    ],
+    "visited": [
+      "http://127.0.0.1:6733/rules",
+      "http://127.0.0.1:6733/settings/rules"
+    ],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 17363,
+    "stop_reason": "end_turn",
+    "session_id": "2c462e04-93f7-4d92-a97d-144975d179b3",
+    "total_cost_usd": 0.00472592,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 11924,
+      "cache_read_input_tokens": 107482,
+      "output_tokens": 2529,
+      "output_tokens_details": {
+        "thinking_tokens": 925
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 11924,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 143,
+          "cache_read_input_tokens": 18011,
+          "cache_creation_input_tokens": 358,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 358
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 2529,
+        "cacheReadInputTokens": 107482,
+        "cacheCreationInputTokens": 11924,
+        "webSearchRequests": 0,
+        "costUSD": 0.00472592,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 925,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 11924,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded. I created a rule \"payee is Publix → set category to Food\" in Settings > Rules and saved it. The saved row shows the correct text, and I checked both field values before saving.\n\nTool calls: 8 (7 before `done`, plus `done` itself).\n\nNothing went wrong. The rules list was not on the first screen, so I used the app map to find it. I did not check whether a Publix rule already existed among the four rules listed.",
+    "ttft_ms": 1220,
+    "type": "result",
+    "duration_ms": 18965,
+    "uuid": "654a786d-3e57-4609-b209-b7bd3eb4f1be",
+    "ttft_stream_ms": 916,
+    "time_to_request_ms": 226,
+    "first_content_frame_ms": 916,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

@@ -1,0 +1,2 @@
+{"at":2444,"ms":326,"tool":"run","args":["{\"script\":\"const items = await find(\\\"\\\", {closed:true}); return items.map(i=>({t:i.target,k:i.kind,n:i.name,r:i.row,p:i.place}));\"}"],"chars":1321}
+{"at":6313,"ms":57,"tool":"run","args":["{\"script\":\"await press(\\\"Remove 3\\\"); return (await find(\\\"\\\",{kind:\\\"field\\\"})).map(i=>i.target+\\\"=\\\"+i.value);\"}"],"chars":427}

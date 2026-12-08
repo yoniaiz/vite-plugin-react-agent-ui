@@ -1,0 +1,39 @@
+{
+  "task": "cross-screen",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "checkCost": 0.0033450000000000003,
+  "rounds": [
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 2551,
+        "seconds": 12.822,
+        "tokens": 33381,
+        "cost": 0.037203499999999994,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, with 3 tool calls before `done`.\n\n- **Slack:** Weekly digest is on and Deploy failures is off. I reopened the page and both values had stuck. The Email switches were unchanged.\n- **INV-1009:** The note reads \"Called customer\" and I pressed Save changes.\n\nMy script's \"Save\" press on the notifications page landed on \"Save profile\" in the Profile tab. It saved nothing I'd changed, and the Slack toggles seem to apply as soon as you flip them. I didn't re-open INV-1009 afterward to confirm the note saved."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Demo + plugin (run, see_app)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 2551,
+      "seconds": 12.822,
+      "tokens": 33381,
+      "cost": 0.037203499999999994,
+      "correct": "1/1"
+    }
+  ]
+}

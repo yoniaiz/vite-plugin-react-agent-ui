@@ -1,0 +1,1 @@
+{"at":2613,"ms":2145,"tool":"run","args":["{\"script\":\"const items = await find(\\\"Email\\\", {closed:true}); for (const i of items) if ((i.kind===\\\"switch\\\"||i.kind===\\\"checkbox\\\") && i.value) await toggle(i.target,false); const after = await find(\\\"Email\\\", {closed:true}); await press(\\\"Save\\\"); return after;\"}"],"chars":1667}

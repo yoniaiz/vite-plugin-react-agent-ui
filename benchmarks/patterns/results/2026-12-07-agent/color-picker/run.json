@@ -1,0 +1,128 @@
+{
+  "pattern": 16,
+  "patternName": "Color pickers",
+  "screen": "color-picker",
+  "library": "react-colorful 5",
+  "task": "Set the brand color to #3366ff and save.",
+  "calls": 2,
+  "chars": 353,
+  "done": true,
+  "seconds": 6.262,
+  "tokens": 21970,
+  "cost": 0.026265999999999998,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task succeeded. I made 2 tool calls: one `run` and one `done`.\n\nThe `run` call filled Brand color with #3366ff, checked that it read #3366ff, and pressed Save. The field had been #aa2244. Nothing went wrong. I didn't reload the page afterwards to confirm the save persisted.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 1,
+  "refusals": 0,
+  "checks": {
+    "hex-field": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 4050,
+    "stop_reason": "end_turn",
+    "session_id": "7b525393-2225-4f93-ac72-2dd09478cfc9",
+    "total_cost_usd": 0.026265999999999998,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 5237,
+      "cache_read_input_tokens": 16360,
+      "output_tokens": 367,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5237,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 107,
+          "cache_read_input_tokens": 7277,
+          "cache_creation_input_tokens": 136,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 136
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 367,
+        "cacheReadInputTokens": 16360,
+        "cacheCreationInputTokens": 5237,
+        "webSearchRequests": 0,
+        "costUSD": 0.026265999999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 5237,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task succeeded. I made 2 tool calls: one `run` and one `done`.\n\nThe `run` call filled Brand color with #3366ff, checked that it read #3366ff, and pressed Save. The field had been #aa2244. Nothing went wrong. I didn't reload the page afterwards to confirm the save persisted.",
+    "ttft_ms": 1693,
+    "type": "result",
+    "duration_ms": 5060,
+    "uuid": "74cd75eb-ab2b-41f4-901b-e2636226b883",
+    "ttft_stream_ms": 1065,
+    "time_to_request_ms": 158,
+    "first_content_frame_ms": 1066,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

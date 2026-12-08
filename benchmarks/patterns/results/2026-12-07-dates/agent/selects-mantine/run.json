@@ -1,0 +1,131 @@
+{
+  "pattern": 1,
+  "patternName": "Selects and comboboxes",
+  "screen": "selects-mantine",
+  "library": "Mantine 9",
+  "task": "Set Plan to Team. Set Country to Portugal. Set Assignee to Grace Hopper. Set Shipping country to Japan and City to Osaka.",
+  "calls": 2,
+  "chars": 1562,
+  "done": true,
+  "seconds": 9.914,
+  "tokens": 23759,
+  "cost": 0.032009,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "Succeeded, with 2 caveats. I made 2 tool calls to the page: one `run` and one `done`.\n\nPlan is Team, Country is Portugal, Assignee is Grace Hopper, Shipping country is Japan and City is Osaka. I read each value back and all five matched.\n\n- **Save:** The script ended with a press on \"Save\", which failed because the page has no Save control. The task didn't name one, so I assumed the changes apply as you set them. I didn't confirm that.\n- **Unseen page:** I never looked at the page, so I can't say whether anything else on it needs saving.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 4,
+  "refusals": 0,
+  "checks": {
+    "read-only": true,
+    "searchable": true,
+    "async": true,
+    "dependent": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 5686,
+    "stop_reason": "end_turn",
+    "session_id": "8dea03aa-c225-4a91-80ab-c46cbaad7060",
+    "total_cost_usd": 0.032009,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 5991,
+      "cache_read_input_tokens": 17130,
+      "output_tokens": 632,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5991,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 194,
+          "cache_read_input_tokens": 8009,
+          "cache_creation_input_tokens": 158,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 158
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 632,
+        "cacheReadInputTokens": 17130,
+        "cacheCreationInputTokens": 5991,
+        "webSearchRequests": 0,
+        "costUSD": 0.032009,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 5991,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded, with 2 caveats. I made 2 tool calls to the page: one `run` and one `done`.\n\nPlan is Team, Country is Portugal, Assignee is Grace Hopper, Shipping country is Japan and City is Osaka. I read each value back and all five matched.\n\n- **Save:** The script ended with a press on \"Save\", which failed because the page has no Save control. The task didn't name one, so I assumed the changes apply as you set them. I didn't confirm that.\n- **Unseen page:** I never looked at the page, so I can't say whether anything else on it needs saving.",
+    "ttft_ms": 2236,
+    "type": "result",
+    "duration_ms": 8705,
+    "uuid": "7247ed95-5309-4c8d-b4aa-6834ff52698a",
+    "ttft_stream_ms": 942,
+    "time_to_request_ms": 171,
+    "first_content_frame_ms": 943,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

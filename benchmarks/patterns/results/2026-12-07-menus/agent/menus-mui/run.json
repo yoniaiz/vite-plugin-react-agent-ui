@@ -1,0 +1,132 @@
+{
+  "pattern": 5,
+  "patternName": "Hover-only controls, nested and context menus",
+  "screen": "menus-mui",
+  "library": "MUI 9",
+  "task": "Pin Grace Hopper. Highlight the team note.",
+  "calls": 7,
+  "chars": 1500,
+  "done": true,
+  "seconds": 13.237,
+  "tokens": 64496,
+  "cost": 0.0420795,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "I did not succeed. I made 7 tool calls, counting `done`.\n\nThe page showed no controls at all. `find` for \"Grace Hopper\", \"note\" and everything else returned nothing, and `see_screen` came back empty. The app map lists only a Home screen (\"Pattern lab\") and a layout, and `go(\"/\")` changed nothing on screen. No actions matched \"pin\". I couldn't pin Grace Hopper or highlight the team note, so I ended the task with `done`.",
+  "error": null,
+  "correct": "no",
+  "failed": [
+    "hover-js: Pinned members is unset, wanted [\"Grace Hopper\"]",
+    "context-menu: Note highlighted is unset, wanted true"
+  ],
+  "changes": 2,
+  "refusals": 0,
+  "checks": {
+    "hover-js": "Pinned members is unset, wanted [\"Grace Hopper\"]",
+    "context-menu": "Note highlighted is unset, wanted true"
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 10603,
+    "stop_reason": "end_turn",
+    "session_id": "559358ce-c29c-4dfe-bc34-537cf388c4e4",
+    "total_cost_usd": 0.0420795,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 6549,
+      "cache_read_input_tokens": 56915,
+      "output_tokens": 1016,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6549,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 157,
+          "cache_read_input_tokens": 8574,
+          "cache_creation_input_tokens": 151,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 151
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 1016,
+        "cacheReadInputTokens": 56915,
+        "cacheCreationInputTokens": 6549,
+        "webSearchRequests": 0,
+        "costUSD": 0.0420795,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 6549,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I did not succeed. I made 7 tool calls, counting `done`.\n\nThe page showed no controls at all. `find` for \"Grace Hopper\", \"note\" and everything else returned nothing, and `see_screen` came back empty. The app map lists only a Home screen (\"Pattern lab\") and a layout, and `go(\"/\")` changed nothing on screen. No actions matched \"pin\". I couldn't pin Grace Hopper or highlight the team note, so I ended the task with `done`.",
+    "ttft_ms": 1680,
+    "type": "result",
+    "duration_ms": 12032,
+    "uuid": "c94895b6-4976-44af-8bed-e1eb83451fd9",
+    "ttft_stream_ms": 1029,
+    "time_to_request_ms": 216,
+    "first_content_frame_ms": 1029,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-07",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "spent": 0.0314134,
+  "budget": 0.3,
+  "rows": [
+    {
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "screen": "menus-mui",
+      "library": "MUI 9",
+      "task": "Pin Grace Hopper. Highlight the team note.",
+      "calls": 3,
+      "chars": 1069,
+      "done": true,
+      "seconds": 9.755,
+      "tokens": 31223,
+      "cost": 0.0314134,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. I made 3 tool calls to the page: one `find`, one `run` and one `done`.\n\nThe Grace Hopper row changed from \"Member\" to \"Pinned\". I chose Highlight from the Team note's right-click menu, and the menu closed afterward. The page didn't show any highlight styling on the note, so I couldn't confirm it visually.\n\nNothing went wrong.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 2,
+      "refusals": 0,
+      "checks": {
+        "hover-js": true,
+        "context-menu": true
+      },
+      "pageErrors": []
+    }
+  ]
+}

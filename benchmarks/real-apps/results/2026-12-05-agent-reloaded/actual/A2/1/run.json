@@ -1,0 +1,15 @@
+{
+  "app": "actual",
+  "task": "A2",
+  "kind": "cross",
+  "round": 1,
+  "tools": "agent",
+  "error": "Error: The page has no window.agentUI: add the plugin line to the app first (task 10b).\n    at serveTools (file://<repo>/benchmarks/real-apps/agent.mjs:73:11)\n    at async runAgent (file://<repo>/benchmarks/real-apps/agent.mjs:153:18)\n    at async runOne (file://<repo>/benchmarks/real-apps/run.mjs:127:18)\n    at async file://<repo>/benchmarks/real-apps/run.mjs:241:17",
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [],
+    "visited": [],
+    "pageErrors": []
+  }
+}

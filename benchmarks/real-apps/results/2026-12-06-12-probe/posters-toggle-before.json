@@ -1,0 +1,16 @@
+{
+ "calls": [
+  {
+   "ms": 1046,
+   "r": "{\"ok\":true,\"value\":25,\"steps\":[{\"step\":1,\"target\":\"Reviews > 12/6/2026 Ian Turner Eye Rest Canonicus accusamus solitudo deficio. Ullam arbor…\",\"did\":\"checkbox \\\"Reviews > 12/6/2026 Ian Turner Eye Rest Canonicus accusamus solitudo deficio. Ullam arbor…\\\": turned on\",\"changes\":[\"\\\"Reviews > 12/6/2026 Ian Turner Eye Rest Canonicus accusamus solitudo deficio. Ullam arbor…\\\": off → on\"]}],\"values\":{\"Reviews > 12/6/2026 Ian Turner Eye Rest Canonicus accusamus solitudo deficio. Ullam arbor…\":true}}"
+  },
+  {
+   "ms": 30,
+   "r": "{\"ms\":28.700000002980232,\"a\":[{\"name\":\"animation-f6tr5a\",\"state\":\"running\",\"iter\":null,\"dur\":2500,\"el\":\"MuiTouchRipple-child MuiTouchRipple-childPulsate\"}]}"
+  },
+  {
+   "ms": 3448,
+   "r": "{\"ok\":true,\"value\":5,\"steps\":[{\"step\":1,\"target\":\"Reviews > 12/6/2026 Kirk Marquardt-Rodriguez London Lights Cur vulgaris vulnus astrum…\",\"did\":\"checkbox \\\"Reviews > 12/6/2026 Kirk Marquardt-Rodriguez London Lights Cur vulgaris vulnus astrum…\\\": turned on\",\"changes\":[\"\\\"Reviews > 12/6/2026 Kirk Marquardt-Rodriguez London Lights Cur vulgaris vulnus astrum…\\\": off → on\"]},{\"step\":2,\"target\":\"Reviews > 12/6/2026 Jacinto Trantow Plane Trees Sodalitas viriliter denique. Nam vinum…\",\"did\":\"checkbox \\\"Reviews > 12/6/2026 Jacinto Trantow Plane Trees Sodalitas viriliter denique. Nam vinum…\\\": turned on\",\"changes\":[\"\\\"Reviews > 12/6/2026 Jacinto Trantow Plane Trees Sodalitas viriliter denique. Nam vinum…\\\": off → on\"]},{\"step\":3,\"target\":\"Reviews > 12/5/2026 Tim Krajcik-Murazik Meeting Bench Quis uberrime tabella cimentarius…\",\"did\":\"checkbox \\\"Reviews > 12/5/2026 Tim Krajcik-Murazik Meeting Bench Quis uberrime tabella cimentarius…\\\": turned on\",\"changes\":[\"\\\"Reviews > 12/5/2026 Tim Krajcik-Murazik Meeting Bench Quis uberrime tabella cimentarius…\\\": off → on\"]},{\"step\":4,\"target\":\"Reviews > 12/5/2026 Cory Funk Kick Flip Aiunt denuncio teres neque creta valeo sed…\",\"did\":\"checkbox \\\"Reviews > 12/5/2026 Cory Funk Kick Flip Aiunt denuncio teres neque creta valeo sed…\\\": turned on\",\"changes\":[\"\\\"Reviews > 12/5/2026 Cory Funk Kick Flip Aiunt denuncio teres neque creta valeo sed…\\\": off → on\"]},{\"step\":5,\"target\":\"Reviews > 12/5/2026 Llewellyn Mante Mud Tracks Vester aer animadverto aetas argumentum…\",\"did\":\"checkbox \\\"Reviews > 12/5/2026 Llewellyn Mante Mud Tracks Vester aer animadverto aetas argumentum…\\\": turned on\",\"changes\":[\"\\\"Reviews > 12/5/2026 Llewellyn Mante Mud Tracks Vester aer animadverto aetas argumentum…\\\": off → on\"]}],\"values\":{\"Reviews > 12/6/2026 Kirk Marquardt-Rodriguez London Lights Cur vulgaris vulnus astrum…\":true,\"Reviews > 12/6/2026 Jacinto Trantow Plane Trees Sodalitas viriliter denique. Nam vinum…\":true,\"Reviews > 12/5/2026 Tim Krajcik-Murazik Meeting Bench Quis uberrime tabella cimentarius…\":true,\"Reviews > 12/5/2026 Cory Funk Kick Flip Aiunt denuncio teres neque creta valeo sed…\":true,\"Reviews > 12/5/2026 Llewellyn Mante Mud Tracks Vester aer animadverto aetas argumentum…\":true}}"
+  }
+ ]
+}

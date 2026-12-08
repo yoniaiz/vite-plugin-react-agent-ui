@@ -1,0 +1,101 @@
+{
+  "framework": "react-bridge-compare",
+  "task": "email-off",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 2052,
+        "seconds": 8.355,
+        "tokens": 21683,
+        "cost": 0.0276425,
+        "correct": true,
+        "message": "The task succeeded. I made 2 tool calls, plus the required `done` call.\n\nIn the Email notifications section, \"Weekly digest\" and \"Mentions\" were on, and I turned both off. \"Deploy failures\" was already off. I left the Slack notifications and everything else alone. The page showed both switches off before the save, and I then pressed \"Save settings\".\n\nNothing went wrong. My script listed the Email switches twice, so the toggle steps ran twice. The second pass found them already off and changed nothing."
+      },
+      {
+        "library": "Base UI + bridge (steps)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1262,
+        "seconds": 10.058,
+        "tokens": 27754,
+        "cost": 0.015827400000000002,
+        "correct": true,
+        "message": "Succeeded. I made 3 tool calls before `done`, so 4 including it.\n\n- **Find:** I looked up the Email controls. Weekly digest and Mentions were on, and Deploy failures was already off.\n- **Operate:** I turned off Weekly digest and Mentions, then confirmed all three read off. I pressed Save settings, and the call returned ok.\n- **Done:** I ran it once.\n\nI touched nothing outside the Email section. Nothing went wrong. I used `find` first because I didn't know the switch names."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 2324,
+        "seconds": 9.605,
+        "tokens": 29448,
+        "cost": 0.017460200000000002,
+        "correct": true,
+        "message": "Succeeded. I used 3 tool calls in total: one to find the Email switches, one to change and save, and one for `done`.\n\nDeploy failures was already off. I turned off Weekly digest and Mentions, checked that all three Email switches read off, then pressed Save. I didn't touch the Slack notifications or any other setting. Nothing went wrong."
+      },
+      {
+        "library": "Base UI + bridge (steps)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1262,
+        "seconds": 9.767,
+        "tokens": 27709,
+        "cost": 0.015429,
+        "correct": true,
+        "message": "The task succeeded. I made 3 tool calls before `done`, so 4 including it.\n\nThe Email section had Weekly digest and Mentions on, and Deploy failures already off. I turned off Weekly digest and Mentions, and all three now read off. I pressed Save settings and it went through. I didn't touch the Slack notifications or anything else.\n\nI ran a `find` first to see which switches were on, because the task didn't say."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 2052,
+        "seconds": 8.572,
+        "tokens": 21716,
+        "cost": 0.0144014,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `run` and one `done`.\n\nIn the Email notifications, Weekly digest and Mentions were on, so I turned both off. Deploy failures was already off. I left the Slack notifications and everything else alone, then pressed \"Save settings\".\n\nThe page's answer showed Weekly digest and Mentions both off, and the save press went through. I didn't reopen the page afterwards to confirm the save stuck. Nothing went wrong. My script listed the Email switches twice, so it tried to turn off Weekly digest and Mentions a second time. Both were already off, so that did nothing."
+      },
+      {
+        "library": "Base UI + bridge (steps)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1262,
+        "seconds": 9.526,
+        "tokens": 27647,
+        "cost": 0.015144399999999999,
+        "correct": true,
+        "message": "The task succeeded. I made 3 tool calls before `done`, so 4 including it.\n\nUnder Notifications > Email, \"Weekly digest\" and \"Mentions\" were on, and I turned both off. \"Deploy failures\" was already off. I left the Slack notifications and everything else alone. The answer showed all three email switches off, and the Save press went through.\n\nNothing went wrong or was hard."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge (run)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 2052,
+      "seconds": 8.572,
+      "tokens": 21716,
+      "cost": 0.017460200000000002,
+      "correct": "3/3"
+    },
+    {
+      "library": "Base UI + bridge (steps)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 1262,
+      "seconds": 9.767,
+      "tokens": 27709,
+      "cost": 0.015429,
+      "correct": "3/3"
+    }
+  ]
+}

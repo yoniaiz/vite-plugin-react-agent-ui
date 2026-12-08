@@ -1,0 +1,191 @@
+✖ TanStack Virtual: a contact 1,235 rows down is starred from the task's words (12977.65025ms)
+✖ TanStack Virtual: rows are named by their text, and see_screen says the list shows only the rows in view (1274.261292ms)
+✖ TanStack Virtual: data() reads the module-level contacts (2224.066417ms)
+✖ react-window: invoice 2,345 of 3,000 is paid, and the step says which row it reached (2231.140625ms)
+✖ react-window: see_screen says which rows of 3,000 are on the page (1221.844917ms)
+✖ IntersectionObserver feed: post 87 is liked, loading more as it scrolls (2095.637958ms)
+✖ Load more: comment 45 is reported, and the feed beside it is left alone (2389.820208ms)
+✖ Load more pressed by hand waits while it reads Loading… (2219.482584ms)
+✖ MUI X tree: a file under two closed branches is opened by its path (2791.295666ms)
+✖ Chart.js: data() reads the chart's data prop, found by its words (2919.292291ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 0
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32873.53
+
+✖ failing tests:
+
+test at unrendered.test.mjs:60:1
+✖ TanStack Virtual: a contact 1,235 rows down is starred from the task's words (12977.65025ms)
+  AssertionError [ERR_ASSERTION]: Line 1: press "Margaret Lopez > Star" failed: nothing on the page is called "Margaret Lopez > Star".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/unrendered.test.mjs:62:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at unrendered.test.mjs:67:1
+✖ TanStack Virtual: rows are named by their text, and see_screen says the list shows only the rows in view (1274.261292ms)
+  AssertionError [ERR_ASSERTION]: button "Star"; target "Star 1"
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/unrendered.test.mjs:69:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at unrendered.test.mjs:73:1
+✖ TanStack Virtual: data() reads the module-level contacts (2224.066417ms)
+  AssertionError [ERR_ASSERTION]: Line 1: no data on the page matches "contacts". Data here: none.
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/unrendered.test.mjs:75:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at unrendered.test.mjs:79:1
+✖ react-window: invoice 2,345 of 3,000 is paid, and the step says which row it reached (2231.140625ms)
+  AssertionError [ERR_ASSERTION]: Line 1: press "INV-12345 > Mark paid" failed: nothing on the page is called "INV-12345 > Mark paid".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/unrendered.test.mjs:81:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at unrendered.test.mjs:86:1
+✖ react-window: see_screen says which rows of 3,000 are on the page (1221.844917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'rows 1-13 of 3,000 are on the page; a step that names another reaches it'
+  - ]
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/unrendered.test.mjs:88:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'rows 1-13 of 3,000 are on the page; a step that names another reaches it' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at unrendered.test.mjs:91:1
+✖ IntersectionObserver feed: post 87 is liked, loading more as it scrolls (2095.637958ms)
+  AssertionError [ERR_ASSERTION]: Line 1: press "Post #87 > Like" failed: nothing on the page is called "Post #87 > Like".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/unrendered.test.mjs:93:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at unrendered.test.mjs:98:1
+✖ Load more: comment 45 is reported, and the feed beside it is left alone (2389.820208ms)
+  AssertionError [ERR_ASSERTION]: Line 1: press "Comment #45 > Report" failed: nothing on the page is called "Comment #45 > Report".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/unrendered.test.mjs:100:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at unrendered.test.mjs:106:1
+✖ Load more pressed by hand waits while it reads Loading… (2219.482584ms)
+  AssertionError [ERR_ASSERTION]: Line 1: press "Load more" failed: nothing on the page is called "Load more". The step before it is done and stays done: send a script with only what is left.
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/unrendered.test.mjs:108:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at unrendered.test.mjs:112:1
+✖ MUI X tree: a file under two closed branches is opened by its path (2791.295666ms)
+  AssertionError [ERR_ASSERTION]: Line 1: press "Finance > 2026 > budget-q4.xlsx" failed: nothing on the page is called "Finance > 2026 > budget-q4.xlsx".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/unrendered.test.mjs:114:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at unrendered.test.mjs:119:1
+✖ Chart.js: data() reads the chart's data prop, found by its words (2919.292291ms)
+  AssertionError [ERR_ASSERTION]: Line 1: no data on the page matches "revenue". Data here: none.
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/unrendered.test.mjs:124:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

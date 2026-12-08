@@ -1,0 +1,225 @@
+{
+  "app": "posters",
+  "task": "P2",
+  "kind": "cross",
+  "round": 1,
+  "tools": "agent",
+  "startUrl": "http://localhost:6732/#/",
+  "calls": 3,
+  "chars": 7114,
+  "done": true,
+  "seconds": 15.311,
+  "tokens": 41284,
+  "cost": 0.00268029,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "message": "Succeeded. \"Cat Nose\" now has price 49.9 and stock 200, and the save went through: the page returned to the Posters list. Values were confirmed in the run's result before saving.\n\nTool calls: 3 (see_screen, run, done). Nothing went wrong. The one hard part was that the first screen didn't show where Posters lived, so I looked at the controls before writing the script.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "poster": {
+        "id": 0,
+        "category_id": 0,
+        "reference": "Cat Nose",
+        "width": 24.58,
+        "height": 16.34,
+        "price": 49.9,
+        "thumbnail": "https://marmelab.com/posters/animals-1.jpeg",
+        "image": "https://marmelab.com/posters/animals-1.jpeg",
+        "description": "Xiphias tantillus clamo admoneo. Adflicto vitiosus carcer verto ulterius audentia cunctatio depraedor cernuus occaecati. Amor porro consequuntur.",
+        "stock": 200,
+        "sales": 29
+      },
+      "changedFields": []
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [
+      {
+        "at": 1796564783540,
+        "request": {
+          "step": 1,
+          "do": "go",
+          "target": "Posters",
+          "control": "screen \"/products\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564784494,
+        "request": {
+          "step": 2,
+          "do": "press",
+          "target": "Cat Nose",
+          "control": "link \"Posters > Cat Nose 24.58x16.34, $24.10\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564788196,
+        "request": {
+          "step": 3,
+          "do": "fill",
+          "target": "Price",
+          "value": "49.90",
+          "control": "number field \"Poster \"Cat Nose\" > Price\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564788697,
+        "request": {
+          "step": 4,
+          "do": "fill",
+          "target": "Stock",
+          "value": "200",
+          "control": "number field \"Poster \"Cat Nose\" > Stock\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564789147,
+        "request": {
+          "step": 5,
+          "do": "press",
+          "target": "Poster \"Cat Nose\" > Save",
+          "control": "button \"Poster \"Cat Nose\" > Save\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      }
+    ],
+    "visited": [
+      "http://localhost:6732/#/products",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=2&perPage=24&sort=reference",
+      "http://localhost:6732/#/products/0",
+      "http://localhost:6732/#/products/0/details",
+      "http://localhost:6732/#/products/0",
+      "http://localhost:6732/#/products/0/description",
+      "http://localhost:6732/#/products/0",
+      "http://localhost:6732/#/products/0/reviews",
+      "http://localhost:6732/#/products/0",
+      "http://localhost:6732/#/products/0/details",
+      "http://localhost:6732/#/products",
+      "http://localhost:6732/#/products?filter=%7B%7D&order=ASC&page=2&perPage=24&sort=reference"
+    ],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 7511,
+    "stop_reason": "end_turn",
+    "session_id": "1c2eb79d-4ea1-4ac3-a82c-b7151bbe1e31",
+    "total_cost_usd": 0.00268029,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 9377,
+      "cache_read_input_tokens": 30909,
+      "output_tokens": 990,
+      "output_tokens_details": {
+        "thinking_tokens": 360
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9377,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 128,
+          "cache_read_input_tokens": 11271,
+          "cache_creation_input_tokens": 282,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 282
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 990,
+        "cacheReadInputTokens": 30909,
+        "cacheCreationInputTokens": 9377,
+        "webSearchRequests": 0,
+        "costUSD": 0.00268029,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 360,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 9377,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded. \"Cat Nose\" now has price 49.9 and stock 200, and the save went through: the page returned to the Posters list. Values were confirmed in the run's result before saving.\n\nTool calls: 3 (see_screen, run, done). Nothing went wrong. The one hard part was that the first screen didn't show where Posters lived, so I looked at the controls before writing the script.",
+    "ttft_ms": 1119,
+    "type": "result",
+    "duration_ms": 14084,
+    "uuid": "06cf5aa3-3717-4813-8113-9b69c5cb4d6a",
+    "ttft_stream_ms": 809,
+    "time_to_request_ms": 89,
+    "first_content_frame_ms": 809,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

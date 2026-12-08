@@ -1,0 +1,87 @@
+{
+  "demo /": {
+    "chars": 2909,
+    "controls": 166,
+    "components": 0
+  },
+  "demo /invoices": {
+    "chars": 5045,
+    "controls": 2921,
+    "components": 0
+  },
+  "demo /invoices/1001": {
+    "chars": 2541,
+    "controls": 582,
+    "components": 1
+  },
+  "demo /transactions": {
+    "chars": 2249,
+    "controls": 474,
+    "components": 0
+  },
+  "demo /customers": {
+    "chars": 2651,
+    "controls": 150,
+    "components": 0
+  },
+  "demo /customers/new": {
+    "chars": 1531,
+    "controls": 405,
+    "components": 0
+  },
+  "demo /settings/profile": {
+    "chars": 1708,
+    "controls": 507,
+    "components": 0
+  },
+  "demo /settings/notifications": {
+    "chars": 3045,
+    "controls": 1333,
+    "components": 0
+  },
+  "demo /settings/team": {
+    "chars": 2404,
+    "controls": 700,
+    "components": 0
+  },
+  "demo /support": {
+    "chars": 1636,
+    "controls": 170,
+    "components": 0
+  },
+  "fixture /": {
+    "chars": 4202,
+    "controls": 1565,
+    "components": 6
+  },
+  "actual A1 /accounts/…": {
+    "chars": 4500,
+    "controls": 1472,
+    "components": 15
+  },
+  "actual A2 /budget": {
+    "chars": 5867,
+    "controls": 1727,
+    "components": 12
+  },
+  "shadcn S1 /tasks": {
+    "chars": 7115,
+    "controls": 4545,
+    "components": 28
+  },
+  "shadcn S2 /tasks": {
+    "chars": 7115,
+    "controls": 4545,
+    "components": 28
+  },
+  "posters P1 /#/reviews": {
+    "chars": 6180,
+    "controls": 2743,
+    "components": 9
+  },
+  "posters P2 /#/": {
+    "chars": 6378,
+    "controls": 2408,
+    "components": 9
+  }
+}

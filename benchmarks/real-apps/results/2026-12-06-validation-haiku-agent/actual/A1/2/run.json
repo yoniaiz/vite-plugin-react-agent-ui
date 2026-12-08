@@ -1,0 +1,352 @@
+{
+  "app": "actual",
+  "task": "A1",
+  "kind": "operate",
+  "round": 2,
+  "tools": "agent",
+  "startUrl": "http://127.0.0.1:6733/accounts/0dfc3a20-75a9-4bd2-b4be-5adbc6d6f2f6",
+  "calls": 18,
+  "chars": 24861,
+  "done": true,
+  "seconds": 58.018,
+  "tokens": 355701,
+  "cost": 0.01135416,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "message": "Succeeded. The transaction is saved in the account with date 01/15/2017, payee Kroger, category Food, payment 12.34 (stored as -1234), and notes \"proof-operate\". I confirmed it in the account's transaction data, and there is only one such entry.\n\nTool calls: 17, plus `done`.\n\nWhat went wrong:\n- My first attempt used the date format 2017-01-15, which the date field rejected. It needs MM/DD/YYYY.\n- My save step matched \"Test Budget\" instead of the row's save button. That opened the budget menu, which I closed again by pressing it once more.\n- My first two attempts left nothing saved, so I re-entered the fields and saved with the row's \"Add\" button.\n- A blank new-transaction row is still open on the screen.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "rows": [
+        {
+          "id": "8dec202b-0e31-4b5c-bafb-0bd8c79f6b7a",
+          "account": "0dfc3a20-75a9-4bd2-b4be-5adbc6d6f2f6",
+          "payee": "ceba6555-f515-474e-b3be-e75a55b6e19c",
+          "category": "8e990b60-a5c6-448e-81e5-66a8d4caf7e7",
+          "amount": -1234,
+          "date": "2017-01-15",
+          "schedule": null
+        }
+      ],
+      "total": 305,
+      "expectedTotal": 305
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [
+      {
+        "at": 1796564806388,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564806678,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Date",
+          "value": "2017-01-15",
+          "control": "field \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564813448,
+        "request": {
+          "step": 1,
+          "do": "fill",
+          "target": "Date",
+          "value": "01/15/2017",
+          "control": "field \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564813886,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Payee",
+          "value": "Kroger",
+          "control": "field \"Payee\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564814306,
+        "request": {
+          "step": 3,
+          "do": "fill",
+          "target": "Category",
+          "value": "Food",
+          "control": "field \"Category\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564814854,
+        "request": {
+          "step": 4,
+          "do": "fill",
+          "target": "Payment",
+          "value": "12.34",
+          "control": "field \"Payment\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564815202,
+        "request": {
+          "step": 5,
+          "do": "fill",
+          "target": "Notes",
+          "value": "proof-operate",
+          "control": "select \"Notes\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564817002,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Test Budget",
+          "control": "button \"Test Budget\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564822609,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Test Budget",
+          "control": "button \"Test Budget\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564832591,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add New",
+          "control": "button \"Add New\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564832794,
+        "request": {
+          "step": 2,
+          "do": "fill",
+          "target": "Date",
+          "value": "01/15/2017",
+          "control": "field \"Date\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564833195,
+        "request": {
+          "step": 3,
+          "do": "fill",
+          "target": "Payee",
+          "value": "Kroger",
+          "control": "field \"Payee\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564833527,
+        "request": {
+          "step": 4,
+          "do": "fill",
+          "target": "Category",
+          "value": "Food",
+          "control": "field \"Category\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564833927,
+        "request": {
+          "step": 5,
+          "do": "fill",
+          "target": "Payment",
+          "value": "12.34",
+          "control": "field \"Payment\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564834250,
+        "request": {
+          "step": 6,
+          "do": "fill",
+          "target": "Notes",
+          "value": "proof-operate",
+          "control": "select \"Notes\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      },
+      {
+        "at": 1796564844723,
+        "request": {
+          "step": 1,
+          "do": "press",
+          "target": "Add",
+          "control": "button \"Add\"",
+          "tool": "run",
+          "source": "page"
+        },
+        "answer": "allow"
+      }
+    ],
+    "visited": [],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 50447,
+    "stop_reason": "end_turn",
+    "session_id": "431fa701-10b7-40a9-b9bb-cd0361371ade",
+    "total_cost_usd": 0.01135416,
+    "usage": {
+      "input_tokens": 38,
+      "cache_creation_input_tokens": 20125,
+      "cache_read_input_tokens": 327436,
+      "output_tokens": 8102,
+      "output_tokens_details": {
+        "thinking_tokens": 3967
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 20125,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 253,
+          "cache_read_input_tokens": 25937,
+          "cache_creation_input_tokens": 657,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 657
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 38,
+        "outputTokens": 8102,
+        "cacheReadInputTokens": 327436,
+        "cacheCreationInputTokens": 20125,
+        "webSearchRequests": 0,
+        "costUSD": 0.01135416,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 3967,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 20125,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 19,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded. The transaction is saved in the account with date 01/15/2017, payee Kroger, category Food, payment 12.34 (stored as -1234), and notes \"proof-operate\". I confirmed it in the account's transaction data, and there is only one such entry.\n\nTool calls: 17, plus `done`.\n\nWhat went wrong:\n- My first attempt used the date format 2017-01-15, which the date field rejected. It needs MM/DD/YYYY.\n- My save step matched \"Test Budget\" instead of the row's save button. That opened the budget menu, which I closed again by pressing it once more.\n- My first two attempts left nothing saved, so I re-entered the fields and saved with the row's \"Add\" button.\n- A blank new-transaction row is still open on the screen.",
+    "ttft_ms": 1152,
+    "type": "result",
+    "duration_ms": 56924,
+    "uuid": "adc9fe51-1e41-49ea-92d1-78d05f9fe358",
+    "ttft_stream_ms": 872,
+    "time_to_request_ms": 206,
+    "first_content_frame_ms": 873,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

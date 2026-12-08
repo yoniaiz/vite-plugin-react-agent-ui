@@ -1,0 +1,39 @@
+{
+  "task": "cross-screen",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "checkCost": 0.0824254,
+  "rounds": [
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1853,
+        "seconds": 11.145,
+        "tokens": 31690,
+        "cost": 0.0334635,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded. I made 3 tool calls in total, plus `done`.\n\n- **Slack notifications:** Weekly digest is now on and Deploy failures is off. Email notifications were not touched. I didn't press a save button for these because the page didn't show one.\n- **INV-1009:** the note is set to \"Called customer\", and I pressed \"Save changes\".\n\nNothing went wrong. I didn't reload the invoice afterwards to confirm the save persisted."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Demo + plugin (run, see_app)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 1853,
+      "seconds": 11.145,
+      "tokens": 31690,
+      "cost": 0.0334635,
+      "correct": "1/1"
+    }
+  ]
+}

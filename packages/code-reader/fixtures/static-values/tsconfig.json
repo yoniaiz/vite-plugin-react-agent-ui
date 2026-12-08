@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": {
+      "react-router": ["../stubs/react-router.d.ts"],
+      "@tanstack/react-router": ["../stubs/tanstack-react-router.d.ts"],
+      "react-i18next": ["../stubs/react-i18next.d.ts"],
+      "ui-kit": ["../stubs/ui-kit.d.ts"]
+    }
+  },
+  "include": ["src"]
+}

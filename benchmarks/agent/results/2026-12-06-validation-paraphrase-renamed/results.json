@@ -1,0 +1,119 @@
+{
+  "framework": "react-bridge-run",
+  "task": "paraphrase-renamed",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 8,
+        "chars": 11008,
+        "seconds": 26.325,
+        "tokens": 90898,
+        "cost": 0.072205,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "I finished the task and saved the settings, using 7 tool calls. Before saving, I checked that every value read back correctly.\n\n- **Title:** now Atlas.\n- **Visibility:** now Internal. I assumed Internal means \"everyone in the organization\", because the options were Private, Internal and Public.\n- **Priya:** now an admin.\n- **Tom:** removed, after I approved the confirmation dialog.\n- **Email alerts:** failed deploys is on and the weekly digest is off. I didn't touch the Slack alerts.\n\nMy first script failed because I guessed \"Organization\" for visibility. I fixed it and ran the remaining steps. A later script stopped at Tom's confirmation dialog, so I sent one more to finish. The save button gave no visible confirmation."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 6,
+        "chars": 9293,
+        "seconds": 17.849,
+        "tokens": 66554,
+        "cost": 0.05845689999999999,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded. I made 6 tool calls before `done`, and I ran `done` once.\n\nThe project is now titled Atlas. Visibility is set to Internal, because the options were Private, Internal and Public, with no \"Organization\" option. Priya is an admin, and Tom is removed after I approved the confirmation dialog. In the email alerts, failed deploys is on and the weekly digest is off. The Slack alerts were not touched. I pressed Save settings last, and I did not re-read the General tab after saving.\n\nThe only hiccup was my first script, which failed on the \"Organization\" visibility option. I re-ran it with \"Internal\"."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 7,
+        "chars": 10608,
+        "seconds": 22.192,
+        "tokens": 76803,
+        "cost": 0.04907770000000001,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded. I made 7 tool calls before `done`, and 8 including it.\n\nI changed the title to Atlas and set visibility to Internal, because the options were Private, Internal and Public and no option said \"Organization\". I made Priya Shah an admin and removed Tom Becker after approving the confirmation dialog. In the email alerts I turned Deploy failures on and Weekly digest off. I left the Slack alerts alone. I checked the values and pressed Save settings.\n\nThe only problem was my first guess at the visibility option name, \"Organization\", which failed. I did not reopen the page after saving to confirm the save."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 8,
+        "chars": 13660,
+        "seconds": 25.774,
+        "tokens": 97808,
+        "cost": 0.0599633,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded, and I made 8 tool calls before `done`.\n\n- The title is now Atlas.\n- Visibility is \"Internal\". The options were Private, Internal and Public, so I took Internal as the organization-only choice.\n- Priya is now an admin.\n- Tom is removed, after I confirmed the dialog.\n- Email alerts: failed deploys is on and the weekly digest is off. The Slack alerts are unchanged.\n- I checked the values before pressing Save settings. The app showed no explicit confirmation after the save.\n\nMy first script failed because I guessed \"Organization\" as the visibility option. I also made one extra call to list the controls."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 8,
+        "chars": 14849,
+        "seconds": 24.339,
+        "tokens": 107128,
+        "cost": 0.0665911,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded, using 8 tool calls before `done`, which I ran once.\n\n- **Done and checked:** the title is Atlas, visibility is Internal, Priya is an admin, and Tom is deleted (I approved the dialog). The email alert for deploy failures is on and the weekly digest is off. The Slack deploy-failures alert is still on. I read these values back before saving. I then pressed Save settings, but I didn't check afterward that the save went through.\n- **Hard parts:** there was no \"Organization\" option for visibility, so I used Internal as the closest match. I also had to look up the Members and Notifications controls first, because they were hidden behind tabs."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 10,
+        "chars": 14318,
+        "seconds": 30.928,
+        "tokens": 131439,
+        "cost": 0.0704032,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded, with 8 tool calls before `done`, or 9 counting `done`.\n\nI made these changes and saved:\n- The title is now Atlas.\n- Visibility is Internal. The options were Private, Internal and Public, so I took Internal as the organization-only setting.\n- Priya is now an admin.\n- Tom is removed. I approved the confirmation dialog.\n- In the email alerts, failed deploys is on and the weekly digest is off. The Slack alerts are unchanged.\n\nI checked the title, visibility and email toggles before saving. After saving I read back only the checkboxes, not the title or visibility.\n\nOne call failed because I guessed \"Organization\" as a visibility option."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge (run)",
+      "tools": "agent",
+      "calls": 8,
+      "chars": 11008,
+      "seconds": 24.339,
+      "tokens": 90898,
+      "cost": 0.0665911,
+      "correct": "3/3"
+    },
+    {
+      "library": "Ark UI + bridge (run)",
+      "tools": "agent",
+      "calls": 8,
+      "chars": 13660,
+      "seconds": 25.774,
+      "tokens": 97808,
+      "cost": 0.0599633,
+      "correct": "3/3"
+    }
+  ]
+}

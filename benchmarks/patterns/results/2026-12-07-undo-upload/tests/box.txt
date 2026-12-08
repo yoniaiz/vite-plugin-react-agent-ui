@@ -1,0 +1,7 @@
+$ playwright test
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › browser/box.spec.ts:5:1 › the box runs scripts and components under script-src 'self' with no eval (409ms)
+
+  1 passed (1.1s)

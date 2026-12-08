@@ -1,0 +1,8 @@
+{"at":3060,"ms":23,"tool":"see_app","args":["{\"text\":\"Slack notifications\"}"],"chars":114}
+{"at":3185,"ms":3,"tool":"see_app","args":["{\"text\":\"INV-1009\"}"],"chars":158}
+{"at":4711,"ms":1,"tool":"see_app","args":["{\"text\":\"invoice\"}"],"chars":648}
+{"at":5100,"ms":4,"tool":"see_screen","args":["{}"],"chars":2909}
+{"at":23709,"ms":320,"tool":"run","args":["{\"script\":\"return await find(\\\"Slack\\\")\"}"],"chars":45}
+{"at":26608,"ms":309,"tool":"run","args":["{\"script\":\"await go(\\\"/settings/notifications\\\"); return await find(\\\"Weekly digest\\\", {kind: \\\"switch\\\", closed: true})\"}"],"chars":771}
+{"at":33298,"ms":561,"tool":"run","args":["{\"script\":\"await go(\\\"/settings/notifications\\\"); await toggle(\\\"Slack Weekly digest\\\", true); await toggle(\\\"Slack Deploy failures\\\", false); return await find(\\\"Deploy failures\\\", {kind: \\\"switch\\\", closed: true})\"}"],"chars":1371}
+{"at":35900,"ms":674,"tool":"run","args":["{\"script\":\"await go(\\\"Invoices\\\"); await press(\\\"INV-1009\\\"); await fill(\\\"Note\\\", \\\"Called customer\\\"); await expect(\\\"Note\\\", \\\"Called customer\\\"); const save = await find(\\\"Save\\\", {kind: \\\"button\\\"}); if (save.length) await press(save[0].target); return save\"}"],"chars":802}

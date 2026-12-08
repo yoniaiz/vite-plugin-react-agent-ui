@@ -1,0 +1,4 @@
+[
+ {"tool":"run","args":{"script":"await go(\"Schedules\"); return \"ok\""}},
+ {"tool":"run","args":{"script":"await go(\"/rules\"); await press(\"Add new rule\"); await fill(\"Modal dialog > Payee\", \"Publix\"); await expect(\"Modal dialog > Payee\", \"Publix\"); return (await see()).filter(c=>/payee/i.test(c.name)).map(c=>c.kind+\":\"+c.target)"}}
+]

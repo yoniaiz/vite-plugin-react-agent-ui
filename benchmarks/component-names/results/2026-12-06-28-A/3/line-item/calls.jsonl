@@ -1,0 +1,6 @@
+{"at":2405,"ms":356,"tool":"run","args":["{\"script\":\"const items = await find(\\\"\\\", {closed:true}); return items.map(i=>({t:i.target,k:i.kind,n:i.name,r:i.row,p:i.place}));\"}"],"chars":1321}
+{"at":6161,"ms":7,"tool":"run","args":["{\"script\":\"const r = await find(\\\"Remove\\\", {kind:\\\"button\\\"}); const d = await find(\\\"Description\\\"); return {r, d};\"}"],"chars":660}
+{"at":6561,"ms":4,"tool":"see_screen","args":[],"chars":4057}
+{"at":8273,"ms":64,"tool":"run","args":["{\"script\":\"await press(\\\"Remove 3\\\"); return (await find(\\\"Description\\\")).map(d=>d.value);\"}"],"chars":149}
+{"at":12252,"ms":5,"tool":"run","args":["{\"script\":\"const d = await find(\\\"Description\\\"); return d.map(x=>x.target+\\\"=\\\"+x.value);\"}"],"chars":110}
+{"at":15439,"ms":345,"tool":"run","args":["{\"script\":\"await fill(\\\"Description 1\\\",\\\"Design workshop\\\"); await fill(\\\"Quantity 1\\\",\\\"1\\\"); await fill(\\\"Unit price 1\\\",\\\"1200\\\"); return (await find(\\\"Description\\\")).map(x=>x.value);\"}"],"chars":588}

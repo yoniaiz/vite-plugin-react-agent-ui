@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-06",
+  "tools": "agent",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "actual": {
+      "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+      "clean": true,
+      "before": {
+        "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+        "clean": true
+      }
+    }
+  },
+  "setup": {
+    "actual": {
+      "file": "packages/desktop-client/vite.config.mts",
+      "link": "packages/desktop-client/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 54,
+      "startMs": 14770,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Test Budget\\\"\",\"button \\\"Unpin sidebar\\\"\",\"link \\\"Budget\\\"\",\"link \\\"Reports\\\"\",\"link \\\"Schedules\\\"\",\"link \\\"Settings\\\"\",\"link \\\"All accounts 43,108.00\\\"\",\"link \\\"On budget 20,918.00\\\"\",\"link \\\"Bank of America 190.00\\\"\",\"link \\\"Ally Savings 7,653.00\\\"\",\"link \\\"Capital One Check",
+        "ms": 10134,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    }
+  },
+  "plugin": null,
+  "notes": false,
+  "spent": 0.22461750000000003,
+  "rows": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 5,
+      "chars": 10066,
+      "done": true,
+      "seconds": 16.954,
+      "tokens": 64938,
+      "cost": 0.06262380000000001,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded, using 4 tool calls plus `done`.\n\nI added the transaction to Bank of America: 01/15/2017, Kroger, Food, payment 12.34, notes \"proof-operate\". Every field read back correctly before I pressed Add. I didn't re-read the saved row afterward. The page opened a new blank row, which is how it normally behaves after a save.\n\nWhat went wrong: my first script pressed \"Add\" and opened the \"Add account\" dialog by mistake. I cancelled it without creating anything. The date field also used MM/DD/YYYY format, so I entered 01/15/2017.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "bb2c2097-f692-4be3-b6c5-e5a571c2d90d",
+            "account": "5a65cc08-31f0-41d0-b9ca-d830c8bfb4e6",
+            "payee": "ea68122b-84ce-4b50-89f6-2cde9287a9ef",
+            "category": "920efbdb-df8d-4501-a412-627b77a67ff4",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "agent",
+      "calls": 5,
+      "chars": 8739,
+      "done": true,
+      "seconds": 17.787,
+      "tokens": 63776,
+      "cost": 0.045615499999999996,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. I made 4 tool calls before `done`.\n\nThe saved row reads 01/15/2017, Kroger, Food, 12.34, with the note \"proof-operate\". It's in the Bank of America account, which was already open.\n\nTwo things went wrong:\n- My first script pressed \"Add\" and opened the \"Add account\" dialog by mistake. I cancelled it without creating anything.\n- The date field rejected \"2017-01-15\" and reverted it, because the app uses MM/DD/YYYY. I re-entered it as 01/15/2017.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "648a7181-9d71-4be9-b01d-28435bc7f1ff",
+            "account": "ae411432-49a1-45a7-bb36-50b2ffd9f30e",
+            "payee": "e6d47c8b-25ce-4580-b146-e7553a42ccf1",
+            "category": "fd6a14fc-ba7e-42b1-8647-b7fe7954b31e",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "agent",
+      "calls": 5,
+      "chars": 4537,
+      "done": true,
+      "seconds": 16.029,
+      "tokens": 54325,
+      "cost": 0.0338728,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded, using 5 tool calls plus `done`. The new row \"01/15/2017 Kroger proof-operate Food 12.34\" appeared in the list.\n\nTwo things went wrong:\n- My first script pressed \"Add account\" instead of the transaction button, which opened the wrong dialog. I cancelled it.\n- The date field uses MM/DD/YYYY, so I entered 01/15/2017.\n\nBefore saving, I checked that the date, payee, category, payment and notes all had the right values.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "7c0db53d-7437-47c0-a077-638e3e2fa0ac",
+            "account": "ac98d771-f6af-44cf-8daa-3ec4d5655ee7",
+            "payee": "a196035c-d39d-49a5-931b-577a4a66b974",
+            "category": "2d0b0f01-fa85-435b-99e3-92ccfc10c292",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    }
+  ],
+  "medians": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "calls": 5,
+      "chars": 8739,
+      "seconds": 16.954,
+      "tokens": 63776,
+      "cost": 0.045615499999999996,
+      "correct": "3/3"
+    }
+  ]
+}

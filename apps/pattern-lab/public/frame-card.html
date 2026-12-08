@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Card details</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 12px; }
+      input { display: block; margin: 4px 0 8px; }
+    </style>
+  </head>
+  <body>
+    <form id="form">
+      <label>Card number <input id="card" autocomplete="cc-number" /></label>
+      <button type="submit">Pay $20</button>
+    </form>
+    <script>
+      document.getElementById("form").addEventListener("submit", (event) => {
+        event.preventDefault()
+        parent.postMessage({ lab: "card", card: document.getElementById("card").value }, "*")
+      })
+    </script>
+  </body>
+</html>

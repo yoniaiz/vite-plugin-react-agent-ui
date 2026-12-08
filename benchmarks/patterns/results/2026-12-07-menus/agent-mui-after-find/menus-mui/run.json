@@ -1,0 +1,129 @@
+{
+  "pattern": 5,
+  "patternName": "Hover-only controls, nested and context menus",
+  "screen": "menus-mui",
+  "library": "MUI 9",
+  "task": "Pin Grace Hopper. Highlight the team note.",
+  "calls": 3,
+  "chars": 1069,
+  "done": true,
+  "seconds": 9.755,
+  "tokens": 31223,
+  "cost": 0.0314134,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task succeeded. I made 3 tool calls to the page: one `find`, one `run` and one `done`.\n\nThe Grace Hopper row changed from \"Member\" to \"Pinned\". I chose Highlight from the Team note's right-click menu, and the menu closed afterward. The page didn't show any highlight styling on the note, so I couldn't confirm it visually.\n\nNothing went wrong.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 2,
+  "refusals": 0,
+  "checks": {
+    "hover-js": true,
+    "context-menu": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 5637,
+    "stop_reason": "end_turn",
+    "session_id": "56cd3d63-6367-48fc-ad9c-3fc523f06a83",
+    "total_cost_usd": 0.0314134,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 5915,
+      "cache_read_input_tokens": 24774,
+      "output_tokens": 526,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5915,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 129,
+          "cache_read_input_tokens": 7949,
+          "cache_creation_input_tokens": 142,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 142
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 526,
+        "cacheReadInputTokens": 24774,
+        "cacheCreationInputTokens": 5915,
+        "webSearchRequests": 0,
+        "costUSD": 0.0314134,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 5915,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task succeeded. I made 3 tool calls to the page: one `find`, one `run` and one `done`.\n\nThe Grace Hopper row changed from \"Member\" to \"Pinned\". I chose Highlight from the Team note's right-click menu, and the menu closed afterward. The page didn't show any highlight styling on the note, so I couldn't confirm it visually.\n\nNothing went wrong.",
+    "ttft_ms": 1592,
+    "type": "result",
+    "duration_ms": 8511,
+    "uuid": "5016212d-c49d-46d8-974a-8b48db5f291b",
+    "ttft_stream_ms": 900,
+    "time_to_request_ms": 195,
+    "first_content_frame_ms": 900,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

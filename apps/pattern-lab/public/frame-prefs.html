@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Email preferences</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 12px; }
+      button { margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <form id="form">
+      <label><input type="checkbox" id="newsletter" /> Newsletter</label><br />
+      <label><input type="checkbox" id="product" checked /> Product updates</label><br />
+      <button type="submit">Save preferences</button>
+      <p id="saved" role="status"></p>
+    </form>
+    <script>
+      document.getElementById("form").addEventListener("submit", (event) => {
+        event.preventDefault()
+        const newsletter = document.getElementById("newsletter").checked
+        document.getElementById("saved").textContent = "Saved."
+        parent.postMessage({ lab: "prefs", newsletter }, "*")
+      })
+    </script>
+  </body>
+</html>

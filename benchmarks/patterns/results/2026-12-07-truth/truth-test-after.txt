@@ -1,0 +1,18 @@
+✔ MUI X DataGrid: press on a column header sorts by it, not Select all rows (6363.510708ms)
+✔ selects-mantine: fill on an async combobox waits for its options and picks the match (3493.328458ms)
+✔ selects-mantine: fill with no matching suggestion says none was picked (3841.059417ms)
+✔ selects-react-select: fill on an async combobox waits for its options and picks the match (3532.542167ms)
+✔ selects-react-select: fill with no matching suggestion says none was picked (3321.187167ms)
+✔ Radix submenu: the item really runs (2144.774541ms)
+✔ MUI X tree: pressing a closed branch opens it, and the file can be opened (2688.758375ms)
+✔ react-hook-form wizard: Next blocked by validation fails with the field's error (3178.066333ms)
+✔ real-time list: a change the server undoes is reported as not held (2687.05975ms)
+✔ TanStack Table with Radix checkboxes: a toggle that took is reported as taken (2745.258417ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34247.440375

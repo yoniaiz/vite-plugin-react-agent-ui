@@ -1,0 +1,4 @@
+[
+ {"tool":"run","args":{"script":"return (await see()).filter(c=>c.kind==\"checkbox\").map(c=>[c.target.slice(0,50),c.name,c.nameFrom,(c.row||'').slice(0,30)])"}},
+ {"eval":"(() => { const cbs=[...document.querySelectorAll('main input[type=checkbox]')].slice(0,3); return cbs.map(c=>({aria:c.getAttribute('aria-label'), labelledby:c.getAttribute('aria-labelledby'), cell:c.closest('td,th')?.outerHTML.slice(0,300)})) })()"}
+]

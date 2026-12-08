@@ -1,0 +1,101 @@
+{
+  "framework": "react-bridge-run",
+  "task": "settings",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 9.293,
+        "tokens": 21978,
+        "cost": 0.0283074,
+        "correct": true,
+        "message": "The task succeeded. I made 2 tool calls: one `run` script that did every step and saved, then `done`.\n\nThe page's answer showed each change took:\n- The project name is now Atlas.\n- Visibility is Internal.\n- Priya Shah is an admin.\n- Tom Becker was removed after I confirmed the dialog.\n- Deploy failures is on and Weekly digest is off.\n\nI didn't touch the Slack notifications. Nothing went wrong."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 8.813,
+        "tokens": 22078,
+        "cost": 0.028961499999999998,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `run` script that did everything and then `done`.\n\nThe script made all the changes and pressed Save in that one call:\n- Renamed the project to Atlas.\n- Set visibility to Internal.\n- Made Priya Shah an admin.\n- Removed Tom Becker and confirmed the dialog.\n- Turned on Deploy failures and turned off Weekly digest in the email notifications.\n\nThe output showed each new value, and none of the Slack settings were touched. Nothing went wrong. I didn't check the page again after the save press."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 9.394,
+        "tokens": 22071,
+        "cost": 0.0150195,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `run` script that did everything and then `done`.\n\nThe script renamed the project to Atlas, set visibility to Internal and made Priya Shah an admin. It removed Tom Becker after confirming the dialog, turned on Deploy failures and turned off Weekly digest. It then pressed Save. The `run` output showed each change taking effect. I didn't touch the Slack notifications.\n\nNothing went wrong. The output didn't show a save confirmation message, though. It only showed that the Save button was pressed."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 8.641,
+        "tokens": 22060,
+        "cost": 0.0149251,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nThe script did every step and then saved. The project is now named Atlas and its visibility is Internal. Priya Shah is an admin. Tom Becker is removed, after I confirmed the dialog. In the Email notifications, Deploy failures is on and Weekly digest is off. I didn't touch the Slack notifications.\n\nEach step's result showed the new value, so I didn't re-read the page after saving. Nothing went wrong."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 8.497,
+        "tokens": 22083,
+        "cost": 0.0151395,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nThe script made all the changes and then saved:\n- Renamed the project to Atlas.\n- Set visibility to Internal.\n- Made Priya Shah an admin.\n- Removed Tom Becker after confirming.\n- Turned on Deploy failures and turned off Weekly digest in Email notifications.\n\nThe script's output showed each value as changed before the save. I didn't leave the Slack notifications untouched on purpose; I just never touched them. I didn't check the page again after the save press. Nothing went wrong."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 8.711,
+        "tokens": 22039,
+        "cost": 0.014971600000000002,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nThe script did these steps in order:\n- Renamed the project to Atlas.\n- Set visibility to Internal.\n- Made Priya Shah an admin.\n- Removed Tom Becker and confirmed the dialog.\n- Turned on Deploy failures and turned off Weekly digest under Email notifications.\n- Saved the settings.\n\nThe `run` output showed each of those changes took, and nothing went wrong. I didn't touch the Slack notifications. I didn't re-check the page after saving, because the output already listed the new values."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge (run)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1916,
+      "seconds": 9.293,
+      "tokens": 22071,
+      "cost": 0.0151395,
+      "correct": "3/3"
+    },
+    {
+      "library": "Ark UI + bridge (run)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1920,
+      "seconds": 8.711,
+      "tokens": 22060,
+      "cost": 0.014971600000000002,
+      "correct": "3/3"
+    }
+  ]
+}

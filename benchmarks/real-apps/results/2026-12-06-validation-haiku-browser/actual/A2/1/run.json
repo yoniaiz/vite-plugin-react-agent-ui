@@ -1,0 +1,169 @@
+{
+  "app": "actual",
+  "task": "A2",
+  "kind": "cross",
+  "round": 1,
+  "tools": "browser",
+  "startUrl": "http://127.0.0.1:6733/budget",
+  "calls": 10,
+  "chars": 101090,
+  "done": true,
+  "seconds": 21.778,
+  "tokens": 335284,
+  "cost": 0.013255300000000001,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "message": "Succeeded. I created a rule in Settings → Rules: payee is Publix, then set category to Food. Before saving I checked the dialog showed the right payee and category. The saved rule now appears at the top of the list as \"payee is Publix / set category to Food\".\n\nTool calls: 10 (9 browser actions plus `done`).\n\nNothing went wrong. The payee field offered Publix as a suggestion, and I selected it from that list.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "count": 5,
+      "added": [
+        {
+          "id": "3144c097-be7b-44c7-9804-81103e7477ec",
+          "stage": null,
+          "conditionsOp": "and",
+          "conditions": [
+            {
+              "op": "is",
+              "field": "payee",
+              "value": "50d23949-6c7f-4ad0-9b2d-abb252115d35",
+              "type": "id"
+            }
+          ],
+          "actions": [
+            {
+              "op": "set",
+              "field": "category",
+              "value": "d3988bbb-5512-4207-bdd7-f05e2502716a",
+              "type": "id"
+            }
+          ]
+        }
+      ],
+      "unchanged": true,
+      "visited": [
+        "http://127.0.0.1:6733/settings",
+        "http://127.0.0.1:6733/settings/general",
+        "http://127.0.0.1:6733/settings/rules"
+      ]
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [],
+    "visited": [
+      "http://127.0.0.1:6733/settings",
+      "http://127.0.0.1:6733/settings/general",
+      "http://127.0.0.1:6733/settings/rules"
+    ],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 19957,
+    "stop_reason": "end_turn",
+    "session_id": "c8f9e19a-2d70-4226-94f8-3b339d64d007",
+    "total_cost_usd": 0.013255300000000001,
+    "usage": {
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 47133,
+      "cache_read_input_tokens": 286200,
+      "output_tokens": 1929,
+      "output_tokens_details": {
+        "thinking_tokens": 381
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 47133,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 143,
+          "cache_read_input_tokens": 49045,
+          "cache_creation_input_tokens": 264,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 264
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 1929,
+        "cacheReadInputTokens": 286200,
+        "cacheCreationInputTokens": 47133,
+        "webSearchRequests": 0,
+        "costUSD": 0.013255300000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 381,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 47133,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded. I created a rule in Settings → Rules: payee is Publix, then set category to Food. Before saving I checked the dialog showed the right payee and category. The saved rule now appears at the top of the list as \"payee is Publix / set category to Food\".\n\nTool calls: 10 (9 browser actions plus `done`).\n\nNothing went wrong. The payee field offered Publix as a suggestion, and I selected it from that list.",
+    "ttft_ms": 1521,
+    "type": "result",
+    "duration_ms": 20612,
+    "uuid": "967172c6-bacb-44c6-bb3f-8e66354f58cd",
+    "ttft_stream_ms": 1343,
+    "time_to_request_ms": 133,
+    "first_content_frame_ms": 1344,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

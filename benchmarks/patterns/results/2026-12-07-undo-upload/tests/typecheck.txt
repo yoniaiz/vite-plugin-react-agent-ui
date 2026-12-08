@@ -1,0 +1,34 @@
+$ tsc -p tsconfig.json && pnpm -r --no-sort typecheck
+Scope: 18 of 19 workspace projects
+apps/connect-examples typecheck$ tsc -p tsconfig.json
+apps/demo typecheck$ tsc -p tsconfig.json
+apps/pattern-lab typecheck$ tsc -p tsconfig.json
+apps/playground typecheck$ tsc -p tsconfig.json
+apps/connect-examples typecheck: Done
+benchmarks/agent typecheck$ tsc --noEmit
+apps/demo typecheck: Done
+benchmarks/component-names typecheck$ tsc --noEmit
+apps/playground typecheck: Done
+benchmarks/cross-screen typecheck$ tsc --noEmit
+benchmarks/component-names typecheck: Done
+packages/box typecheck$ tsc -p tsconfig.json
+benchmarks/cross-screen typecheck: Done
+packages/bridge typecheck$ tsc -p tsconfig.json
+apps/pattern-lab typecheck: Done
+packages/code-reader typecheck$ tsc -p tsconfig.json
+benchmarks/agent typecheck: Done
+packages/connect typecheck$ tsc -p tsconfig.json
+packages/box typecheck: Done
+packages/live typecheck$ tsc -p tsconfig.json
+packages/code-reader typecheck: Done
+packages/markup typecheck$ tsc -p tsconfig.json
+packages/markup typecheck: Done
+packages/render typecheck$ tsc -p tsconfig.json
+packages/live typecheck: Done
+packages/types typecheck$ tsc -p tsconfig.json
+packages/types typecheck: Done
+packages/vite-plugin typecheck$ tsc -p tsconfig.json
+packages/bridge typecheck: Done
+packages/connect typecheck: Done
+packages/render typecheck: Done
+packages/vite-plugin typecheck: Done

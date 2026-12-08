@@ -1,0 +1,40 @@
+
+      27 |       const result = await run(page, script)
+      28 |       expect(result.ok).toBe(false)
+    > 29 |       expect(result.error?.message).toMatch(NEEDS)
+         |                                     ^
+      30 |       expect(await added(page)).toEqual([])
+      31 |     })
+      32 |   }
+        at <repo>/packages/bridge/test/specs/upload.spec.ts:29:37
+
+    Error Context: test-results/upload-file-upload-await-f-8025d-rson-has-to-choose-the-file-chromium/error-context.md
+
+  8) [chromium] › test/specs/upload.spec.ts:26:5 › file upload › await press("Choose file") fails with why a person has to choose the file 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /needs a person: choosing a file opens the system's file picker, which a page can't do for you/
+    Received string:  "Line 1: press \"Choose file\" failed: nothing on the page is called \"Choose file\"."
+
+      27 |       const result = await run(page, script)
+      28 |       expect(result.ok).toBe(false)
+    > 29 |       expect(result.error?.message).toMatch(NEEDS)
+         |                                     ^
+      30 |       expect(await added(page)).toEqual([])
+      31 |     })
+      32 |   }
+        at <repo>/packages/bridge/test/specs/upload.spec.ts:29:37
+
+    Error Context: test-results/upload-file-upload-await-p-2b517-rson-has-to-choose-the-file-chromium/error-context.md
+
+  8 failed
+    [chromium] › test/specs/undo.spec.ts:56:3 › actions pending behind an Undo notice › the notice's own Undo in the same script is pressed at once, not waited out 
+    [chromium] › test/specs/undo.spec.ts:69:3 › actions pending behind an Undo notice › the notice's own Undo as the next operate step is pressed at once 
+    [chromium] › test/specs/undo.spec.ts:83:3 › actions pending behind an Undo notice › a sonner-like notice's Undo, named through its region, is pressed without waiting for the bound 
+    [chromium] › test/specs/upload.spec.ts:14:3 › file upload › see_screen lists each file picker as needing a person 
+    [chromium] › test/specs/upload.spec.ts:26:5 › file upload › await fill("Drag files here, or click to choose files", "report.csv") fails with why a person has to choose the file 
+    [chromium] › test/specs/upload.spec.ts:26:5 › file upload › await press("Drag files here, or click to choose files") fails with why a person has to choose the file 
+    [chromium] › test/specs/upload.spec.ts:26:5 › file upload › await fill("Contract", "report.csv") fails with why a person has to choose the file 
+    [chromium] › test/specs/upload.spec.ts:26:5 › file upload › await press("Choose file") fails with why a person has to choose the file 
+  6 passed (35.5s)

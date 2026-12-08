@@ -1,0 +1,4 @@
+{"at":3039,"ms":1160,"tool":"run","args":["{\"script\":\"await fill(\\\"Name\\\",\\\"Atlas\\\");await choose(\\\"Visibility\\\",\\\"Internal\\\");await choose(\\\"Priya Shah\\\",\\\"admin\\\");await press(\\\"Tom Becker > Remove\\\");await press(\\\"Confirm\\\");await toggle(\\\"Email > Deploy failures\\\",true);await toggle(\\\"Email > Weekly digest\\\",false);await press(\\\"Save\\\");\"}"],"chars":1341}
+{"at":7336,"ms":462,"tool":"find","args":["{\"text\":\"Priya Shah\",\"closed\":true}"],"chars":93}
+{"at":9098,"ms":126,"tool":"run","args":["{\"script\":\"await press(\\\"Priya Shah > Make admin\\\");\"}"],"chars":339}
+{"at":13099,"ms":1028,"tool":"run","args":["{\"script\":\"await press(\\\"Tom Becker > Remove\\\");await press(\\\"Confirm\\\");await toggle(\\\"Email > Deploy failures\\\",true);await toggle(\\\"Email > Weekly digest\\\",false);await press(\\\"Save\\\");\"}"],"chars":1174}

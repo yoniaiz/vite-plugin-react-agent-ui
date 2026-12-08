@@ -1,0 +1,128 @@
+{
+  "pattern": 13,
+  "patternName": "Command palette and shortcuts",
+  "screen": "command-palette",
+  "library": "cmdk 1",
+  "task": "Turn on dark mode.",
+  "calls": 9,
+  "chars": 3398,
+  "done": true,
+  "seconds": 19.57,
+  "tokens": 85389,
+  "cost": 0.052152500000000004,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "Probably succeeded, but I couldn't confirm it. I made 8 tool calls, including `done`.\n\nDark mode had no visible control, and searches for \"dark\", \"theme\" and \"appearance\" found nothing. Opening the command menu with Meta+K showed a \"Toggle dark mode\" option, and I pressed it. The menu closed. I couldn't check that dark mode is now on, because the page exposes no state for it. Before I pressed it, the option's value read `true`, so dark mode may already have been on and I may have switched it off.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 1,
+  "refusals": 0,
+  "checks": {
+    "shortcut-only": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 16682,
+    "stop_reason": "end_turn",
+    "session_id": "3128236d-5e85-45d7-a8d2-d0448d945beb",
+    "total_cost_usd": 0.052152500000000004,
+    "usage": {
+      "input_tokens": 20,
+      "cache_creation_input_tokens": 7759,
+      "cache_read_input_tokens": 76265,
+      "output_tokens": 1345,
+      "output_tokens_details": {
+        "thinking_tokens": 45
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 7759,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 174,
+          "cache_read_input_tokens": 9799,
+          "cache_creation_input_tokens": 136,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 136
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 20,
+        "outputTokens": 1345,
+        "cacheReadInputTokens": 76265,
+        "cacheCreationInputTokens": 7759,
+        "webSearchRequests": 0,
+        "costUSD": 0.052152500000000004,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 45,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 7759,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 10,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Probably succeeded, but I couldn't confirm it. I made 8 tool calls, including `done`.\n\nDark mode had no visible control, and searches for \"dark\", \"theme\" and \"appearance\" found nothing. Opening the command menu with Meta+K showed a \"Toggle dark mode\" option, and I pressed it. The menu closed. I couldn't check that dark mode is now on, because the page exposes no state for it. Before I pressed it, the option's value read `true`, so dark mode may already have been on and I may have switched it off.",
+    "ttft_ms": 1874,
+    "type": "result",
+    "duration_ms": 18330,
+    "uuid": "106f167b-bff6-4691-b546-df4f757b0033",
+    "ttft_stream_ms": 1313,
+    "time_to_request_ms": 235,
+    "first_content_frame_ms": 1314,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

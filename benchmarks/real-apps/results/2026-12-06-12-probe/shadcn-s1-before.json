@@ -1,0 +1,24 @@
+{
+ "calls": [
+  {
+   "ms": 432,
+   "r": "{\"ok\":true,\"value\":1,\"steps\":[],\"values\":{}}"
+  },
+  {
+   "ms": 22,
+   "r": "{\"ok\":true,\"value\":2,\"steps\":[],\"values\":{}}"
+  },
+  {
+   "ms": 12,
+   "r": "{\"controls\":[\"link \\\"Skip to Main\\\"\",\"button \\\"Shadcn Admin Vite + ShadcnUI\\\" (closed)\",\"link \\\"Dashboard\\\"\",\"link \\\"Tasks\\\"\",\"link \\\"Apps\\\"\",\"link \\\"Chats 3\\\"\",\"link \\\"Users\\\"\",\"button \\\"Auth\\\" (closed)\",\"button \\\"Errors\\\" (closed)\",\"button \\\"Settings\\\" (closed)\",\"link \\\"Help Center\\\"\",\"button \\\"SN satnaing satnaingdev@gmail.com\\\" (closed)\",\"button \\\"Toggle Sidebar\\\"; target \\\"Toggle Sidebar 1\\\"\""
+  },
+  {
+   "ms": 1725,
+   "r": "{\"ok\":true,\"value\":[{\"target\":\"Update Task > Title\",\"kind\":\"field\",\"name\":\"Title\",\"value\":\"Officiis tutis curia averto ambitus talis virtus usus id laudantium voluptas verumtamen agnitio laborum.\",\"place\":\"Update Task\"},{\"target\":\"Update Task > Status\",\"kind\":\"select\",\"name\":\"Status\",\"value\":\"Todo\",\"place\":\"Update Task\"},{\"target\":\"Update Task > Documentation\",\"kind\":\"radio\",\"name\":\"Documentation\""
+  },
+  {
+   "ms": 951,
+   "r": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Update Task > Status\",\"did\":\"select \\\"Update Task > Status\\\": chose \\\"In Progress\\\"\",\"changes\":[\"\\\"Update Task > Status\\\": \\\"Todo\\\" → \\\"In Progress\\\"\"]},{\"step\":2,\"target\":\"Update Task > High\",\"did\":\"radio \\\"Update Task > High\\\": turned on\",\"changes\":[\"\\\"Update Task > High\\\": off → on\"]},{\"step\":3,\"target\":\"Update Task > Status\",\"did\":\"select \\\"Update Task >"
+  }
+ ]
+}

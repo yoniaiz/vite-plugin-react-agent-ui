@@ -1,0 +1,6 @@
+[
+ {"tool":"run","args":{"script":"await go(\"/products\"); return (await find(\"Cat Nose\",{closed:true})).map(c=>c.target)"}},
+ {"tool":"run","args":{"script":"return (await find(\"Cat Nose\",{closed:true})).map(c=>c.target)"}},
+ {"tool":"run","args":{"script":"await go(\"/\"); await go(\"/products\"); return (await see()).length"}},
+ {"tool":"run","args":{"script":"return (await see()).length"}}
+]

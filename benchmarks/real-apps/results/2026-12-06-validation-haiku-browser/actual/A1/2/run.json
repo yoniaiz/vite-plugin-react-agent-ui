@@ -1,0 +1,138 @@
+{
+  "app": "actual",
+  "task": "A1",
+  "kind": "operate",
+  "round": 2,
+  "tools": "browser",
+  "startUrl": "http://127.0.0.1:6733/accounts/b9debe13-14db-4f69-a58c-eb790d4ecae5",
+  "calls": 15,
+  "chars": 220327,
+  "done": true,
+  "seconds": 40.864,
+  "tokens": 974544,
+  "cost": 0.046779209999999995,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "message": "Not succeeded. The transaction was not saved.\n\nI filled in date 01/15/2017, payee Kroger, category Food, and payment 12.34, and all four showed correctly. I could not find a Notes field in the new-transaction row, so I could not enter \"proof-operate\". I clicked an unlabeled control in the row and then pressed Enter, which seems to have discarded the draft. A later snapshot shows no 01/15/2017 transaction, so nothing was saved. I did not click Add, to avoid saving without the notes.\n\nTool calls: 15 (including the final `done`). Also, the Notes field may be hidden in this layout, so it's worth checking the UI by hand.",
+  "error": null,
+  "correct": "no",
+  "check": {
+    "status": "fail",
+    "detail": {
+      "rows": [],
+      "total": 304,
+      "expectedTotal": 305
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [],
+    "visited": [],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 38853,
+    "stop_reason": "end_turn",
+    "session_id": "b98bae2c-ebb5-4f71-926d-50b1845d7a48",
+    "total_cost_usd": 0.046779209999999995,
+    "usage": {
+      "input_tokens": 32,
+      "cache_creation_input_tokens": 102457,
+      "cache_read_input_tokens": 867317,
+      "output_tokens": 4738,
+      "output_tokens_details": {
+        "thinking_tokens": 2462
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 102457,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 223,
+          "cache_read_input_tokens": 106975,
+          "cache_creation_input_tokens": 294,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 294
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 32,
+        "outputTokens": 4738,
+        "cacheReadInputTokens": 867317,
+        "cacheCreationInputTokens": 102457,
+        "webSearchRequests": 0,
+        "costUSD": 0.046779209999999995,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 2462,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 102457,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 16,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Not succeeded. The transaction was not saved.\n\nI filled in date 01/15/2017, payee Kroger, category Food, and payment 12.34, and all four showed correctly. I could not find a Notes field in the new-transaction row, so I could not enter \"proof-operate\". I clicked an unlabeled control in the row and then pressed Enter, which seems to have discarded the draft. A later snapshot shows no 01/15/2017 transaction, so nothing was saved. I did not click Add, to avoid saving without the notes.\n\nTool calls: 15 (including the final `done`). Also, the Notes field may be hidden in this layout, so it's worth checking the UI by hand.",
+    "ttft_ms": 904,
+    "type": "result",
+    "duration_ms": 39806,
+    "uuid": "7eda9582-3245-4097-bd99-82b7f206eced",
+    "ttft_stream_ms": 733,
+    "time_to_request_ms": 82,
+    "first_content_frame_ms": 733,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

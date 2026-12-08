@@ -1,0 +1,122 @@
+{
+  "name": "@agent-ui/connect",
+  "version": "0.1.0",
+  "description": "Thin adapters from a page's agent tools (window.agentUI) to Vercel AI SDK, assistant-ui, CopilotKit, AG-UI or any model API.",
+  "keywords": [
+    "react",
+    "ai",
+    "agent",
+    "llm",
+    "tools",
+    "ai-sdk",
+    "assistant-ui",
+    "copilotkit",
+    "ag-ui"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/agent-ui.git",
+    "directory": "packages/connect"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tools": "./src/tools.ts",
+    "./ai-sdk": "./src/ai-sdk.ts",
+    "./ai-sdk/server": "./src/ai-sdk-server.ts",
+    "./assistant-ui": "./src/assistant-ui.tsx",
+    "./copilotkit": "./src/copilotkit.tsx",
+    "./ag-ui": "./src/ag-ui.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./tools": {
+        "types": "./dist/tools.d.ts",
+        "default": "./dist/tools.js"
+      },
+      "./ai-sdk": {
+        "types": "./dist/ai-sdk.d.ts",
+        "default": "./dist/ai-sdk.js"
+      },
+      "./ai-sdk/server": {
+        "types": "./dist/ai-sdk-server.d.ts",
+        "default": "./dist/ai-sdk-server.js"
+      },
+      "./assistant-ui": {
+        "types": "./dist/assistant-ui.d.ts",
+        "default": "./dist/assistant-ui.js"
+      },
+      "./copilotkit": {
+        "types": "./dist/copilotkit.d.ts",
+        "default": "./dist/copilotkit.js"
+      },
+      "./ag-ui": {
+        "types": "./dist/ag-ui.d.ts",
+        "default": "./dist/ag-ui.js"
+      },
+      "./package.json": "./package.json"
+    },
+    "types": "./dist/index.d.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:browser": "playwright test"
+  },
+  "peerDependencies": {
+    "@ag-ui/client": ">=1",
+    "@ai-sdk/react": ">=4",
+    "@assistant-ui/react": ">=0.15",
+    "@copilotkit/react-core": ">=1.91",
+    "ai": ">=7",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@ag-ui/client": {
+      "optional": true
+    },
+    "@ai-sdk/react": {
+      "optional": true
+    },
+    "@assistant-ui/react": {
+      "optional": true
+    },
+    "@copilotkit/react-core": {
+      "optional": true
+    },
+    "ai": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@ag-ui/client": "1.0.5",
+    "@agent-ui/types": "workspace:*",
+    "@ai-sdk/react": "^4.0.196",
+    "@assistant-ui/react": "^0.15.38",
+    "@copilotkit/react-core": "^1.91.0",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "ai": "^7.1.1",
+    "react": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

@@ -1,0 +1,17 @@
+{"at":2866,"ms":26,"tool":"snapshot","args":[],"chars":13471}
+{"at":4515,"ms":250,"tool":"type","args":["f1e144","TASK-1815"],"chars":6309}
+{"at":7821,"ms":219,"tool":"click","args":["f1e635"],"chars":6891}
+{"at":11662,"ms":253,"tool":"click","args":["f1e639"],"chars":7905}
+{"at":17279,"ms":182,"tool":"click","args":["f1e679"],"chars":7905}
+{"at":17516,"ms":200,"tool":"click","args":["f1e659"],"chars":7384}
+{"at":19779,"ms":190,"tool":"click","args":["f1e700"],"chars":7912}
+{"at":22017,"ms":216,"tool":"click","args":["f1e691"],"chars":8300}
+{"at":23977,"ms":13,"tool":"snapshot","args":[],"chars":6678}
+{"at":26138,"ms":12,"tool":"snapshot","args":[],"chars":6678}
+{"at":28184,"ms":207,"tool":"click","args":["f1e635"],"chars":7279}
+{"at":29991,"ms":248,"tool":"click","args":["f1e725"],"chars":8293}
+{"at":34469,"ms":196,"tool":"click","args":["f1e765"],"chars":7905}
+{"at":34725,"ms":212,"tool":"click","args":["f1e745"],"chars":7384}
+{"at":38620,"ms":187,"tool":"click","args":["f1e786"],"chars":7912}
+{"at":38857,"ms":203,"tool":"click","args":["f1e777"],"chars":8300}
+{"at":40125,"ms":13,"tool":"snapshot","args":[],"chars":6678}

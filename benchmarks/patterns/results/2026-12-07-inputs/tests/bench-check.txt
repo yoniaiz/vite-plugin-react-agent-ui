@@ -1,0 +1,51 @@
+$ node benchmarks/check.mjs
+
+== UI SDK benchmark: node agent/harness/bench.mjs --framework react-bridge-run --runs 1 --headless --out <repo>/benchmarks/results/check-2026-12-07T15-16-44/agent
+
+Run 1, react-bridge-run, settings, sonnet
+
+Library                 Tools  Tool calls  Text read  Time  Tokens  Cost    Correct
+Base UI + bridge (run)  agent  2           2.9k       10 s  24.0k   $0.032  yes    
+Ark UI + bridge (run)   agent  2           1.9k       11 s  23.3k   $0.031  yes    
+
+Results and every tool call: <repo>/benchmarks/results/check-2026-12-07T15-16-44/agent
+
+== Cross-screen: node cross-screen/harness/bench.mjs --only agent --runs 1 --headless --out <repo>/benchmarks/results/check-2026-12-07T15-16-44/cross-screen
+
+Run 1, cross-screen, sonnet
+
+Library                       Tools  Tool calls  Text read  Time  Tokens  Cost    Correct
+Demo + plugin (run, see_app)  agent  3           2.6k       13 s  33.4k   $0.037  yes    
+
+Models: claude-sonnet-5-5. CLI: 2.1.337 (Claude Code).
+Results and every tool call: <repo>/benchmarks/results/check-2026-12-07T15-16-44/cross-screen
+
+== Real apps, A1 on Actual: node real-apps/run.mjs --app actual --task A1 --tools agent --runs 1 --headless --budget 0.3 --out <repo>/benchmarks/results/check-2026-12-07T15-16-44/real-apps
+Actual Budget: plugin line added to packages/desktop-client/vite.config.mts (+2 -0), packages/desktop-client/node_modules/@agent-ui/vite-plugin -> <repo>/packages/vite-plugin
+Actual Budget: starting on http://127.0.0.1:6733
+Actual Budget: bridge ready, tools run, see_screen, find, see_app
+
+App     Task  Run  Tool calls  Text read  Time  Tokens  Cost    Correct
+actual  A1    1    4           6.5k       22 s  37.7k   $0.046  yes    
+  check: {"rows":[{"id":"7081892f-7370-4d47-bb68-d7935a51a922","account":"2dd5f338-cdeb-467d-9806-f53ba511d67e","payee":"4e410dd3-7482-4125-ac84-d62768cb24c6","category":"b0532b24-5faa-4cd1-85c5-76df38b4e11a","amount":-1234,"date":"2017-01-15","schedule":null}],"total":305,"expectedTotal":305}
+  spent so far: $0.129
+
+Medians
+
+App     Task  Run     Tool calls  Text read  Time  Tokens  Cost    Correct
+actual  A1    median  4           6.5k       22 s  37.7k   $0.046  1/1    
+
+Model ids: claude-sonnet-5-5. CLI 2.1.337 (Claude Code). Spent $0.129.
+Results and every tool call: <repo>/benchmarks/results/check-2026-12-07T15-16-44/real-apps
+
+== Agent regression check
+
+pass  Base UI + bridge (run)        calls  2 (at most 3)  correct yes  $0.032
+pass  Ark UI + bridge (run)         calls  2 (at most 3)  correct yes  $0.031
+pass  Demo + plugin (run, see_app)  calls  3 (at most 4)  correct yes  $0.037
+pass  Actual A1                     calls  4 (at most 8)  correct yes  $0.046
+
+Cost of the check: $0.298 (runs $0.146, start-up checks $0.152)
+Results and every tool call: <repo>/benchmarks/results/check-2026-12-07T15-16-44
+
+bench:check passed

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-05",
+  "cli": "2.1.337 (Claude Code)",
+  "command": "claude -p \"Reply with ok.\" --output-format json --model sonnet",
+  "result": "ok",
+  "models": {
+    "claude-sonnet-5-5": {
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "contextWindow": 1000000
+    }
+  }
+}

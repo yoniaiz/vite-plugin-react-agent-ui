@@ -1,0 +1,194 @@
+
+Running 179 tests using 7 workers
+
+[1/179] [chromium] › test/specs/fixture.spec.ts:9:1 › finds a button by the text on its row
+[2/179] [chromium] › test/specs/component-props.spec.ts:10:3 › a control with no name from the page takes one from the app component that rendered it › the props name it, marked as from component props, and a step reaches it by that name
+[3/179] [chromium] › test/specs/dates.spec.ts:12:3 › dates, times and the rest of selects › a group of date spinbuttons is one date field: filled segment by segment in the field's order, read back as one value
+[4/179] [chromium] › test/specs/lists.spec.ts:10:3 › long lists and near names › see() lists every control on screen, also below the fold and past the screen cap
+[5/179] [chromium] › test/specs/history.spec.ts:29:1 › subscribe reports every change the agent makes, with before and after
+[6/179] [chromium] › test/specs/hash-routes.spec.ts:40:3 › on an app whose router keeps the path in the hash › go reports the screen it reached, read from the hash
+[7/179] [chromium] › test/specs/blur.spec.ts:10:3 › fields that change their value on blur › a fill the field puts back on blur fails before the save runs
+[8/179] [chromium] › test/specs/fixture.spec.ts:15:1 › refuses a name several rows share and lists each row
+[9/179] [chromium] › test/specs/lists.spec.ts:19:3 › long lists and near names › row checkboxes that repeat one name on every row take the row's name
+[10/179] [chromium] › test/specs/hash-routes.spec.ts:50:3 › on an app whose router keeps the path in the hash › a redirect inside the hash is reported as where the app sent it
+[11/179] [chromium] › test/specs/blur.spec.ts:17:3 › fields that change their value on blur › a fill the field keeps or reformats on blur passes and reports the value it kept
+[12/179] [chromium] › test/specs/fixture.spec.ts:23:1 › fails a step whose change did not take
+[13/179] [chromium] › test/specs/hash-routes.spec.ts:57:3 › on an app whose router keeps the path in the hash › the current screen comes from the hash, so map hints point at the other screen
+[14/179] [chromium] › test/specs/fixture.spec.ts:29:1 › password, card and one-time-code fields read as redacted
+[15/179] [chromium] › test/specs/hash-routes.spec.ts:64:3 › on an app whose router keeps the path in the hash › go takes the screen a link on the page is named after before a screen that only has the words in a longer heading
+[16/179] [chromium] › test/specs/fixture.spec.ts:49:1 › sees the screen capped at 40 with a count of the rest
+[17/179] [chromium] › test/specs/component-props.spec.ts:29:3 › a control with no name from the page takes one from the app component that rendered it › a component around several fields names none of them
+[18/179] [chromium] › test/specs/dates.spec.ts:22:3 › dates, times and the rest of selects › a numeric date is read in the field's own order
+[19/179] [chromium] › test/specs/mantine.spec.ts:24:3 › stock Mantine selects and pagination › choose works on a non-searchable Select and on a searchable one
+[20/179] [chromium] › test/specs/component-props.spec.ts:35:3 › a control with no name from the page takes one from the app component that rendered it › it is the last fallback: the page's own name and visible text come first
+[21/179] [chromium] › test/specs/hash-routes.spec.ts:74:3 › on an app whose router keeps the path in the hash › go does not wait for map texts that cannot show: translation keys and the data parts of a heading
+[22/179] [chromium] › test/specs/history.spec.ts:50:1 › undo takes back the last call's text, choice and toggle changes where the controls still exist
+[23/179] [chromium] › test/specs/motion.spec.ts:16:3 › settling after a step › waits for an animation that ends, not for one that never does
+[24/179] [chromium] › test/specs/notes.spec.ts:14:1 › see_screen lists the developer notes on screen, but not inside a hidden mark
+[25/179] [chromium] › test/specs/operate.spec.ts:11:5 › react-base-ui › does the benchmark task in one call and the app saves exactly that
+[26/179] [chromium] › test/specs/notes.spec.ts:19:1 › a step returns the notes of where it landed, nearest first, once per call
+[27/179] [chromium] › test/specs/lists.spec.ts:36:3 › long lists and near names › a name that differs only by case is not ambiguous when one control matches the case exactly
+[28/179] [chromium] › test/specs/dates.spec.ts:28:3 › dates, times and the rest of selects › a time field takes a 12-hour time, meridiem included
+[29/179] [chromium] › test/specs/motion.spec.ts:27:3 › settling after a step › waits while the page shows it is loading, so the next step finds what loaded
+[30/179] [chromium] › test/specs/mantine.spec.ts:31:3 › stock Mantine selects and pagination › choosing the option already chosen keeps it
+[31/179] [chromium] › test/specs/notes.spec.ts:28:1 › a failed step returns the notes around it too
+[32/179] [chromium] › test/specs/lists.spec.ts:44:3 › long lists and near names › a number field compares as numbers
+[33/179] [chromium] › test/specs/dates.spec.ts:35:3 › dates, times and the rest of selects › words that aren't a date fail before anything is typed
+[34/179] [chromium] › test/specs/notes.spec.ts:34:1 › controls carry their aria-description or aria-describedby text
+[35/179] [chromium] › test/specs/permissions.spec.ts:39:3 › approval hook › allowed: every step is asked first, with what it does, and then runs
+[36/179] [chromium] › test/specs/mantine.spec.ts:37:3 › stock Mantine selects and pagination › choose adds to a MultiSelect, searchable or not, and toggle off removes
+[37/179] [chromium] › test/specs/dates.spec.ts:41:3 › dates, times and the rest of selects › a button that opens a calendar is filled by walking to the month with its wordless arrows, pressing the day and OK
+[38/179] [chromium] › test/specs/real-apps.spec.ts:17:3 › unnamed controls get a name from around them, marked as inferred › a table cell is named by its column header, and rows tell the cells apart
+[39/179] [chromium] › test/specs/run.spec.ts:47:5 › react-base-ui › does the benchmark task in one script and the app saves exactly that
+[40/179] [chromium] › test/specs/permissions.spec.ts:60:3 › approval hook › refused: the step fails and nothing changes
+[41/179] [chromium] › test/specs/operate.spec.ts:34:5 › react-base-ui › finds a field by its label and types into it
+[42/179] [chromium] › test/specs/history.spec.ts:71:1 › undo skips a control that is no longer on the page
+[43/179] [chromium] › test/specs/real-apps.spec.ts:32:3 › unnamed controls get a name from around them, marked as inferred › a grid cell is named by its column header
+[44/179] [chromium] › test/specs/dates.spec.ts:49:3 › dates, times and the rest of selects › native date and time inputs are fields, set in their own format
+[45/179] [chromium] › test/specs/permissions.spec.ts:69:3 › approval hook › asked and answered: the step waits for the answer, then runs
+[46/179] [chromium] › test/specs/operate.spec.ts:44:5 › react-base-ui › finds a control by its kind and chooses an option
+[47/179] [chromium] › test/specs/mantine.spec.ts:53:3 › stock Mantine selects and pagination › see_screen lists each select's options and a MultiSelect's chosen values, without moving focus
+[48/179] [chromium] › test/specs/real-apps.spec.ts:40:3 › unnamed controls get a name from around them, marked as inferred › then the placeholder, then the text just before it
+[49/179] [chromium] › test/specs/permissions.spec.ts:81:3 › approval hook › stopped by the caller: stop() ends the wait and aborts the prompt's signal
+[50/179] [chromium] › test/specs/dates.spec.ts:62:3 › dates, times and the rest of selects › a combobox whose input is too small to click opens through the box around it
+[51/179] [chromium] › test/specs/mantine.spec.ts:63:3 › stock Mantine selects and pagination › a native select's options come from the DOM, and a miss lists them
+[52/179] [chromium] › test/specs/history.spec.ts:80:1 › preview says which controls steps would touch and their values now, without acting
+[53/179] [chromium] › test/specs/permissions.spec.ts:93:3 › approval hook › stopped by the caller's own signal
+[54/179] [chromium] › test/specs/operate.spec.ts:54:5 › react-base-ui › finds a switch by its section path behind a closed tab and a closed section
+[55/179] [chromium] › test/specs/mantine.spec.ts:70:3 › stock Mantine selects and pagination › a failed fill on a combobox puts the text back
+[56/179] [chromium] › test/specs/run.spec.ts:64:5 › react-base-ui › a condition over what it read: turns off whatever is on in Email, and nothing else
+[57/179] [chromium] › test/specs/permissions.spec.ts:111:1 › timed out: the step fails after the timeout and the prompt's signal aborts
+[58/179] [chromium] › test/specs/real-apps.spec.ts:49:3 › unnamed controls get a name from around them, marked as inferred › with nothing around them, unnamed controls get an ordinal
+[59/179] [chromium] › test/specs/dates.spec.ts:69:3 › dates, times and the rest of selects › an editor that ignores clearing is replaced by select-all and paste
+[60/179] [chromium] › test/specs/permissions.spec.ts:123:1 › the benchmark task runs with an approver that says yes to everything
+[61/179] [chromium] › test/specs/mantine.spec.ts:77:3 › stock Mantine selects and pagination › find lists the options too
+[62/179] [chromium] › test/specs/mantine.spec.ts:82:3 › stock Mantine selects and pagination › the user's transcript: probing and a wrong name leave English and list עברית
+[63/179] [chromium] › test/specs/real-apps.spec.ts:62:3 › unnamed controls get a name from around them, marked as inferred › an exact name wins over a longer name that holds it
+[64/179] [chromium] › test/specs/operate.spec.ts:64:5 › react-base-ui › finds a menu item by its row, opening the tab and the row's menu
+[65/179] [chromium] › test/specs/real-apps.spec.ts:68:3 › unnamed controls get a name from around them, marked as inferred › a step function takes a find result as its target
+[66/179] [chromium] › test/specs/security.spec.ts:28:3 › run scripts on the marks fixture › a toJSON on the returned value cannot act on the page after the call returns
+[67/179] [chromium] › test/specs/sizes.spec.ts:52:1 › see_screen stays small on a page with many controls, thousands of rows, many hooks and actions, and many notes
+[68/179] [chromium] › test/specs/operate.spec.ts:77:5 › react-base-ui › presses a button of the open dialog
+[69/179] [chromium] › test/specs/run.spec.ts:47:5 › react-ark-ui › does the benchmark task in one script and the app saves exactly that
+[70/179] [chromium] › test/specs/real-apps.spec.ts:83:3 › an Actual-like grid and rule editor › adds a transaction: cells that are inputs only once pressed, autocompletes that need a pick
+[chromium] › test/specs/sizes.spec.ts:52:1 › see_screen stays small on a page with many controls, thousands of rows, many hooks and actions, and many notes
+see_screen: 6385 characters (budget 8000)
+
+[71/179] [chromium] › test/specs/sizes.spec.ts:65:1 › see_app's first answer stays within its budget on an app map with 300 screens, and search and detail still reach every screen
+[72/179] [chromium] › test/specs/operate.spec.ts:90:5 › react-base-ui › takes Confirm in a dialog as its one button that is not a way out
+[chromium] › test/specs/sizes.spec.ts:65:1 › see_app's first answer stays within its budget on an app map with 300 screens, and search and detail still reach every screen
+see_app first answer, 300 screens: 4111 characters (budget 8000)
+
+see_app "no such screen", 300 screens: 686 characters (budget 2000)
+
+[73/179] [chromium] › test/specs/sizes.spec.ts:89:1 › the tool descriptions an app with live data and an app map gets stay within their budget
+[74/179] [chromium] › test/specs/security.spec.ts:38:3 › run scripts on the marks fixture › a page call the script did not wait for is part of the answer, and nothing acts after it
+[75/179] [chromium] › test/specs/permissions.spec.ts:138:3 › marks › confirm: refused without a hook, then runs once approved, with the sentence passed to the hook
+[chromium] › test/specs/sizes.spec.ts:89:1 › the tool descriptions an app with live data and an app map gets stay within their budget
+tool descriptions (run, see_screen, find, see_app): 4863 characters (budget 5310)
+
+[76/179] [chromium] › test/specs/tables.spec.ts:14:3 › data tables › a label every row repeats stays the control's name, with its row as the place
+[77/179] [chromium] › test/specs/security.spec.ts:45:3 › run scripts on the marks fixture › page calls still queued when a script is stopped are dropped, not run
+[78/179] [chromium] › test/specs/permissions.spec.ts:153:3 › marks › confirm: see_screen and find say which controls need a person
+[79/179] [chromium] › test/specs/real-apps.spec.ts:106:3 › an Actual-like grid and rule editor › the step that saves a row says the row appeared, with its text and controls, even when the grid reuses its rows
+[80/179] [chromium] › test/specs/permissions.spec.ts:162:3 › marks › confirm: a closed place inside the mark stays closed while searching
+[81/179] [chromium] › test/specs/operate.spec.ts:101:5 › react-base-ui › chooses a value on a row through the row's menu
+[82/179] [chromium] › test/specs/permissions.spec.ts:173:3 › marks › secret: a marked field is filled but its value is never returned, nor secret text on a row
+[83/179] [chromium] › test/specs/tables.spec.ts:23:3 › data tables › a grid cell is a target: fill opens its editor, types, commits with Enter and reads the cell back
+[84/179] [chromium] › test/specs/permissions.spec.ts:191:3 › marks › hidden: a marked region is absent from every answer
+[85/179] [chromium] › test/specs/real-apps.spec.ts:120:3 › an Actual-like grid and rule editor › a cell named with its kind opens like the bare name, and reads its text once it closed
+[86/179] [chromium] › test/specs/run.spec.ts:64:5 › react-ark-ui › a condition over what it read: turns off whatever is on in Email, and nothing else
+[87/179] [chromium] › test/specs/operate.spec.ts:112:5 › react-base-ui › says what a row's menu holds when the item is not there
+[88/179] [chromium] › test/specs/truth.spec.ts:10:3 › answers that never mislead › a menu item that closes its menu and changes nothing fails; one that runs passes
+[89/179] [chromium] › test/specs/security.spec.ts:54:3 › run scripts on the marks fixture › a value that is not plain text is refused before anyone is asked, so what the person approves is what is typed
+[90/179] [chromium] › test/specs/truth.spec.ts:19:3 › answers that never mislead › a tree branch opens through its content row, and one that stays closed fails
+[91/179] [chromium] › test/specs/mantine.spec.ts:99:3 › stock Mantine selects and pagination › a virtualized list is scrolled to the option
+[92/179] [chromium] › test/specs/tables.spec.ts:31:3 › data tables › a row on a later page is found by turning the Previous/Next pager beside "Page x of y", then its portaled row menu
+[93/179] [chromium] › test/specs/security.spec.ts:68:3 › run scripts on the marks fixture › a returned value built by doubling is refused quickly instead of hanging the page
+[94/179] [chromium] › test/specs/operate.spec.ts:118:5 › react-base-ui › a place can name nested places together
+[95/179] [chromium] › test/specs/truth.spec.ts:28:3 › answers that never mislead › a sortable column header wins over a checkbox whose row holds its word, and reports the sort
+[96/179] [chromium] › test/specs/security.spec.ts:77:3 › run scripts on the marks fixture › secret and hidden text never comes back through any answer a script can reach
+[97/179] [chromium] › test/specs/tables.spec.ts:40:3 › data tables › choose sorts a column header to the direction asked, verified by aria-sort
+[98/179] [chromium] › test/specs/real-apps.spec.ts:146:3 › an Actual-like grid and rule editor › a cell named with its kind is checked while its editor, a select named like the column, is still open
+[99/179] [chromium] › test/specs/truth.spec.ts:41:3 › answers that never mislead › a press that validation blocks fails with the field's error
+[100/179] [chromium] › test/specs/tables.spec.ts:49:3 › data tables › a sort button inside a header with aria-sort reports and verifies the header's sort
+[101/179] [chromium] › test/specs/undo.spec.ts:10:3 › actions pending behind an Undo notice › the fixture drops the first reject when a second comes before its notice closes
+[102/179] [chromium] › test/specs/run.spec.ts:85:3 › scripts › a loop over a list of words
+[103/179] [chromium] › test/specs/security.spec.ts:103:3 › run scripts on the marks fixture › a secret value never reaches subscribers or the undo answer
+[104/179] [chromium] › test/specs/operate.spec.ts:127:5 › react-base-ui › refuses a name that is in two places and lists both
+[105/179] [chromium] › test/specs/security.spec.ts:119:3 › run scripts on the marks fixture › page calls fired together run one at a time and are all reported
+[106/179] [chromium] › test/specs/operate.spec.ts:136:5 › react-base-ui › refuses an ambiguous name on screen and lists the candidates
+[107/179] [chromium] › test/specs/real-apps.spec.ts:166:3 › an Actual-like grid and rule editor › a failed step says what is on screen around it: what appeared in the call, or the row being edited
+[108/179] [chromium] › test/specs/security.spec.ts:126:3 › run scripts on the marks fixture › a confirm-marked control is not reached by another path without the person
+[109/179] [chromium] › test/specs/truth.spec.ts:50:3 › answers that never mislead › a change the page undoes a moment later is reported as not held
+[110/179] [chromium] › test/specs/operate.spec.ts:146:5 › react-base-ui › expect checks without changing and the call stops at the first failure
+[111/179] [chromium] › test/specs/operate.spec.ts:163:5 › react-base-ui › says what the closed places hold when a name is nowhere
+[112/179] [chromium] › test/specs/real-apps.spec.ts:175:3 › an Actual-like grid and rule editor › an autocomplete fails when no option matches, or several do, and lists the closest
+[113/179] [chromium] › test/specs/security.spec.ts:142:3 › run scripts on the marks fixture › a mark the page adds while a call waits for the person still decides the step
+[114/179] [chromium] › test/specs/mantine.spec.ts:105:3 › stock Mantine selects and pagination › the unnamed Pagination ends are named and turn pages
+[115/179] [chromium] › test/specs/run.spec.ts:102:3 › scripts › computes over read values in the page and returns only the result
+[116/179] [chromium] › test/specs/security.spec.ts:164:3 › WebMCP › a browser agent's call stops asking nobody once the app removes its approval function mid-call
+[117/179] [chromium] › test/specs/undo.spec.ts:18:3 › actions pending behind an Undo notice › two rejects in one script both save, and the steps say so
+[118/179] [chromium] › test/specs/truth.spec.ts:57:3 › answers that never mislead › a field the next press clears is not reported as undone
+[119/179] [chromium] › test/specs/operate.spec.ts:174:5 › react-base-ui › sees the screen with each control's kind, name, state, row and place
+[120/179] [chromium] › test/specs/real-apps.spec.ts:186:3 › an Actual-like grid and rule editor › creates the rule: kind words reach only the unnamed field, hints resolve, exact names win
+[121/179] [chromium] › test/specs/security.spec.ts:186:3 › WebMCP › without an approval function a browser agent's call is refused before reading anything
+[122/179] [chromium] › test/specs/unrendered.spec.ts:12:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a row of a virtualized list with no ARIA is reached by scrolling, and the rows are named by their text
+[123/179] [chromium] › test/specs/security.spec.ts:201:1 › every listed tool says that what comes from the page is data, not instructions
+[124/179] [chromium] › test/specs/operate.spec.ts:183:5 › react-base-ui › finds controls by text, also behind closed places
+[125/179] [chromium] › test/specs/security.spec.ts:215:3 › app actions through act › arguments that carry a function are refused, so app code never calls into the script
+[126/179] [chromium] › test/specs/run.spec.ts:116:3 › scripts › find with no words in a script lists every control, open or closed
+[127/179] [chromium] › test/specs/operate.spec.ts:11:5 › react-ark-ui › does the benchmark task in one call and the app saves exactly that
+[128/179] [chromium] › test/specs/truth.spec.ts:63:3 › answers that never mislead › a checkbox the app re-renders as a new element is read again before deciding
+[129/179] [chromium] › test/specs/run.spec.ts:128:3 › scripts › see() returns the controls on screen as a list, like find
+[130/179] [chromium] › test/specs/real-apps.spec.ts:211:3 › an Actual-like grid and rule editor › a hint for two controls with the same name and place resolves to one of them
+[131/179] [chromium] › test/specs/real-apps.spec.ts:223:3 › an Actual-like grid and rule editor › exact over partial in a menu
+[132/179] [chromium] › test/specs/run.spec.ts:139:3 › scripts › a page call that fails throws at its line, can be caught, and steps before it stay done
+[133/179] [chromium] › test/specs/truth.spec.ts:70:3 › answers that never mislead › a combobox waits for options that are loading, picks the match, and says when none came
+[134/179] [chromium] › test/specs/real-apps.spec.ts:236:3 › a paginated table › a row on a later page is found by turning pages, then edited through its row menu
+[135/179] [chromium] › test/specs/security.spec.ts:225:3 › app actions through act › arguments built by doubling are refused quickly
+[136/179] [chromium] › test/specs/run.spec.ts:157:3 › scripts › a mistake in the script names the line and what was wrong
+[137/179] [chromium] › test/specs/undo.spec.ts:30:3 › actions pending behind an Undo notice › two rejects in one operate call both save
+[138/179] [chromium] › test/specs/real-apps.spec.ts:245:3 › a paginated table › a row on no page fails after looking through every page and goes back to the first
+[139/179] [chromium] › test/specs/operate.spec.ts:34:5 › react-ark-ui › finds a field by its label and types into it
+[140/179] [chromium] › test/specs/run.spec.ts:176:3 › scripts › budgets stop a runaway script and say so
+[141/179] [chromium] › test/specs/security.spec.ts:233:3 › app actions through act › an action used inside a confirm mark needs the person, and stays marked after the page removes the mark
+[142/179] [chromium] › test/specs/real-apps.spec.ts:252:3 › a paginated table › find with closed looks through the pages, and the screen lists them as closed
+[143/179] [chromium] › test/specs/operate.spec.ts:44:5 › react-ark-ui › finds a control by its kind and chooses an option
+[144/179] [chromium] › test/specs/truth.spec.ts:81:3 › answers that never mislead › a press names the control whose own name holds the words, not another control in the same row
+[145/179] [chromium] › test/specs/webmcp.spec.ts:26:3 › with the browser's WebMCP API › registration without an approval function is refused and registers nothing
+[146/179] [chromium] › test/specs/webmcp.spec.ts:40:3 › with the browser's WebMCP API › setting an approver registers the tools with their hints; every step a browser agent asks for goes to it
+[147/179] [chromium] › test/specs/operate.spec.ts:54:5 › react-ark-ui › finds a switch by its section path behind a closed tab and a closed section
+[148/179] [chromium] › test/specs/unrendered.spec.ts:19:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a target that isn't in the list says how far it scrolled, and the list goes back to where it was
+[149/179] [chromium] › test/specs/webmcp.spec.ts:87:3 › with the browser's WebMCP API › a second registration does not register the tools twice
+[150/179] [chromium] › test/specs/undo.spec.ts:43:3 › actions pending behind an Undo notice › a notice that stays past the bound is reported pending, and Undo is never pressed
+[151/179] [chromium] › test/specs/webmcp.spec.ts:97:1 › without the WebMCP API, setting an approver registers nothing and breaks nothing
+[152/179] [chromium] › test/specs/run.spec.ts:189:3 › scripts › a long return value is cut, with a note
+[153/179] [chromium] › test/specs/run.spec.ts:196:3 › scripts › nothing but the page abilities reaches the script
+[154/179] [chromium] › test/specs/operate.spec.ts:64:5 › react-ark-ui › finds a menu item by its row, opening the tab and the row's menu
+[155/179] [chromium] › test/specs/run.spec.ts:210:3 › the gate from a script › a confirm-marked press is refused without a person, then asked and run once approved, as from steps
+[156/179] [chromium] › test/specs/run.spec.ts:237:3 › the gate from a script › a stop ends a script waiting for a person
+[157/179] [chromium] › test/specs/run.spec.ts:252:1 › subscribe reports a script's changes and undo takes back the last run call
+[158/179] [chromium] › test/specs/operate.spec.ts:77:5 › react-ark-ui › presses a button of the open dialog
+[159/179] [chromium] › test/specs/security.spec.ts:249:3 › app actions through act › data and actions inside a hidden mark are out of reach of scripts
+[160/179] [chromium] › test/specs/security.spec.ts:263:3 › app actions through act › plain arguments still reach the action
+[161/179] [chromium] › test/specs/operate.spec.ts:90:5 › react-ark-ui › takes Confirm in a dialog as its one button that is not a way out
+[162/179] [chromium] › test/specs/operate.spec.ts:101:5 › react-ark-ui › chooses a value on a row through the row's menu
+[163/179] [chromium] › test/specs/run.spec.ts:273:1 › the tools offered are run, see_screen and find; operate stays callable
+[164/179] [chromium] › test/specs/operate.spec.ts:112:5 › react-ark-ui › says what a row's menu holds when the item is not there
+[165/179] [chromium] › test/specs/operate.spec.ts:118:5 › react-ark-ui › a place can name nested places together
+[166/179] [chromium] › test/specs/operate.spec.ts:127:5 › react-ark-ui › refuses a name that is in two places and lists both
+[167/179] [chromium] › test/specs/operate.spec.ts:136:5 › react-ark-ui › refuses an ambiguous name on screen and lists the candidates
+[168/179] [chromium] › test/specs/operate.spec.ts:146:5 › react-ark-ui › expect checks without changing and the call stops at the first failure
+[169/179] [chromium] › test/specs/operate.spec.ts:163:5 › react-ark-ui › says what the closed places hold when a name is nowhere
+[170/179] [chromium] › test/specs/operate.spec.ts:174:5 › react-ark-ui › sees the screen with each control's kind, name, state, row and place
+[171/179] [chromium] › test/specs/operate.spec.ts:183:5 › react-ark-ui › finds controls by text, also behind closed places
+[172/179] [chromium] › test/specs/unrendered.spec.ts:26:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a list that publishes aria-setsize says which rows are on the page, and the step says which row it reached
+[173/179] [chromium] › test/specs/unrendered.spec.ts:37:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an infinite list loads more as it scrolls, waiting while it is busy
+[174/179] [chromium] › test/specs/unrendered.spec.ts:44:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a Load more button is pressed until the row shows, waiting while it reads Loading…, and another section's Show more is left alone
+[175/179] [chromium] › test/specs/unrendered.spec.ts:52:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › pressing Load more by hand waits until it is ready again
+[176/179] [chromium] › test/specs/unrendered.spec.ts:58:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › a tree item under closed branches is reached by its path, and branches are places
+[177/179] [chromium] › test/specs/unrendered.spec.ts:67:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an open branch is named by its own row, not by its children
+[178/179] [chromium] › test/specs/unrendered.spec.ts:74:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an option far down a virtualized listbox is reached by typing its first letters
+[179/179] [chromium] › test/specs/unrendered.spec.ts:80:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › data() reads an array the app keeps at module level
+  179 passed (55.9s)

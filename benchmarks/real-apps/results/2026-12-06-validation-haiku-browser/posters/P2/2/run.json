@@ -1,0 +1,157 @@
+{
+  "app": "posters",
+  "task": "P2",
+  "kind": "cross",
+  "round": 2,
+  "tools": "browser",
+  "startUrl": "http://localhost:6732/#/",
+  "calls": 11,
+  "chars": 137807,
+  "done": true,
+  "seconds": 22.766,
+  "tokens": 276429,
+  "cost": 0.010193,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "message": "Succeeded. \"Cat Nose\" now has price 49.90 and stock 200, and the app showed \"Poster updated\". The list shows $49.90 for Cat Nose.\n\nI checked both fields before saving but did not reopen the poster afterwards to confirm the stock value stuck. The price field displayed \"49.9\", which is the same number.\n\nTool calls: 11 (10 browser actions plus `done`).\n\nNothing went wrong. The first snapshot was large (about 69 KB), and the list did not filter until I pressed Enter after typing the search.",
+  "error": null,
+  "correct": "yes",
+  "check": {
+    "status": "pass",
+    "detail": {
+      "poster": {
+        "id": 0,
+        "category_id": 0,
+        "reference": "Cat Nose",
+        "width": 32.09,
+        "height": 35.53,
+        "price": 49.9,
+        "thumbnail": "https://marmelab.com/posters/animals-1.jpeg",
+        "image": "https://marmelab.com/posters/animals-1.jpeg",
+        "description": "Adicio adipiscor umerus comptus. Autem cavus admiratio. Cupiditate laudantium callide decerno excepturi correptius admoneo.",
+        "stock": 200,
+        "sales": 32
+      },
+      "changedFields": []
+    }
+  },
+  "record": {
+    "toasts": [],
+    "blocked": [],
+    "approvals": [],
+    "visited": [
+      "http://localhost:6732/#/products",
+      "http://localhost:6732/#/products?filter=%7B%22q%22%3A%22Cat%20Nose%22%7D&order=ASC&page=1&perPage=24&sort=reference",
+      "http://localhost:6732/#/products?filter=%7B%22q%22%3A%22Cat%20Nose%22%7D&order=ASC&page=1&perPage=24&sort=reference",
+      "http://localhost:6732/#/products/0",
+      "http://localhost:6732/#/products/0/details",
+      "http://localhost:6732/#/products",
+      "http://localhost:6732/#/products?filter=%7B%22q%22%3A%22Cat%20Nose%22%7D&order=ASC&page=1&perPage=24&sort=reference"
+    ],
+    "loads": [],
+    "pageErrors": []
+  },
+  "cli": {
+    "duration_api_ms": 21056,
+    "stop_reason": "end_turn",
+    "session_id": "fcef8382-e50b-4799-b89c-3ac1f7975ca5",
+    "total_cost_usd": 0.010193,
+    "usage": {
+      "input_tokens": 24,
+      "cache_creation_input_tokens": 33220,
+      "cache_read_input_tokens": 240910,
+      "output_tokens": 2275,
+      "output_tokens_details": {
+        "thinking_tokens": 597
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 33220,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 181,
+          "cache_read_input_tokens": 37702,
+          "cache_creation_input_tokens": 314,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 314
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 24,
+        "outputTokens": 2275,
+        "cacheReadInputTokens": 240910,
+        "cacheCreationInputTokens": 33220,
+        "webSearchRequests": 0,
+        "costUSD": 0.010193,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 597,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 33220,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 12,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded. \"Cat Nose\" now has price 49.90 and stock 200, and the app showed \"Poster updated\". The list shows $49.90 for Cat Nose.\n\nI checked both fields before saving but did not reopen the poster afterwards to confirm the stock value stuck. The price field displayed \"49.9\", which is the same number.\n\nTool calls: 11 (10 browser actions plus `done`).\n\nNothing went wrong. The first snapshot was large (about 69 KB), and the list did not filter until I pressed Enter after typing the search.",
+    "ttft_ms": 1248,
+    "type": "result",
+    "duration_ms": 21740,
+    "uuid": "c338b75c-546d-4b80-bf3b-a52580849bd1",
+    "ttft_stream_ms": 890,
+    "time_to_request_ms": 260,
+    "first_content_frame_ms": 890,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

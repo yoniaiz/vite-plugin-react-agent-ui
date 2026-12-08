@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-06",
+  "tools": "agent",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "actual": {
+      "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+      "clean": true,
+      "before": {
+        "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+        "clean": true
+      }
+    }
+  },
+  "setup": {
+    "actual": {
+      "file": "packages/desktop-client/vite.config.mts",
+      "link": "packages/desktop-client/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<scratchpad>/armA/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 52,
+      "startMs": 13077,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app",
+          "see_design",
+          "wait_event"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Test Budget\\\"\",\"button \\\"Unpin sidebar\\\"\",\"link \\\"Budget\\\"\",\"link \\\"Reports\\\"\",\"link \\\"Schedules\\\"\",\"link \\\"Settings\\\"\",\"link \\\"All accounts 43,108.00\\\"\",\"link \\\"On budget 20,918.00\\\"\",\"link \\\"Bank of America 190.00\\\"\",\"link \\\"Ally Savings 7,653.00\\\"\",\"link \\\"Capital One Check",
+        "ms": 9957,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<scratchpad>/armA"
+          ]
+        }
+      }
+    }
+  },
+  "plugin": "<scratchpad>/armA/packages/vite-plugin",
+  "spent": 0.1638408,
+  "rows": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 10,
+      "chars": 117843,
+      "done": true,
+      "seconds": 24.101,
+      "tokens": 140493,
+      "cost": 0.0833641,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. The transaction (2017-01-15, Kroger, Food, payment 12.34, notes \"proof-operate\") is saved. I confirmed it in the table's data. I made 9 tool calls before `done`, and 10 including it.\n\nProblems along the way:\n- The date field showed 01/01/2017 even though the fill reported success. I refilled it as 01/15/2017, and then it read correctly.\n- After saving, the new row didn't show up in the on-screen search. I had to check the table data to confirm it was there.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "dfbe0d36-ed12-44ab-8272-64d031644517",
+            "account": "332dddde-9ec7-45e0-985a-d00945c75fb5",
+            "payee": "54cccd7c-f9cc-4d94-8b7a-c5300606a6f5",
+            "category": "c7c569a7-9a0f-4fdd-b7a1-4ea1dcdb951b",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "agent",
+      "calls": 7,
+      "chars": 116083,
+      "done": true,
+      "seconds": 18.576,
+      "tokens": 94375,
+      "cost": 0.049109900000000005,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The transaction appears to be saved, but I didn't confirm it in the list. I made 7 tool calls, including `done`.\n\nThe new-row editor closed after I pressed \"Add\", which suggests the save worked. Before saving, the Payee, Notes, Category and Payment fields read back as Kroger, proof-operate, Food and 12.34.\n\nTwo things went wrong:\n- **Date:** My first fill of \"2017-01-15\" didn't take, and the field kept showing 01/01/2017. I refilled it as 01/15/2017, and it read back correctly.\n- **Check:** My attempt to confirm the saved row failed because the data query was ambiguous.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "b2ad5b76-d494-4ee2-aa20-3b6baee0d0c0",
+            "account": "fc9e5640-03a5-44fa-973a-172709b00431",
+            "payee": "5fe28c5f-4dfc-4aaa-9c14-4a1b8a8490a2",
+            "category": "0ae6c78c-be07-4a24-9145-62bf1f1f89f5",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "agent",
+      "calls": 4,
+      "chars": 110994,
+      "done": true,
+      "seconds": 13.211,
+      "tokens": 50465,
+      "cost": 0.0280197,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I added the transaction, but I didn't confirm it afterward. The Add press removed the entry row, and a search for \"Kroger\" came back empty, so it may not show in the visible list.\n\nBefore saving, the Date, Payee, Category and Payment fields read back as 01/15/2017, Kroger, Food and 12.34. The notes field showed \"proof-operate\" when I filled it, but I didn't re-check it before saving.\n\nI made 4 tool calls: see_screen, two run scripts and done. My first fill of the date as 2017-01-15 left the field at 01/01/2017, so I re-entered it as 01/15/2017 in the second script.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "b593d144-ecab-43bd-ae57-742beea44c80",
+            "account": "07ceb552-225e-42bd-b50a-c966bcc5d043",
+            "payee": "3e1a95b4-6ff1-4ece-90ab-92240ad0064a",
+            "category": "cb475cd2-27c5-466f-9fad-913c2f885170",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    }
+  ],
+  "medians": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "calls": 7,
+      "chars": 116083,
+      "seconds": 18.576,
+      "tokens": 94375,
+      "cost": 0.049109900000000005,
+      "correct": "3/3"
+    }
+  ]
+}

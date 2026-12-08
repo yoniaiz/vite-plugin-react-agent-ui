@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-06",
+  "tools": "agent",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "actual": {
+      "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+      "clean": true,
+      "before": {
+        "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+        "clean": true
+      }
+    }
+  },
+  "setup": {
+    "actual": {
+      "file": "packages/desktop-client/vite.config.mts",
+      "link": "packages/desktop-client/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<scratchpad>/armAB/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 58,
+      "startMs": 13267,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app",
+          "see_design",
+          "wait_event"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Test Budget\\\"\",\"button \\\"Unpin sidebar\\\"\",\"link \\\"Budget\\\"\",\"link \\\"Reports\\\"\",\"link \\\"Schedules\\\"\",\"link \\\"Settings\\\"\",\"link \\\"All accounts 43,108.00\\\"\",\"link \\\"On budget 20,918.00\\\"\",\"link \\\"Bank of America 190.00\\\"\",\"link \\\"Ally Savings 7,653.00\\\"\",\"link \\\"Capital One Check",
+        "ms": 10136,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<scratchpad>/armAB"
+          ]
+        }
+      }
+    }
+  },
+  "plugin": "<scratchpad>/armAB/packages/vite-plugin",
+  "notes": false,
+  "spent": 0.5542344,
+  "rows": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 22,
+      "chars": 335610,
+      "done": true,
+      "seconds": 55.245,
+      "tokens": 365943,
+      "cost": 0.1419793,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I did not succeed. No transaction was saved.\n\nI made 17 tool calls, including `done`. \"Add New\" opened the new-transaction row and showed only Cancel and Add. The row's date, payee, category, notes and payment cells never showed up as controls. Every `fill` or `press` aimed at those cells failed, including the target `new transaction > row > debit`, which comes from the page's own example flow. I couldn't verify any value, so I didn't press Add.\n\nMy attempts also pressed the \"Payment\" column header, which sorted the table. I cleared that with \"Remove all sorting\". I closed the new row with Cancel before finishing.",
+      "error": null,
+      "correct": "no",
+      "check": "fail",
+      "detail": {
+        "rows": [],
+        "total": 304,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "agent",
+      "calls": 30,
+      "chars": 759826,
+      "done": true,
+      "seconds": 83.25,
+      "tokens": 604135,
+      "cost": 0.23759979999999997,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The transaction was saved, but not through the form. I added it by calling the app's `TransactionTableInner.onAdd` action directly, because the new-row fields never showed up as controls I could fill.\n\nI confirmed the saved record: date 2017-01-15, payee Kroger, category Food, amount -12.34 (payment), notes \"proof-operate\", on this account.\n\nI made 21 tool calls, including `done`. Several early calls failed while I looked for the new-row fields. One test fill typed \"Kroger\" into the Search box by mistake. I cleared it afterward.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "790756b3-6dd6-4e1d-beef-339374433b24",
+            "account": "40e66493-574f-4d14-8de5-874c623478dc",
+            "payee": "c0f4d988-b7da-47e8-bd66-005367e7ea7e",
+            "category": "9a133a3b-ecea-4b04-b49c-45bea055ce7a",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "agent",
+      "calls": 27,
+      "chars": 200638,
+      "done": true,
+      "seconds": 72.08,
+      "tokens": 466662,
+      "cost": 0.171308,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The transaction appears to be saved, but I didn't check the transaction list afterward. Before I pressed Add, I checked each field: date 01/15/2017, payee Kroger, category Food, payment 12.34, notes \"proof-operate\". The press on Add went through without an error.\n\nI made 20 tool calls, and `done` is included in that count.\n\n- **Hard part:** the new-row fields weren't visible to the tools at first.\n- **Fix:** they only showed up after I cancelled the row and reopened it with Add New. After that, \"Date field\", \"Payee field\" and the other fields worked.\n- **Slip:** one early guess typed \"Kroger\" into the Search box. I cleared it right away.\n- **Date format:** the app uses MM/DD/YYYY, so I entered the date that way.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "6f09ba3c-b15b-4fe6-bbad-b8aa38a333e1",
+            "account": "dd9a57d7-7bf6-4336-9c92-6ec2a83f188c",
+            "payee": "7cefa593-1f32-4d24-a9ca-5f42b663404c",
+            "category": "50d0c37c-6fdb-4bb1-871b-fe2a2407612c",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    }
+  ],
+  "medians": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "calls": 27,
+      "chars": 335610,
+      "seconds": 72.08,
+      "tokens": 466662,
+      "cost": 0.171308,
+      "correct": "2/3"
+    }
+  ]
+}

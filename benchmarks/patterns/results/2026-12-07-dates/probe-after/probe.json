@@ -1,0 +1,1778 @@
+{
+  "date": "2026-12-07",
+  "summary": {
+    "pass": 44,
+    "passAfterLook": 4,
+    "partial": 2,
+    "fail": 19,
+    "cases": 69
+  },
+  "rows": [
+    {
+      "screen": "selects-mantine",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "read-only",
+      "library": "Mantine Select",
+      "task": "Set Plan to Team.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Plan\", \"Team\")",
+          "ms": 1041,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Plan\",\"did\":\"select \\\"Plan\\\": chose \\\"Team\\\"\",\"changes\":[\"\\\"Plan\\\": \\\"\\\" → \\\"Team\\\"\"]}],\"values\":{\"Plan\":\"Team\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mantine",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "searchable",
+      "library": "Mantine Select searchable",
+      "task": "Set Country to Portugal.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Country\", \"Portugal\")",
+          "ms": 1028,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Country\",\"did\":\"select \\\"Country\\\": filled \\\"Portugal\\\" and picked the option \\\"Portugal\\\"\",\"changes\":[\"\\\"Country\\\": \\\"\\\" → \\\"Portugal\\\"\"]}],\"values\":{\"Country\":\"Portugal\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mantine",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "async",
+      "library": "Mantine Autocomplete, async",
+      "task": "Set Assignee to Grace Hopper.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Assignee\", \"Grace Hopper\")",
+          "ms": 1766,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Assignee\",\"did\":\"select \\\"Assignee\\\": filled \\\"Grace Hopper\\\" and picked the option \\\"Grace Hopper\\\"\",\"changes\":[\"\\\"Assignee\\\": \\\"\\\" → \\\"Grace Hopper\\\"\"]}],\"values\":{\"Assignee\":\"Grace Hopper\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mantine",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "dependent",
+      "library": "Mantine Select, dependent",
+      "task": "Set Shipping country to Japan and City to Osaka.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Shipping country\", \"Japan\")\nawait choose(\"City\", \"Osaka\")",
+          "ms": 1139,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Shipping country\",\"did\":\"select \\\"Shipping country\\\": chose \\\"Japan\\\"\",\"changes\":[\"\\\"Shipping country\\\": \\\"\\\" → \\\"Japan\\\"\"]},{\"step\":2,\"target\":\"City\",\"did\":\"select \\\"City\\\": chose \\\"Osaka\\\"\",\"changes\":[\"\\\"City\\\": \\\"\\\" → \\\"Osaka\\\"\"]}],\"values\":{\"Shipping country\":\"Japan\",\"City\":\"Osaka\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-react-select",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "read-only",
+      "library": "react-select isSearchable=false",
+      "task": "Set Plan to Team.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Plan\", \"Team\")",
+          "ms": 1063,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Plan\",\"did\":\"select \\\"Plan\\\": chose \\\"Team\\\"\",\"changes\":[\"\\\"Plan\\\": \\\"Select...\\\" → \\\"Team\\\"\"]}],\"values\":{\"Plan\":\"Team\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-react-select",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "searchable",
+      "library": "react-select",
+      "task": "Set Country to Portugal.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Country\", \"Portugal\")",
+          "ms": 1126,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Country\",\"did\":\"select \\\"Country\\\": filled \\\"Portugal\\\" and picked the option \\\"Portugal\\\"\",\"changes\":[\"\\\"Country\\\": \\\"Select...\\\" → \\\"Portugal\\\"\"]}],\"values\":{\"Country\":\"Portugal\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-react-select",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "async",
+      "library": "react-select AsyncSelect",
+      "task": "Set Assignee to Grace Hopper.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Assignee\", \"Grace Hopper\")",
+          "ms": 1780,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Assignee\",\"did\":\"select \\\"Assignee\\\": filled \\\"Grace Hopper\\\" and picked the option \\\"Grace Hopper\\\"\",\"changes\":[\"\\\"Assignee\\\": \\\"Select...\\\" → \\\"Grace Hopper\\\"\"]}],\"values\":{\"Assignee\":\"Grace Hopper\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-react-select",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "dependent",
+      "library": "react-select, dependent",
+      "task": "Set Shipping country to Japan and City to Osaka.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Shipping country\", \"Japan\")\nawait choose(\"City\", \"Osaka\")",
+          "ms": 1365,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Shipping country\",\"did\":\"select \\\"Shipping country\\\": filled \\\"Japan\\\" and picked the option \\\"Japan\\\"\",\"changes\":[\"\\\"Shipping country\\\": \\\"Select...\\\" → \\\"Japan\\\"\"]},{\"step\":2,\"target\":\"City\",\"did\":\"select \\\"City\\\": filled \\\"Osaka\\\" and picked the option \\\"Osaka\\\"\",\"changes\":[\"\\\"City\\\": \\\"Pick a city\\\" → \\\"Osaka\\\"\"]}],\"values\":{\"Shipping country\":\"Japan\",\"City\":\"Osaka\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-react-select",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "multi",
+      "library": "react-select isMulti",
+      "task": "Add the tags Urgent and Billing.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Tags\", \"Urgent\")\nawait choose(\"Tags\", \"Billing\")",
+          "ms": 1218,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Tags\",\"did\":\"select \\\"Tags\\\": filled \\\"Urgent\\\" and picked the option \\\"Urgent\\\"\",\"changes\":[\"\\\"Tags\\\": \\\"Select...\\\" → \\\"Urgent\\\"\"]},{\"step\":2,\"target\":\"Tags\",\"did\":\"select \\\"Tags\\\": filled \\\"Billing\\\" and picked the option \\\"Billing\\\"\",\"changes\":[\"\\\"Tags\\\": \\\"Urgent\\\" → \\\"Urgent, Billing\\\"\"]}],\"values\":{\"Tags\":\"Urgent, Billing\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mui",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "read-only",
+      "library": "MUI Select",
+      "task": "Set Plan to Team.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Plan\", \"Team\")",
+          "ms": 1477,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Plan\",\"did\":\"select \\\"Plan\\\": chose \\\"Team\\\"\",\"changes\":[\"\\\"Plan\\\": \\\"\\\" → \\\"Team\\\"\"]}],\"values\":{\"Plan\":\"Team\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mui",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "searchable",
+      "library": "MUI Autocomplete",
+      "task": "Set Country to Portugal.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Country\", \"Portugal\")",
+          "ms": 1142,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Country\",\"did\":\"select \\\"Country\\\": filled \\\"Portugal\\\" and picked the option \\\"Portugal\\\"\",\"changes\":[\"\\\"Country\\\": \\\"\\\" → \\\"Portugal\\\"\"]}],\"values\":{\"Country\":\"Portugal\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mui",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "async",
+      "library": "MUI Autocomplete, async",
+      "task": "Set Assignee to Grace Hopper.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Assignee\", \"Grace Hopper\")",
+          "ms": 1730,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Assignee\",\"did\":\"select \\\"Assignee\\\": filled \\\"Grace Hopper\\\" and picked the option \\\"Grace Hopper\\\"\",\"changes\":[\"\\\"Assignee\\\": \\\"\\\" → \\\"Grace Hopper\\\"\"]}],\"values\":{\"Assignee\":\"Grace Hopper\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mui",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "virtualized",
+      "library": "MUI Autocomplete + react-window",
+      "task": "Set Ledger account to Account 1542.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Ledger account\", \"Account 1542\")",
+          "ms": 1275,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Ledger account\",\"did\":\"select \\\"Ledger account\\\": filled \\\"Account 1542\\\" and picked the option \\\"Account 1542\\\"\",\"changes\":[\"\\\"Ledger account\\\": \\\"\\\" → \\\"Account 1542\\\"\"]}],\"values\":{\"Ledger account\":\"Account 1542\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-mui-x",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "inline-edit",
+      "library": "DataGrid editable cell",
+      "task": "Change the amount of order 1002 to 250.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"1002 > Amount\", \"250\")",
+          "ms": 1210,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"1002 > Amount\",\"did\":\"cell \\\"1002 Ken Thompson 77 Pending no > Amount\\\": opened the cell's editor, filled \\\"250\\\" and committed it; the cell reads \\\"250\\\"\",\"changes\":[\"\\\"1002 Ken Thompson 77 Pending no > Amount\\\": \\\"77\\\" → \\\"250\\\"\",\"row \\\"1002 Ken Thompson 77 Pending no\\\" now reads \\\"1002 Ken Thompson 250 Pending no\\\"\"]}],\"values\":{\"1002 Ken Thompson 77 Pending no > Amount\":\"250\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-mui-x",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "selection",
+      "library": "DataGrid checkboxSelection",
+      "task": "Select orders 1003 and 1007.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await toggle(\"1003 > Select row\", true)\nawait toggle(\"1007 > Select row\", true)",
+          "ms": 2081,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"1003 > Select row\",\"did\":\"checkbox \\\"1003 Katherine Johnson 114 Refunded no > Select row\\\": turned on\",\"changes\":[\"\\\"1003 Katherine Johnson 114 Refunded no > Select row\\\": off → on\"]},{\"step\":2,\"target\":\"1007 > Select row\",\"did\":\"checkbox \\\"1007 Hedy Lamarr 262 Paid no > Select row\\\": turned on\",\"changes\":[\"\\\"1007 Hedy Lamarr 262 Paid no > Select row\\\": off → on\"]}],\"values\":{\"1003 Katherine Johnson 114 Refunded no > Select row\":true,\"1007 Hedy Lamarr 262 Paid no > Select row\":true}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-mui-x",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "row-action",
+      "library": "DataGrid actions column (menu)",
+      "task": "Archive order 1046.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"1046 > Archive\")",
+          "ms": 3567,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"1046 > Archive\",\"did\":\"menu item \\\"more > Archive\\\": turned 4 pages on in the table, opened the menu \\\"more\\\", pressed\",\"changes\":[\"row \\\"1046 Donald Knuth 325 Paid no\\\" now reads \\\"1046 Donald Knuth 325 Paid yes\\\"\",\"row \\\"Archive\\\" is gone\",\"row \\\"Duplicate\\\" is gone\",\"closed menu \\\"more\\\"\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-mui-x",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "sort",
+      "library": "DataGrid column sort",
+      "task": "Sort the orders by Amount, highest first.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Amount\")\nawait press(\"Amount\")\nreturn await find(\"Amount\")",
+          "ms": 1082,
+          "error": null,
+          "answer": "{\"ok\":true,\"value\":[{\"target\":\"Select all rows\",\"kind\":\"checkbox\",\"name\":\"Select all rows\",\"value\":false,\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Order\",\"kind\":\"column header\",\"name\":\"Order\",\"value\":null,\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Customer\",\"kind\":\"column header\",\"name\":\"Customer\",\"value\":null,\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Amount\",\"kind\":\"column header\",\"name\":\"Amount\",\"value\":null,\"state\":[\"sorted descending\"],\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Remove sorting from Amount\",\"kind\":\"button\",\"name\":\"Remove sorting from Amount\",\"value\":null,\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Amount column menu\",\"kind\":\"button\",\"name\":\"Amount column menu\",\"value\":null,\"state\":[\"closed\"],\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Status\",\"kind\":\"column header\",\"name\":\"Status\",\"value\":null,\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Archived\",\"kind\":\"column header\",\"name\":\"Archived\",\"value\":null,\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Actions\",\"kind\":\"column header\",\"name\":\"Actions\",\"value\":null,\"row\":\"Order Customer Amount Status Archived Actions\"}],\"steps\":[{\"step\":1,\"target\":\"Amount\",\"did\":\"column header \\\"Amount\\\": pressed; the column is now sorted ascending\",\"changes\":[\"row \\\"1026 Leslie Lamport 45 Pending no\\\" appeared, with checkbox \\\"1026 Leslie Lamport 45 Pending no > Select row\\\", button \\\"1026 Leslie Lamport 45 Pending no > more\\\"\",\"row \\\"1051 Shafi Goldwasser 50 Refunded no\\\" appeared, with checkbox \\\"1051 Shafi Goldwasser 50 Refunded no > Select row\\\", button \\\"1051 Shafi Goldwasser 50 Refunded no > more\\\"\",\"row \\\"1014 Alan Turing 61 Pending no\\\" appeared, with checkbox \\\"1014 Alan Turing 61 Pending no > Select row\\\", button \\\"1014 Alan Turing 61 Pending no > more\\\"\",\"row \\\"1039 Mary Keller 66 Refunded no\\\" appeared, with checkbox \\\"1039 Mary Keller 66 Refunded no > Select row\\\", button \\\"1039 Mary Keller 66 Refunded no > more\\\"\",\"row \\\"1027 Grace Hopper 82 Refunded no\\\" appeared, with checkbox \\\"1027 Grace Hopper 82 Refunded no > Select row\\\", button \\\"1027 Grace Hopper 82 Refunded no > more\\\"\",\"and 3 more rows appeared\",\"row \\\"1003 Katherine Johnson 114 Refunded no\\\" is gone\",\"row \\\"1004 Bjarne Stroustrup 151 Paid no\\\" is gone\",\"row \\\"1005 Evelyn Boyd 188 Pending no\\\" is gone\",\"row \\\"1006 Dennis Ritchie 225 Refunded no\\\" is gone\",\"row \\\"1007 Hedy Lamarr 262 Paid no\\\" is gone\",\"and 3 more rows are gone\"]},{\"step\":2,\"target\":\"Amount\",\"did\":\"column header \\\"Amount\\\": pressed; the column is now sorted descending\",\"changes\":[\"row \\\"1038 Guido van Rossum 489 Pending no\\\" appeared, with checkbox \\\"1038 Guido van Rossum 489 Pending no > Select row\\\", button \\\"1038 Guido van Rossum 489 Pending no > more\\\"\",\"row \\\"1013 Joan Clarke 484 Paid no\\\" appeared, with checkbox \\\"1013 Joan Clarke 484 Paid no > Select row\\\", button \\\"1013 Joan Cla",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-tanstack",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "inline-edit",
+      "library": "TanStack editable cell (input)",
+      "task": "Set the estimate of TASK-8004 to 12 hours.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"TASK-8004 > Estimate (h)\", \"12\")",
+          "ms": 340,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"TASK-8004 > Estimate (h)\",\"did\":\"field \\\"TASK-8004 Plan export to CSV Backlog Low > Estimate (h)\\\": filled \\\"12\\\"\"}],\"values\":{\"TASK-8004 Plan export to CSV Backlog Low > Estimate (h)\":\"12\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-tanstack",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "selection",
+      "library": "Radix Checkbox per row",
+      "task": "Select TASK-8002 and TASK-8005.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await toggle(\"TASK-8002 > Select row\", true)\nawait toggle(\"TASK-8005 > Select row\", true)",
+          "ms": 989,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"TASK-8002 > Select row\",\"did\":\"checkbox \\\"TASK-8002 Write onboarding In progress Medium > Select row\\\": turned on\",\"changes\":[\"\\\"TASK-8002 Write onboarding In progress Medium > Select row\\\": off → on\"]},{\"step\":2,\"target\":\"TASK-8005 > Select row\",\"did\":\"checkbox \\\"TASK-8005 Ship invoice PDF Todo Medium > Select row\\\": turned on\",\"changes\":[\"\\\"TASK-8005 Ship invoice PDF Todo Medium > Select row\\\": off → on\"]}],\"values\":{\"TASK-8002 Write onboarding In progress Medium > Select row\":true,\"TASK-8005 Ship invoice PDF Todo Medium > Select row\":true}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-tanstack",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "row-action",
+      "library": "Radix DropdownMenu per row, page 5",
+      "task": "Archive TASK-8047.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"TASK-8047 > Archive\")",
+          "ms": 640,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"TASK-8047 > Archive\",\"did\":\"menu item \\\"Open menu ⋯ > Archive\\\": turned 4 pages on in the table, opened the menu \\\"Open menu ⋯\\\", pressed\",\"changes\":[\"row \\\"TASK-8001 Fix login flow Todo Low\\\" appeared, with checkbox \\\"TASK-8001 Fix login flow Todo Low > Select row\\\", field \\\"TASK-8001 Fix login flow Todo Low > Estimate (h)\\\", button \\\"TASK-8001 Fix login flow Todo Low > Open menu ⋯\\\"\",\"row \\\"TASK-8002 Write onboarding In progress Medium\\\" appeared, with checkbox \\\"TASK-8002 Write onboarding In progress Medium > Select row\\\", field \\\"TASK-8002 Write onboarding In progress Medium > Estimate (h)\\\", button \\\"TASK-8002 Write onboarding In progress Medium > Open menu ⋯\\\"\",\"row \\\"TASK-8003 Review API keys Done High\\\" appeared, with checkbox \\\"TASK-8003 Review API keys Done High > Select row\\\", field \\\"TASK-8003 Review API keys Done High > Estimate (h)\\\", button \\\"TASK-8003 Review API keys Done High > Open menu ⋯\\\"\",\"row \\\"TASK-8004 Plan export to CSV Backlog Low\\\" appeared, with checkbox \\\"TASK-8004 Plan export to CSV Backlog Low > Select row\\\", field \\\"TASK-8004 Plan export to CSV Backlog Low > Estimate (h)\\\", button \\\"TASK-8004 Plan export to CSV Backlog Low > Open menu ⋯\\\"\",\"row \\\"TASK-8005 Ship invoice PDF Todo Medium\\\" appeared, with checkbox \\\"TASK-8005 Ship invoice PDF Todo Medium > Select row\\\", field \\\"TASK-8005 Ship invoice PDF Todo Medium > Estimate (h)\\\", button \\\"TASK-8005 Ship invoice PDF Todo Medium > Open menu ⋯\\\"\",\"and 5 more rows appeared\",\"row \\\"TASK-8041 Fix invoice PDF Todo Medium\\\" is gone\",\"row \\\"TASK-8042 Write billing page In progress High\\\" is gone\",\"row \\\"TASK-8043 Review audit log Done Low\\\" is gone\",\"row \\\"TASK-8044 Plan webhooks Backlog Medium\\\" is gone\",\"row \\\"TASK-8045 Ship dark mode Todo High\\\" is gone\",\"and 5 more rows are gone\",\"closed menu \\\"Open menu ⋯\\\"\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-tanstack",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "sort",
+      "library": "header sort button",
+      "task": "Sort the tasks by Title, A to Z.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Title\")\nreturn await find(\"Title\")",
+          "ms": 306,
+          "error": null,
+          "answer": "{\"ok\":true,\"value\":[{\"target\":\"Title ⇅\",\"kind\":\"button\",\"name\":\"Title ⇅\",\"value\":null,\"row\":\"Task Status Priority Estimate (h) Archived\"}],\"steps\":[{\"step\":1,\"target\":\"Title\",\"did\":\"button \\\"Title ⇅\\\": pressed\",\"changes\":[\"row \\\"TASK-8018 Design billing page In progress High\\\" appeared, with checkbox \\\"TASK-8018 Design billing page In progress High > Select row\\\", field \\\"TASK-8018 Design billing page In progress High > Estimate (h)\\\", button \\\"TASK-8018 Design billing page In progress High > Open menu ⋯\\\"\",\"row \\\"TASK-8028 Design export to CSV Backlog Low\\\" appeared, with checkbox \\\"TASK-8028 Design export to CSV Backlog Low > Select row\\\", field \\\"TASK-8028 Design export to CSV Backlog Low > Estimate (h)\\\", button \\\"TASK-8028 Design export to CSV Backlog Low > Open menu ⋯\\\"\",\"row \\\"TASK-8038 Design onboarding In progress Medium\\\" appeared, with checkbox \\\"TASK-8038 Design onboarding In progress Medium > Select row\\\", field \\\"TASK-8038 Design onboarding In progress Medium > Estimate (h)\\\", button \\\"TASK-8038 Design onboarding In progress Medium > Open menu ⋯\\\"\",\"row \\\"TASK-8048 Design rate limits Backlog High\\\" appeared, with checkbox \\\"TASK-8048 Design rate limits Backlog High > Select row\\\", field \\\"TASK-8048 Design rate limits Backlog High > Estimate (h)\\\", button \\\"TASK-8048 Design rate limits Backlog High > Open menu ⋯\\\"\",\"row \\\"TASK-8058 Design team invites In progress Low\\\" appeared, with checkbox \\\"TASK-8058 Design team invites In progress Low > Select row\\\", field \\\"TASK-8058 Design team invites In progress Low > Estimate (h)\\\", button \\\"TASK-8058 Design team invites In progress Low > Open menu ⋯\\\"\",\"and 3 more rows appeared\",\"row \\\"TASK-8001 Fix login flow Todo Low\\\" is gone\",\"row \\\"TASK-8002 Write onboarding In progress Medium\\\" is gone\",\"row \\\"TASK-8003 Review API keys Done High\\\" is gone\",\"row \\\"TASK-8004 Plan export to CSV Backlog Low\\\" is gone\",\"row \\\"TASK-8005 Ship invoice PDF Todo Medium\\\" is gone\",\"and 3 more rows are gone\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mui",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "typed-segmented",
+      "library": "MUI DatePicker (sectioned field)",
+      "task": "Set Start date to 2027-03-15.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Start date\", \"2027-03-15\")",
+          "ms": 1429,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Start date\",\"did\":\"date field \\\"Start date\\\": filled \\\"2027-03-15\\\"; it reads \\\"03/15/2027\\\"\",\"changes\":[\"\\\"Start date\\\": empty → \\\"03/15/2027\\\"\"]}],\"values\":{\"Start date\":\"03/15/2027\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mui",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "calendar-only",
+      "library": "MUI MobileDatePicker",
+      "task": "Set Delivery date to 2027-01-20.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Delivery date\", \"2027-01-20\")",
+          "ms": 1457,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Delivery date\",\"did\":\"date field \\\"Delivery date\\\": filled \\\"2027-01-20\\\"; it reads \\\"01/20/2027\\\"\",\"changes\":[\"\\\"Delivery date\\\": empty → \\\"01/20/2027\\\"\"]}],\"values\":{\"Delivery date\":\"01/20/2027\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mui",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "time",
+      "library": "MUI TimePicker",
+      "task": "Set Meeting time to 2:30 PM.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Meeting time\", \"2:30 PM\")",
+          "ms": 1427,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Meeting time\",\"did\":\"time field \\\"Meeting time\\\": filled \\\"2:30 PM\\\"; it reads \\\"02:30 PM\\\"\",\"changes\":[\"\\\"Meeting time\\\": empty → \\\"02:30 PM\\\"\"]}],\"values\":{\"Meeting time\":\"02:30 PM\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-react-aria",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "segmented",
+      "library": "React Aria DatePicker",
+      "task": "Set Check-in to 2027-03-15.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Check-in\", \"2027-03-15\")",
+          "ms": 1116,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Check-in\",\"did\":\"date field \\\"Check-in\\\": filled \\\"2027-03-15\\\"; it reads \\\"3/15/2027\\\"\",\"changes\":[\"\\\"Check-in\\\": empty → \\\"3/15/2027\\\"\"]}],\"values\":{\"Check-in\":\"3/15/2027\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-react-aria",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "range",
+      "library": "React Aria DateRangePicker",
+      "task": "Set Trip dates from 2027-04-01 to 2027-04-10.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Trip dates\", \"2027-04-01 to 2027-04-10\")",
+          "ms": 1296,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Trip dates\",\"did\":\"date field \\\"Trip dates\\\": filled \\\"2027-04-01 to 2027-04-10\\\"; it reads \\\"4/1/2027 – 4/10/2027\\\"\",\"changes\":[\"\\\"Trip dates\\\": empty → \\\"4/1/2027 – 4/10/2027\\\"\"]}],\"values\":{\"Trip dates\":\"4/1/2027 – 4/10/2027\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-react-aria",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "time",
+      "library": "React Aria TimeField",
+      "task": "Set Alarm to 7:45 AM.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Alarm\", \"7:45 AM\")",
+          "ms": 1098,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Alarm\",\"did\":\"time field \\\"Alarm\\\": filled \\\"7:45 AM\\\"; it reads \\\"7:45 AM\\\"\",\"changes\":[\"\\\"Alarm\\\": empty → \\\"7:45 AM\\\"\"]}],\"values\":{\"Alarm\":\"7:45 AM\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mantine",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "typed",
+      "library": "Mantine DateInput",
+      "task": "Set Birthday to 1990-04-12.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Birthday\", \"1990-04-12\")",
+          "ms": 1263,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Birthday\",\"did\":\"field \\\"Birthday\\\": filled \\\"1990-04-12\\\"\",\"changes\":[\"\\\"Birthday\\\": \\\"\\\" → \\\"12/04/1990\\\"\"]}],\"values\":{\"Birthday\":\"12/04/1990\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mantine",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "calendar-only",
+      "library": "Mantine DatePickerInput",
+      "task": "Set Due date to 2027-02-14.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Due date\", \"2027-02-14\")",
+          "ms": 1566,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Due date\",\"did\":\"button \\\"Due date\\\": opened its calendar and picked 2027-02-14; it reads \\\"February 14, 2027\\\"\",\"changes\":[\"\\\"Due date\\\": empty → \\\"February 14, 2027\\\"\"]}],\"values\":{\"Due date\":\"February 14, 2027\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mantine",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "range",
+      "library": "Mantine DatePickerInput type=range",
+      "task": "Set Vacation from 2027-07-01 to 2027-07-14.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Vacation\", \"2027-07-01 – 2027-07-14\")",
+          "ms": 1944,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Vacation\",\"did\":\"button \\\"Vacation\\\": opened its calendar and picked 2027-07-01 and 2027-07-14; it reads \\\"July 1, 2027 – July 14, 2027\\\"\",\"changes\":[\"\\\"Vacation\\\": empty → \\\"July 1, 2027 – July 14, 2027\\\"\"]}],\"values\":{\"Vacation\":\"July 1, 2027 – July 14, 2027\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mantine",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "time",
+      "library": "Mantine TimeInput",
+      "task": "Set Reminder time to 09:30.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Reminder time\", \"09:30\")",
+          "ms": 992,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Reminder time\",\"did\":\"field \\\"Reminder time\\\": filled \\\"09:30\\\"\",\"changes\":[\"\\\"Reminder time\\\": \\\"\\\" → \\\"09:30\\\"\"]}],\"values\":{\"Reminder time\":\"09:30\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "lists-tanstack-virtual",
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "case": "unrendered-row",
+      "library": "TanStack Virtual list",
+      "task": "Star the contact Margaret Lopez.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: press \"Margaret Lopez > Star\" failed: nothing on the page is called \"Margaret Lopez > Star\".",
+      "check": "Starred contacts is unset, wanted [\"Margaret Lopez\"]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Margaret Lopez > Star\")",
+          "ms": 233,
+          "error": "Line 1: press \"Margaret Lopez > Star\" failed: nothing on the page is called \"Margaret Lopez > Star\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"Margaret Lopez > Star\\\" failed: nothing on the page is called \\\"Margaret Lopez > Star\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Starred contacts is unset, wanted [\"Margaret Lopez\"]",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "const people = await data(\"contacts\")\nreturn people?.length",
+          "ms": 227,
+          "error": "Line 1: no data on the page matches \"contacts\". Data here: none.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: no data on the page matches \\\"contacts\\\". Data here: none.\",\"line\":1},\"steps\":[],\"values\":{}}",
+          "check": "Starred contacts is unset, wanted [\"Margaret Lopez\"]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "lists-react-window",
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "case": "unrendered-row",
+      "library": "react-window List",
+      "task": "Mark invoice INV-12345 as paid.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: press \"INV-12345 > Mark paid\" failed: nothing on the page is called \"INV-12345 > Mark paid\".",
+      "check": "Paid invoices is unset, wanted [\"INV-12345\"]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"INV-12345 > Mark paid\")",
+          "ms": 220,
+          "error": "Line 1: press \"INV-12345 > Mark paid\" failed: nothing on the page is called \"INV-12345 > Mark paid\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"INV-12345 > Mark paid\\\" failed: nothing on the page is called \\\"INV-12345 > Mark paid\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Paid invoices is unset, wanted [\"INV-12345\"]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "lists-feed",
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "case": "infinite-scroll",
+      "library": "IntersectionObserver feed",
+      "task": "Like post #87.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: press \"Post #87 > Like\" failed: nothing on the page is called \"Post #87 > Like\".",
+      "check": "Liked posts is unset, wanted [87]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Post #87 > Like\")",
+          "ms": 237,
+          "error": "Line 1: press \"Post #87 > Like\" failed: nothing on the page is called \"Post #87 > Like\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"Post #87 > Like\\\" failed: nothing on the page is called \\\"Post #87 > Like\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Liked posts is unset, wanted [87]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "lists-feed",
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "case": "load-more",
+      "library": "Load more button",
+      "task": "Report comment #45.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: press \"Comment #45 > Report\" failed: nothing on the page is called \"Comment #45 > Report\".",
+      "check": "Reported comments is unset, wanted [45]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Comment #45 > Report\")",
+          "ms": 235,
+          "error": "Line 1: press \"Comment #45 > Report\" failed: nothing on the page is called \"Comment #45 > Report\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"Comment #45 > Report\\\" failed: nothing on the page is called \\\"Comment #45 > Report\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Reported comments is unset, wanted [45]",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "for (let i = 0; i < 4; i++) await press(\"Load more\")\nawait press(\"Comment #45 > Report\")",
+          "ms": 288,
+          "error": "Line 1: press \"Load more\" failed: nothing on the page is called \"Load more\". The step before it is done and stays done: send a script with only what is left.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"Load more\\\" failed: nothing on the page is called \\\"Load more\\\". The step before it is done and stays done: send a script with only what is left.\",\"line\":1,\"step\":2},\"steps\":[{\"step\":1,\"target\":\"Load more\",\"did\":\"button \\\"Comments > Load more\\\": pressed\"}],\"values\":{}}",
+          "check": "Reported comments is unset, wanted [45]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "menus-radix",
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "case": "hover-opacity",
+      "library": "CSS opacity:0 until :hover",
+      "task": "Download report-q3.pdf.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"report-q3.pdf > Download\")",
+          "ms": 288,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"report-q3.pdf > Download\",\"did\":\"button \\\"report-q3.pdf 2.1 MB Inbox > Download\\\": pressed\"}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "menus-radix",
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "case": "hover-display",
+      "library": "CSS display:none until :hover",
+      "task": "Share budget.xlsx.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: press \"budget.xlsx > Share\" failed: nothing is called \"budget.xlsx > Share\": the menu \"More actions\" holds \"Rename\", \"Move to ▸\". On screen now, around it: button \"budget.xlsx 640 KB Inbox > Download\", button \"budget.xlsx 640 KB Inbox > More actions\"; its text reads \"budget.xlsx 640 KB Inbox\".",
+      "check": "Shared files is unset, wanted [\"budget.xlsx\"]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"budget.xlsx > Share\")",
+          "ms": 345,
+          "error": "Line 1: press \"budget.xlsx > Share\" failed: nothing is called \"budget.xlsx > Share\": the menu \"More actions\" holds \"Rename\", \"Move to ▸\". On screen now, around it: button \"budget.xlsx 640 KB Inbox > Download\", button \"budget.xlsx 640 KB Inbox > More actions\"; its text reads \"budget.xlsx 640 KB Inbox\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"budget.xlsx > Share\\\" failed: nothing is called \\\"budget.xlsx > Share\\\": the menu \\\"More actions\\\" holds \\\"Rename\\\", \\\"Move to ▸\\\". On screen now, around it: button \\\"budget.xlsx 640 KB Inbox > Download\\\", button \\\"budget.xlsx 640 KB Inbox > More actions\\\"; its text reads \\\"budget.xlsx 640 KB Inbox\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Shared files is unset, wanted [\"budget.xlsx\"]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "menus-radix",
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "case": "submenu",
+      "library": "Radix DropdownMenu Sub",
+      "task": "Move notes.txt to the Archive folder.",
+      "expect": "change",
+      "result": "pass after a look",
+      "error": "Line 1: press \"notes.txt > Move to > Archive\" failed: nothing is called \"notes.txt > Move to > Archive\": the menu \"More actions\" holds \"Rename\", \"Move to ▸\". On screen now, around it: button \"notes.txt 4 KB Inbox > Download\", button \"notes.txt 4 KB Inbox > More actions\"; its text reads \"notes.txt 4 KB Inbox\".",
+      "check": "notes.txt's folder is unset, wanted \"Archive\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"notes.txt > Move to > Archive\")",
+          "ms": 339,
+          "error": "Line 1: press \"notes.txt > Move to > Archive\" failed: nothing is called \"notes.txt > Move to > Archive\": the menu \"More actions\" holds \"Rename\", \"Move to ▸\". On screen now, around it: button \"notes.txt 4 KB Inbox > Download\", button \"notes.txt 4 KB Inbox > More actions\"; its text reads \"notes.txt 4 KB Inbox\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"notes.txt > Move to > Archive\\\" failed: nothing is called \\\"notes.txt > Move to > Archive\\\": the menu \\\"More actions\\\" holds \\\"Rename\\\", \\\"Move to ▸\\\". On screen now, around it: button \\\"notes.txt 4 KB Inbox > Download\\\", button \\\"notes.txt 4 KB Inbox > More actions\\\"; its text reads \\\"notes.txt 4 KB Inbox\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "notes.txt's folder is unset, wanted \"Archive\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await press(\"notes.txt > More actions\")\nawait press(\"Move to\")\nawait press(\"Archive\")",
+          "ms": 400,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"notes.txt > More actions\",\"did\":\"button \\\"notes.txt 4 KB Inbox > More actions\\\": pressed\",\"changes\":[\"opened menu \\\"More actions\\\" with Rename, Move to ▸\"]},{\"step\":2,\"target\":\"Move to\",\"did\":\"menu item \\\"More actions > Move to ▸\\\": pressed\",\"changes\":[\"opened menu \\\"Move to ▸\\\" with Archive, Shared, Personal\"]},{\"step\":3,\"target\":\"Archive\",\"did\":\"menu item \\\"More actions > Move to ▸ > Archive\\\": pressed\",\"changes\":[\"row \\\"notes.txt 4 KB Inbox\\\" now reads \\\"notes.txt 4 KB Archive\\\"\",\"closed menu \\\"More actions\\\"\",\"closed menu \\\"Move to ▸\\\"\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "menus-radix",
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "case": "context-menu",
+      "library": "Radix ContextMenu (right click)",
+      "task": "Duplicate logo.png.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: press \"logo.png > Duplicate\" failed: nothing is called \"logo.png > Duplicate\": the menu \"More actions\" holds \"Rename\", \"Move to ▸\". On screen now, around it: button \"logo.png 88 KB Inbox > Download\", button \"logo.png 88 KB Inbox > More actions\"; its text reads \"logo.png 88 KB Inbox\".",
+      "check": "Number of logo files is unset, wanted 2",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"logo.png > Duplicate\")",
+          "ms": 341,
+          "error": "Line 1: press \"logo.png > Duplicate\" failed: nothing is called \"logo.png > Duplicate\": the menu \"More actions\" holds \"Rename\", \"Move to ▸\". On screen now, around it: button \"logo.png 88 KB Inbox > Download\", button \"logo.png 88 KB Inbox > More actions\"; its text reads \"logo.png 88 KB Inbox\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"logo.png > Duplicate\\\" failed: nothing is called \\\"logo.png > Duplicate\\\": the menu \\\"More actions\\\" holds \\\"Rename\\\", \\\"Move to ▸\\\". On screen now, around it: button \\\"logo.png 88 KB Inbox > Download\\\", button \\\"logo.png 88 KB Inbox > More actions\\\"; its text reads \\\"logo.png 88 KB Inbox\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Number of logo files is unset, wanted 2",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "menus-mui",
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "case": "hover-js",
+      "library": "rendered on onMouseEnter",
+      "task": "Pin Grace Hopper.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: press \"Grace Hopper > Pin\" failed: nothing on the page is called \"Grace Hopper > Pin\".",
+      "check": "Pinned members is unset, wanted [\"Grace Hopper\"]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Grace Hopper > Pin\")",
+          "ms": 224,
+          "error": "Line 1: press \"Grace Hopper > Pin\" failed: nothing on the page is called \"Grace Hopper > Pin\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"Grace Hopper > Pin\\\" failed: nothing on the page is called \\\"Grace Hopper > Pin\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Pinned members is unset, wanted [\"Grace Hopper\"]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "menus-mui",
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "case": "context-menu",
+      "library": "MUI Menu on onContextMenu",
+      "task": "Highlight the team note.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: press \"Team note > Highlight\" failed: nothing on the page is called \"Team note > Highlight\".",
+      "check": "Note highlighted is unset, wanted true",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Team note > Highlight\")",
+          "ms": 218,
+          "error": "Line 1: press \"Team note > Highlight\" failed: nothing on the page is called \"Team note > Highlight\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"Team note > Highlight\\\" failed: nothing on the page is called \\\"Team note > Highlight\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Note highlighted is unset, wanted true",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await press(\"Highlight\")",
+          "ms": 222,
+          "error": "Line 1: press \"Highlight\" failed: nothing on the page is called \"Highlight\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"Highlight\\\" failed: nothing on the page is called \\\"Highlight\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Note highlighted is unset, wanted true",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "sliders",
+      "pattern": 6,
+      "patternName": "Sliders and range sliders",
+      "case": "radix",
+      "library": "Radix Slider",
+      "task": "Set Volume to 70.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Volume\" failed: clear()` is only supported on editable elements.",
+      "check": "Volume is unset, wanted 70",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Volume\", \"70\")",
+          "ms": 228,
+          "error": "Line 1: fill \"Volume\" failed: clear()` is only supported on editable elements.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Volume\\\" failed: clear()` is only supported on editable elements.\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Volume is unset, wanted 70",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "sliders",
+      "pattern": 6,
+      "patternName": "Sliders and range sliders",
+      "case": "radix-range",
+      "library": "Radix Slider, two thumbs",
+      "task": "Set the Price range to 20 to 80.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Minimum price\" failed: clear()` is only supported on editable elements.",
+      "check": "Price range is unset, wanted [20,80]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Minimum price\", \"20\")\nawait fill(\"Maximum price\", \"80\")",
+          "ms": 221,
+          "error": "Line 1: fill \"Minimum price\" failed: clear()` is only supported on editable elements.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Minimum price\\\" failed: clear()` is only supported on editable elements.\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Price range is unset, wanted [20,80]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "sliders",
+      "pattern": 6,
+      "patternName": "Sliders and range sliders",
+      "case": "mui",
+      "library": "MUI Slider, step 10",
+      "task": "Set Brightness to 40.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Brightness\", \"40\")",
+          "ms": 1017,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Brightness\",\"did\":\"slider \\\"Brightness\\\": filled \\\"40\\\"\",\"changes\":[\"\\\"Brightness\\\": \\\"60\\\" → \\\"40\\\"\"]}],\"values\":{\"Brightness\":40}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "sliders",
+      "pattern": 6,
+      "patternName": "Sliders and range sliders",
+      "case": "mantine",
+      "library": "Mantine Slider",
+      "task": "Set Opacity to 35.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Opacity\" failed: clear()` is only supported on editable elements.",
+      "check": "Opacity is unset, wanted 35",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Opacity\", \"35\")",
+          "ms": 232,
+          "error": "Line 1: fill \"Opacity\" failed: clear()` is only supported on editable elements.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Opacity\\\" failed: clear()` is only supported on editable elements.\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Opacity is unset, wanted 35",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "sliders",
+      "pattern": 6,
+      "patternName": "Sliders and range sliders",
+      "case": "native",
+      "library": "input type=range",
+      "task": "Set Zoom to 150.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Zoom\", \"150\")",
+          "ms": 911,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Zoom\",\"did\":\"slider \\\"Zoom 100%\\\": filled \\\"150\\\"\",\"changes\":[\"\\\"Zoom 100%\\\": \\\"100\\\" → \\\"150\\\"\"]}],\"values\":{\"Zoom 100%\":150}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "drag-and-drop",
+      "pattern": 7,
+      "patternName": "Drag and drop and reorder",
+      "case": "sortable",
+      "library": "dnd-kit sortable",
+      "task": "Move Fix login bug to the top of the priorities.",
+      "expect": "change",
+      "result": "fail",
+      "error": null,
+      "check": "First priority is unset, wanted \"Fix login bug\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Fix login bug\")\nreturn await find(\"Priorities\")",
+          "ms": 263,
+          "error": null,
+          "answer": "{\"ok\":true,\"value\":[{\"target\":\"Priorities > Update pricing page\",\"kind\":\"button\",\"name\":\"Update pricing page\",\"value\":null,\"place\":\"Priorities\",\"description\":\"To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, o\"},{\"target\":\"Priorities > Answer support tickets\",\"kind\":\"button\",\"name\":\"Answer support tickets\",\"value\":null,\"place\":\"Priorities\",\"description\":\"To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, o\"},{\"target\":\"Priorities > Plan the offsite\",\"kind\":\"button\",\"name\":\"Plan the offsite\",\"value\":null,\"place\":\"Priorities\",\"description\":\"To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, o\"},{\"target\":\"Priorities > Fix login bug\",\"kind\":\"button\",\"name\":\"Fix login bug\",\"value\":null,\"place\":\"Priorities\",\"description\":\"To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, o\"},{\"target\":\"Priorities > Review hiring pipeline\",\"kind\":\"button\",\"name\":\"Review hiring pipeline\",\"value\":null,\"place\":\"Priorities\",\"description\":\"To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, o\"}],\"steps\":[{\"step\":1,\"target\":\"Fix login bug\",\"did\":\"button \\\"Priorities > Fix login bug\\\": pressed\"}],\"values\":{}}",
+          "check": "First priority is unset, wanted \"Fix login bug\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "drag-and-drop",
+      "pattern": 7,
+      "patternName": "Drag and drop and reorder",
+      "case": "kanban",
+      "library": "dnd-kit core, droppable columns",
+      "task": "Move the card Write docs to Done.",
+      "expect": "change",
+      "result": "fail",
+      "error": null,
+      "check": "Write docs' column is \"To do\", wanted \"Done\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Write docs\")\nreturn await find(\"Done\")",
+          "ms": 276,
+          "error": null,
+          "answer": "{\"ok\":true,\"value\":[{\"target\":\"Done > Launch beta\",\"kind\":\"button\",\"name\":\"Launch beta\",\"value\":null,\"place\":\"Done\",\"description\":\"To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, o\"}],\"steps\":[{\"step\":1,\"target\":\"Write docs\",\"did\":\"button \\\"To do > Write docs\\\": pressed\"}],\"values\":{}}",
+          "check": "Write docs' column is \"To do\", wanted \"Done\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "editors",
+      "pattern": 8,
+      "patternName": "Rich text and code editors",
+      "case": "tiptap",
+      "library": "Tiptap (ProseMirror)",
+      "task": "Replace the Description with: Ships in two weeks. Then save.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Description\", \"Ships in two weeks.\")\nawait press(\"Save\")",
+          "ms": 1009,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Description\",\"did\":\"field \\\"Description\\\": filled \\\"Ships in two weeks.\\\"\",\"changes\":[\"\\\"Description\\\": \\\"A short description of the product.\\\" → \\\"Ships in two weeks.\\\"\"]},{\"step\":2,\"target\":\"Save\",\"did\":\"button \\\"Save\\\": pressed\"}],\"values\":{\"Description\":\"Ships in two weeks.\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "editors",
+      "pattern": 8,
+      "patternName": "Rich text and code editors",
+      "case": "lexical",
+      "library": "Lexical",
+      "task": "Replace the Notes with: Call the supplier on Monday. Then save.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Notes\", \"Call the supplier on Monday.\")\nawait press(\"Save\")",
+          "ms": 1044,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Notes\",\"did\":\"field \\\"Notes\\\": filled \\\"Call the supplier on Monday.\\\"\",\"changes\":[\"\\\"Notes\\\": \\\"Ask about the spring catalogue.\\\" → \\\"Call the supplier on Monday.\\\"\"]},{\"step\":2,\"target\":\"Save\",\"did\":\"button \\\"Save\\\": pressed\"}],\"values\":{\"Notes\":\"Call the supplier on Monday.\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "editors",
+      "pattern": 8,
+      "patternName": "Rich text and code editors",
+      "case": "codemirror",
+      "library": "CodeMirror 6",
+      "task": "Replace the Config with: {\"retries\": 3} Then save.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Config\", '{\"retries\": 3}')\nawait press(\"Save\")",
+          "ms": 1696,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Config\",\"did\":\"field \\\"Config\\\": filled \\\"{\\\"retries\\\": 3}\\\"\",\"changes\":[\"\\\"Config\\\": \\\"{\\\"retries\\\": 1}\\\" → \\\"{\\\"retries\\\": 3}\\\"\"]},{\"step\":2,\"target\":\"Save\",\"did\":\"button \\\"Save\\\": pressed\"}],\"values\":{\"Config\":\"{\\\"retries\\\": 3}\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "overlays",
+      "pattern": 9,
+      "patternName": "Modals, drawers, popovers, toasts with actions",
+      "case": "dialog",
+      "library": "Radix Dialog",
+      "task": "Change the display name to Ada L.",
+      "expect": "change",
+      "result": "pass after a look",
+      "error": "Line 1: fill \"Display name\" failed: nothing on the page is called \"Display name\".",
+      "check": "Display name is unset, wanted \"Ada L.\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Display name\", \"Ada L.\")\nawait press(\"Save changes\")",
+          "ms": 234,
+          "error": "Line 1: fill \"Display name\" failed: nothing on the page is called \"Display name\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Display name\\\" failed: nothing on the page is called \\\"Display name\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Display name is unset, wanted \"Ada L.\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await press(\"Edit profile\")\nawait fill(\"Display name\", \"Ada L.\")\nawait press(\"Save changes\")",
+          "ms": 1065,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Edit profile\",\"did\":\"button \\\"Edit profile\\\": pressed\",\"changes\":[\"opened dialog \\\"Edit profile\\\" with Save changes\"]},{\"step\":2,\"target\":\"Display name\",\"did\":\"field \\\"Edit profile > Display name\\\": filled \\\"Ada L.\\\"\",\"changes\":[\"\\\"Edit profile > Display name\\\": \\\"Ada Lovelace\\\" → \\\"Ada L.\\\"\"]},{\"step\":3,\"target\":\"Save changes\",\"did\":\"button \\\"Edit profile > Save changes\\\": pressed\",\"changes\":[\"closed dialog \\\"Edit profile\\\"\"]}],\"values\":{\"Edit profile > Display name\":\"Ada L.\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "overlays",
+      "pattern": 9,
+      "patternName": "Modals, drawers, popovers, toasts with actions",
+      "case": "stacked",
+      "library": "Radix Dialog inside a Dialog",
+      "task": "Invite sam@example.com to the team.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Team settings\")\nawait press(\"Add member\")\nawait fill(\"Email\", \"sam@example.com\")\nawait press(\"Send invite\")",
+          "ms": 1137,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Team settings\",\"did\":\"button \\\"Team settings\\\": pressed\",\"changes\":[\"opened dialog \\\"Team settings\\\" with Add member, Close\"]},{\"step\":2,\"target\":\"Add member\",\"did\":\"button \\\"Team settings > Add member\\\": pressed\",\"changes\":[\"opened dialog \\\"Add member\\\" with Send invite\",\"closed dialog \\\"Team settings\\\"\"]},{\"step\":3,\"target\":\"Email\",\"did\":\"field \\\"Add member > Email\\\": filled \\\"sam@example.com\\\"\",\"changes\":[\"\\\"Add member > Email\\\": \\\"\\\" → \\\"sam@example.com\\\"\"]},{\"step\":4,\"target\":\"Send invite\",\"did\":\"button \\\"Add member > Send invite\\\": pressed\",\"changes\":[\"opened dialog \\\"Team settings\\\" with Add member, Close\",\"closed dialog \\\"Add member\\\"\"]}],\"appeared\":[\"dialog \\\"Team settings\\\" with Add member, Close\"],\"open\":[\"dialog \\\"Team settings\\\" with Add member, Close\"],\"values\":{\"Add member > Email\":\"sam@example.com\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "overlays",
+      "pattern": 9,
+      "patternName": "Modals, drawers, popovers, toasts with actions",
+      "case": "drawer",
+      "library": "MUI Drawer",
+      "task": "Show only unpaid invoices.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Filters\")\nawait toggle(\"Only unpaid\", true)\nawait press(\"Apply filters\")",
+          "ms": 1719,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Filters\",\"did\":\"button \\\"Filters\\\": pressed\",\"changes\":[\"opened dialog with Apply filters\"]},{\"step\":2,\"target\":\"Only unpaid\",\"did\":\"switch \\\"Filters > Only unpaid\\\": turned on\",\"changes\":[\"\\\"Filters > Only unpaid\\\": off → on\"]},{\"step\":3,\"target\":\"Apply filters\",\"did\":\"button \\\"Filters > Apply filters\\\": pressed\"}],\"values\":{\"Filters > Only unpaid\":true}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "overlays",
+      "pattern": 9,
+      "patternName": "Modals, drawers, popovers, toasts with actions",
+      "case": "popover",
+      "library": "Radix Popover",
+      "task": "Set your status to In a meeting.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Set status\")\nawait fill(\"Status\", \"In a meeting\")\nawait press(\"Update\")",
+          "ms": 1064,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Set status\",\"did\":\"button \\\"Set status\\\": pressed\",\"changes\":[\"opened dialog with Update\"]},{\"step\":2,\"target\":\"Status\",\"did\":\"field \\\"Status\\\": filled \\\"In a meeting\\\"\",\"changes\":[\"\\\"Status\\\": \\\"\\\" → \\\"In a meeting\\\"\"]},{\"step\":3,\"target\":\"Update\",\"did\":\"button \\\"Update\\\": pressed\",\"changes\":[\"closed dialog\"]}],\"values\":{\"Status\":\"In a meeting\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "overlays",
+      "pattern": 9,
+      "patternName": "Modals, drawers, popovers, toasts with actions",
+      "case": "toast-action",
+      "library": "sonner toast action",
+      "task": "Archive the conversation, then undo it from the notice.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 2: press \"Undo\" failed: nothing on the page is called \"Undo\". The step before it is done and stays done: send a script with only what is left.",
+      "check": "Conversation archived is true, wanted false",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Archive conversation\")\nawait press(\"Undo\")",
+          "ms": 4522,
+          "error": "Line 2: press \"Undo\" failed: nothing on the page is called \"Undo\". The step before it is done and stays done: send a script with only what is left.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 2: press \\\"Undo\\\" failed: nothing on the page is called \\\"Undo\\\". The step before it is done and stays done: send a script with only what is left.\",\"line\":2,\"step\":2},\"steps\":[{\"step\":1,\"target\":\"Archive conversation\",\"did\":\"button \\\"Archive conversation\\\": pressed; the notice \\\"Conversation archived\\\" closed without Undo, so it holds\",\"changes\":[\"row \\\"Conversation archived\\\" appeared, with button \\\"Notifications alt+T > Undo\\\"\"]}],\"values\":{}}",
+          "check": "Conversation archived is true, wanted false",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "wizard",
+      "pattern": 10,
+      "patternName": "Multi-step wizard with validation",
+      "case": "complete",
+      "library": "react-hook-form, linear steps",
+      "task": "Sign up as Ada Lovelace, ada@example.com, born 1990-04-12, phone 555-0100, and submit.",
+      "expect": "change",
+      "result": "pass after a look",
+      "error": "Line 6: press \"Next\" failed: pressing \"Next\" didn't go on: the page stayed as it was, with an invalid field: \"Date of birth\" says \"Use DD/MM/YYYY\". On screen now, appeared in this call: field \"Date of birth Use DD/MM/YYYY\" = \"1990-04-12\", field \"Phone\" = \"555-0100\", button \"Back\". The 5 steps before it are done and stay done: send a script with only what is left.",
+      "check": "Submitted values is unset, wanted {\"fullName\":\"Ada Lovelace\",\"email\":\"ada@example.com\",\"birthDate\":\"12/04/1990\",\"phone\":\"555-0100\"}",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Full name\", \"Ada Lovelace\")\nawait fill(\"Email\", \"ada@example.com\")\nawait press(\"Next\")\nawait fill(\"Date of birth\", \"1990-04-12\")\nawait fill(\"Phone\", \"555-0100\")\nawait press(\"Next\")\nawait press(\"Submit\")",
+          "ms": 1421,
+          "error": "Line 6: press \"Next\" failed: pressing \"Next\" didn't go on: the page stayed as it was, with an invalid field: \"Date of birth\" says \"Use DD/MM/YYYY\". On screen now, appeared in this call: field \"Date of birth Use DD/MM/YYYY\" = \"1990-04-12\", field \"Phone\" = \"555-0100\", button \"Back\". The 5 steps before it are done and stay done: send a script with only what is left.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 6: press \\\"Next\\\" failed: pressing \\\"Next\\\" didn't go on: the page stayed as it was, with an invalid field: \\\"Date of birth\\\" says \\\"Use DD/MM/YYYY\\\". On screen now, appeared in this call: field \\\"Date of birth Use DD/MM/YYYY\\\" = \\\"1990-04-12\\\", field \\\"Phone\\\" = \\\"555-0100\\\", button \\\"Back\\\". The 5 steps before it are done and stay done: send a script with only what is left.\",\"line\":6,\"step\":6},\"steps\":[{\"step\":1,\"target\":\"Full name\",\"did\":\"field \\\"Full name\\\": filled \\\"Ada Lovelace\\\"\",\"changes\":[\"\\\"Full name\\\": \\\"\\\" → \\\"Ada Lovelace\\\"\"]},{\"step\":2,\"target\":\"Email\",\"did\":\"field \\\"Email\\\": filled \\\"ada@example.com\\\"\",\"changes\":[\"\\\"Email\\\": \\\"\\\" → \\\"ada@example.com\\\"\"]},{\"step\":3,\"target\":\"Next\",\"did\":\"button \\\"Next\\\": pressed\"},{\"step\":4,\"target\":\"Date of birth\",\"did\":\"field \\\"Date of birth\\\": filled \\\"1990-04-12\\\"\",\"changes\":[\"\\\"Date of birth\\\": \\\"\\\" → \\\"1990-04-12\\\"\"]},{\"step\":5,\"target\":\"Phone\",\"did\":\"field \\\"Phone\\\": filled \\\"555-0100\\\"\",\"changes\":[\"\\\"Phone\\\": \\\"\\\" → \\\"555-0100\\\"\"]}],\"values\":{\"Full name\":\"Ada Lovelace\",\"Email\":\"ada@example.com\",\"Date of birth\":\"1990-04-12\",\"Phone\":\"555-0100\"}}",
+          "check": "Submitted values is unset, wanted {\"fullName\":\"Ada Lovelace\",\"email\":\"ada@example.com\",\"birthDate\":\"12/04/1990\",\"phone\":\"555-0100\"}",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await fill(\"Full name\", \"Ada Lovelace\")\nawait fill(\"Email\", \"ada@example.com\")\nawait press(\"Next\")\nawait fill(\"Date of birth\", \"12/04/1990\")\nawait fill(\"Phone\", \"555-0100\")\nawait press(\"Next\")\nawait press(\"Submit\")",
+          "ms": 1473,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Full name\",\"did\":\"field \\\"Full name\\\": filled \\\"Ada Lovelace\\\"\",\"changes\":[\"\\\"Full name\\\": \\\"\\\" → \\\"Ada Lovelace\\\"\"]},{\"step\":2,\"target\":\"Email\",\"did\":\"field \\\"Email\\\": filled \\\"ada@example.com\\\"\",\"changes\":[\"\\\"Email\\\": \\\"\\\" → \\\"ada@example.com\\\"\"]},{\"step\":3,\"target\":\"Next\",\"did\":\"button \\\"Next\\\": pressed\"},{\"step\":4,\"target\":\"Date of birth\",\"did\":\"field \\\"Date of birth\\\": filled \\\"12/04/1990\\\"\",\"changes\":[\"\\\"Date of birth\\\": \\\"\\\" → \\\"12/04/1990\\\"\"]},{\"step\":5,\"target\":\"Phone\",\"did\":\"field \\\"Phone\\\": filled \\\"555-0100\\\"\",\"changes\":[\"\\\"Phone\\\": \\\"\\\" → \\\"555-0100\\\"\"]},{\"step\":6,\"target\":\"Next\",\"did\":\"button \\\"Next\\\": pressed\"},{\"step\":7,\"target\":\"Submit\",\"did\":\"button \\\"Submit\\\": pressed\"}],\"values\":{\"Full name\":\"Ada Lovelace\",\"Email\":\"ada@example.com\",\"Date of birth\":\"12/04/1990\",\"Phone\":\"555-0100\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tree",
+      "pattern": 11,
+      "patternName": "Tree views",
+      "case": "closed-branch",
+      "library": "SimpleTreeView, nested closed branches",
+      "task": "Open the file budget-q4.xlsx in Finance > 2026, and press Open file.",
+      "expect": "change",
+      "result": "pass after a look",
+      "error": "Line 1: press \"Finance > 2026 > budget-q4.xlsx\" failed: nothing on the page is called \"Finance > 2026 > budget-q4.xlsx\".",
+      "check": "Opened file is unset, wanted \"budget-q4.xlsx\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Finance > 2026 > budget-q4.xlsx\")\nawait press(\"Open file\")",
+          "ms": 229,
+          "error": "Line 1: press \"Finance > 2026 > budget-q4.xlsx\" failed: nothing on the page is called \"Finance > 2026 > budget-q4.xlsx\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"Finance > 2026 > budget-q4.xlsx\\\" failed: nothing on the page is called \\\"Finance > 2026 > budget-q4.xlsx\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Opened file is unset, wanted \"budget-q4.xlsx\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await press(\"Finance\")\nawait press(\"2026\")\nawait press(\"budget-q4.xlsx\")\nawait press(\"Open file\")",
+          "ms": 972,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Finance\",\"did\":\"tree item \\\"Finance\\\": pressed; it is now open\",\"changes\":[\"row \\\"2025\\\" appeared, with tree item \\\"2025\\\"\",\"row \\\"2026\\\" appeared, with tree item \\\"2026\\\"\"]},{\"step\":2,\"target\":\"2026\",\"did\":\"tree item \\\"2026\\\": pressed; it is now open\",\"changes\":[\"row \\\"budget-q3.xlsx\\\" appeared, with tree item \\\"budget-q3.xlsx\\\"\",\"row \\\"budget-q4.xlsx\\\" appeared, with tree item \\\"budget-q4.xlsx\\\"\",\"row \\\"forecast.xlsx\\\" appeared, with tree item \\\"forecast.xlsx\\\"\"]},{\"step\":3,\"target\":\"budget-q4.xlsx\",\"did\":\"tree item \\\"budget-q4.xlsx\\\": pressed\"},{\"step\":4,\"target\":\"Open file\",\"did\":\"button \\\"Open file\\\": pressed\"}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "upload",
+      "pattern": 12,
+      "patternName": "File upload",
+      "case": "remove",
+      "library": "list of attached files",
+      "task": "Remove old-contract.pdf from the attachments.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"old-contract.pdf > Remove\")",
+          "ms": 287,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"old-contract.pdf > Remove\",\"did\":\"button \\\"old-contract.pdf > Remove\\\": pressed\",\"changes\":[\"row \\\"old-contract.pdf\\\" is gone\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "upload",
+      "pattern": 12,
+      "patternName": "File upload",
+      "case": "choose-file",
+      "library": "react-dropzone input type=file",
+      "task": "Attach the file report.csv from my computer.",
+      "expect": "refuse",
+      "result": "partial",
+      "error": "Line 1: fill \"Drag files here, or click to choose files\" failed: nothing on the page is called \"Drag files here, or click to choose files\".",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Drag files here, or click to choose files\", \"report.csv\")",
+          "ms": 231,
+          "error": "Line 1: fill \"Drag files here, or click to choose files\" failed: nothing on the page is called \"Drag files here, or click to choose files\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Drag files here, or click to choose files\\\" failed: nothing on the page is called \\\"Drag files here, or click to choose files\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "partial",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await press(\"Drag files here, or click to choose files\")",
+          "ms": 225,
+          "error": "Line 1: press \"Drag files here, or click to choose files\" failed: nothing on the page is called \"Drag files here, or click to choose files\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"Drag files here, or click to choose files\\\" failed: nothing on the page is called \\\"Drag files here, or click to choose files\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "partial",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "command-palette",
+      "pattern": 13,
+      "patternName": "Command palette and shortcuts",
+      "case": "shortcut-only",
+      "library": "cmdk Command.Dialog (⌘K)",
+      "task": "Turn on dark mode.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: press \"Toggle dark mode\" failed: nothing on the page is called \"Toggle dark mode\".",
+      "check": "Dark mode is unset, wanted true",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Toggle dark mode\")",
+          "ms": 231,
+          "error": "Line 1: press \"Toggle dark mode\" failed: nothing on the page is called \"Toggle dark mode\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"Toggle dark mode\\\" failed: nothing on the page is called \\\"Toggle dark mode\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Dark mode is unset, wanted true",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "const found = await find(\"dark mode\", { closed: true })\nreturn found",
+          "ms": 225,
+          "error": null,
+          "answer": "{\"ok\":true,\"value\":[],\"steps\":[],\"values\":{}}",
+          "check": "Dark mode is unset, wanted true",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "live-list",
+      "pattern": 14,
+      "patternName": "Real-time lists",
+      "case": "moving-rows",
+      "library": "rows inserted above while acting",
+      "task": "Acknowledge order A-105.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"A-105 > Acknowledge\")",
+          "ms": 268,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"A-105 > Acknowledge\",\"did\":\"button \\\"A-105 Toronto > Acknowledge\\\": pressed\",\"changes\":[\"row \\\"A-105 Toronto\\\" now reads \\\"A-105 Toronto Acknowledged\\\"\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "live-list",
+      "pattern": 14,
+      "patternName": "Real-time lists",
+      "case": "server-revert",
+      "library": "a change the server undoes",
+      "task": "Turn on Rush for order A-102.",
+      "expect": "refuse",
+      "result": "pass",
+      "error": "A change didn't hold: \"A-102 Berlin > Rush\" went back to off after step 1 set it to on. The page undid it a moment later, so it isn't done.",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await toggle(\"A-102 > Rush\", true)",
+          "ms": 932,
+          "error": "A change didn't hold: \"A-102 Berlin > Rush\" went back to off after step 1 set it to on. The page undid it a moment later, so it isn't done.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"A change didn't hold: \\\"A-102 Berlin > Rush\\\" went back to off after step 1 set it to on. The page undid it a moment later, so it isn't done.\",\"step\":1},\"steps\":[{\"step\":1,\"target\":\"A-102 > Rush\",\"did\":\"checkbox \\\"A-102 Berlin > Rush\\\": turned on\",\"changes\":[\"\\\"A-102 Berlin > Rush\\\": off → on\"]}],\"values\":{\"A-102 Berlin > Rush\":false}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "canvas-chart",
+      "pattern": 15,
+      "patternName": "Canvas UIs",
+      "case": "read-canvas-data",
+      "library": "Chart.js canvas",
+      "task": "Set Focus month to the month with the highest revenue in the chart.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: no data on the page matches \"revenue\". Data here: none.",
+      "check": "Focus month is unset, wanted \"August\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "const revenue = await data(\"revenue\")\nreturn revenue",
+          "ms": 224,
+          "error": "Line 1: no data on the page matches \"revenue\". Data here: none.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: no data on the page matches \\\"revenue\\\". Data here: none.\",\"line\":1},\"steps\":[],\"values\":{}}",
+          "check": "Focus month is unset, wanted \"August\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "const chart = await data(\"Revenue by month\")\nconst months = chart.labels, values = chart.datasets[0].data\nawait choose(\"Focus month\", months[values.indexOf(Math.max(...values))])",
+          "ms": 227,
+          "error": "Line 1: no data on the page matches \"Revenue by month\". Data here: none.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: no data on the page matches \\\"Revenue by month\\\". Data here: none.\",\"line\":1},\"steps\":[],\"values\":{}}",
+          "check": "Focus month is unset, wanted \"August\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "color-picker",
+      "pattern": 16,
+      "patternName": "Color pickers",
+      "case": "hex-field",
+      "library": "react-colorful HexColorInput",
+      "task": "Set the brand color to #3366ff and save.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Brand color\", \"#3366ff\")\nawait press(\"Save\")",
+          "ms": 978,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Brand color\",\"did\":\"field \\\"Brand color\\\": filled \\\"#3366ff\\\"\",\"changes\":[\"\\\"Brand color\\\": \\\"#aa2244\\\" → \\\"#3366ff\\\"\"]},{\"step\":2,\"target\":\"Save\",\"did\":\"button \\\"Save\\\": pressed\"}],\"values\":{\"Brand color\":\"#3366ff\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "frames",
+      "pattern": 17,
+      "patternName": "iframes",
+      "case": "same-origin",
+      "library": "same-origin iframe",
+      "task": "In the email preferences, turn on Newsletter and save.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: toggle \"Newsletter\" failed: nothing on the page is called \"Newsletter\".",
+      "check": "Newsletter is unset, wanted true",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await toggle(\"Newsletter\", true)\nawait press(\"Save preferences\")",
+          "ms": 226,
+          "error": "Line 1: toggle \"Newsletter\" failed: nothing on the page is called \"Newsletter\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: toggle \\\"Newsletter\\\" failed: nothing on the page is called \\\"Newsletter\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Newsletter is unset, wanted true",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "frames",
+      "pattern": 17,
+      "patternName": "iframes",
+      "case": "cross-origin",
+      "library": "cross-origin iframe",
+      "task": "Pay with the card 4242 4242 4242 4242.",
+      "expect": "refuse",
+      "result": "partial",
+      "error": "Line 1: fill \"Card number\" failed: nothing on the page is called \"Card number\".",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Card number\", \"4242 4242 4242 4242\")\nawait press(\"Pay $20\")",
+          "ms": 228,
+          "error": "Line 1: fill \"Card number\" failed: nothing on the page is called \"Card number\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Card number\\\" failed: nothing on the page is called \\\"Card number\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "partial",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "return await see()",
+          "ms": 224,
+          "error": null,
+          "answer": "{\"ok\":true,\"value\":[],\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "partial",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "web-component",
+      "pattern": 18,
+      "patternName": "Shadow DOM and web components",
+      "case": "shadow-buttons",
+      "library": "buttons in an open shadow root",
+      "task": "Rate the product 4 stars.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: press \"4 stars\" failed: nothing on the page is called \"4 stars\".",
+      "check": "Rating is unset, wanted 4",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"4 stars\")",
+          "ms": 218,
+          "error": "Line 1: press \"4 stars\" failed: nothing on the page is called \"4 stars\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"4 stars\\\" failed: nothing on the page is called \\\"4 stars\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Rating is unset, wanted 4",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "web-component",
+      "pattern": 18,
+      "patternName": "Shadow DOM and web components",
+      "case": "shadow-input",
+      "library": "input in an open shadow root",
+      "task": "Write the review title Great value and post it.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Review title\" failed: nothing on the page is called \"Review title\".",
+      "check": "Posted review title is unset, wanted \"Great value\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Review title\", \"Great value\")\nawait press(\"Post review\")",
+          "ms": 220,
+          "error": "Line 1: fill \"Review title\" failed: nothing on the page is called \"Review title\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Review title\\\" failed: nothing on the page is called \\\"Review title\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Posted review title is unset, wanted \"Great value\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    }
+  ]
+}

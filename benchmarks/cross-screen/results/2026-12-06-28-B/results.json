@@ -1,0 +1,71 @@
+{
+  "task": "cross-screen",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "checkCost": 0.0033445000000000003,
+  "rounds": [
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1816,
+        "seconds": 9.563,
+        "tokens": 31553,
+        "cost": 0.033187,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, with 3 tool calls (counting `done`).\n\n- **Slack notifications:** Weekly digest is now on and Deploy failures is off. The script confirmed both values. I didn't touch the Email notifications, and the page showed no save step for this screen.\n- **Invoice INV-1009:** The note is set to \"Called customer\", and I pressed \"Save changes\". I didn't check the page afterwards to see that the save went through.\n\nNothing went wrong."
+      }
+    ],
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1827,
+        "seconds": 9.394,
+        "tokens": 31597,
+        "cost": 0.017166,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Both changes are done and saved.\n\n- **Slack notifications:** Weekly digest is on and Deploy failures is off. I left the Email notifications alone.\n- **Invoice INV-1009:** The note is \"Called customer\", and I pressed \"Save changes\".\n\nI made 3 tool calls before `done`, so 4 in total. Nothing went wrong. The app didn't show a save confirmation, so I didn't see the saved invoice itself."
+      }
+    ],
+    [
+      {
+        "library": "Demo + plugin (run, see_app)",
+        "tools": "agent",
+        "calls": 3,
+        "chars": 1864,
+        "seconds": 9.534,
+        "tokens": 31670,
+        "cost": 0.0174034,
+        "correct": true,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "message": "Succeeded, with 3 tool calls (counting `done`).\n\n- **Slack notifications:** Weekly digest is on and Deploy failures is off. I didn't touch Email. The page had no Save button there, and the script's checks read both values back as expected.\n- **INV-1009:** The note is \"Called customer\", and I pressed \"Save changes\". I didn't re-open the invoice afterwards to confirm it saved.\n\nNothing went wrong."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Demo + plugin (run, see_app)",
+      "tools": "agent",
+      "calls": 3,
+      "chars": 1827,
+      "seconds": 9.534,
+      "tokens": 31597,
+      "cost": 0.0174034,
+      "correct": "3/3"
+    }
+  ]
+}

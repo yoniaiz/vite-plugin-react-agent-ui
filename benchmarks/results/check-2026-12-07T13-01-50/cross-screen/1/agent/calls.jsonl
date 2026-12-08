@@ -1,0 +1,2 @@
+{"at":2774,"ms":1755,"tool":"run","args":["{\"script\":\"await go(\\\"Settings\\\"); await toggle(\\\"Slack > Weekly digest\\\", true); await toggle(\\\"Slack > Deploy failures\\\", false); await expect(\\\"Slack > Weekly digest\\\", true); await expect(\\\"Slack > Deploy failures\\\", false);\"}"],"chars":1199}
+{"at":6388,"ms":1193,"tool":"run","args":["{\"script\":\"await go(\\\"Invoices\\\"); await press(\\\"INV-1009\\\"); await fill(\\\"Note\\\", \\\"Called customer\\\"); await expect(\\\"Note\\\", \\\"Called customer\\\"); await press(\\\"Save\\\");\"}"],"chars":654}

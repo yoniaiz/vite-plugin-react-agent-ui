@@ -1,0 +1,131 @@
+{
+  "pattern": 1,
+  "patternName": "Selects and comboboxes",
+  "screen": "selects-mui",
+  "library": "MUI 9",
+  "task": "Set Plan to Team. Set Country to Portugal. Set Assignee to Grace Hopper. Set Ledger account to Account 1542.",
+  "calls": 3,
+  "chars": 2147,
+  "done": true,
+  "seconds": 12.472,
+  "tokens": 32394,
+  "cost": 0.0346814,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "Succeeded, with 3 tool calls before `done`. The page reads Plan = Team, Country = Portugal, Assignee = Grace Hopper and Ledger account = Account 1542. My script confirmed each value before the save step.\n\nThe page has no Save button. My `press(\"Save\")` failed, and the screen listing shows only the four fields with Open and Clear buttons. I treated the fields as saved on change, but I couldn't confirm that.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 4,
+  "refusals": 0,
+  "checks": {
+    "read-only": true,
+    "searchable": true,
+    "async": true,
+    "virtualized": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 6532,
+    "stop_reason": "end_turn",
+    "session_id": "c96216db-0e2c-4928-b925-c9dd5f5ef84b",
+    "total_cost_usd": 0.0346814,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 6332,
+      "cache_read_input_tokens": 25374,
+      "output_tokens": 680,
+      "output_tokens_details": {
+        "thinking_tokens": 36
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6332,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 145,
+          "cache_read_input_tokens": 8355,
+          "cache_creation_input_tokens": 153,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 153
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 680,
+        "cacheReadInputTokens": 25374,
+        "cacheCreationInputTokens": 6332,
+        "webSearchRequests": 0,
+        "costUSD": 0.0346814,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 36,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 6332,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded, with 3 tool calls before `done`. The page reads Plan = Team, Country = Portugal, Assignee = Grace Hopper and Ledger account = Account 1542. My script confirmed each value before the save step.\n\nThe page has no Save button. My `press(\"Save\")` failed, and the screen listing shows only the four fields with Open and Clear buttons. I treated the fields as saved on change, but I couldn't confirm that.",
+    "ttft_ms": 1384,
+    "type": "result",
+    "duration_ms": 11265,
+    "uuid": "bd3c7ad7-23fc-4969-81b2-584282cf9a15",
+    "ttft_stream_ms": 1018,
+    "time_to_request_ms": 242,
+    "first_content_frame_ms": 1018,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

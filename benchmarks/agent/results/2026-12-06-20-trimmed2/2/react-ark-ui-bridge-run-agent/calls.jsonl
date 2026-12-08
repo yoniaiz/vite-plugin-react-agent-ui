@@ -1,0 +1,7 @@
+{"at":2107,"ms":38,"tool":"see_screen","args":["{}"],"chars":263}
+{"at":3703,"ms":820,"tool":"run","args":["{\"script\":\"await fill(\\\"Project name\\\",\\\"Atlas\\\"); await choose(\\\"Visibility\\\",\\\"Internal\\\"); return find(\\\"\\\",{closed:true})\"}"],"chars":5259}
+{"at":6413,"ms":635,"tool":"run","args":["{\"script\":\"await press(\\\"Priya Shah > Actions for Priya Shah\\\"); return see()\"}"],"chars":5133}
+{"at":9569,"ms":739,"tool":"run","args":["{\"script\":\"await press(\\\"Actions for Priya Shah > Make admin\\\"); await press(\\\"Tom Becker > Actions for Tom Becker\\\"); await press(\\\"Actions for Tom Becker > Remove\\\"); await press(\\\"Confirm\\\"); await toggle(\\\"Deploy failures\\\",true); await toggle(\\\"Weekly digest\\\",false); return find(\\\"\\\",{closed:true}).filter(c=>/Priya|Tom|Deploy|digest|Email|Slack/i.test(c.name+c.row)).map(c=>c.target+\\\"=\\\"+c.value+\\\" \\\"+(c.row||\\\"\\\"))\"}"],"chars":1459}
+{"at":13868,"ms":770,"tool":"run","args":["{\"script\":\"await toggle(\\\"Email > Deploy failures\\\",true); await toggle(\\\"Email > Weekly digest\\\",false); return find(\\\"\\\",{closed:true}).filter(c=>c.kind==\\\"checkbox\\\").map(c=>c.target+\\\"=\\\"+c.value)\"}"],"chars":746}
+{"at":16148,"ms":48,"tool":"run","args":["{\"script\":\"await press(\\\"Save settings\\\"); return 1\"}"],"chars":154}
+{"at":16585,"ms":503,"tool":"find","args":["{\"text\":\"Slack\",\"closed\":true}"],"chars":225}

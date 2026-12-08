@@ -1,0 +1,23 @@
+/* Brand palette */
+:root {
+  --brand: #1f6feb;
+  --space-2: 8px;
+  --font-body: "Inter", sans-serif;
+}
+
+[data-theme="dark"] {
+  --brand: #58a6ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms;
+  }
+}
+
+.panel {
+  padding: var(--space-2);
+  color: var(--brand);
+  border-color: var(--kit-border);
+  background: url("data:image/svg+xml;utf8,<svg></svg>");
+}

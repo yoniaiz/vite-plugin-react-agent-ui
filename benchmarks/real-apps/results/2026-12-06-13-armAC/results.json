@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-06",
+  "tools": "agent",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "actual": {
+      "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+      "clean": true,
+      "before": {
+        "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+        "clean": true
+      }
+    }
+  },
+  "setup": {
+    "actual": {
+      "file": "packages/desktop-client/vite.config.mts",
+      "link": "packages/desktop-client/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<scratchpad>/armAC/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 47,
+      "startMs": 13206,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app",
+          "see_design",
+          "wait_event"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Test Budget\\\"\",\"button \\\"Unpin sidebar\\\"\",\"link \\\"Budget\\\"\",\"link \\\"Reports\\\"\",\"link \\\"Schedules\\\"\",\"link \\\"Settings\\\"\",\"link \\\"All accounts 43,108.00\\\"\",\"link \\\"On budget 20,918.00\\\"\",\"link \\\"Bank of America 190.00\\\"\",\"link \\\"Ally Savings 7,653.00\\\"\",\"link \\\"Capital One Check",
+        "ms": 9882,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<scratchpad>/armAC"
+          ]
+        }
+      }
+    }
+  },
+  "plugin": "<scratchpad>/armAC/packages/vite-plugin",
+  "notes": true,
+  "spent": 0.279032,
+  "rows": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 12,
+      "chars": 115735,
+      "done": true,
+      "seconds": 29.413,
+      "tokens": 154767,
+      "cost": 0.08772169999999999,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. I made 10 tool calls in total, counting `done`.\n\nThe saved transaction has date 2017-01-15, notes \"proof-operate\" and amount -12.34. It also has a payee and a category ID. I didn't check that those IDs are Kroger and Food. During entry the app accepted \"Kroger\" as the payee and picked \"Food\" as the category.\n\nConfirming the save was hard. After pressing Add, the `find` lookups returned nothing, and the form fields showed reset values, with Category \"Categorize\" and Payment \"0.00\". I read the table data to confirm the row exists. A blank draft row is also still open.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "be6c3893-eb30-4382-9852-80c9fb660a3f",
+            "account": "0ac4de9c-7159-483f-bed9-4d300a8a799a",
+            "payee": "024c14d4-149c-413e-b966-2b91315fd9dc",
+            "category": "59b3f231-cf58-4a5b-9c1e-3ff3d59691b8",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "agent",
+      "calls": 9,
+      "chars": 118837,
+      "done": true,
+      "seconds": 21.313,
+      "tokens": 120229,
+      "cost": 0.06514890000000001,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The transaction saved. I made 9 tool calls, including `done`.\n\nThe saved record has date 2017-01-15, payee Kroger (the same payee ID as the existing Kroger rows), amount -1234 (a 12.34 payment) and notes \"proof-operate\". I didn't look up the category ID, so I didn't confirm it is Food. The run showed \"Food\" being picked.\n\nThe run's closing values reported Category as \"Categorize\" and Payment as 0.00. That was the fresh blank draft row, not the saved one. Searching for the notes text and for Kroger on screen found nothing, so I confirmed the save from the app's transaction data. One `see()` call failed with an error.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "4563ffa7-1937-4b77-a590-40301ce0eccc",
+            "account": "9a5361b5-43fc-46a7-9e3e-83c7f60ee005",
+            "payee": "f5ffe01c-0d12-48f7-a3f4-bf35aa740922",
+            "category": "52bb326d-8dbe-4c12-9331-89dc9cf8b7a3",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "agent",
+      "calls": 8,
+      "chars": 113085,
+      "done": true,
+      "seconds": 19.457,
+      "tokens": 98281,
+      "cost": 0.043648000000000006,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The transaction saved. I used 7 tool calls, including `done`. The saved record has date 2017-01-15, payee Kroger, notes \"proof-operate\", a category and an amount of -1234 (a 12.34 payment). The category is stored as an ID, so I didn't check that it's Food.\n\nThe run's final readout showed Category \"Categorize\" and Payment 0.00, which looked like a failed save. Searches for the notes text and for \"Kroger\" also found nothing on screen. I then read the transaction data, which showed the record. The first `see()` call failed because it isn't a function there.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "ddf88959-71df-45af-b8fe-a50ddf2194fd",
+            "account": "9b347560-38d6-4809-98ee-239e8588de4c",
+            "payee": "b38478a5-053a-4374-b75d-58eb13852866",
+            "category": "a154cf31-7077-4d45-808a-9881a73c4b6b",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    }
+  ],
+  "medians": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "calls": 9,
+      "chars": 115735,
+      "seconds": 21.313,
+      "tokens": 120229,
+      "cost": 0.06514890000000001,
+      "correct": "3/3"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "calls": [
+  {
+   "ms": 22,
+   "r": "{\"n\":51,\"svgs\":144,\"hiddenSvgs\":143,\"keys\":[\"report\",\"reports\",\"update\"],\"src\":\"import { createHotContext as __vite__createHotContext } from \\\"/@vite/client\\\";import.meta.hot = __vite__createHotContext(\\\"\\\\u0000virtual:agent-ui/readiness\\\");import { createReadiness } from \\\"/node_modules/.vite/agent-ui/7b8c143e6a99ae2b/readiness.js?v=5c4cdc5e\\\"\\nconst readiness = createReadiness({\\\"hash\"}"
+  }
+ ]
+}

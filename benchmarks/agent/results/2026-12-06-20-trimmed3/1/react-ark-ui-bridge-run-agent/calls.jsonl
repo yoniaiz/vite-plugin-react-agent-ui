@@ -1,0 +1,7 @@
+{"at":2044,"ms":52,"tool":"see_screen","args":[],"chars":263}
+{"at":3617,"ms":1035,"tool":"run","args":["{\"script\":\"await fill(\\\"Project name\\\",\\\"Atlas\\\"); await choose(\\\"Visibility\\\",\\\"Internal\\\"); return find(\\\"\\\",{closed:true})\"}"],"chars":5259}
+{"at":6251,"ms":527,"tool":"run","args":["{\"script\":\"await press(\\\"Members > Actions for Priya Shah\\\"); return see()\"}"],"chars":5130}
+{"at":8496,"ms":232,"tool":"run","args":["{\"script\":\"await press(\\\"Members > Actions for Priya Shah > Make admin\\\"); await press(\\\"Members > Actions for Tom Becker > Remove\\\"); await press(\\\"Confirm\\\"); return find(\\\"Priya\\\").concat(find(\\\"Tom\\\"))\"}"],"chars":1000}
+{"at":13932,"ms":57,"tool":"run","args":["{\"script\":\"await press(\\\"Notifications\\\"); return await find(\\\"\\\",{kind:\\\"switch\\\"})\"}"],"chars":152}
+{"at":15228,"ms":1,"tool":"see_screen","args":[],"chars":289}
+{"at":17156,"ms":1403,"tool":"run","args":["{\"script\":\"await toggle(\\\"Email > Deploy failures\\\",true); await toggle(\\\"Email > Weekly digest\\\",false); await expect(\\\"Email > Deploy failures\\\",true); await expect(\\\"Email > Weekly digest\\\",false); await expect(\\\"General > Project name\\\",\\\"Atlas\\\"); await expect(\\\"General > Visibility\\\",\\\"Internal\\\"); await press(\\\"Save settings\\\")\"}"],"chars":1203}

@@ -1,0 +1,20 @@
+packages:
+  - packages/*
+  - apps/*
+  - benchmarks/*
+allowBuilds:
+  esbuild: true
+  "@scarf/scarf": false
+
+catalog:
+  "@playwright/test": ^1.65.2
+  "@types/node": ^24.19.4
+  "@types/react": ~19.2.18
+  "@types/react-dom": ~19.2.7
+  "@vitejs/plugin-react": ^6.3.1
+  react: 19.2.3
+  react-dom: 19.2.3
+  tsdown: 0.23.7
+  typescript: ~5.9.3
+  vite: ^8.4.1
+  vitest: ^5.0.3

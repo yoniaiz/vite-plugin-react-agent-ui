@@ -1,0 +1,191 @@
+{
+ "app": "actual",
+ "screens": {
+  "/budget": {
+   "ms": 14,
+   "url": "http://127.0.0.1:6733/budget",
+   "entries": [
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_k_\" type=\"button\" class=\"css-sshago\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_m_\" type=\"button\" class=\"css-sshago\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_o_\" type=\"button\" class=\"css-1eproh7\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_2b_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_2n_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_33_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_3f_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_3r_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_47_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_4j_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_4v_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_5l_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_61_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_6d_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_6p_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria5859683534-_r_75_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "BudgetTitlebar (src/components/Titlebar.tsx:254:1)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    }
+   ]
+  },
+  "/reports": {
+   "ms": 28,
+   "url": "http://127.0.0.1:6733/reports/6ae95339-f9e1-4832-b4ea-1179c0c875b4",
+   "entries": [
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria8991210984-_r_1s_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "Button (../component-library/src/Button.tsx:199:3)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria8991210984-_r_43_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "Button (../component-library/src/Button.tsx:199:3)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria8991210984-_r_6m_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "Button (../component-library/src/Button.tsx:199:3)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "element": "<button id=\"react-aria8991210984-_r_9c_\" type=\"button\" class=\"css-70zz4x\">",
+     "at": "Button (../component-library/src/Button.tsx:199:3)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    }
+   ]
+  },
+  "/accounts": {
+   "ms": 11,
+   "url": "http://127.0.0.1:6733/accounts",
+   "entries": [
+    {
+     "kind": "unlabelled-field",
+     "element": "<input class=\"css-153xoky\">",
+     "at": "NarrowAlternate (src/components/responsive/index.tsx:17:1)",
+     "fix": "add aria-label=\"Search\", or a <label htmlFor> that points at the field"
+    }
+   ]
+  },
+  "/schedules": {
+   "ms": 8,
+   "url": "http://127.0.0.1:6733/schedules",
+   "entries": [
+    {
+     "kind": "unlabelled-field",
+     "element": "<input class=\"css-153xoky\">",
+     "at": "SidebarMenuRoute (src/components/sidebar/SidebarMenuRoute.tsx:25:1)",
+     "fix": "add aria-label=\"Filter schedules…\", or a <label htmlFor> that points at the field"
+    }
+   ]
+  },
+  "/payees": {
+   "ms": 8,
+   "url": "http://127.0.0.1:6733/settings/payees",
+   "entries": [
+    {
+     "kind": "unlabelled-field",
+     "element": "<input class=\"css-153xoky\">",
+     "at": "SidebarMenuRoute (src/components/sidebar/SidebarMenuRoute.tsx:25:1)",
+     "fix": "add aria-label=\"Filter payees…\", or a <label htmlFor> that points at the field"
+    }
+   ]
+  },
+  "/rules": {
+   "ms": 8,
+   "url": "http://127.0.0.1:6733/settings/rules",
+   "entries": [
+    {
+     "kind": "unlabelled-field",
+     "element": "<input class=\"css-153xoky\">",
+     "at": "SidebarMenuRoute (src/components/sidebar/SidebarMenuRoute.tsx:25:1)",
+     "fix": "add aria-label=\"Filter rules…\", or a <label htmlFor> that points at the field"
+    }
+   ]
+  },
+  "/settings": {
+   "ms": 13,
+   "url": "http://127.0.0.1:6733/settings/general",
+   "entries": []
+  }
+ },
+ "startMs": 3526
+}

@@ -1,0 +1,234 @@
+{
+ "calls": [
+  {
+   "ok": true,
+   "value": {
+    "checkboxes": 26,
+    "first": [
+     [
+      "Reviews > Select all",
+      null
+     ],
+     [
+      "Reviews > 12/6/2026 Devin Block Phone Call Territo constans ",
+      "row"
+     ]
+    ]
+   },
+   "steps": [],
+   "values": {}
+  },
+  {
+   "ok": true,
+   "value": {
+    "keys": [
+     "sort",
+     "data",
+     "meta",
+     "defaultTitle",
+     "displayedFilters",
+     "error",
+     "filter",
+     "filterValues",
+     "isFetching",
+     "isLoading",
+     "isPaused",
+     "isPending"
+    ],
+    "n": 25,
+    "oneStar": 8
+   },
+   "steps": [],
+   "values": {}
+  },
+  {
+   "controls": [
+    "button \"Skip to content\"",
+    "button \"Close menu\"",
+    "button \"English\" in Reviews",
+    "button \"Change Theme\" in Reviews",
+    "button \"Toggle light/dark mode\" in Reviews",
+    "button \"Refresh\" in Reviews",
+    "button \"Profile\" in Reviews",
+    "menu item \"Dashboard\" in Reviews",
+    "menu item \"Sales\" in Reviews",
+    "menu item \"Orders\" in Reviews",
+    "menu item \"Invoices\" in Reviews",
+    "menu item \"Catalog\" in Reviews",
+    "menu item \"Posters\" in Reviews",
+    "menu item \"Categories\" in Reviews",
+    "menu item \"Customers\" in Reviews",
+    "menu item \"Customers\" in Reviews",
+    "menu item \"Segments\" in Reviews",
+    "menu item \"Reviews\" in Reviews",
+    "field \"Search\" (name from placeholder) = \"\" in Reviews",
+    "select \"Status\" = \"Pending\" in Reviews",
+    "button \"Remove this filter\" in Reviews",
+    "button \"Add filter\" in Reviews",
+    "link \"Create\" in Reviews",
+    "button \"Columns\" in Reviews",
+    "button \"Export\" in Reviews",
+    "button \"Unselect\" in Reviews",
+    "button \"Accept\" in Reviews",
+    "button \"Reject\" in Reviews",
+    "button \"Delete\" in Reviews",
+    "checkbox \"Select all\" off in Reviews",
+    "button \"Sort by date ascending\" in Reviews",
+    "button \"Sort by customer ascending\" in Reviews",
+    "button \"Sort by product ascending\" in Reviews",
+    "button \"Sort by rating ascending\" in Reviews",
+    "button \"Sort by comment ascending\" in Reviews",
+    "button \"Sort by status ascending\" in Reviews",
+    "checkbox \"12/6/2026 Devin Block Phone Call Territo constans vehemens amo agnitio. Cometes…\" (name from row) off row \"12/6/2026 Devin Block Phone Call Territo constans vehemens amo agnitio. Cometes…\" in Reviews",
+    "checkbox \"12/5/2026 Lonzo Williamson Purple Petunia Demum delicate qui apparatus comparo…\" (name from row) off row \"12/5/2026 Lonzo Williamson Purple Petunia Demum delicate qui apparatus comparo…\" in Reviews",
+    "checkbox \"12/5/2026 Hope Moore Race Stickers Qui culpo audacia vinitor apostolus utpote…\" (name from row) off row \"12/5/2026 Hope Moore Race Stickers Qui culpo audacia vinitor apostolus utpote…\" in Reviews",
+    "checkbox \"12/5/2026 Lorene Hilpert Concrete Seaguls Adduco desparatus surgo angulus…\" (name from row) off row \"12/5/2026 Lorene Hilpert Concrete Seaguls Adduco desparatus surgo angulus…\" in Reviews"
+   ],
+   "more": 27,
+   "closed": [
+    "more pages of the table, behind \"Go to next page\""
+   ],
+   "data": [
+    {
+     "id": "BulkAcceptButton.useListContext",
+     "component": "BulkAcceptButton",
+     "from": "hook useListContext from react-admin",
+     "shape": "{ sort: { field: string, order: string }, data: array(25) of { 10 keys }, meta: undefined, defaultTitle: string, displayedFilters: {  }, error: null, exporter: function, filter: {  }, filterValues: { status: string }, hideFilter: function,…",
+     "sample": {
+      "sort": {
+       "field": "date",
+       "order": "DESC"
+      },
+      "data": [
+       {
+        "id": 141,
+        "date": "2026-12-06T02:57:56.054Z",
+        "status": "pending",
+        "order_id": 300,
+        "product_id": 101,
+        "customer_id": 385,
+        "rating": 4,
+        "comment": "Territo constans vehemens amo agnitio. Cometes occaecati teneo sordeo catena usi…",
+        "customer": "{…}",
+        "product": "{…}"
+       },
+       {
+        "id": 261,
+        "date": "2026-12-05T21:02:14.626Z",
+        "status": "pending",
+        "order_id": 543,
+        "product_id": 52,
+        "customer_id": 273,
+        "rating": 1,
+        "comment": "Demum delicate qui apparatus comparo culpo. Vitae commodo armarium adnuo arbor d…",
+        "customer": "{…}",
+        "product": "{…}"
+       },
+       "…23 more"
+      ],
+      "defaultTitle": "Reviews",
+      "displayedFilters": {},
+      "error": null,
+      "filter": {},
+      "filterValues": {
+       "status": "pending"
+      },
+      "isFetching": false,
+      "isLoading": false,
+      "isPaused": false,
+      "isPending": false,
+      "isPlaceholderData": false,
+      "page": 1,
+      "perPage": 25,
+      "resource": "reviews",
+      "selectedIds": [],
+      "total": 59,
+      "hasNextPage": true,
+      "hasPreviousPage": false
+     }
+    },
+    {
+     "id": "AvatarField.record",
+     "component": "AvatarField",
+     "from": "prop record",
+     "shape": "{ id: number, first_name: string, last_name: string, email: string, address: string, zipcode: string, city: string, stateAbbr: string, avatar: string, birthday: string, first_seen: string, last_seen: string, has_ordered: boolean, latest_pu…",
+     "instances": 25,
+     "sample": {
+      "id": 385,
+      "first_name": "Devin",
+      "last_name": "Block",
+      "email": "Devin.Block@hotmail.com",
+      "address": "4990 Ofelia Canyon",
+      "zipcode": "33580-7346",
+      "city": "West Samir",
+      "stateAbbr": "LA",
+      "avatar": "https://marmelab.com/posters/avatar-84.jpeg",
+      "birthday": "2026-11-26T22:57:40.978Z",
+      "first_seen": "2026-09-19T04:13:51.490Z",
+      "last_seen": "2026-11-28T13:00:12.008Z",
+      "has_ordered": true,
+      "latest_purchase": "2026-11-26T22:51:44.767Z",
+      "has_newsletter": true,
+      "groups": [
+       "collector",
+       "regular",
+       "…2 more"
+      ],
+      "nb_orders": 3,
+      "total_spent": 1105.48
+     }
+    },
+    {
+     "id": "StarRatingField.useRecordContext",
+     "component": "StarRatingField",
+     "from": "hook useRecordContext from react-admin",
+     "shape": "{ id: number, date: string, status: string, order_id: number, product_id: number, customer_id: number, rating: number, comment: string, customer: { id: number, first_name: string, last_name: string, email: string, address: string, zipcode:…",
+     "instances": 25
+    },
+    {
+     "id": "AvatarField.sx",
+     "component": "AvatarField",
+     "from": "prop sx",
+     "shape": "{ mr: number, mt: number, mb: number, textDecoration: string, textDecorationColor: string }",
+     "instances": 25
+    },
+    {
+     "id": "StarRatingField.source",
+     "component": "StarRatingField",
+     "from": "prop source",
+     "shape": "string",
+     "instances": 25
+    },
+    {
+     "id": "FullNameField.source",
+     "component": "FullNameField",
+     "from": "prop source",
+     "shape": "string",
+     "instances": 25
+    }
+   ],
+   "moreData": 7,
+   "actions": [
+    "SubMenu.handleToggle() ×3"
+   ],
+   "note": "Only what is on screen now. data is what the app's components hold, as shape, and actions are the app's own functions, the most relevant first; moreData and moreActions count the rest. In run, data(words) reads any data whole, actions(words) lists more actions and act(name, ...args) calls one; ×N means N components have it, named like Row, Row#2. see_app: the other screens and how to reach them."
+  },
+  {
+   "ok": true,
+   "value": 26,
+   "steps": [
+    {
+     "step": 1,
+     "target": "Select all",
+     "did": "checkbox \"Reviews > Select all\": turned on",
+     "changes": [
+      "\"Reviews > Select all\": off → on"
+     ]
+    }
+   ],
+   "values": {
+    "Reviews > Select all": true
+   }
+  }
+ ]
+}

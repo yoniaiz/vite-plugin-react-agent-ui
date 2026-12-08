@@ -1,0 +1,130 @@
+{
+  "pattern": 11,
+  "patternName": "Tree views",
+  "screen": "tree",
+  "library": "MUI X Tree View 9 (SimpleTreeView)",
+  "task": "Open the file budget-q4.xlsx in Finance > 2026, and press Open file.",
+  "calls": 17,
+  "chars": 5232,
+  "done": true,
+  "seconds": 31.102,
+  "tokens": 164183,
+  "cost": 0.08211629999999998,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "I did not complete the task. I made 14 tool calls, counting `done`.\n\nThe Finance folder would not expand. Pressing \"Finance\" reported success, but the tree item stayed \"closed\" and no children appeared. So I never saw \"2026\" or \"budget-q4.xlsx\", and \"Open file\" stayed disabled.\n\nOther approaches also failed:\n- Path-style targets like \"Finance > 2026\" were rejected.\n- `toggle` and `choose` can't be used on a tree item.\n- `find` with `closed: true` and `see_app` found nothing for the file.\n- The page exposes no data or actions to work around this.\n\nI ended the session with `done`.",
+  "error": null,
+  "correct": "no",
+  "failed": [
+    "closed-branch: Opened file is unset, wanted \"budget-q4.xlsx\""
+  ],
+  "changes": 1,
+  "refusals": 0,
+  "checks": {
+    "closed-branch": "Opened file is unset, wanted \"budget-q4.xlsx\""
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 27548,
+    "stop_reason": "end_turn",
+    "session_id": "5025c2ec-6e4a-4c59-9107-0be756846624",
+    "total_cost_usd": 0.08211629999999998,
+    "usage": {
+      "input_tokens": 34,
+      "cache_creation_input_tokens": 10026,
+      "cache_read_input_tokens": 151443,
+      "output_tokens": 2680,
+      "output_tokens_details": {
+        "thinking_tokens": 262
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10026,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 214,
+          "cache_read_input_tokens": 12030,
+          "cache_creation_input_tokens": 172,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 172
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 34,
+        "outputTokens": 2680,
+        "cacheReadInputTokens": 151443,
+        "cacheCreationInputTokens": 10026,
+        "webSearchRequests": 0,
+        "costUSD": 0.08211629999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 262,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 10026,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 18,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I did not complete the task. I made 14 tool calls, counting `done`.\n\nThe Finance folder would not expand. Pressing \"Finance\" reported success, but the tree item stayed \"closed\" and no children appeared. So I never saw \"2026\" or \"budget-q4.xlsx\", and \"Open file\" stayed disabled.\n\nOther approaches also failed:\n- Path-style targets like \"Finance > 2026\" were rejected.\n- `toggle` and `choose` can't be used on a tree item.\n- `find` with `closed: true` and `see_app` found nothing for the file.\n- The page exposes no data or actions to work around this.\n\nI ended the session with `done`.",
+    "ttft_ms": 1625,
+    "type": "result",
+    "duration_ms": 29887,
+    "uuid": "78e01938-4b83-4973-b3a8-b16ea65926b5",
+    "ttft_stream_ms": 1037,
+    "time_to_request_ms": 316,
+    "first_content_frame_ms": 1037,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

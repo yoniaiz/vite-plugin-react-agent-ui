@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "types": ["node", "vite/client"] },
+  "include": ["src", "test", "scripts", "playwright.config.ts", "tsdown.config.ts", "../markup/src/sucrase.d.ts"],
+  "exclude": ["test/specs/phase-2"]
+}

@@ -1,0 +1,119 @@
+{
+  "framework": "react-bridge-run",
+  "task": "settings",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 8,
+        "chars": 11188,
+        "seconds": 22.324,
+        "tokens": 86232,
+        "cost": 0.0661038,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "I finished the task and made 8 tool calls, including `done`. The app showed no confirmation after I pressed Save, so I can't say for certain that the save went through.\n\n- **General:** The project is now named Atlas and its visibility is Internal.\n- **Members:** Priya Shah now shows as Admin. Tom Becker is removed after I confirmed the dialog.\n- **Email notifications:** Deploy failures is on and Weekly digest is off. I left Slack alone.\n\nI read the values back before saving, and they were all correct. The only snag was two early calls that returned empty results. An empty `find` text gets rejected, and `find` inside `run` needs `await`."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 8,
+        "chars": 13316,
+        "seconds": 25.604,
+        "tokens": 91819,
+        "cost": 0.07223840000000001,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded, with some limits on how well I checked it. I made 9 tool calls in total (including `done`).\n\n- **Changes made:** I renamed the project to Atlas and set visibility to Internal. Priya Shah is now an admin, and Tom Becker is removed. Email Deploy failures is on and Weekly digest is off. Slack settings were not touched. I pressed Save settings, and it went through without an error.\n- **What I checked:** Each step reported its change as it happened. I did not re-read every value together just before saving.\n- **What went wrong:** Two scripts ended with a filter on the results, and the page's script runner rejected it with \"not a function\". The steps before that line had already worked."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 10,
+        "chars": 10328,
+        "seconds": 28.408,
+        "tokens": 92955,
+        "cost": 0.05562500000000001,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded. I made 11 tool calls, counting `done`.\n\nBefore saving, I checked each value on the page. The project name was Atlas and visibility was Internal. Priya Shah showed as Admin, and Tom Becker was gone from the member list. Email Deploy failures was on and Email Weekly digest was off. I didn't touch the Slack switches. I pressed Save settings, and the call returned without error. I didn't re-read the page after saving, so I haven't confirmed the save took effect.\n\nTwo scripts failed or returned nothing useful because I called `find` without `await` and called `.concat` on a `find` result. Neither changed anything."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 6,
+        "chars": 13079,
+        "seconds": 18.272,
+        "tokens": 77376,
+        "cost": 0.0510683,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "I think the task succeeded, but the app never showed a save confirmation.\n\nI used 6 tool calls before `done`, which makes 7 with it. Before saving, I checked that the project name read Atlas and the visibility read Internal. The step results showed the other changes took effect:\n- Priya Shah's row changed to Admin.\n- Tom Becker's row was gone after I confirmed the removal.\n- Deploy failures was on and Weekly digest was off.\n\nI left the Slack notifications alone. The last call pressed \"Save settings\", and the screen after it showed no error. I didn't re-open the Members or Notifications tabs after saving."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 10,
+        "chars": 13973,
+        "seconds": 24.026,
+        "tokens": 109482,
+        "cost": 0.06538110000000001,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Everything was done and saved, and I've closed the session with `done`.\n\nSucceeded, using 11 tool calls. The project is now named Atlas with Internal visibility. Priya Shah is an admin. Tom Becker is removed after confirming the dialog. In the Email notifications, Deploy failures is on and Weekly digest is off. I left Slack alone.\n\n- **Ambiguous target:** \"Deploy failures\" exists under both Email and Slack, so my first toggle failed until I put \"Email\" in front of it.\n- **Script error:** One verification script threw a TypeError. I checked the values with `find` instead.\n- **Save:** The Save press returned no confirmation, so I can't say whether the app showed a \"saved\" message."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 8,
+        "chars": 14050,
+        "seconds": 23.718,
+        "tokens": 92191,
+        "cost": 0.0590777,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded. I made 9 tool calls in total, including `done`.\n\n- The project is renamed to Atlas and its visibility is Internal.\n- Priya Shah is now an admin.\n- Tom Becker is removed, and I confirmed the dialog.\n- Email notifications have Deploy failures on and Weekly digest off. Slack is unchanged.\n- I checked the values before saving, then pressed Save settings.\n\nOne script failed with \"not a function\" on its last line, a `find(...).concat` call. That was only the read-back, and the earlier steps had already worked. I didn't see an on-screen save confirmation after the save."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge (run)",
+      "tools": "agent",
+      "calls": 10,
+      "chars": 11188,
+      "seconds": 24.026,
+      "tokens": 92955,
+      "cost": 0.06538110000000001,
+      "correct": "3/3"
+    },
+    {
+      "library": "Ark UI + bridge (run)",
+      "tools": "agent",
+      "calls": 8,
+      "chars": 13316,
+      "seconds": 23.718,
+      "tokens": 91819,
+      "cost": 0.0590777,
+      "correct": "3/3"
+    }
+  ]
+}

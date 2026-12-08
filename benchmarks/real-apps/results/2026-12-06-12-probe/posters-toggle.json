@@ -1,0 +1,5 @@
+[
+ {"tool":"run","args":{"script":"const cbs=(await find(\"\",{kind:\"checkbox\"})).filter(c=>c.row); await toggle(cbs[0].target,true); return cbs.length"}},
+ {"eval":"(async()=>{const cb=[...document.querySelectorAll('tbody input[type=checkbox]')][1]; const t0=performance.now(); cb.click(); await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); const a=document.getAnimations().map(x=>({name:x.animationName||x.constructor.name,state:x.playState,iter:x.effect?.getTiming().iterations,dur:x.effect?.getTiming().duration,el:x.effect?.target?.className?.toString().slice(0,60)})); return {ms:performance.now()-t0,a}})()"},
+ {"tool":"run","args":{"script":"const cbs=(await find(\"\",{kind:\"checkbox\"})).filter(c=>c.row); for (const c of cbs.slice(2,7)) await toggle(c.target,true); return 5"}}
+]

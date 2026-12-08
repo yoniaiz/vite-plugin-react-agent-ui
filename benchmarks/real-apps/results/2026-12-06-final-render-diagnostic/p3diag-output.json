@@ -1,0 +1,10 @@
+{
+ "start": { "pending": 62, "shown": 62 },
+ "afterBulk": { "pending": 61, "shown": 61 },
+ "flipped": [ { "id": 35, "status": "accepted", "was": "pending" } ],
+ "afterPanelClick": { "pending": 60, "shown": 61 },
+ "steps": [
+  "checked first pending row (filter set through the hash, not the covered Add filter button)",
+  "bulk Accept normal FAIL; dispatching"
+ ]
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-07",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "spent": 0.032963900000000004,
+  "budget": 0.3,
+  "rows": [
+    {
+      "pattern": 14,
+      "patternName": "Real-time lists",
+      "screen": "live-list",
+      "library": "React state, a new row every second",
+      "task": "Acknowledge order A-105. Turn on Rush for order A-102.",
+      "calls": 7,
+      "chars": 3663,
+      "done": true,
+      "seconds": 15.41,
+      "tokens": 70420,
+      "cost": 0.032963900000000004,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Partly succeeded. I used 7 tool calls before `done`.\n\n- **A-105:** Acknowledged. The row now reads \"A-105 Toronto Acknowledged\".\n- **A-102 Rush:** Not done. The app has no control labeled Rush on screen, in the app map or in its actions. Each order row has only a checkbox and an Acknowledge button. I turned on A-102's checkbox as a guess, but the page reverted it to off, and a new row (A-118 Lima) appeared. A-102 is unchanged.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 1,
+      "checks": {
+        "moving-rows": true,
+        "server-revert": true
+      },
+      "pageErrors": []
+    }
+  ]
+}

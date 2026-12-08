@@ -1,0 +1,1501 @@
+{
+ "app": "posters",
+ "screens": {
+  "/#/": {
+   "ms": 40,
+   "url": "http://localhost:6732/#/",
+   "entries": []
+  },
+  "/#/reviews": {
+   "ms": 34,
+   "url": "http://localhost:6732/#/reviews",
+   "entries": [
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/6/2026Erwin WolfBraid BeardAntea sollicito apud toties x…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/6/2026Erwin WolfClose SteamAudentia cunabula constans ce…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/6/2026Brant CorwinMusic & LightConsequuntur vergo combur…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/6/2026Ethan SchneiderMake OverFuga tremo ubi viscus adve…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/6/2026Tanya BinsFresh StreamVeritatis conduco tonsor ust…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/5/2026Anthony ThompsonRunning BoySursum desino dicta cet…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/5/2026Ethan SchneiderSports SunsetApprobo acquiro credo …",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/5/2026Jenifer KertzmannBraid BeardCapitulus vivo vado in…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/5/2026Ethan SchneiderMud TracksDedico adnuo benigne subs…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/5/2026Dayana FeilFarmer BoyClam abstergo textus auctor d…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/5/2026Emmitt WilliamsonRainy DayCaterva victoria thorax.…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/5/2026Deanna CorwinWall SkateSol arceo corroboro baiulus…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/4/2026Levi UptonEye RestConor verumtamen damno vereor ab…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/4/2026Joesph SwaniawskiBlue BayVos decretum distinctio c…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/4/2026Gilda WuckertBasket BeardApud speculum antepono te…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/3/2026Bridgette DoyleMysterious CloudSolitudo vomer cubo…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/3/2026Priscilla FraneckiLight HairTurba ara commodo odit…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/3/2026Marilie LoweGray DayTheatrum vita verumtamen. Cogn…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/3/2026Beaulah HarrisFog PondAdimpleo vulnero textus cari…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/2/2026Landen EmmerichBlack & WhiteUsque tamisium antepon…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/2/2026Deanna CorwinRunning BoyVoluptatum aetas totus cog…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/2/2026Alta BaumbachKick FlipViridis avarus peior. Aspici…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/1/2026Beaulah HarrisRace StickersDefessus virtus quisqua…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/30/2026Theodore GorczanyArtificial BeachAeger arbustum v…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/30/2026Sigurd BergnaumCorporate PropTonsor velit vado. D…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/6/2026Erwin WolfBraid BeardAntea sollicito apud toties x…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×3) to the element that holds them, or text beside them",
+     "count": 3
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/6/2026Erwin WolfClose SteamAudentia cunabula constans ce…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×3) to the element that holds them, or text beside them",
+     "count": 3
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/6/2026Brant CorwinMusic & LightConsequuntur vergo combur…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×4) to the element that holds them, or text beside them",
+     "count": 4
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/6/2026Ethan SchneiderMake OverFuga tremo ubi viscus adve…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/6/2026Tanya BinsFresh StreamVeritatis conduco tonsor ust…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×4) to the element that holds them, or text beside them",
+     "count": 4
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/5/2026Anthony ThompsonRunning BoySursum desino dicta cet…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/5/2026Ethan SchneiderSports SunsetApprobo acquiro credo …",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×3) to the element that holds them, or text beside them",
+     "count": 3
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/5/2026Jenifer KertzmannBraid BeardCapitulus vivo vado in…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/5/2026Ethan SchneiderMud TracksDedico adnuo benigne subs…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×2) to the element that holds them, or text beside them",
+     "count": 2
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/5/2026Dayana FeilFarmer BoyClam abstergo textus auctor d…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/5/2026Emmitt WilliamsonRainy DayCaterva victoria thorax.…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×4) to the element that holds them, or text beside them",
+     "count": 4
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/5/2026Deanna CorwinWall SkateSol arceo corroboro baiulus…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×3) to the element that holds them, or text beside them",
+     "count": 3
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/4/2026Levi UptonEye RestConor verumtamen damno vereor ab…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×4) to the element that holds them, or text beside them",
+     "count": 4
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/4/2026Joesph SwaniawskiBlue BayVos decretum distinctio c…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×2) to the element that holds them, or text beside them",
+     "count": 2
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/4/2026Gilda WuckertBasket BeardApud speculum antepono te…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×5) to the element that holds them, or text beside them",
+     "count": 5
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/3/2026Bridgette DoyleMysterious CloudSolitudo vomer cubo…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×5) to the element that holds them, or text beside them",
+     "count": 5
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/3/2026Priscilla FraneckiLight HairTurba ara commodo odit…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/3/2026Marilie LoweGray DayTheatrum vita verumtamen. Cogn…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/3/2026Beaulah HarrisFog PondAdimpleo vulnero textus cari…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×5) to the element that holds them, or text beside them",
+     "count": 5
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/2/2026Landen EmmerichBlack & WhiteUsque tamisium antepon…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×5) to the element that holds them, or text beside them",
+     "count": 5
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/2/2026Deanna CorwinRunning BoyVoluptatum aetas totus cog…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×5) to the element that holds them, or text beside them",
+     "count": 5
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/2/2026Alta BaumbachKick FlipViridis avarus peior. Aspici…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×2) to the element that holds them, or text beside them",
+     "count": 2
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "12/1/2026Beaulah HarrisRace StickersDefessus virtus quisqua…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×5) to the element that holds them, or text beside them",
+     "count": 5
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "11/30/2026Theodore GorczanyArtificial BeachAeger arbustum v…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×5) to the element that holds them, or text beside them",
+     "count": 5
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiBox-root css-146r4u7\">",
+     "near": "11/30/2026Sigurd BergnaumCorporate PropTonsor velit vado. D…",
+     "at": "ReviewList (src/reviews/ReviewList.tsx:41:20)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are Stars ×5) to the element that holds them, or text beside them",
+     "count": 5
+    }
+   ]
+  },
+  "/#/customers": {
+   "ms": 32,
+   "url": "http://localhost:6732/#/customers",
+   "entries": [
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "GGerardo Ferry12/6/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "DDiego Hagenes12/6/20260$0.00Regular",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "SStanley Hammes12/6/20260$0.00Regular",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "Cortney Mann12/6/20261$195.7912/5/2026, 9:33:21 PMOrdered o…",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "EEddie Mills12/6/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "Erwin Wolf12/6/20265$712.3012/6/2026, 6:20:09 AMReviewer",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "Rita Schultz12/6/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "SShanel Kris-Reilly12/6/20260$0.00Regular",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "BBurdette Turner12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "BBrennon Mosciski12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "FFranklin Mohr12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "BBarbara Klocko12/5/20260$0.00Regular",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "FFrieda Thompson12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "EEsperanza Bogan12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "AAisha Hayes12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "Ethan Schneider12/5/20263$397.4512/4/2026, 8:00:55 PMReview…",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "SShad Howe12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "FFrida Wiza12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "AArlie Hamill12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "BBrandyn Jast12/4/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "TTrystan Koelpin12/4/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "SSamanta Schoen12/4/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "OOlive Keeling12/4/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "DDonny Kshlerin12/4/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "LLucie Nienow12/4/20260$0.00Regular",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "GGerardo Ferry12/6/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "DDiego Hagenes12/6/20260$0.00Regular",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "SStanley Hammes12/6/20260$0.00Regular",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "Cortney Mann12/6/20261$195.7912/5/2026, 9:33:21 PMOrdered o…",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are False) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "EEddie Mills12/6/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "Erwin Wolf12/6/20265$712.3012/6/2026, 6:20:09 AMReviewer",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "Rita Schultz12/6/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are False) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "SShanel Kris-Reilly12/6/20260$0.00Regular",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "BBurdette Turner12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "BBrennon Mosciski12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "FFranklin Mohr12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "BBarbara Klocko12/5/20260$0.00Regular",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "FFrieda Thompson12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "EEsperanza Bogan12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "AAisha Hayes12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "Ethan Schneider12/5/20263$397.4512/4/2026, 8:00:55 PMReview…",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are False) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "SShad Howe12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "FFrida Wiza12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "AArlie Hamill12/5/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "BBrandyn Jast12/4/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "TTrystan Koelpin12/4/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "SSamanta Schoen12/4/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "OOlive Keeling12/4/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "DDonny Kshlerin12/4/20260$0.00",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    },
+    {
+     "kind": "hidden-icon",
+     "check": "page",
+     "rule": "agent-hidden-icon",
+     "element": "<span class=\"MuiTypography-root MuiTypography-body2\">",
+     "near": "LLucie Nienow12/4/20260$0.00Regular",
+     "at": "VisitorList (src/visitors/VisitorList.tsx:56:21)",
+     "fix": "add role=\"img\" and aria-label=\"…\" that says what the icons mean (they are True) to the element that holds them, or text beside them"
+    }
+   ]
+  },
+  "/#/orders": {
+   "ms": 24,
+   "url": "http://localhost:6732/#/orders",
+   "entries": [
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/6/2026, 6:20:09 AM1E4SET8HErwin Wolf20332 Prospect Road,…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/6/2026, 5:57:16 AMWN1D5TUBErwin Wolf20332 Prospect Road,…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/6/2026, 5:35:49 AM14G2EYKOErwin Wolf20332 Prospect Road,…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/4/2026, 6:18:27 PMSCWKDZMUEthan Schneider4166 Earnest Pi…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "12/1/2026, 4:40:46 PM57LDLQAKIsom Hickle7081 Maynard Points…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/29/2026, 2:46:09 AMLBE6G00QJenifer Kertzmann357 Aliza Tr…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/27/2026, 1:03:40 PMPWMAMBSQAlexandra Borer939 Dale Stree…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/25/2026, 11:41:53 PMJG1FEOWWPriscilla Franecki5359 Kingf…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/25/2026, 3:28:50 AMZF0SV8VATed Jones7628 Park View, Miri…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/19/2026, 2:13:49 AM4BWN3HYSTanner Bogisich822 Becky Traf…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/18/2026, 4:45:57 PMG7M4MQWCTanya Bins68659 Wade Springs,…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/17/2026, 11:27:27 PMEM7AE7TQLennie Purdy217 Keeling Via,…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/16/2026, 10:46:42 PMQWQOXI97Tanner Bogisich822 Becky Tra…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/16/2026, 5:37:16 PMMQYTZSP1Isom Hickle7081 Maynard Point…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/16/2026, 1:59:00 AMDHY79CBSDeanna Corwin36530 W 8th Stre…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/14/2026, 2:38:33 AMLOZQHYXCDeanna Corwin36530 W 8th Stre…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/14/2026, 12:41:51 AM78E9TYLFGilda Wuckert795 Mohr Rapids…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/13/2026, 7:00:21 AMFA9PKBTYAlta Baumbach697 London Road,…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/12/2026, 10:35:58 AMQILPFJSWDeanna Corwin36530 W 8th Str…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/8/2026, 1:08:21 PMHCTORF96Dayana Feil86299 Barton Canyon…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "11/6/2026, 6:03:50 PMZM3NGNBDGudrun Tromp3444 Schoen Wells,…",
+     "at": "OrderList (src/orders/OrderList.tsx:61:19)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    }
+   ]
+  },
+  "/#/invoices": {
+   "ms": 38,
+   "url": "http://localhost:6732/#/invoices",
+   "entries": [
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "8512/6/2026Erwin Wolf20332 Prospect Road, Bogisichfield, MO…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "8412/6/2026Erwin Wolf20332 Prospect Road, Bogisichfield, MO…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "8312/6/2026Erwin Wolf20332 Prospect Road, Bogisichfield, MO…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "8212/4/2026Ethan Schneider4166 Earnest Pines, Atlanta, MS 8…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "8112/1/2026Isom Hickle7081 Maynard Points, Tallahassee, LA …",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "8011/29/2026Jenifer Kertzmann357 Aliza Trafficway, Deerfiel…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "7911/27/2026Alexandra Borer939 Dale Street, Palm Coast, MD …",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "7811/25/2026Priscilla Franecki5359 Kingfisher Close, Braede…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "7711/25/2026Ted Jones7628 Park View, Miriamport, DE 09292ZF…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "7611/19/2026Tanner Bogisich822 Becky Trafficway, Amarillo, …",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "7511/18/2026Tanya Bins68659 Wade Springs, Huntersville, AR …",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "7411/17/2026Lennie Purdy217 Keeling Via, West Cletacester, …",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "7311/16/2026Tanner Bogisich822 Becky Trafficway, Amarillo, …",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "7211/16/2026Isom Hickle7081 Maynard Points, Tallahassee, LA…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "7111/16/2026Deanna Corwin36530 W 8th Street, Gleasonworth, …",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "7011/14/2026Deanna Corwin36530 W 8th Street, Gleasonworth, …",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "6911/14/2026Gilda Wuckert795 Mohr Rapids, West Ethelynfort,…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "6811/13/2026Alta Baumbach697 London Road, Manhattan, CA 903…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "6711/12/2026Deanna Corwin36530 W 8th Street, Gleasonworth, …",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "6611/8/2026Dayana Feil86299 Barton Canyon, Riceshire, MI 62…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "6511/6/2026Gudrun Tromp3444 Schoen Wells, Napa, SD 04542-66…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "6411/5/2026Deanna Corwin36530 W 8th Street, Gleasonworth, T…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "6311/3/2026Anthony Thompson3472 Samuel Haven, North Hoytfur…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "6211/1/2026Anthony Thompson3472 Samuel Haven, North Hoytfur…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "check": "page",
+     "rule": "label",
+     "element": "<input type=\"checkbox\" class=\"PrivateSwitchBase-input css-j8yymo\">",
+     "near": "6110/30/2026Lew Sanford7470 Western Road, Chicago, CA 75700…",
+     "at": "InvoiceList (src/invoices/InvoiceList.tsx:51:21)",
+     "fix": "add aria-label=\"…\", or a <label htmlFor> that points at the field"
+    }
+   ]
+  },
+  "/#/categories": {
+   "ms": 23,
+   "url": "http://localhost:6732/#/categories",
+   "entries": [
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    },
+    {
+     "kind": "no-name",
+     "check": "page",
+     "rule": "role-img-alt",
+     "element": "<div role=\"img\" class=\"MuiCardMedia-root css-e6d8v3-MuiCardMedia-root\">",
+     "near": "Animals",
+     "at": "CategoryList (src/categories/CategoryList.tsx:33:22)",
+     "fix": "add aria-label=\"…\" (on the component that renders it, if a library draws the element)"
+    }
+   ]
+  },
+  "/#/products": {
+   "ms": 27,
+   "url": "http://localhost:6732/#/products",
+   "entries": []
+  },
+  "/#/segments": {
+   "ms": 11,
+   "url": "http://localhost:6732/#/segments",
+   "entries": []
+  }
+ },
+ "startMs": 3532
+}

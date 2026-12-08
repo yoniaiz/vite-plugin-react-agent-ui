@@ -1,0 +1,73 @@
+== typecheck
+exit 0
+packages/types typecheck: Done
+packages/connect typecheck: Done
+packages/render typecheck: Done
+packages/vite-plugin typecheck: Done
+== unit
+exit 0
+      Tests  228 passed (228)
+   Start at  16:25:09
+   Duration  6.44s (tests 67%, import 29%, transform 3%, environment 1%)
+
+== bridge
+exit 0
+[191/193] [chromium] › test/specs/unrendered.spec.ts:67:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an open branch is named by its own row, not by its children
+[192/193] [chromium] › test/specs/unrendered.spec.ts:74:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › an option far down a virtualized listbox is reached by typing its first letters
+[193/193] [chromium] › test/specs/unrendered.spec.ts:80:3 › what isn't rendered: virtualized lists, infinite scroll, load more, trees › data() reads an array the app keeps at module level
+  193 passed (1.2m)
+== live
+exit 0
+  ✓  17 [react18] › test/specs/react18.spec.ts:9:1 › on React 18 the instrumented app logs no ref warning and the live layer still finds data and anchors (211ms)
+  ✓  18 [package-hooks] › test/specs/package-hooks.spec.ts:11:1 › list data held by a package's hook is seen where an app component calls the hook (188ms)
+
+  18 passed (20.4s)
+== box
+exit 0
+
+  ✓  1 [chromium] › browser/box.spec.ts:5:1 › the box runs scripts and components under script-src 'self' with no eval (421ms)
+
+  1 passed (1.1s)
+== render
+exit 0
+  ✓  21 [mount] › test/specs/mount.spec.ts:52:3 › demo with the routes + render mount: theme yes, router yes (2.6s)
+  ✓  22 [mount] › test/specs/mount.spec.ts:52:3 › fixture with the routes + render mount: theme yes, router yes (1.6s)
+
+  22 passed (30.5s)
+== connect
+exit 1
+  27 passed (29.5s)
+<repo>/packages/connect:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @agent-ui/connect@0.1.0 test:browser: `playwright test`
+Exit status 1
+== vite-plugin
+exit 0
+}
+
+  2 skipped
+  53 passed (31.7s)
+== playground
+exit 0
+
+[WebServer] [playground] mock · text · 0 in / 0 out · $0.0000
+
+  11 passed (15.1s)
+== demo
+exit 0
+}
+  ✓   2 [chromium] › e2e/agent-readiness.spec.ts:23:1 › the demo's screens are nearly clean for agents and screen readers (8.9s)
+
+  22 passed (12.5s)
+== agent-benchmark
+exit 0
+  ✓  2 [plugin-build] › e2e/plugin-build.spec.ts:20:1 › the production build with the plugin line has a working bridge on the unchanged Base UI screen (2.5s)
+  ✓  9 [plugin-build] › e2e/plugin-build.spec.ts:39:1 › run works in the production build under a strict content security policy that forbids eval (2.2s)
+
+  9 passed (9.9s)
+== cross-screen
+exit 0
+[1/3] [chromium] › e2e/check.spec.ts:25:1 › the agent row starts on the Dashboard with the plugin's tools
+[2/3] [chromium] › e2e/check.spec.ts:33:1 › the check accepts the task done and refuses it undone or half done
+[3/3] [chromium] › e2e/check.spec.ts:47:1 › the check refuses a change to anything else
+  3 passed (9.6s)
+ALL-DONE

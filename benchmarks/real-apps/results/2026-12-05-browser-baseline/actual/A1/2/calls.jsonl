@@ -1,0 +1,16 @@
+{"at":2023,"ms":30,"tool":"snapshot","args":[],"chars":14341}
+{"at":3298,"ms":376,"tool":"click","args":["f1e209"],"chars":19984}
+{"at":6669,"ms":189,"tool":"click","args":["f1e1333"],"chars":20152}
+{"at":8548,"ms":13,"tool":"snapshot","args":[],"chars":20152}
+{"at":11412,"ms":312,"tool":"press","args":["Tab"],"chars":15849}
+{"at":13818,"ms":172,"tool":"type","args":["f1e1394","Kroger"],"chars":15000}
+{"at":16475,"ms":174,"tool":"press","args":["Enter"],"chars":14639}
+{"at":18104,"ms":221,"tool":"press","args":["Tab"],"chars":14636}
+{"at":20906,"ms":175,"tool":"type","args":["f1e1450","proof-operate"],"chars":14651}
+{"at":21169,"ms":226,"tool":"press","args":["Tab"],"chars":17246}
+{"at":22582,"ms":171,"tool":"type","args":["f1e1456","Food"],"chars":15053}
+{"at":24311,"ms":172,"tool":"press","args":["Enter"],"chars":14680}
+{"at":26013,"ms":230,"tool":"press","args":["Tab"],"chars":14636}
+{"at":27536,"ms":178,"tool":"type","args":["f1e1534","12.34"],"chars":14637}
+{"at":29303,"ms":335,"tool":"click","args":["f1e1273"],"chars":20096}
+{"at":31640,"ms":19,"tool":"snapshot","args":[],"chars":20096}

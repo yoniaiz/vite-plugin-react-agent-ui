@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-07",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "spent": 0.0170764,
+  "budget": 0.15,
+  "rows": [
+    {
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "screen": "dates-mantine",
+      "library": "Mantine Dates 9",
+      "task": "Set Birthday to 1990-04-12. Set Due date to 2027-02-14. Set Vacation from 2027-07-01 to 2027-07-14. Set Reminder time to 09:30.",
+      "calls": 2,
+      "chars": 2110,
+      "done": true,
+      "seconds": 10.799,
+      "tokens": 24394,
+      "cost": 0.0170764,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. I made 2 tool calls to the page: one `run` script and then `done`.\n\nAll four values read back correctly:\n- **Birthday:** it shows \"12/04/1990\", which I take to be day/month format for 12 April 1990.\n- **Due date:** February 14, 2027.\n- **Vacation:** July 1, 2027 – July 14, 2027.\n- **Reminder time:** 09:30.\n\nThe task named no save step, so I didn't press a save button. Nothing went wrong.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 4,
+      "refusals": 0,
+      "checks": {
+        "typed": true,
+        "calendar-only": true,
+        "range": true,
+        "time": true
+      },
+      "pageErrors": []
+    }
+  ]
+}

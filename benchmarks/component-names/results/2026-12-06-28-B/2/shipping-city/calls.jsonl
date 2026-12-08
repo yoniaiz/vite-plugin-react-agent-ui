@@ -1,0 +1,4 @@
+{"at":2517,"ms":387,"tool":"run","args":["{\"script\":\"await fill(\\\"Shipping > City\\\", \\\"Lyon\\\"); await expect(\\\"Shipping > City\\\", \\\"Lyon\\\"); const s = await find(\\\"Save\\\"); return s;\"}"],"chars":167}
+{"at":4254,"ms":3,"tool":"find","args":["{\"text\":\"city\",\"closed\":true}"],"chars":107}
+{"at":5678,"ms":3,"tool":"see_screen","args":[],"chars":4202}
+{"at":7395,"ms":133,"tool":"run","args":["{\"script\":\"await fill(\\\"City 2\\\", \\\"Lyon\\\"); await expect(\\\"City 2\\\", \\\"Lyon\\\"); await expect(\\\"City 1\\\", \\\"Paris\\\");\"}"],"chars":350}

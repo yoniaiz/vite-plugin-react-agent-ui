@@ -1,0 +1,121 @@
+{
+ "app": "shadcn",
+ "screens": {
+  "/": {
+   "ms": 9,
+   "url": "http://localhost:6731/",
+   "entries": []
+  },
+  "/tasks": {
+   "ms": 19,
+   "url": "http://localhost:6731/tasks",
+   "entries": [
+    {
+     "kind": "unlabelled-field",
+     "element": "<input class=\"flex min-w-0\">",
+     "near": "Tasks",
+     "at": "Tasks (src/features/tasks/index.tsx:13:1)",
+     "fix": "add aria-label=\"Filter by title or id...\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "element": "<button type=\"button\" role=\"combobox\" class=\"flex items-center\">",
+     "near": "Tasks",
+     "at": "Tasks (src/features/tasks/index.tsx:13:1)",
+     "fix": "add aria-label=\"Chevron down\", or a <label htmlFor> that points at the field"
+    }
+   ]
+  },
+  "/users": {
+   "ms": 19,
+   "url": "http://localhost:6731/users",
+   "entries": [
+    {
+     "kind": "unlabelled-field",
+     "element": "<input class=\"flex min-w-0\">",
+     "near": "User List",
+     "at": "Users (src/features/users/index.tsx:16:1)",
+     "fix": "add aria-label=\"Filter users...\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "element": "<button type=\"button\" role=\"combobox\" class=\"flex items-center\">",
+     "near": "User List",
+     "at": "Users (src/features/users/index.tsx:16:1)",
+     "fix": "add aria-label=\"Chevron down\", or a <label htmlFor> that points at the field"
+    }
+   ]
+  },
+  "/apps": {
+   "ms": 14,
+   "url": "http://localhost:6731/apps",
+   "entries": [
+    {
+     "kind": "unlabelled-field",
+     "element": "<input class=\"flex min-w-0\">",
+     "near": "App Integrations",
+     "at": "Apps (src/features/apps/index.tsx:32:1)",
+     "fix": "add aria-label=\"Filter apps...\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "element": "<button type=\"button\" role=\"combobox\" class=\"flex items-center\">",
+     "near": "App Integrations",
+     "at": "Apps (src/features/apps/index.tsx:32:1)",
+     "fix": "add aria-label=\"Chevron down\", or a <label htmlFor> that points at the field"
+    },
+    {
+     "kind": "unlabelled-field",
+     "element": "<button type=\"button\" role=\"combobox\" class=\"flex items-center\">",
+     "near": "App Integrations",
+     "at": "Apps (src/features/apps/index.tsx:32:1)",
+     "fix": "add aria-label=\"Sliders horizontal Chevron down\", or a <label htmlFor> that points at the field"
+    }
+   ]
+  },
+  "/chats": {
+   "ms": 11,
+   "url": "http://localhost:6731/chats",
+   "entries": [
+    {
+     "kind": "no-name",
+     "element": "<button class=\"inline-flex items-center\">",
+     "near": "Inbox",
+     "at": "Chats (src/features/chats/index.tsx:33:1)",
+     "fix": "add aria-label=\"Square pen\" (on the component that renders it, if a library draws the element)"
+    }
+   ]
+  },
+  "/settings": {
+   "ms": 10,
+   "url": "http://localhost:6731/settings",
+   "entries": []
+  },
+  "/settings/account": {
+   "ms": 10,
+   "url": "http://localhost:6731/settings/account",
+   "entries": []
+  },
+  "/settings/appearance": {
+   "ms": 12,
+   "url": "http://localhost:6731/settings/appearance",
+   "entries": []
+  },
+  "/settings/notifications": {
+   "ms": 8,
+   "url": "http://localhost:6731/settings/notifications",
+   "entries": []
+  },
+  "/settings/display": {
+   "ms": 11,
+   "url": "http://localhost:6731/settings/display",
+   "entries": []
+  },
+  "/help-center": {
+   "ms": 5,
+   "url": "http://localhost:6731/help-center",
+   "entries": []
+  }
+ },
+ "startMs": 2536
+}

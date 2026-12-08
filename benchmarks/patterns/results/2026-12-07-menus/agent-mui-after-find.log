@@ -1,0 +1,6 @@
+pattern lab: starting on http://localhost:6831
+yes  menus-mui: 3 calls, $0.031, 10 s
+     The task succeeded. I made 3 tool calls to the page: one `find`, one `run` and one `done`. The Grace Hopper row changed from "Member" to "Pinned". I chose Highlight from the Team note's right-click menu, and the menu closed afterward. The page didn't show any highlight styling on the note, so I coul
+     spent so far: $0.031
+
+Spent $0.031. benchmarks/patterns/results/2026-12-07-menus/agent-mui-after-find

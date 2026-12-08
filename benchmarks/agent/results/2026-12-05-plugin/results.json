@@ -1,0 +1,57 @@
+{
+  "framework": "react-plugin",
+  "model": "sonnet",
+  "rounds": [
+    [
+      {
+        "library": "Base UI + plugin",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 9.131,
+        "tokens": 21798,
+        "cost": 0.0289812,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `operate` call with all the steps, then `done`.\n\nThe `operate` answer showed each change:\n- The project name changed from Apollo to Atlas.\n- Visibility changed from Private to Internal.\n- Priya Shah's row now reads Admin.\n- Tom Becker's row is gone after I confirmed the removal dialog.\n- Email Deploy failures is on and Weekly digest is off. I didn't touch the Slack settings.\n\nI pressed Save in the same call. The answer didn't show a separate saved message, so I didn't see the save confirmed. Nothing went wrong."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + plugin",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 8.717,
+        "tokens": 21789,
+        "cost": 0.015512699999999999,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `operate` call with all the steps, and `done`.\n\nIn the one `operate` call:\n- I renamed the project to Atlas and set visibility to Internal.\n- I made Priya Shah an admin and removed Tom Becker after confirming the dialog.\n- I turned on Deploy failures and turned off Weekly digest under Email notifications. I didn't touch the Slack notifications.\n- I saved the settings.\n\nThe answer from that call showed each value changed as expected before the save step ran. I didn't reopen the page afterward to check that the save took, and nothing went wrong."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + plugin",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 8.885,
+        "tokens": 21799,
+        "cost": 0.0156643,
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `operate` call with all the steps, then `done`.\n\nThe `operate` answer showed each change taking effect:\n- The project name changed from Apollo to Atlas.\n- Visibility changed from Private to Internal.\n- Priya Shah's row now reads Admin.\n- Tom Becker's row is gone after I confirmed the removal dialog.\n- Email notifications: Deploy failures is on and Weekly digest is off.\n- I pressed Save settings last.\n\nI didn't touch the Slack notifications. Nothing went wrong. I didn't look at the page again after saving, so I didn't check for a \"saved\" message."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + plugin",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1916,
+      "seconds": 8.885,
+      "tokens": 21798,
+      "cost": 0.0156643,
+      "correct": "3/3"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-06",
+  "tools": "agent",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.337 (Claude Code)",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "apps": {
+    "actual": {
+      "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+      "clean": true,
+      "before": {
+        "commit": "ffa10962ad9d9b2777370edf6d5d02b354e2f642",
+        "clean": true
+      }
+    }
+  },
+  "setup": {
+    "actual": {
+      "file": "packages/desktop-client/vite.config.mts",
+      "link": "packages/desktop-client/node_modules/@agent-ui/vite-plugin",
+      "linkTarget": "<repo>/packages/vite-plugin",
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "ms": 48,
+      "startMs": 14045,
+      "bridge": {
+        "ok": true,
+        "tools": [
+          "run",
+          "see_screen",
+          "find",
+          "see_app"
+        ],
+        "firstAnswer": "{\"controls\":[\"button \\\"Test Budget\\\"\",\"button \\\"Unpin sidebar\\\"\",\"link \\\"Budget\\\"\",\"link \\\"Reports\\\"\",\"link \\\"Schedules\\\"\",\"link \\\"Settings\\\"\",\"link \\\"All accounts 43,108.00\\\"\",\"link \\\"On budget 20,918.00\\\"\",\"link \\\"Bank of America 190.00\\\"\",\"link \\\"Ally Savings 7,653.00\\\"\",\"link \\\"Capital One Check",
+        "ms": 9903,
+        "errors": [],
+        "bundle": {
+          "fromPlugin": true,
+          "roots": [
+            "<repo>"
+          ]
+        }
+      }
+    }
+  },
+  "plugin": null,
+  "notes": false,
+  "spent": 0.238922,
+  "rows": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 1,
+      "tools": "agent",
+      "calls": 6,
+      "chars": 7689,
+      "done": true,
+      "seconds": 20.91,
+      "tokens": 84191,
+      "cost": 0.0677289,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I added and saved the transaction: 01/15/2017, Kroger, Food, payment 12.34, notes \"proof-operate\". The new row showed up in the list after I pressed Add.\n\nI made 7 tool calls, including `done`.\n\nThree things went wrong:\n- The first call failed on shell quoting.\n- The second failed because the page has no \"Add transaction\" button here. I used \"Add New\" instead.\n- The date field uses MM/DD/YYYY, so I entered 01/15/2017.\n\nI read each field's value back in the step answers before saving. I didn't use `expect`.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "7ffcdd01-f1b5-4651-bf57-ce3d1eecce8f",
+            "account": "2e5c732e-d3d7-4f0d-86fb-a897ca5a5b96",
+            "payee": "a97d0c5e-bdd8-4be2-8022-f0ede8ce94c9",
+            "category": "462b7ebd-1425-4b69-bb4e-a2ef03af3188",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 2,
+      "tools": "agent",
+      "calls": 6,
+      "chars": 11420,
+      "done": true,
+      "seconds": 17.979,
+      "tokens": 75408,
+      "cost": 0.05031050000000001,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I think the task succeeded, but I didn't see the saved row in the list afterwards. I made 5 tool calls before `done`.\n\nI filled the new row with date 01/15/2017, payee Kroger, category Food, payment 12.34 and notes \"proof-operate\". The answer showed each value as set. Then I pressed Add, and the app opened a fresh blank row.\n\nTwo things went wrong. My first script failed because the form wasn't open yet. My second failed because the date field takes MM/DD/YYYY, not YYYY-MM-DD.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "f33cd634-5b42-49fc-9540-f286a441a286",
+            "account": "d6b773e9-7609-460b-ade6-d0c7dbbc1177",
+            "payee": "697992d0-7b18-47e1-b3f8-c13a305bcb79",
+            "category": "9f5fe477-803f-4f9d-a280-68b0ca6c3662",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    },
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "round": 3,
+      "tools": "agent",
+      "calls": 4,
+      "chars": 6478,
+      "done": true,
+      "seconds": 17.077,
+      "tokens": 55422,
+      "cost": 0.0383772,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The transaction saved: a new row reads \"01/15/2017 Kroger proof-operate Food 12.34\".\n\nI made 5 tool calls, including `done`.\n\n- **Failed calls:** The first call hit a shell quoting error. The second failed because the button is \"Add New\", not \"Add transaction\".\n- **Date format:** The date field uses MM/DD/YYYY, so I entered 01/15/2017.\n- **Check before saving:** All five fields matched the task values before I pressed Add.\n- **Blank draft row:** After the save, a new blank \"Categorize 0.00\" row appeared. It looks like the next draft row, and I did not touch it.",
+      "error": null,
+      "correct": "yes",
+      "check": "pass",
+      "detail": {
+        "rows": [
+          {
+            "id": "1382bf06-3ade-453a-97b1-6b1eed8489a3",
+            "account": "c4f7399e-6cf5-46cf-93e4-703913581c91",
+            "payee": "d417086a-a573-40dd-9c54-772f31db96cd",
+            "category": "4f916297-4d00-4a35-bd53-87b695d05454",
+            "amount": -1234,
+            "date": "2017-01-15",
+            "schedule": null
+          }
+        ],
+        "total": 305,
+        "expectedTotal": 305
+      }
+    }
+  ],
+  "medians": [
+    {
+      "app": "actual",
+      "task": "A1",
+      "kind": "operate",
+      "calls": 6,
+      "chars": 7689,
+      "seconds": 17.979,
+      "tokens": 75408,
+      "cost": 0.05031050000000001,
+      "correct": "3/3"
+    }
+  ]
+}

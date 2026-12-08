@@ -1,0 +1,301 @@
+✖ MUI X DatePicker: a sectioned date field takes the whole date and reads it back (5473.755459ms)
+✖ MUI X MobileDatePicker: its sectioned field takes the date (2016.69375ms)
+✖ MUI X TimePicker: hours, minutes and meridiem from one time (1992.589917ms)
+✖ React Aria DatePicker: segments typed as one date (1969.702125ms)
+✖ React Aria DateRangePicker: start and end from one value, both verified (1994.179917ms)
+✖ React Aria DateRangePicker: one date for a range fails and says why (1981.769541ms)
+✖ React Aria DateRangePicker: each end in its own step, both verified (1970.822625ms)
+✖ React Aria TimeField: a 12-hour time (1988.364208ms)
+✖ React Aria calendar popover: the calendar button picks the day by its full-date name (1984.91275ms)
+✖ Mantine DatePickerInput: a calendar-only picker is walked to the month and the day pressed (1975.94125ms)
+✖ Mantine DatePickerInput range: two days pressed, both verified (1983.123125ms)
+✖ Mantine DatePickerInput range: start and end as two steps, as the agent wrote them (1972.988458ms)
+✖ Mantine TimeInput: a native time input is a field, set in its own format (1989.043125ms)
+✖ react-select isSearchable=false: opened through its box, the option picked (2442.914917ms)
+✖ react-select: the value doesn't carry the live region's words (3515.640583ms)
+✖ CodeMirror: the old text is replaced, not appended to (2040.690833ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 0
+ℹ fail 16
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37543.796
+
+✖ failing tests:
+
+test at benchmarks/patterns/dates.test.mjs:53:1
+✖ MUI X DatePicker: a sectioned date field takes the whole date and reads it back (5473.755459ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Start date" failed: button "Choose date" can't fill. On screen now, around it: number field "Start date > Month" = "Empty", number field "Start date > Day" = "Empty", number field "Start date > Year" = "Empty", button "Start date > Choose date"; its text reads "Start date / /".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:55:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:60:1
+✖ MUI X MobileDatePicker: its sectioned field takes the date (2016.69375ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Delivery date" failed: button "Choose date" can't fill. On screen now, around it: number field "Delivery date > Month" = "Empty", number field "Delivery date > Day" = "Empty", number field "Delivery date > Year" = "Empty", button "Delivery date > Choose date"; its text reads "Delivery date / /".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:62:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:66:1
+✖ MUI X TimePicker: hours, minutes and meridiem from one time (1992.589917ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Meeting time" failed: button "Choose time" can't fill. On screen now, around it: number field "Meeting time > Hours" = "Empty", number field "Meeting time > Minutes" = "Empty", number field "Meeting time > Meridiem" = "Empty", button "Meeting time > Choose time"; its text reads "Meeting time :".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:68:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:73:1
+✖ React Aria DatePicker: segments typed as one date (1969.702125ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Check-in" failed: "Check-in" fits 3 controls: number field "Check-in > month, Check-in", number field "Check-in > day, Check-in", number field "Check-in > year, Check-in". Name it by its target, like "Check-in > month, Check-in".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:75:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:79:1
+✖ React Aria DateRangePicker: start and end from one value, both verified (1994.179917ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Trip dates" failed: "Trip dates" fits 6 controls: number field "Trip dates > month, Start Date, Trip dates", number field "Trip dates > day, Start Date, Trip dates", number field "Trip dates > year, Start Date, Trip dates", number field "Trip dates > month, End Date, Trip dates", number field "Trip dates > day, End Date, Trip dates", number field "Trip dates > year, End Date, Trip dates". Name it by its target, like "Trip dates > month, Start Date, Trip dates".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:81:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:86:1
+✖ React Aria DateRangePicker: one date for a range fails and says why (1981.769541ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /holds a start and an end date: fill both at once/. Input:
+  
+  'Line 1: fill "Trip dates" failed: "Trip dates" fits 6 controls: number field "Trip dates > month, Start Date, Trip dates", number field "Trip dates > day, Start Date, Trip dates", number field "Trip dates > year, Start Date, Trip dates", number field "Trip dates > month, End Date, Trip dates", number field "Trip dates > day, End Date, Trip dates", number field "Trip dates > year, End Date, Trip dates". Name it by its target, like "Trip dates > month, Start Date, Trip dates".'
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:89:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Line 1: fill "Trip dates" failed: "Trip dates" fits 6 controls: number field "Trip dates > month, Start Date, Trip dates", number field "Trip dates > day, Start Date, Trip dates", number field "Trip dates > year, Start Date, Trip dates", number field "Trip dates > month, End Date, Trip dates", number field "Trip dates > day, End Date, Trip dates", number field "Trip dates > year, End Date, Trip dates". Name it by its target, like "Trip dates > month, Start Date, Trip dates".',
+    expected: /holds a start and an end date: fill both at once/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:93:1
+✖ React Aria DateRangePicker: each end in its own step, both verified (1970.822625ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Trip dates start" failed: "Trip dates start" fits 3 controls: number field "Trip dates > month, Start Date, Trip dates", number field "Trip dates > day, Start Date, Trip dates", number field "Trip dates > year, Start Date, Trip dates". Name it by its target, like "Trip dates > month, Start Date, Trip dates".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:95:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:103:1
+✖ React Aria TimeField: a 12-hour time (1988.364208ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Alarm" failed: "Alarm" fits 3 controls: number field "Alarm > hour, Alarm", number field "Alarm > minute, Alarm", number field "Alarm > AM/PM, Alarm". Name it by its target, like "Alarm > hour, Alarm".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:105:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:109:1
+✖ React Aria calendar popover: the calendar button picks the day by its full-date name (1984.91275ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Calendar Check-in" failed: button "Calendar Check-in" can't fill. On screen now, around it: number field "Check-in > month, Check-in" = "Empty", number field "Check-in > day, Check-in" = "Empty", number field "Check-in > year, Check-in" = "Empty", button "Check-in > Calendar Check-in"; its text reads "Check-in".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:111:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:116:1
+✖ Mantine DatePickerInput: a calendar-only picker is walked to the month and the day pressed (1975.94125ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Due date" failed: button "Due date" can't fill. On screen now, around it: button "Due date"; its text reads "Due date".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:118:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:123:1
+✖ Mantine DatePickerInput range: two days pressed, both verified (1983.123125ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Vacation" failed: button "Vacation" can't fill. On screen now, around it: button "Vacation"; its text reads "Vacation".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:125:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:130:1
+✖ Mantine DatePickerInput range: start and end as two steps, as the agent wrote them (1972.988458ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Vacation start" failed: nothing on the page is called "Vacation start".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:132:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:140:1
+✖ Mantine TimeInput: a native time input is a field, set in its own format (1989.043125ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Reminder time" failed: nothing on the page is called "Reminder time".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:142:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:147:1
+✖ react-select isSearchable=false: opened through its box, the option picked (2442.914917ms)
+  AssertionError [ERR_ASSERTION]: Line 1: choose "Plan" failed: in "Plan" there is no option "Team". On screen now, around it: select "Plan" = "Select...".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:149:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:154:1
+✖ react-select: the value doesn't carry the live region's words (3515.640583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Grace Hopper, option Grace Hopper, selected.'
+  - 'Grace Hopper'
+                 ^
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:157:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Grace Hopper, option Grace Hopper, selected.',
+    expected: 'Grace Hopper',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at benchmarks/patterns/dates.test.mjs:161:1
+✖ CodeMirror: the old text is replaced, not appended to (2040.690833ms)
+  AssertionError [ERR_ASSERTION]: Line 1: fill "Config" failed: filling "Config" didn't take: it reads "{"retries": 3}{"retries": 1}". On screen now, around it: field "Config" = "{"retries": 3}{"retries": 1}"; its text reads "Config".
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/benchmarks/patterns/dates.test.mjs:163:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

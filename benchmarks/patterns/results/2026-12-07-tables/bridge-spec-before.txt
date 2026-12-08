@@ -1,0 +1,11 @@
+    Error: expect(received).toBeUndefined()
+    Received: "Line 1: toggle \"O-103 > Select row\" failed: nothing is called \"O-103 > Select row\": the menu \"more\" in Orders holds \"Archive\", \"Duplicate\". On screen now, appeared in this call: menu item \"Orders > more > Archive\", menu item \"Orders > more > Duplicate\"."
+    Error: expect(received).toBeUndefined()
+    Received: "Line 1: fill \"O-102 > Amount\" failed: nothing is called \"O-102 > Amount\": the menu \"more\" in Orders holds \"Archive\", \"Duplicate\". On screen now, appeared in this call: menu item \"Orders > more > Archive\", menu item \"Orders > more > Duplicate\"."
+    Error: expect(received).toBeUndefined()
+    Received: "Line 1: press \"O-118 > Archive\" failed: nothing on the page is called \"O-118 > Archive\"."
+    Error: expect(received).toBeUndefined()
+    Received: "Line 1: choose \"Amount\" failed: column header \"Amount\" can't choose. On screen now, around it: checkbox \"Orders > Select all rows\" = off, column header \"Orders > Order\", column header \"Orders > Amount\"; its text reads \"Order Amount Status Actions\"."
+    Error: expect(received).toBeUndefined()
+    Received: "Line 2: choose \"Name\" failed: button \"Name\" can't choose. On screen now, around it: button \"People > Name\". The step before it is done and stays done: send a script with only what is left."
+  5 failed

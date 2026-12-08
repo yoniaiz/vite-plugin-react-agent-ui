@@ -1,0 +1,9 @@
+[WebServer] $ vite --config vite.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › e2e/check.spec.ts:25:1 › the agent row starts on the Dashboard with the plugin's tools (900ms)
+  ✓  2 [chromium] › e2e/check.spec.ts:33:1 › the check accepts the task done and refuses it undone or half done (2.9s)
+  ✓  3 [chromium] › e2e/check.spec.ts:47:1 › the check refuses a change to anything else (3.2s)
+
+  3 passed (9.2s)
