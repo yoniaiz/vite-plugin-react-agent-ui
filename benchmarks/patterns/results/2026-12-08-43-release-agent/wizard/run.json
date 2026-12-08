@@ -1,0 +1,128 @@
+{
+  "pattern": 10,
+  "patternName": "Multi-step wizard with validation",
+  "screen": "wizard",
+  "library": "react-hook-form 7",
+  "task": "Sign up as Ada Lovelace, ada@example.com, born 1990-04-12, phone 555-0100, and submit.",
+  "calls": 7,
+  "chars": 3111,
+  "done": true,
+  "seconds": 17.371,
+  "tokens": 60505,
+  "cost": 0.0486924,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "Not confirmed. I pressed Submit, but the page still showed Back and Submit afterward, so I can't say the signup went through. I made 7 tool calls, including `done`.\n\n- **Problems:** The form has three steps, which I didn't expect, so my first script failed at Phone. The date of birth field also needs DD/MM/YYYY, so my first entry (1990-04-12) was rejected and I re-entered it as 12/04/1990.\n- **Values:** Name, email, phone and date of birth all read back correctly before I saved.\n- **Missing check:** I called `done` right after Submit without looking at the page again.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 1,
+  "refusals": 0,
+  "checks": {
+    "complete": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 12785,
+    "stop_reason": "end_turn",
+    "session_id": "2fc6a693-e16d-4bdb-906f-c1fe1345651b",
+    "total_cost_usd": 0.0486924,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 7660,
+      "cache_read_input_tokens": 51544,
+      "output_tokens": 1287,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 7660,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 203,
+          "cache_read_input_tokens": 9424,
+          "cache_creation_input_tokens": 412,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 412
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 1287,
+        "cacheReadInputTokens": 51544,
+        "cacheCreationInputTokens": 7660,
+        "webSearchRequests": 0,
+        "costUSD": 0.0486924,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 7660,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Not confirmed. I pressed Submit, but the page still showed Back and Submit afterward, so I can't say the signup went through. I made 7 tool calls, including `done`.\n\n- **Problems:** The form has three steps, which I didn't expect, so my first script failed at Phone. The date of birth field also needs DD/MM/YYYY, so my first entry (1990-04-12) was rejected and I re-entered it as 12/04/1990.\n- **Values:** Name, email, phone and date of birth all read back correctly before I saved.\n- **Missing check:** I called `done` right after Submit without looking at the page again.",
+    "ttft_ms": 2196,
+    "type": "result",
+    "duration_ms": 16446,
+    "uuid": "10696070-b0dd-4b06-bcc7-6ff0ec792018",
+    "ttft_stream_ms": 1105,
+    "time_to_request_ms": 362,
+    "first_content_frame_ms": 1105,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

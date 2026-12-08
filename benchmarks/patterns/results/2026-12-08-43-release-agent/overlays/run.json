@@ -1,0 +1,134 @@
+{
+  "pattern": 9,
+  "patternName": "Modals, drawers, popovers, toasts with actions",
+  "screen": "overlays",
+  "library": "Radix Dialog and Popover, MUI Drawer, sonner",
+  "task": "Change the display name to Ada L. Invite sam@example.com to the team. Show only unpaid invoices. Set your status to In a meeting. Archive the conversation, then undo it from the notice.",
+  "calls": 17,
+  "chars": 8868,
+  "done": true,
+  "seconds": 38.994,
+  "tokens": 197670,
+  "cost": 0.09274139999999999,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "Not fully succeeded. I made 17 tool calls, including `done`.\n\nThe display name is now Ada L., sam@example.com was invited, the unpaid-only filter is applied, and the status is \"In a meeting\". I checked each value before saving, but I never looked at the team list to confirm the invite appeared there.\n\nThe final undo failed. After I archived the conversation, the \"Conversation archived\" notice closed before I could press Undo. The Archive button is now disabled, and the app has no action I could find to restore the conversation, so it stays archived.\n\nThe dialogs were also hard to work with. Several controls only appeared once their opener button was pressed.",
+  "error": null,
+  "correct": "no",
+  "failed": [
+    "toast-action: Conversation archived is true, wanted false"
+  ],
+  "changes": 5,
+  "refusals": 0,
+  "checks": {
+    "dialog": true,
+    "stacked": true,
+    "drawer": true,
+    "popover": true,
+    "toast-action": "Conversation archived is true, wanted false"
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 28320,
+    "stop_reason": "end_turn",
+    "session_id": "9840b666-f260-4e3a-8cf4-afc262ad7ce4",
+    "total_cost_usd": 0.09274139999999999,
+    "usage": {
+      "input_tokens": 36,
+      "cache_creation_input_tokens": 11708,
+      "cache_read_input_tokens": 183174,
+      "output_tokens": 2752,
+      "output_tokens_details": {
+        "thinking_tokens": 97
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 11708,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 206,
+          "cache_read_input_tokens": 13730,
+          "cache_creation_input_tokens": 154,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 154
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 36,
+        "outputTokens": 2752,
+        "cacheReadInputTokens": 183174,
+        "cacheCreationInputTokens": 11708,
+        "webSearchRequests": 0,
+        "costUSD": 0.09274139999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 97,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 11708,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 18,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Not fully succeeded. I made 17 tool calls, including `done`.\n\nThe display name is now Ada L., sam@example.com was invited, the unpaid-only filter is applied, and the status is \"In a meeting\". I checked each value before saving, but I never looked at the team list to confirm the invite appeared there.\n\nThe final undo failed. After I archived the conversation, the \"Conversation archived\" notice closed before I could press Undo. The Archive button is now disabled, and the app has no action I could find to restore the conversation, so it stays archived.\n\nThe dialogs were also hard to work with. Several controls only appeared once their opener button was pressed.",
+    "ttft_ms": 1907,
+    "type": "result",
+    "duration_ms": 37797,
+    "uuid": "e87e7cc3-ddd0-493a-884d-8d7d1b9fdf6d",
+    "ttft_stream_ms": 1011,
+    "time_to_request_ms": 363,
+    "first_content_frame_ms": 1011,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

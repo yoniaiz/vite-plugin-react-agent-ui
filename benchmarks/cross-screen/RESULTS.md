@@ -1,5 +1,24 @@
 # Cross-screen benchmark: results
 
+## Release run, 2026-12-08 (code hash 6d36014e)
+
+Task 43. One run of every benchmark on the frozen 0.1.0 release code, with nothing changed. These are the numbers to quote for the release. The task is described under "The task" below.
+
+| | |
+| --- | --- |
+| Code | `packages/*/src`, combined hash `6d36014ebb6289db04a15d900a20cb134efff4ae`, the same before and after the runs; see [`../results/2026-12-08-43-release/code-version.txt`](../results/2026-12-08-43-release/code-version.txt) |
+| Command | `node bench.mjs --only agent --runs 3 --headless --model sonnet --out <abs path>/results/2026-12-08-43-release`, run in `harness/` under the `bench` lock, with the session environment unset |
+| Model | every run reports `claude-sonnet-5-5`; CLI 2.1.339 |
+| Raw results | [`results/2026-12-08-43-release/`](results/2026-12-08-43-release/) |
+| Spent | $0.064 for the 3 runs, plus $0.081 for the start-up check |
+
+| Row | Tool calls | Text read | Time | Tokens | Cost | Correct |
+| --- | --- | --- | --- | --- | --- | --- |
+| Demo, browser tools (2026-12-05, not rerun) | 10 | 45.7k | 20 s | 159.9k | $0.104 | 3/3 |
+| **Demo + plugin, our tools** | **2** | **1.8k** | **8 s** | **24.0k** | **$0.018** | **3/3** |
+
+Medians; calls include `done`. Calls per run: 2, 2, 3. Every call was `run` or `done`. No script failed, and no run called `see_app`, `see_screen` or `find` as a tool. Runs 1 and 2 did both screens in one script. Run 3 wrote one script per screen, and each `go` reached its screen on the first try. Task 23's median was 3 calls (3, 2, 3).
+
 ## Phase 1 final run, 2026-12-06 (code hash a25c356e)
 
 Task 23. One run of every benchmark on one version of the code, with nothing changed. These are the numbers to quote for phase 1. The task is described under "The task" below.

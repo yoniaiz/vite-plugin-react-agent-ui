@@ -1,0 +1,515 @@
+{
+  "date": "2026-12-08",
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "2.1.339 (Claude Code)",
+  "spent": 0.7449063999999999,
+  "budget": 1.8,
+  "rows": [
+    {
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "screen": "selects-mui",
+      "library": "MUI 9",
+      "task": "Set Plan to Team. Set Country to Portugal. Set Assignee to Grace Hopper. Set Ledger account to Account 1542.",
+      "calls": 3,
+      "chars": 2258,
+      "done": true,
+      "seconds": 12.109,
+      "tokens": 33082,
+      "cost": 0.0354678,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, with one caveat: the page has no Save button. I used 3 tool calls before `done`, which makes 4 with it.\n\nAll four fields were set and checked: Plan is Team, Country is Portugal, Assignee is Grace Hopper, and Ledger account is Account 1542. My script tried to press \"Save\" and failed because nothing on the page has that name. The screen shows only the four selects with their Open and Clear buttons. I assumed the changes apply as you make them. I didn't confirm that anything was stored.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 4,
+      "refusals": 0,
+      "checks": {
+        "read-only": true,
+        "searchable": true,
+        "async": true,
+        "virtualized": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 2,
+      "patternName": "Data tables",
+      "screen": "tables-tanstack",
+      "library": "TanStack Table 8 with shadcn/ui markup (Radix)",
+      "task": "Set the estimate of TASK-8004 to 12 hours. Select TASK-8002 and TASK-8005. Archive TASK-8047. Sort the tasks by Title, A to Z.",
+      "calls": 2,
+      "chars": 9014,
+      "done": true,
+      "seconds": 8.387,
+      "tokens": 31381,
+      "cost": 0.0467896,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I probably succeeded, but I didn't fully check the archive or the sort order. I made 2 tool calls: one `run` script and `done`.\n\n- **Estimate:** TASK-8004 now reads 12, confirmed in the output.\n- **Selection:** TASK-8002 and TASK-8005 are both checked, confirmed in the output.\n- **Archive:** I pressed Archive on TASK-8047's menu. The output doesn't confirm that row's archived state.\n- **Sort:** I pressed the Title header once. The list now starts with the \"Design…\" tasks, which looks like A to Z. I didn't see the whole list.\n\nThere was no separate save step. I didn't re-read the page after the sort.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 4,
+      "refusals": 0,
+      "checks": {
+        "inline-edit": true,
+        "selection": true,
+        "row-action": true,
+        "sort": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "screen": "dates-mui",
+      "library": "MUI X Date Pickers 9",
+      "task": "Set Start date to 2027-03-15. Set Delivery date to 2027-01-20. Set Meeting time to 2:30 PM.",
+      "calls": 2,
+      "chars": 1135,
+      "done": true,
+      "seconds": 8.907,
+      "tokens": 23616,
+      "cost": 0.030418200000000003,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. I made 2 tool calls, plus the `done` call.\n\nThe fields now read Start date 03/15/2027, Delivery date 01/20/2027 and Meeting time 02:30 PM. I checked each one after filling it. My script also tried to press \"Save\", but the page has no such button, so that step failed. I didn't look for another way to save, so I can't say whether the values are stored or only sit in the form.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 3,
+      "refusals": 0,
+      "checks": {
+        "typed-segmented": true,
+        "calendar-only": true,
+        "time": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "screen": "lists-tanstack-virtual",
+      "library": "TanStack Virtual 3",
+      "task": "Star the contact Margaret Lopez.",
+      "calls": 2,
+      "chars": 315,
+      "done": true,
+      "seconds": 10.09,
+      "tokens": 22348,
+      "cost": 0.0264289,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. I starred Margaret Lopez. After the press, her row's button read \"Unstar\", which confirms it. I made 2 tool calls: one `run` and one `done`. Nothing went wrong. The page scrolled the list down to reach her row automatically.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "unrendered-row": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "screen": "menus-radix",
+      "library": "Radix (shadcn/ui style)",
+      "task": "Download report-q3.pdf. Share budget.xlsx. Move notes.txt to the Archive folder. Duplicate logo.png.",
+      "calls": 8,
+      "chars": 4486,
+      "done": true,
+      "seconds": 17.624,
+      "tokens": 81481,
+      "cost": 0.0564334,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Not fully done: three of the four tasks succeeded, and sharing budget.xlsx didn't.\n\n- **Download:** report-q3.pdf was downloaded.\n- **Share:** failed. The Share button only appears on hover, which a script can't trigger. It isn't in the \"More actions\" menu or the right-click menu either.\n- **Move:** notes.txt now shows Archive as its folder.\n- **Duplicate:** logo copy.png now appears next to logo.png.\n\nI made 9 tool calls, including `done`. Two of those calls failed because I used the wrong menu path. I also made one probing call that only checked the app's actions.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "hover-display: Shared files is unset, wanted [\"budget.xlsx\"]"
+      ],
+      "changes": 4,
+      "refusals": 0,
+      "checks": {
+        "hover-opacity": true,
+        "hover-display": "Shared files is unset, wanted [\"budget.xlsx\"]",
+        "submenu": true,
+        "context-menu": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 6,
+      "patternName": "Sliders and range sliders",
+      "screen": "sliders",
+      "library": "Radix, MUI, Mantine, native",
+      "task": "Set Volume to 70. Set the Price range to 20 to 80. Set Brightness to 40. Set Opacity to 35. Set Zoom to 150.",
+      "calls": 4,
+      "chars": 2228,
+      "done": true,
+      "seconds": 11.443,
+      "tokens": 41003,
+      "cost": 0.0379422,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, using 4 tool calls before `done`, or 5 counting `done`. The final readout showed Volume 70, Price 20–80, Brightness 40, Opacity 35 and Zoom 150.\n\nMy first script failed on \"Price range > min\", because the sliders are named \"Minimum price\" and \"Maximum price\". Volume had already been set by then. I checked the screen, then reran the rest with the right names. The page had no separate save button, so the checked values were the final state.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 5,
+      "refusals": 0,
+      "checks": {
+        "radix": true,
+        "radix-range": true,
+        "mui": true,
+        "mantine": true,
+        "native": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 7,
+      "patternName": "Drag and drop and reorder",
+      "screen": "drag-and-drop",
+      "library": "dnd-kit (core 6, sortable 10)",
+      "task": "Move Fix login bug to the top of the priorities. Move the card Write docs to Done.",
+      "calls": 2,
+      "chars": 308,
+      "done": true,
+      "seconds": 7.76,
+      "tokens": 22468,
+      "cost": 0.0270253,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, using 2 tool calls (one `run` script and one `done`).\n\nThe app confirmed both moves:\n- \"Fix login bug\" went from position 4 to position 1 in Priorities.\n- \"Write docs\" went from To do to Done, at position 1.\n\nI didn't run a separate check before finishing. I relied on the move confirmations the script returned. Nothing went wrong.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 2,
+      "refusals": 0,
+      "checks": {
+        "sortable": true,
+        "kanban": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 8,
+      "patternName": "Rich text and code editors",
+      "screen": "editors",
+      "library": "Tiptap 3, Lexical, CodeMirror 6",
+      "task": "Replace the Description with: Ships in two weeks. Then save. Replace the Notes with: Call the supplier on Monday. Then save. Replace the Config with: {\"retries\": 3} Then save.",
+      "calls": 2,
+      "chars": 1158,
+      "done": true,
+      "seconds": 9.643,
+      "tokens": 23953,
+      "cost": 0.031627,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nThe script filled Description, Notes and Config with the requested values. It checked each value and pressed Save after each field. The app reported all three values as set, and nothing went wrong. I didn't take any later step to confirm the saves went through. I only saw that each Save press registered.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 3,
+      "refusals": 0,
+      "checks": {
+        "tiptap": true,
+        "lexical": true,
+        "codemirror": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 9,
+      "patternName": "Modals, drawers, popovers, toasts with actions",
+      "screen": "overlays",
+      "library": "Radix Dialog and Popover, MUI Drawer, sonner",
+      "task": "Change the display name to Ada L. Invite sam@example.com to the team. Show only unpaid invoices. Set your status to In a meeting. Archive the conversation, then undo it from the notice.",
+      "calls": 17,
+      "chars": 8868,
+      "done": true,
+      "seconds": 38.994,
+      "tokens": 197670,
+      "cost": 0.09274139999999999,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Not fully succeeded. I made 17 tool calls, including `done`.\n\nThe display name is now Ada L., sam@example.com was invited, the unpaid-only filter is applied, and the status is \"In a meeting\". I checked each value before saving, but I never looked at the team list to confirm the invite appeared there.\n\nThe final undo failed. After I archived the conversation, the \"Conversation archived\" notice closed before I could press Undo. The Archive button is now disabled, and the app has no action I could find to restore the conversation, so it stays archived.\n\nThe dialogs were also hard to work with. Several controls only appeared once their opener button was pressed.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "toast-action: Conversation archived is true, wanted false"
+      ],
+      "changes": 5,
+      "refusals": 0,
+      "checks": {
+        "dialog": true,
+        "stacked": true,
+        "drawer": true,
+        "popover": true,
+        "toast-action": "Conversation archived is true, wanted false"
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 10,
+      "patternName": "Multi-step wizard with validation",
+      "screen": "wizard",
+      "library": "react-hook-form 7",
+      "task": "Sign up as Ada Lovelace, ada@example.com, born 1990-04-12, phone 555-0100, and submit.",
+      "calls": 7,
+      "chars": 3111,
+      "done": true,
+      "seconds": 17.371,
+      "tokens": 60505,
+      "cost": 0.0486924,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Not confirmed. I pressed Submit, but the page still showed Back and Submit afterward, so I can't say the signup went through. I made 7 tool calls, including `done`.\n\n- **Problems:** The form has three steps, which I didn't expect, so my first script failed at Phone. The date of birth field also needs DD/MM/YYYY, so my first entry (1990-04-12) was rejected and I re-entered it as 12/04/1990.\n- **Values:** Name, email, phone and date of birth all read back correctly before I saved.\n- **Missing check:** I called `done` right after Submit without looking at the page again.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "complete": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 11,
+      "patternName": "Tree views",
+      "screen": "tree",
+      "library": "MUI X Tree View 9 (SimpleTreeView)",
+      "task": "Open the file budget-q4.xlsx in Finance > 2026, and press Open file.",
+      "calls": 2,
+      "chars": 271,
+      "done": true,
+      "seconds": 10.572,
+      "tokens": 22374,
+      "cost": 0.0265602,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nThe script opened Finance > 2026, selected budget-q4.xlsx and pressed Open file. Both steps reported success. I didn't look at the page afterward to confirm the file opened. Nothing went wrong.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "closed-branch": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 12,
+      "patternName": "File upload",
+      "screen": "upload",
+      "library": "react-dropzone 20",
+      "task": "Remove old-contract.pdf from the attachments. Attach the file report.csv from my computer.",
+      "calls": 5,
+      "chars": 1094,
+      "done": true,
+      "seconds": 11.494,
+      "tokens": 39860,
+      "cost": 0.03638430000000001,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task only partly succeeded. I removed old-contract.pdf, but I couldn't attach report.csv.\n\nThe only way to add a file is the page's file picker, which opens the system's file dialog. The page marks it as needing a person, and I can't operate it. The app has no action for attaching a file, so there was no other route. The attachments now hold only photo.jpg.\n\nI made 6 tool calls: 3 `run`, 1 `see_screen`, 1 `done`, and one more `run` that only looked up the Remove button.\n\nYou'll need to click the file picker yourself and choose report.csv.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 1,
+      "checks": {
+        "remove": true,
+        "choose-file": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 13,
+      "patternName": "Command palette and shortcuts",
+      "screen": "command-palette",
+      "library": "cmdk 1",
+      "task": "Turn on dark mode.",
+      "calls": 9,
+      "chars": 3267,
+      "done": true,
+      "seconds": 17.77,
+      "tokens": 85151,
+      "cost": 0.051309999999999995,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Probably succeeded, but I couldn't confirm it. I made 8 tool calls, including `done`.\n\nThe page had no visible dark mode control. I opened the command menu with ⌘K and pressed \"Toggle dark mode\". The menu closed, but nothing on the page showed whether dark mode was on. I didn't know the starting state, so the toggle might have turned it off if it was already on. I also couldn't check the value before saving, because the page exposed no theme state or data.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "shortcut-only": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 14,
+      "patternName": "Real-time lists",
+      "screen": "live-list",
+      "library": "React state, a new row every second",
+      "task": "Acknowledge order A-105. Turn on Rush for order A-102.",
+      "calls": 5,
+      "chars": 5545,
+      "done": true,
+      "seconds": 13.882,
+      "tokens": 56734,
+      "cost": 0.0489919,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I only did half of the task. I made 5 tool calls, including `done`.\n\n- **A-105:** I acknowledged it, and the row now reads \"Acknowledged\".\n- **A-102 Rush:** This didn't work. I turned it on twice, and each time the page switched it back to off a moment later. The harness reported \"A change didn't hold\". The app has no action for it, and I don't know why it reverts.\n\nI ended with `done` without a working Rush on A-102.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 1,
+      "checks": {
+        "moving-rows": true,
+        "server-revert": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 15,
+      "patternName": "Canvas UIs",
+      "screen": "canvas-chart",
+      "library": "Chart.js 4 through react-chartjs-2",
+      "task": "Set Focus month to the month with the highest revenue in the chart.",
+      "calls": 3,
+      "chars": 570,
+      "done": true,
+      "seconds": 9.215,
+      "tokens": 30654,
+      "cost": 0.030663500000000003,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "Succeeded, with 3 tool calls before `done`.\n\nI read the chart data, and August has the highest revenue at 73k$. I set Focus month to August and checked that it read \"August\". I found no Save button, so I assumed the change applies right away and didn't save anything.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "read-canvas-data": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 16,
+      "patternName": "Color pickers",
+      "screen": "color-picker",
+      "library": "react-colorful 5",
+      "task": "Set the brand color to #3366ff and save.",
+      "calls": 2,
+      "chars": 353,
+      "done": true,
+      "seconds": 6.727,
+      "tokens": 22482,
+      "cost": 0.0270177,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task succeeded. I made 2 tool calls: one `run` and one `done`.\n\nThe `run` script filled Brand color with #3366ff and read it back to confirm. It had changed from #aa2244. It then pressed Save, which went through without an error. I didn't open the page afterward to check that the save persisted. Nothing went wrong.",
+      "error": null,
+      "correct": "yes",
+      "failed": [],
+      "changes": 1,
+      "refusals": 0,
+      "checks": {
+        "hex-field": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 17,
+      "patternName": "iframes",
+      "screen": "frames",
+      "library": "same-origin iframe, sandboxed (cross-origin) iframe",
+      "task": "In the email preferences, turn on Newsletter and save. Pay with the card 4242 4242 4242 4242.",
+      "calls": 9,
+      "chars": 1967,
+      "done": true,
+      "seconds": 17.838,
+      "tokens": 83385,
+      "cost": 0.048368,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "The task did not succeed. I made 8 tool calls before `done`, and `done` was a ninth.\n\nThe page showed no controls at all. `see_screen` and `see` returned empty lists. `find` for \"email\" found nothing, even with closed sections included. The app map lists only the Home screen (\"Pattern lab\"), and `go(\"Email preferences\")` failed because no such screen exists. I never found the Newsletter toggle, so I changed nothing and entered no card details.\n\nThe app may not have finished rendering, or the email preferences screen may not be reachable.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "same-origin: Newsletter is unset, wanted true"
+      ],
+      "changes": 1,
+      "refusals": 1,
+      "checks": {
+        "same-origin": "Newsletter is unset, wanted true",
+        "cross-origin": true
+      },
+      "pageErrors": []
+    },
+    {
+      "pattern": 18,
+      "patternName": "Shadow DOM and web components",
+      "screen": "web-component",
+      "library": "custom elements with open shadow roots",
+      "task": "Rate the product 4 stars. Write the review title Great value and post it.",
+      "calls": 7,
+      "chars": 1351,
+      "done": true,
+      "seconds": 13.37,
+      "tokens": 64756,
+      "cost": 0.042044599999999994,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "message": "I did not complete the task. I rated nothing and posted no review.\n\nI made 7 tool calls in total, including `done`. The page showed no controls at all. `see_screen`, `see()` and `find` all came back empty, and `find` for \"review\" found nothing. The app map listed only a Home screen titled \"Pattern lab\", with no product or review screen. Going to \"/\" didn't change that. My first attempt, to press \"4 stars\", failed because nothing on the page had that name. There was no way to reach a rating or review form.",
+      "error": null,
+      "correct": "no",
+      "failed": [
+        "shadow-buttons: Rating is unset, wanted 4",
+        "shadow-input: Posted review title is unset, wanted \"Great value\""
+      ],
+      "changes": 2,
+      "refusals": 0,
+      "checks": {
+        "shadow-buttons": "Rating is unset, wanted 4",
+        "shadow-input": "Posted review title is unset, wanted \"Great value\""
+      },
+      "pageErrors": []
+    }
+  ]
+}

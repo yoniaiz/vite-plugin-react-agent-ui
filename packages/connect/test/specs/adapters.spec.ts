@@ -96,3 +96,18 @@ for (const flow of flows) {
     })
   })
 }
+
+test("a step that needs a person, from a source with no one to ask, says it needs a person", async ({ page }) => {
+  await page.goto("/plain/")
+  await expect(page.getByTestId("saved")).toContainText("Maya")
+  await composerSend(page, `/call run ${SAVE}`)
+  await expect(chat(page)).toContainText("Result of run")
+  const answer = await page.evaluate(
+    (input) => (window as unknown as { agentUI: { call(name: string, input: unknown, options: { source: string }): Promise<unknown> } }).agentUI.call("run", input, { source: "mcp" }),
+    JSON.parse(DELETE)
+  )
+  expect(JSON.stringify(answer)).toContain(`needs a person: ${CONFIRM}`)
+  expect(JSON.stringify(answer)).not.toContain("the person said no")
+  await expect(chat(page).getByRole("group", { name: "Approve the agent's step" })).toHaveCount(0)
+  expect(await saved(page)).toMatchObject({ deleted: false })
+})

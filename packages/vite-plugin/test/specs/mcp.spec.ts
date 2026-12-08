@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs"
 import type { AddressInfo } from "node:net"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -18,9 +18,10 @@ const FILL = 'await fill("Project name", "Atlas"); await choose("Plan", "Team");
 
 let server: ViteDevServer
 let PORT = 0
+let cacheDir = ""
 
 async function start(config: InlineConfig = { configFile }) {
-  const started = await createServer({ ...config, logLevel: "silent", server: { port: 0 } })
+  const started = await createServer({ cacheDir, ...config, logLevel: "silent", server: { port: 0 } })
   await started.listen()
   return { started, port: (started.httpServer!.address() as AddressInfo).port }
 }
@@ -43,12 +44,14 @@ const text = (result: unknown) => (result as ToolText).content.map((part) => par
 test.describe.configure({ mode: "serial" })
 
 test.beforeAll(async () => {
-  rmSync(path.join(here, "../../node_modules/.vite/agent-ui-mcp-tools.json"), { force: true })
+  mkdirSync(path.join(here, "../../test-output"), { recursive: true })
+  cacheDir = mkdtempSync(path.join(here, "../../test-output/mcp-cache-"))
   ;({ started: server, port: PORT } = await start())
 })
 
 test.afterAll(async () => {
   await server?.close()
+  if (cacheDir) rmSync(cacheDir, { recursive: true, force: true })
 })
 
 test("with no tab open, listing and calling say to open the app", async () => {

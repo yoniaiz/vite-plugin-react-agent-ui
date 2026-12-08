@@ -26,4 +26,4 @@ Phase 1: let any AI agent operate and navigate a React app, with one line in the
 ### Not included
 
 - Rendering new UI into the app (`@agent-ui/render`, `@agent-ui/markup`) is built but not wired in. It is phase 2: [`specs/agent-ui/phase-2-rendering.md`](specs/agent-ui/phase-2-rendering.md).
-- The sealed box has not had a security review by a person yet ([SECURITY.md](SECURITY.md)).
+- The sealed box has not had a security review by a person yet.

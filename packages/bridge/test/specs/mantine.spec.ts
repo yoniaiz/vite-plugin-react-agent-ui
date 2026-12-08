@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test"
-import type { RunResult, ScreenResult } from "@agent-ui/types"
+import type { RunResult, ScreenResult, UndoResult } from "@agent-ui/types"
 import { call, open } from "./helpers"
 
 type State = { language: string; typedLanguage: string; level: string; options: string[]; searchOptions: string[] }
@@ -50,6 +50,25 @@ test.describe("stock Mantine selects and pagination", () => {
     expect(await openLists(page)).toBe(0)
   })
 
+  test("undo takes back what choose added to a MultiSelect and what toggle changed on an option", async ({ page }) => {
+    const result = await run(
+      page,
+      [
+        'await choose("Delivery options", "Leave at door")',
+        'await toggle("Delivery options > Ring the bell", false)',
+        'await choose("Searchable options", "Call on arrival")',
+        'await toggle("Searchable options > Signature required", true)',
+      ].join("\n")
+    )
+    expect(result.error).toBeUndefined()
+    expect(await state(page)).toMatchObject({ options: ["Leave at door"], searchOptions: ["Call on arrival", "Signature required"] })
+    const undone = await page.evaluate(() => (window as unknown as { __agent: { undo(): Promise<UndoResult> } }).__agent.undo())
+    expect(undone.skipped).toEqual([])
+    expect(undone.undone).toHaveLength(4)
+    expect(await state(page)).toMatchObject({ options: ["Ring the bell"], searchOptions: [] })
+    expect(await openLists(page)).toBe(0)
+  })
+
   test("see_screen lists each select's options and a MultiSelect's chosen values, without moving focus", async ({ page }) => {
     const screen = await call<ScreenResult>(page, "see_screen")
     const lines = screen.controls.join("\n")
@@ -71,6 +90,19 @@ test.describe("stock Mantine selects and pagination", () => {
     const result = await run(page, 'await fill("Typed language", "E")')
     expect(result.error?.message).toContain('"E" fits 2 options')
     await expect(page.getByRole("combobox", { name: "Typed language", exact: true })).toHaveValue("English")
+    expect(await openLists(page)).toBe(0)
+  })
+
+  test("a fill on a searchable Select that matches no option fails and keeps the value, while an Autocomplete takes free text", async ({ page }) => {
+    const result = await run(page, 'await fill("Typed language", "Klingon")')
+    expect(result.ok).toBe(false)
+    expect(result.error?.message).toContain('there is no option "Klingon"')
+    expect(result.error?.message).toContain("Its options, closest first:")
+    await expect(page.getByRole("combobox", { name: "Typed language", exact: true })).toHaveValue("English")
+    expect(await state(page)).toMatchObject({ typedLanguage: "English" })
+    const free = await run(page, 'await fill("City", "Lisbon")')
+    expect(free.error).toBeUndefined()
+    await expect(page.getByRole("textbox", { name: "City", exact: true }).or(page.getByRole("combobox", { name: "City", exact: true }))).toHaveValue("Lisbon")
     expect(await openLists(page)).toBe(0)
   })
 

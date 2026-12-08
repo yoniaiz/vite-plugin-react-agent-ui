@@ -5,6 +5,7 @@
 | [`agent`](agent/README.md) | UI SDK's agent benchmark (React rows), with our bridge's rows beside the baseline. |
 | [`cross-screen`](cross-screen/RESULTS.md) | One task across two screens of the demo app, neither opened yet. |
 | [`real-apps`](real-apps/README.md) | The fixed task set on Actual Budget, shadcn-admin and Posters Galore. |
+| [`patterns`](patterns/README.md) | Every screen of `apps/pattern-lab`: advanced UI patterns (selects, tables, dates, menus, drag and drop, frames and more), with probes and one agent run per pattern (task 34). |
 | [`component-names`](component-names/RESULTS.md) | Three tasks on a fixture invoice editor where look-alike controls sit in different components (task 28's A/B). |
 
 ## Agent regression check

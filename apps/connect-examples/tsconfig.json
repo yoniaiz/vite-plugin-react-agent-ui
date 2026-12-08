@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": { "types": ["vite/client", "node"] },
-  "include": ["*/src", "shared", "server", "vite.config.ts", "browser-agent"]
+  "include": ["*/main.tsx", "*/*/main.tsx", "shared", "server", "vite.config.ts", "browser-agent"]
 }

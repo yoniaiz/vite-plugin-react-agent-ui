@@ -19,7 +19,7 @@ pnpm test                                        # unit tests (Vitest)
 pnpm -r --if-present test:browser                # browser tests of the packages (Playwright, Chromium)
 pnpm --filter @agent-ui/vite-plugin test         # the plugin's Vitest and Playwright suites
 pnpm e2e                                         # root smoke test
-pnpm --filter demo e2e                           # the demo app with the plugin
+pnpm --filter demo build && pnpm --filter demo e2e   # the demo app with the plugin (one test checks the production build)
 pnpm --filter agent-benchmark e2e                # the benchmark screens and the production-build check
 pnpm --filter cross-screen-benchmark e2e
 ```
@@ -43,6 +43,6 @@ Benchmark runs call a model through the Claude Code CLI and cost money: `pnpm be
 
 - One change per pull request, with the tests that show it.
 - Say which benchmark you ran, if any, and link its results folder.
-- Security issues: see [SECURITY.md](SECURITY.md), not a public issue.
+- Security issues: open an issue.
 
 By contributing you agree that your contribution is licensed under the [MIT License](LICENSE).

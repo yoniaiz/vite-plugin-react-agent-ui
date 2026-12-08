@@ -500,17 +500,19 @@ function tookPick(control: Control, picked: string, text: string) {
 async function typeAndPick(control: Control, text: string, mustPick: boolean): Promise<Picked | Miss | null> {
   const { el } = control
   const was = valueOf(control)
+  const listed = listedOptions(el) !== null
   await user().clear(el)
   if (text !== "") await user().type(el, typed(text), { skipClick: true })
   await settle()
   const loaded = await optionsDue(control)
   let options = optionsFor(control)
   if (!options.length && mustPick && (await open(control))) options = optionsFor(control)
-  if (!options.length && loaded && !mustPick) {
+  if (!options.length && !mustPick) {
     await close(control)
-    return { ok: true, did: `typed ${quote(text)}, but its suggestions offered no option for it, so none was picked` }
+    if (listed && (await dropsUnlisted(control, text))) return noOption(control, text)
+    return loaded ? { ok: true, did: `typed ${quote(text)}, but its suggestions offered no option for it, so none was picked` } : null
   }
-  if (!options.length) return mustPick ? noOption(control, text) : null
+  if (!options.length) return noOption(control, text)
   const named = options.map((option) => ({ el: option, name: nameOf(option) })).filter((option) => option.name)
   const exact = named.filter((option) => sameWords(option.name, text))
   const start = words(text).join(" ")
@@ -544,6 +546,14 @@ async function pickFromList(control: Control, label: string): Promise<Picked | M
     return { ok: false, message: `choosing ${quote(label)} in ${quote(control.name)} didn't take: it reads ${show(after)}` }
   }
   return { ok: true, did: `chose ${quote(sameWords(option.name, label) ? label : option.name)}` }
+}
+
+async function dropsUnlisted(control: Control, text: string) {
+  const { el } = control
+  if (document.activeElement !== el) return false
+  el.blur()
+  await settle()
+  return el.isConnected && String(valueOf(fresh(control)) ?? "") !== text
 }
 
 async function fill(control: Control, value: string): Promise<Outcome> {

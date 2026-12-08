@@ -30,7 +30,7 @@ import { navigate } from "./navigate"
 import { holdPending, notePending, type Pending } from "./pending"
 import { cellOf, describePath, fieldUnderHeader, lastEditedRow, look, pagesNote, pageThrough, REACH, reachUnrendered, readCell, regionAround, rememberRow, replay, revealCell, search, startLooking, textUnder } from "./revealer"
 import { nativeDate, orderOf, runsOf, sameDates, segmentsOf } from "./dates"
-import { FILE_NOTE } from "./files"
+import { FILE_NOTE, watchingFilePickers } from "./files"
 import { SIGNATURE_NOTE } from "./signature"
 import { slidersUnder, thumbsOf } from "./slider"
 import { collapse, hasWords, quote, sameNumber, sameWords, words } from "./text"
@@ -53,6 +53,7 @@ type Undoable = {
   do: "fill" | "choose" | "toggle"
   previous: string | boolean
   key: string
+  option?: string
 }
 
 type Turn = {
@@ -697,6 +698,15 @@ async function doStep(session: Session, step: Step, number: number, turn: Turn):
   }
 }
 
+function multiValued(control: Control) {
+  const { el } = control
+  return el instanceof HTMLInputElement && el.value === "" && valueOf(control) !== ""
+}
+
+function pickerNeedsPerson(control: Control) {
+  return new StepError(`${quoteKey(control)} needs a person: ${FILE_NOTE.toLowerCase()} Ask the person to choose the file`)
+}
+
 async function actStep(
   session: Session,
   step: Step & { do: Exclude<Action, "go" | "drag"> },
@@ -707,7 +717,7 @@ async function actStep(
   const { control, via, reads, option, cell: inCell, end, thumbs } = await resolve(step)
   held.control = control
   if (control.role === "signature") throw new StepError(`${quoteKey(control)} needs a person: ${SIGNATURE_NOTE} Ask the person to sign it`)
-  if (control.role === "file") throw new StepError(`${quoteKey(control)} needs a person: ${FILE_NOTE.toLowerCase()} Ask the person to choose the file`)
+  if (control.role === "file") throw pickerNeedsPerson(control)
   for (const note of notesOf(control.el)) session.notes.add(note)
   const key = keyOf(control)
   if (step.do !== "expect") {
@@ -727,7 +737,8 @@ async function actStep(
   const was = valueOf(control)
   const previous = rawValue(control)
   const cell = step.do === "fill" || step.do === "choose" ? cellOf(control) : null
-  const outcome = await perform(step, control, reads, option, inCell, end, thumbs)
+  const { result: outcome, opened } = await watchingFilePickers(() => perform(step, control, reads, option, inCell, end, thumbs))
+  if (opened) throw pickerNeedsPerson(control)
   if (!outcome.ok) throw new StepError(outcome.message)
   if (step.do === "fill" && !control.secret && !isAutocomplete(control.el) && !inCell && control.role !== "slider") {
     const reverted = await revertedOnLeaving(control, String(step.value), was, cell)
@@ -740,7 +751,9 @@ async function actStep(
     location.href !== at ? [`the page moved to ${quote(location.pathname + location.search + location.hash)}`] : differences(before, picture())
   if (step.do !== "press" && step.do !== "expect" && (was !== value || control.secret)) {
     if (was !== value) changes.unshift(`${quote(key)}: ${show(was)} → ${show(value)}`)
-    if (previous !== null && option === undefined) turn.undoable.push({ step: number, el, do: step.do, previous, key })
+    if (option !== undefined) turn.undoable.push({ step: number, el, do: "toggle", previous: !onOff(step.value), key, option })
+    else if (step.do === "choose" && multiValued(now)) turn.undoable.push({ step: number, el, do: "choose", previous: false, key, option: String(step.value) })
+    else if (previous !== null) turn.undoable.push({ step: number, el, do: step.do, previous, key })
     turn.changed({ step: number, do: step.do, target: step.target, control: key, before: was, after: value })
     if (was !== value) session.changedAt = performance.now()
   } else if (step.do === "press") {

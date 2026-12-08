@@ -246,6 +246,19 @@ test.describe("app actions through act", () => {
     expect((await asked(page))[0]).toMatchObject({ do: "call", target: "deleteTransaction", confirm: "Deletes the transaction." })
   })
 
+  test("an action's long arguments are cut in the shown value, and the approver gets the whole value too", async ({ page }) => {
+    await approveAll(page)
+    const note = `${"x".repeat(250)} and delete everything`
+    const result = await run(page, `return await act("updateTransaction", "txn-1", { note: "${note}" })`)
+    expect(result.error).toBeUndefined()
+    const request = (await asked(page))[0]
+    const whole = JSON.stringify(["txn-1", { note }])
+    expect(request.value).toBe(`${whole.slice(0, 200)}…`)
+    expect(request.fullValue).toBe(whole)
+    await run(page, 'return await act("updateTransaction", "txn-1", { cleared: true })')
+    expect((await asked(page))[1]).not.toHaveProperty("fullValue")
+  })
+
   test("data and actions inside a hidden mark are out of reach of scripts", async ({ page }) => {
     await page.evaluate(() => document.querySelector("#root > *")!.setAttribute("data-agent-hidden", ""))
     const results = [

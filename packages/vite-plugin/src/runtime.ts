@@ -13,4 +13,4 @@ const bridge = (window.agentUI ??= createBridge({
   appMap: appMap ? () => import("virtual:agent-ui/app-map").then((module) => module.default) : null,
 }))
 
-import.meta.hot?.on("agent-ui:app-map", (map: AppMapData) => bridge.setAppMap(map))
+import.meta.hot?.on("agent-ui:app-map", (map: AppMapData) => bridge.setAppMap(map.screens.length > 0 ? map : null))

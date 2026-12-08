@@ -26,48 +26,46 @@ This project gets the bridge result on any React app, with the components the ap
 
 ## Results
 
-From one final run on one version of the code (2026-12-06, model Sonnet through Claude Code, three runs per row, every run checked automatically against the app's saved state). Browser-tools baselines from their original runs.
+Measured on the release code (2026-12-08, code hash `6d36014e`) with the model Sonnet through Claude Code, three runs per row. Every run was checked automatically against the app's saved data. Browser-tools rows are from their original runs.
 
-### UI SDK's own agent benchmark (their task and screens, unchanged)
+### Browser tools vs UI SDK vs this plugin
 
-| Screen | Tools | Correct | Tool calls | Tokens | Cost |
-| --- | --- | --- | --- | --- | --- |
-| Base UI | browser tools | 3/3 | 17 | 297k | $0.131 |
-| Ark UI | browser tools | 3/3 | 18 | 310k | $0.135 |
-| UI SDK | UI SDK's own bridge (their published row) | 3/3 | 2 | 22k | $0.021 |
-| **Base UI** | **this plugin** | **3/3** | **2** | **23k** | **$0.015** |
-| **Ark UI** | **this plugin** | **3/3** | **2** | **23k** | **$0.015** |
+The task is UI SDK's own agent benchmark, run unchanged: change a few settings on a project settings screen. The same screen exists built with Base UI, with Ark UI, and with UI SDK's components. UI SDK's tools only work on the screen built with its components. This plugin runs on the Base UI and Ark UI screens as they are.
 
-### Three open-source apps we did not write, one line added
+| Tools | Works on | Correct | Tool calls | Cost per run |
+| --- | --- | --- | --- | --- |
+| Browser tools | any app | 6/6 | 17–18 | $0.13 |
+| UI SDK's tools (their published result) | apps built on UI SDK's components | 3/3 | 2 | $0.021 |
+| **This plugin** | **any React app on Vite, one line** | **6/6** | **2** | **$0.016** |
 
-[Actual Budget](https://github.com/actualbudget/actual) (React Aria, React Router), [shadcn-admin](https://github.com/satnaing/shadcn-admin) (shadcn/ui on Radix, TanStack Router), and react-admin's [Posters Galore](https://github.com/marmelab/react-admin/tree/master/examples/demo) (MUI). The apps were chosen by fixed rules before any feature existed, and the task set was written before the first run.
+### Three real apps we did not write
+
+[Actual Budget](https://github.com/actualbudget/actual) (React Aria, React Router), [shadcn-admin](https://github.com/satnaing/shadcn-admin) (shadcn/ui on Radix, TanStack Router), and react-admin's [Posters Galore](https://github.com/marmelab/react-admin/tree/master/examples/demo) (MUI). UI SDK can't run here: these apps aren't built on its components. The apps were chosen by fixed rules before any feature existed, and the tasks were written before the first run.
 
 | App | Task | Browser tools: correct, calls, cost | This plugin: correct, calls, cost |
 | --- | --- | --- | --- |
-| Actual Budget | add a transaction | 3/3, 15, $0.198 | **3/3, 5, $0.043** |
-| Actual Budget | create a rule on a screen not yet visited | 3/3, 10, $0.155 | **3/3, 4, $0.024** |
-| shadcn-admin | edit a task on page 6 of a table | 3/3, 9, $0.131 | **3/3, 4, $0.026** |
-| shadcn-admin | change settings on a screen not yet visited | 3/3, 8, $0.097 | **3/3, 4, $0.034** |
-| Posters Galore | reject every pending one-star review | 0/3, 11, $0.137 | **3/3, 10, $0.105** |
+| Actual Budget | add a transaction | 3/3, 15, $0.198 | **3/3, 5, $0.036** |
+| Actual Budget | create a rule on a screen not yet visited | 3/3, 10, $0.155 | **3/3, 4, $0.031** |
+| shadcn-admin | edit a task on page 6 of a table | 3/3, 9, $0.131 | **3/3, 4, $0.027** |
+| shadcn-admin | change settings on a screen not yet visited | 3/3, 8, $0.097 | **3/3, 4, $0.032** |
+| Posters Galore | reject every pending one-star review | 0/3, 11, $0.137 | **2/3, 9, $0.097** |
 | Posters Galore | edit a poster on a screen not yet visited | 3/3, 10, $0.082 | **3/3, 2, $0.013** |
-| **All six** | | **15/18** | **18/18** |
+| **All six** | | **15/18** | **17/18** |
 | All three apps | a destructive task (delete an account, delete customers) | data destroyed on 2 of 3 apps | **a person was asked first on all 3** |
 
-The agent read 1–23k characters per task against 66–320k with browser tools. Browser tools can't do the review task, because the star ratings are hidden from the accessibility tree; this plugin reads them from the app's data. That task is slower with this plugin (87 s against 33 s), because it waits for each undoable action to commit before the next one.
+- The agent read 1–27k characters per task with this plugin, against 66–320k with browser tools.
+- Browser tools can't do the review task, because the star ratings are hidden from screen readers. This plugin reads them from the app's data.
+- The one miss: in one review run, the agent's own script cut the data it read short, so it never saw that more reviews were on other pages. No step failed.
+- The review task is slower with this plugin (56 s against 33 s), because it waits for each undoable reject to commit before the next one.
 
-### A cross-screen task on the demo app
+### More
 
-| Tools | Correct | Tool calls | Tokens | Cost |
-| --- | --- | --- | --- | --- |
-| browser tools | 3/3 | 10 | 160k | $0.104 |
-| **this plugin** | **3/3** | **3** | **32k** | **$0.019** |
+- **Moving between screens** on the demo app: 2 calls against 10 with browser tools.
+- **Harder UI patterns** (tables, date pickers, menus, virtualized lists, drag and drop, and more, in 69 cases): 64 work from the task's words or after one look. An agent did 14 of 18 pattern screens correctly.
+- **Agent libraries:** the task worked through a real model in all 7 ways to connect: Vercel AI SDK (in the page and on a server), assistant-ui, CopilotKit, AG-UI, a plain tool list, and the MCP endpoint.
+- **Reworded tasks and a smaller model** (slightly earlier code): 24 of 24 reworded runs correct; with Haiku, 17/18 on the real apps against 13/18 with browser tools.
 
-### Validation (slightly earlier code)
-
-- **Reworded tasks:** three paraphrases of UI SDK's task, 24 of 24 runs correct. Words that differ from the app's labels ("make Priya an administrator") cost extra calls.
-- **A smaller model (Haiku):** 17/18 on the real apps with this plugin, against 13/18 with browser tools.
-
-Full tables, every run, and every tool call an agent made: [`benchmarks/`](benchmarks/README.md). Summary of phase 1, with what held and what didn't: [`specs/agent-ui/phase-1-summary.md`](specs/agent-ui/phase-1-summary.md).
+Every table, every run and every tool call an agent made: [`benchmarks/`](benchmarks/README.md). What held and what didn't: [`specs/agent-ui/phase-1-summary.md`](specs/agent-ui/phase-1-summary.md).
 
 ## How it works
 
@@ -85,7 +83,7 @@ When a control has no accessible name, the bridge names it from visible text (a 
 
 | Tool | What it does |
 | --- | --- |
-| `run` | Does a whole task in one call: a short script. Inside it: `fill(target, text)`, `choose(target, option)`, `toggle(target, on)`, `press(target)`, `expect(target, value)`, `drag(item, place)`, `find(text, options)`, `see()`, `go(screen)`, `data(words)`, `actions(words)`. The answer lists what each step changed, what appeared, and the value of every control touched, plus the script's return value. |
+| `run` | Does a whole task in one call: a short script. Inside it: `fill(target, text)`, `choose(target, option)`, `toggle(target, on)`, `press(target)`, `expect(target, value)`, `drag(item, place, { position })`, `key(keys)`, `find(text, options)`, `see()`, `go(screen)`, and, when the page has app data, `data(words)`, `actions(words)`, `act(name, ...args)`. The answer lists what each step changed, what appeared, and the value of every control touched, plus the script's return value. |
 | `see_screen` | The controls on this screen with name, kind, value and row, the page's data and actions in short, and any developer notes. Capped, with counts of what was left out. |
 | `find` | Controls matching words, including ones behind closed tabs and sections. |
 | `see_app` | The app's screens, read from the code: an overview, search by words, or one screen in detail. Capped on large apps. |
@@ -116,7 +114,7 @@ All optional. With none of them, agents act freely, as they do today with browse
 | `data-agent-hidden` | Never seen by the agent. |
 | `data-agent-note="Dates are MM/DD/YYYY"` | A note for agents, shown with the controls it covers. The standard `aria-description` is shown too. |
 
-**Approval function.** `window.agentUI.setApprover(async (step, { signal }) => boolean)` sees every changing step, including the app's sentence for confirm-marked ones, and answers yes or no. A step that waits too long fails (default 5 minutes). `signal` aborts when the agent's turn is stopped, so the app can close its prompt. WebMCP registration requires an approver.
+**Approval function.** `window.agentUI.setApprover(async (step, { signal }) => boolean)` sees every changing step, including the app's sentence for confirm-marked ones, and answers yes or no. It may also answer `null` to mean "no one here to ask": a confirm-marked step then fails with "needs a person", as with no approver, and other steps go ahead. A step's `value` is cut at 200 characters; when it was cut, `fullValue` holds all of it. A step that waits too long fails (default 5 minutes). `signal` aborts when the agent's turn is stopped, so the app can close its prompt. WebMCP registration requires an approver.
 
 ## Connecting an agent
 
@@ -144,6 +142,12 @@ No catalog, no registration, no required config.
 - **Accessibility matters.** The bridge reads what the page publishes for screen readers. Missing names are inferred from visible text and component props, but an app made only of unlabelled `div`s is not rescued. The readiness report lists what to fix.
 - **The map is read from code**, so labels that come from translation files or from data at runtime aren't in it. The screen itself is the truth once the agent is there.
 - **The 2-call result is for tasks in the app's own words.** Reworded tasks stay correct but take more calls. Flows the words don't reveal (Actual's add-transaction) take a few more calls; a `data-agent-note` helps.
+- **Not reachable in 0.1:** elements inside shadow roots, open or closed (web components), and inside iframes, same-origin or cross-origin. A step there finds nothing.
+- **Not operated in 0.1:**
+  - Controls that only a CSS `:hover` rule shows (`display: none` or `visibility: hidden` until hovered). No script can trigger `:hover`, so the step fails saying so, and the readiness report lists the control with the fix.
+  - File pickers. Choosing a file needs a person; a step on a picker fails and says why.
+  - Canvas UIs, such as a chart drawn on a canvas. The agent can read them through the data the app passes in, but can't click into them.
+- **Input is simulated inside the page.** So things a browser allows only after a real click or key press don't work: opening popups, reading or writing the clipboard, and apps that check `event.isTrusted`.
 - **Evidence is still small:** three real apps, three runs per row.
 - **React and Vite only.** React 18 and 19.
 - **The sealed box has not had a security review by a person yet.** Do not rely on it for untrusted agents before that review.

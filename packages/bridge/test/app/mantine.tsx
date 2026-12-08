@@ -1,5 +1,5 @@
 import "@mantine/core/styles.css"
-import { MantineProvider, MultiSelect, Pagination, Select, Table, Button } from "@mantine/core"
+import { Autocomplete, MantineProvider, MultiSelect, Pagination, Select, Table, Button } from "@mantine/core"
 import * as React from "react"
 import { createRoot } from "react-dom/client"
 
@@ -94,6 +94,7 @@ function Screen() {
       <Select label="Log level" data={["Errors", "Warnings", "Info", "Verbose"]} value={level} onChange={setLevel} />
       <MultiSelect label="Delivery options" data={OPTIONS} value={options} onChange={setOptions} />
       <MultiSelect label="Searchable options" searchable data={OPTIONS} value={searchOptions} onChange={setSearchOptions} />
+      <Autocomplete label="City" data={["Berlin", "Paris", "Rome"]} />
       <TimeZone />
       <label>
         Region

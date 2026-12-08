@@ -38,4 +38,24 @@ function filePickers(scope: Element = document.body) {
   return pickers
 }
 
-export { FILE_NOTE, filePickers }
+async function watchingFilePickers<T>(work: () => Promise<T>): Promise<{ result: T; opened: boolean }> {
+  const proto = HTMLInputElement.prototype
+  const { click, showPicker } = proto
+  let opened = false
+  proto.click = function (this: HTMLInputElement) {
+    if (this.type === "file") opened = true
+    else click.call(this)
+  }
+  proto.showPicker = function (this: HTMLInputElement) {
+    if (this.type === "file") opened = true
+    else showPicker.call(this)
+  }
+  try {
+    return { result: await work(), opened }
+  } finally {
+    proto.click = click
+    proto.showPicker = showPicker
+  }
+}
+
+export { FILE_NOTE, filePickers, watchingFilePickers }

@@ -22,6 +22,8 @@ test.describe("file upload", () => {
     `await press("Drag files here, or click to choose files")`,
     `await fill("Contract", "report.csv")`,
     `await press("Choose file")`,
+    `await press("Browse")`,
+    `await press("Pick a photo")`,
   ]) {
     test(`${script} fails with why a person has to choose the file`, async ({ page }) => {
       const result = await run(page, script)

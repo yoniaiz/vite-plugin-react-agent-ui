@@ -49,6 +49,7 @@ jobs:
       - name: Browser tests (root, demo app, benchmark screens)
         run: |
           pnpm e2e
+          pnpm --filter demo build
           pnpm --filter demo e2e
           pnpm --filter agent-benchmark e2e
           pnpm --filter cross-screen-benchmark e2e

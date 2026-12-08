@@ -34,12 +34,6 @@ type Approvals = {
   subscribe(listener: () => void): () => void
 }
 
-declare global {
-  interface Window {
-    agentUI?: unknown
-  }
-}
-
 const MISSING =
   "No agent tools on this page: window.agentUI is missing. Add agentUI() from @agent-ui/vite-plugin to the Vite config's plugins."
 const WEBMCP_SOURCE = "webmcp"
@@ -47,7 +41,7 @@ const WEBMCP_SOURCE = "webmcp"
 let routed: { asks: Map<string, Ask>; order: Map<string, string[]> } | null = null
 
 function agentUI(bridge?: AgentUIBridge): AgentUIBridge {
-  const found = bridge ?? (typeof window === "undefined" ? undefined : (window.agentUI as AgentUIBridge | undefined))
+  const found = bridge ?? (typeof window === "undefined" ? undefined : (window as { agentUI?: AgentUIBridge }).agentUI)
   if (!found || typeof found.call !== "function") throw new Error(MISSING)
   return found
 }
@@ -62,7 +56,7 @@ function route(bridge: AgentUIBridge, source: string, ask: Ask) {
     routed = state
     bridge.setApprover((request, { signal }) => {
       const own = state.asks.get(request.source)
-      if (!own) return request.source !== WEBMCP_SOURCE && !request.confirm
+      if (!own) return request.source === WEBMCP_SOURCE ? false : request.confirm ? null : true
       if (!request.confirm) return true
       return own(request, state.order.get(request.source)?.[0], signal)
     })

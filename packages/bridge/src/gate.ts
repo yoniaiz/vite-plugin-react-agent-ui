@@ -19,12 +19,14 @@ function messageOf(error: unknown) {
   return String((error as Error)?.message ?? error)
 }
 
+function unattended(request: Omit<ApprovalRequest, "tool" | "source">) {
+  return request.confirm === undefined ? null : `needs a person: ${request.confirm} Ask the person to do this step`
+}
+
 async function pass(gate: Gate, request: Omit<ApprovalRequest, "tool" | "source">): Promise<string | null> {
   if (gate.signal.aborted) return STOPPED
   const { approve } = gate
-  if (!approve) {
-    return request.confirm === undefined ? null : `needs a person: ${request.confirm} Ask the person to do this step`
-  }
+  if (!approve) return unattended(request)
   const prompt = new AbortController()
   let timer: ReturnType<typeof setTimeout> | undefined
   let stop: (() => void) | undefined
@@ -42,7 +44,7 @@ async function pass(gate: Gate, request: Omit<ApprovalRequest, "tool" | "source"
   const answered = Promise.resolve()
     .then(() => approve({ ...request, tool: gate.tool, source: gate.source }, { signal: prompt.signal }))
     .then(
-      (yes) => (yes === true ? null : "the person said no"),
+      (yes) => (yes === true ? null : yes === null ? unattended(request) : "the person said no"),
       (error) => (prompt.signal.aborted ? STOPPED : `the approval check failed: ${messageOf(error)}`)
     )
   try {

@@ -1,0 +1,130 @@
+{
+  "pattern": 3,
+  "patternName": "Date and time pickers",
+  "screen": "dates-mui",
+  "library": "MUI X Date Pickers 9",
+  "task": "Set Start date to 2027-03-15. Set Delivery date to 2027-01-20. Set Meeting time to 2:30 PM.",
+  "calls": 2,
+  "chars": 1135,
+  "done": true,
+  "seconds": 8.907,
+  "tokens": 23616,
+  "cost": 0.030418200000000003,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "The task succeeded. I made 2 tool calls, plus the `done` call.\n\nThe fields now read Start date 03/15/2027, Delivery date 01/20/2027 and Meeting time 02:30 PM. I checked each one after filling it. My script also tried to press \"Save\", but the page has no such button, so that step failed. I didn't look for another way to save, so I can't say whether the values are stored or only sit in the form.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 3,
+  "refusals": 0,
+  "checks": {
+    "typed-segmented": true,
+    "calendar-only": true,
+    "time": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 4547,
+    "stop_reason": "end_turn",
+    "session_id": "1f67e12d-430c-494c-91e1-d76dfc08a54c",
+    "total_cost_usd": 0.030418200000000003,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 5899,
+      "cache_read_input_tokens": 17202,
+      "output_tokens": 509,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5899,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 137,
+          "cache_read_input_tokens": 7920,
+          "cache_creation_input_tokens": 155,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 155
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 509,
+        "cacheReadInputTokens": 17202,
+        "cacheCreationInputTokens": 5899,
+        "webSearchRequests": 0,
+        "costUSD": 0.030418200000000003,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 5899,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The task succeeded. I made 2 tool calls, plus the `done` call.\n\nThe fields now read Start date 03/15/2027, Delivery date 01/20/2027 and Meeting time 02:30 PM. I checked each one after filling it. My script also tried to press \"Save\", but the page has no such button, so that step failed. I didn't look for another way to save, so I can't say whether the values are stored or only sit in the form.",
+    "ttft_ms": 2139,
+    "type": "result",
+    "duration_ms": 7906,
+    "uuid": "8846f86b-a792-460e-a558-5ca36e08d244",
+    "ttft_stream_ms": 1106,
+    "time_to_request_ms": 450,
+    "first_content_frame_ms": 1106,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

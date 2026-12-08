@@ -1,0 +1,131 @@
+{
+  "pattern": 1,
+  "patternName": "Selects and comboboxes",
+  "screen": "selects-mui",
+  "library": "MUI 9",
+  "task": "Set Plan to Team. Set Country to Portugal. Set Assignee to Grace Hopper. Set Ledger account to Account 1542.",
+  "calls": 3,
+  "chars": 2258,
+  "done": true,
+  "seconds": 12.109,
+  "tokens": 33082,
+  "cost": 0.0354678,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "message": "Succeeded, with one caveat: the page has no Save button. I used 3 tool calls before `done`, which makes 4 with it.\n\nAll four fields were set and checked: Plan is Team, Country is Portugal, Assignee is Grace Hopper, and Ledger account is Account 1542. My script tried to press \"Save\" and failed because nothing on the page has that name. The screen shows only the four selects with their Open and Clear buttons. I assumed the changes apply as you make them. I didn't confirm that anything was stored.",
+  "error": null,
+  "correct": "yes",
+  "failed": [],
+  "changes": 4,
+  "refusals": 0,
+  "checks": {
+    "read-only": true,
+    "searchable": true,
+    "async": true,
+    "virtualized": true
+  },
+  "pageErrors": [],
+  "cli": {
+    "duration_api_ms": 6310,
+    "stop_reason": "end_turn",
+    "session_id": "f340bad3-5b01-4fea-8399-4f32e8404499",
+    "total_cost_usd": 0.0354678,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 6516,
+      "cache_read_input_tokens": 25878,
+      "output_tokens": 680,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6516,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 171,
+          "cache_read_input_tokens": 8545,
+          "cache_creation_input_tokens": 147,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 147
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 680,
+        "cacheReadInputTokens": 25878,
+        "cacheCreationInputTokens": 6516,
+        "webSearchRequests": 0,
+        "costUSD": 0.0354678,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 6516,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Succeeded, with one caveat: the page has no Save button. I used 3 tool calls before `done`, which makes 4 with it.\n\nAll four fields were set and checked: Plan is Team, Country is Portugal, Assignee is Grace Hopper, and Ledger account is Account 1542. My script tried to press \"Save\" and failed because nothing on the page has that name. The screen shows only the four selects with their Open and Clear buttons. I assumed the changes apply as you make them. I didn't confirm that anything was stored.",
+    "ttft_ms": 2170,
+    "type": "result",
+    "duration_ms": 11101,
+    "uuid": "2962dacd-9f22-4187-a92e-790d4d42ba98",
+    "ttft_stream_ms": 998,
+    "time_to_request_ms": 304,
+    "first_content_frame_ms": 998,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-14T04:29:30.424Z"
+  }
+}

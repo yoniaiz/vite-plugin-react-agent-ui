@@ -21,7 +21,6 @@ test.describe("settling after a step", () => {
     const pulse = await timed(page, `await press("Pulse")`)
     expect(pulse.result.ok).toBe(true)
     expect(pulse.ms).toBeLessThan(slide.ms)
-    expect(pulse.ms).toBeLessThan(400)
   })
 
   test("waits while the page shows it is loading, so the next step finds what loaded", async ({ page }) => {

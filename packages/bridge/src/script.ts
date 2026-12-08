@@ -14,6 +14,7 @@ const PAGE_CALLS = 100
 const RUN_TIME_MS = 60_000
 const RETURN_CAP = 4_000
 const VALUES_CAP = 100_000
+const CALL_VALUE_SHOWN = 200
 const PAGE = "__page"
 const ACTING: readonly Action[] = ["fill", "choose", "toggle", "press", "expect", "go"]
 const LIVE = ["data", "actions", "act"] as const
@@ -129,7 +130,8 @@ function callRequest(action: LiveAction, step: number, args: unknown[]) {
     step,
     do: "call" as const,
     target: action.name,
-    value: value.length > 200 ? `${value.slice(0, 200)}…` : value,
+    value: value.length > CALL_VALUE_SHOWN ? `${value.slice(0, CALL_VALUE_SHOWN)}…` : value,
+    ...(value.length > CALL_VALUE_SHOWN ? { fullValue: value } : {}),
     control: `action ${action.name}(${action.params}) from ${action.file}`,
     ...(action.confirm !== undefined ? { confirm: action.confirm } : {}),
   }

@@ -7,7 +7,7 @@ import { build, createServer, preview, type PreviewServer, type ViteDevServer } 
 import type { SeeAppResult } from "@agent-ui/types"
 import agentUI from "../../src/index.ts"
 
-type Probe = Window & { agentUI: { call(name: string, input?: unknown): Promise<unknown> }; __marker?: string }
+type Probe = Window & { agentUI: { call(name: string, input?: unknown): Promise<unknown>; tools: { name: string }[] }; __marker?: string }
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const demo = path.resolve(here, "../../../../apps/demo")
@@ -131,6 +131,19 @@ test.describe("the dev server", () => {
       .toBe('/settings/notifications NotificationSettings: switch "Quarterly report" in Email; switch "Quarterly report" in Slack. Go: go("/settings/notifications")')
     expect(await page.evaluate(() => (window as unknown as Probe).__marker)).toBe("kept")
     expect(server.httpServer?.listening).toBe(true)
+  })
+
+  test("a map update with no screens takes see_app away instead of listing an empty map", async ({ page }) => {
+    await opened(page, `http://localhost:${ports.dev}/`)
+    await page.waitForLoadState("networkidle")
+    const names = () => page.evaluate(() => (window as unknown as Probe).agentUI.tools.map((tool) => tool.name))
+    expect(await names()).toContain("see_app")
+    server.ws.send({
+      type: "custom",
+      event: "agent-ui:app-map",
+      data: { note: "", routers: [], base: "/", screens: [], unseen: { routes: 0, translated: 0, dynamic: 0 } },
+    })
+    await expect.poll(names).not.toContain("see_app")
   })
 
   // Rendering is phase 2 and not wired in: see specs/agent-ui/phase-2-rendering.md.

@@ -136,11 +136,12 @@ type ApprovalRequest = {
   do: Action | "call" | "key"
   target: string
   value?: Value
+  fullValue?: string
   control: string
   confirm?: string
 }
 
-type Approve = (request: ApprovalRequest, options: { signal: AbortSignal }) => boolean | Promise<boolean>
+type Approve = (request: ApprovalRequest, options: { signal: AbortSignal }) => boolean | null | Promise<boolean | null>
 
 type AgentChange = {
   call: number

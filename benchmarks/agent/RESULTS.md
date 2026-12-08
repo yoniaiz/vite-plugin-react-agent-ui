@@ -1,5 +1,27 @@
 # Results
 
+## Release run, 2026-12-08 (code hash 6d36014e)
+
+Task 43. One run of every benchmark on the frozen 0.1.0 release code, with nothing changed. These are the numbers to quote for the release.
+
+| | |
+| --- | --- |
+| Code | `packages/*/src`, 112 files. `find packages/*/src -type f \| sort \| xargs shasum \| shasum` gives `6d36014ebb6289db04a15d900a20cb134efff4ae`, the same before and after the runs. Sizes and per-file hashes are in [`../results/2026-12-08-43-release/code-version.txt`](../results/2026-12-08-43-release/code-version.txt) |
+| Command | `node harness/bench.mjs --framework react-bridge-run --runs 3 --headless --model sonnet --out <abs path>/results/2026-12-08-43-release`, run in this folder under the `bench` lock, with the session environment unset |
+| Model | every run reports `claude-sonnet-5-5`; CLI 2.1.339 |
+| Task | the original settings task |
+| Raw results | [`results/2026-12-08-43-release/`](results/2026-12-08-43-release/) |
+| Spent | $0.144 for the 6 runs, plus $0.081 for the start-up check |
+
+| Library | Tools | Tool calls | Text read | Time | Tokens | Cost | Correct |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Base UI | Browser (2026-12-05 baseline below) | 17 | 41.0k | 28 s | 297.0k | $0.131 | 3/3 |
+| Base UI | **Bridge through `run`** | **2** | **2.9k** | **10 s** | **24.0k** | **$0.017** | **3/3** |
+| Ark UI | Browser (2026-12-05 baseline below) | 18 | 38.7k | 33 s | 309.5k | $0.135 | 3/3 |
+| Ark UI | **Bridge through `run`** | **2** | **1.9k** | **10 s** | **23.3k** | **$0.015** | **3/3** |
+
+Medians of three runs; calls include `done`. Every run took 2 calls on both rows: one `run` with the whole task, then `done`. Text read is 1.9k or 2.9k per run. The extra 1k is the model's choice: in three of the six runs it ended its script with `return await see()`. The first run of each row cost $0.041, because it wrote the prompt cache. The browser rows were not rerun, because they don't use our code.
+
 ## Phase 1 final run, 2026-12-06 (code hash a25c356e)
 
 Task 23. One run of every benchmark on one version of the code, with nothing changed. These are the numbers to quote for phase 1.

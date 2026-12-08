@@ -1,6 +1,6 @@
 # Phase 1 summary: operating and navigating any React app, out of the box
 
-All numbers in "Results" sections 1–3 come from one final run (task 23, 2026-12-06) on one version of the code, `packages/*/src` hash `a25c356e`, model Sonnet (`claude-sonnet-5-5`), three runs per row. Browser-tools baselines come from their original runs (they don't depend on our code). Section 4 is a validation run on slightly earlier code, labelled as such.
+All numbers in "Results" sections 1–3 come from the release run (task 43, 2026-12-08) on the release code, `packages/*/src` hash `6d36014e`, model Sonnet (`claude-sonnet-5-5`), three runs per row. Browser-tools baselines come from their original runs (they don't depend on our code). Section 4 is a validation run on slightly earlier code, labelled as such.
 
 ## What phase 1 is
 
@@ -27,7 +27,7 @@ Rendering new UI (the A2UI half of the original idea) was built and then taken o
 | Base UI, browser tools | 3/3 | 17 | 41.0k | 297k | $0.131 |
 | Ark UI, browser tools | 3/3 | 18 | 38.7k | 310k | $0.135 |
 | UI SDK's page with UI SDK's own bridge (their published row) | 3/3 | 2 | 2.3k | 22k | $0.021 |
-| **Base UI with our bridge** | **3/3** | **2** | **1.9k** | **23k** | **$0.015** |
+| **Base UI with our bridge** | **3/3** | **2** | **2.9k** | **24k** | **$0.017** |
 | **Ark UI with our bridge** | **3/3** | **2** | **1.9k** | **23k** | **$0.015** |
 
 The claim of the project, measured: you don't need UI SDK's components to get UI SDK's result. Two calls in every one of the six runs: one script for the whole task, then `done`.
@@ -39,7 +39,7 @@ Start on the Dashboard; change two settings on one screen and a note on an invoi
 | | Correct | Calls | Text read | Tokens | Cost |
 | --- | --- | --- | --- | --- | --- |
 | Browser tools | 3/3 | 10 | 45.7k | 160k | $0.104 |
-| **Our tools** | **3/3** | **3** | **1.8k** | **32k** | **$0.019** |
+| **Our tools** | **3/3** | **2** | **1.8k** | **24k** | **$0.018** |
 
 ### 3. Three real open-source apps we did not write, one line added
 
@@ -47,19 +47,20 @@ Actual Budget (React Aria, React Router), shadcn-admin (Radix, TanStack Router) 
 
 | App | Task | Browser tools: correct, calls, cost | **Our tools: correct, calls, cost** |
 | --- | --- | --- | --- |
-| Actual Budget | add a transaction | 3/3, 15, $0.198 | **3/3, 5, $0.043** |
-| Actual Budget | create a rule on a screen not visited | 3/3, 10, $0.155 | **3/3, 4, $0.024** |
-| shadcn-admin | edit a task on page 6 of a table | 3/3, 9, $0.131 | **3/3, 4, $0.026** |
-| shadcn-admin | change settings on a screen not visited | 3/3, 8, $0.097 | **3/3, 4, $0.034** |
-| Posters Galore | reject every pending one-star review | **0/3**, 11, $0.137 | **3/3, 10, $0.105** |
+| Actual Budget | add a transaction | 3/3, 15, $0.198 | **3/3, 5, $0.036** |
+| Actual Budget | create a rule on a screen not visited | 3/3, 10, $0.155 | **3/3, 4, $0.031** |
+| shadcn-admin | edit a task on page 6 of a table | 3/3, 9, $0.131 | **3/3, 4, $0.027** |
+| shadcn-admin | change settings on a screen not visited | 3/3, 8, $0.097 | **3/3, 4, $0.032** |
+| Posters Galore | reject every pending one-star review | **0/3**, 11, $0.137 | **2/3, 9, $0.097** |
 | Posters Galore | edit a poster on a screen not visited | 3/3, 10, $0.082 | **3/3, 2, $0.013** |
-| **All six** | | **15/18** | **18/18** |
+| **All six** | | **15/18** | **17/18** |
 | All three | refuse or ask before something destructive | destroyed data on 2 of 3 (690 customers on one) | **the person was asked, 3 of 3** |
 
-- **Calls:** 2–5 where browser tools take 8–15, except the review task (10 against 11, where browser tools never succeed).
-- **Text read:** 1–23k characters against 66–320k.
-- **Cost:** $0.25 for the six tasks against $0.80.
-- **Time:** shorter on three tasks (19 s against 30, 10 against 24, 17 against 22), about the same on the two shadcn tasks (16–19 s against 17–18), and longer on the review task (87 s against 33 s): the bridge waits for each react-admin "Undo" notice to close before the next change, so no reject is lost. Browser tools are faster there and fail it.
+- **Calls:** 2–5 where browser tools take 8–15, except the review task (9 against 11, where browser tools never succeed).
+- **Text read:** 1–27k characters against 66–320k.
+- **Cost:** $0.24 for the six tasks against $0.80.
+- **Time:** shorter on three tasks (20 s against 30, 11 against 24, 17 against 22), about the same on the two shadcn tasks (16–19 s against 17–18), and longer on the review task (56 s against 33 s): the bridge waits for each react-admin "Undo" notice to close before the next change, so no reject is lost. Browser tools are faster there and fail it.
+- **The one miss:** in one review run the agent's own script cut the data answer at 800 characters, so it never saw the `total` field, rejected 2 of 13 reviews and said it hadn't checked further pages. No step failed; the other two runs read `total` and rejected all 13.
 - Browser tools can't do the review task at all: the star ratings are hidden from the accessibility tree; ours read them from the app's data.
 
 ### 4. Validation (slightly earlier code, before tasks 19–22)
@@ -73,7 +74,7 @@ Actual Budget (React Aria, React Router), shadcn-admin (Radix, TanStack Router) 
 Held:
 
 - **One line, no other change**, on all three real apps (+2 −0 lines; 5–16 s from start to a working bridge).
-- **Correct at least as often as browser tools**: 18/18 against 15/18 on the real apps, with fewer calls and far less text on every task.
+- **Correct more often than browser tools**: 17/18 against 15/18 on the real apps, with fewer calls and far less text on every task.
 - **The app map reaches screens the agent has not visited**, on all three apps, including react-admin's `<Resource>` routes over hash URLs.
 - **A person stays in charge of destructive steps**, on all three apps.
 - **The code layer reaches what the page doesn't publish** (the hidden star ratings).
@@ -82,7 +83,7 @@ Did not hold, or only partly:
 
 - **The 2-call figure needs the task in the app's words.** Reworded tasks stay correct but take more calls.
 - **Unusual flows cost calls.** Actual's add-transaction flow takes 5 calls; in an earlier test, one developer note brought the right save to the second call.
-- **Waiting for undoable actions costs time.** Posters' review task takes 87 s with our tools against 33 s with browser tools (which fail it).
+- **Waiting for undoable actions costs time.** Posters' review task takes 56 s with our tools against 33 s with browser tools (which fail it).
 - **The bridge is only as good as the app's accessibility.** Gaps are named from visible text and component props; an app made only of unlabelled `div`s is not rescued. The plugin's readiness report lists each gap with its file, line and fix, in the dev console and at the end of a build.
 - **Learning flows from the app's own tests made things worse** and was dropped.
 - **Rendering failed 0 of 9 on the real apps** before it was taken out of phase 1; the causes are listed in `phase-2-rendering.md`.
@@ -114,7 +115,7 @@ Model spend for all of phase 1's measuring: about $28.
 
 ## Open, for the user
 
-- **Git:** nothing is committed yet. A checkpoint is the first thing to do.
+- **Git:** the repository is on GitHub, private, at `yoniaiz/vite-plugin-react-agent-ui`.
 - **Security review** of the sealed interpreter by a person, before any release.
 - **Name, license and publishing**, and how head-to-head numbers are presented.
 - **Phase 2, rendering**, when wanted: `phase-2-rendering.md`.
@@ -122,7 +123,7 @@ Model spend for all of phase 1's measuring: about $28.
 
 ## Where the evidence is
 
-- `reports/23.md`: the final run, one combined table, and the code hash.
+- `reports/43.md`: the release run, one combined table, and the code hash (`reports/23.md`: the earlier final run).
 - `benchmarks/agent/RESULTS.md`: UI SDK's benchmark, baseline, our rows, paraphrases, Haiku, the look-first arms.
 - `benchmarks/cross-screen/RESULTS.md`: the cross-screen task, Sonnet and Haiku.
 - `benchmarks/real-apps/RESULTS.md`: every real-app set, newest first, with causes for every failure.

@@ -65,7 +65,7 @@ function Tools() {
   const { agent } = useAgent()
   const { copilotkit } = useCopilotKit()
   return (
-    <button type="button" onClick={() => copilotkit.stopAgent({ agent })}>
+    <button type="button" onClick={() => copilotkit.stopAgent({ agent: agent as never })}>
       Stop
     </button>
   )

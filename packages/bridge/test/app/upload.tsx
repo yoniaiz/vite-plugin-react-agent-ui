@@ -20,6 +20,24 @@ function Dropzone() {
   )
 }
 
+function CodeOpened() {
+  const browse = React.useRef<HTMLInputElement>(null)
+  const photo = React.useRef<HTMLInputElement>(null)
+  const onChange = (event: React.ChangeEvent<HTMLInputElement>) => added.push(...[...(event.target.files ?? [])].map((file) => file.name))
+  return (
+    <section>
+      <button type="button" onClick={() => browse.current?.click()}>
+        Browse
+      </button>
+      <button type="button" onClick={() => photo.current?.showPicker()}>
+        Pick a photo
+      </button>
+      <input ref={browse} type="file" style={{ display: "none" }} onChange={onChange} />
+      <input ref={photo} type="file" accept="image/*" style={{ display: "none" }} onChange={onChange} />
+    </section>
+  )
+}
+
 function Upload() {
   const [files, setFiles] = React.useState(["old-contract.pdf", "photo.jpg"])
   return (
@@ -30,6 +48,7 @@ function Upload() {
         Contract <input type="file" />
       </label>
       <input type="file" />
+      <CodeOpened />
       <ul>
         {files.map((name) => (
           <li key={name}>

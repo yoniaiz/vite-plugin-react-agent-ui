@@ -16,7 +16,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/agent-ui.git",
+    "url": "git+https://github.com/yoniaiz/vite-plugin-react-agent-ui.git",
     "directory": "packages/connect"
   },
   "type": "module",

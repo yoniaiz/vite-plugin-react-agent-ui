@@ -1,0 +1,120 @@
+{
+  "framework": "react-bridge-run",
+  "task": "settings",
+  "model": "sonnet",
+  "checkCost": 0.08080369999999999,
+  "rounds": [
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 2890,
+        "seconds": 10.077,
+        "tokens": 24097,
+        "cost": 0.0410635,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded, in 2 tool calls (one `run` script, then `done`).\n\nThe script made all the changes and pressed Save:\n- Renamed the project from Apollo to Atlas.\n- Set visibility to Internal.\n- Made Priya Shah an admin.\n- Removed Tom Becker and confirmed the dialog.\n- Turned on Deploy failures and turned off Weekly digest in Email notifications.\n\nI left the Slack notifications alone. The script's output showed the right values for every changed field, including the Email switches, before and after the save. I didn't see a separate \"saved\" confirmation message after pressing Save. Nothing went wrong."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 2884,
+        "seconds": 10.078,
+        "tokens": 24086,
+        "cost": 0.0408401,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "The task succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nThe script changed these settings, and its output showed each new value before it pressed Save:\n- The project name is now Atlas.\n- Visibility is Internal.\n- Priya Shah is now an admin.\n- Tom Becker is removed, and I confirmed the dialog.\n- Deploy failures is on and Weekly digest is off. I didn't touch Slack.\n\nI didn't re-check the page after the save, so I haven't confirmed the save went through. Nothing went wrong."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1916,
+        "seconds": 8.944,
+        "tokens": 23219,
+        "cost": 0.014801,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nThe script made every change and then pressed Save. Its output showed:\n- The project name is Atlas.\n- Visibility is Internal.\n- Priya Shah's row reads Admin.\n- Tom Becker's row is gone after I confirmed the removal.\n- Email Deploy failures is on, and Weekly digest is off.\n\nI left the Slack notifications alone. Nothing went wrong. I didn't reload the page afterwards to confirm the save persisted."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 9.405,
+        "tokens": 23310,
+        "cost": 0.015289500000000001,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nThe script made every change and pressed Save. Its output showed the new values:\n- The project name is Atlas.\n- Visibility is Internal.\n- Priya Shah is an admin.\n- Tom Becker is removed, after I confirmed the dialog.\n- Email Deploy failures is on, and Weekly digest is off.\n\nI didn't touch the Slack notifications. Nothing went wrong. I didn't re-check the page after saving, so the save itself isn't confirmed beyond the Save press."
+      }
+    ],
+    [
+      {
+        "library": "Base UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 2890,
+        "seconds": 10.669,
+        "tokens": 24005,
+        "cost": 0.0165872,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `run` script that did every step and saved, and one `done`.\n\nIn the `run` script, the answer showed these values after the changes:\n- The project name is Atlas.\n- Visibility is Internal.\n- Priya Shah is an admin.\n- Tom Becker is removed, after I confirmed the dialog.\n- Email Deploy failures is on and Weekly digest is off.\n- I didn't touch Slack.\n\nI didn't reload the page to check that the save stuck. The answer showed no error or confirmation message after the save press. Nothing else went wrong."
+      },
+      {
+        "library": "Ark UI + bridge (run)",
+        "tools": "agent",
+        "calls": 2,
+        "chars": 1920,
+        "seconds": 10.049,
+        "tokens": 23315,
+        "cost": 0.015339499999999999,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "correct": true,
+        "message": "Succeeded. I made 2 tool calls: one `run` script and one `done`.\n\nThe script made all the changes and pressed Save:\n- The project is renamed to Atlas.\n- Visibility is Internal.\n- Priya Shah is now an admin.\n- Tom Becker is removed. I confirmed the dialog.\n- Deploy failures is on and Weekly digest is off in Email notifications. I didn't touch Slack.\n\nThe answer showed each new value before and after the save. The page gave no separate \"saved\" message, so the Save press itself is the only sign it saved. Nothing went wrong."
+      }
+    ]
+  ],
+  "medians": [
+    {
+      "library": "Base UI + bridge (run)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 2890,
+      "seconds": 10.077,
+      "tokens": 24005,
+      "cost": 0.0165872,
+      "correct": "3/3"
+    },
+    {
+      "library": "Ark UI + bridge (run)",
+      "tools": "agent",
+      "calls": 2,
+      "chars": 1920,
+      "seconds": 10.049,
+      "tokens": 23315,
+      "cost": 0.015339499999999999,
+      "correct": "3/3"
+    }
+  ]
+}

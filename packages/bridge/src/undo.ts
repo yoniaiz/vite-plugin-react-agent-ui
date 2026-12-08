@@ -1,5 +1,5 @@
 import type { AgentChange, UndoResult } from "@agent-ui/types"
-import { choose, fill, type Outcome, show, toggle } from "./driver"
+import { choose, chooseOption, fill, type Outcome, show, toggle } from "./driver"
 import { type Control, isShown, readControl, valueOf } from "./reader"
 import { resolve, type Undoable } from "./runner"
 import { quote } from "./text"
@@ -31,7 +31,9 @@ async function undoSteps(
     }
     const before = valueOf(control)
     let outcome: Outcome
-    if (entry.do === "toggle") {
+    if (entry.option !== undefined) {
+      outcome = await chooseOption(control, entry.option, entry.previous === true)
+    } else if (entry.do === "toggle") {
       outcome = await toggle(control, entry.previous === true)
     } else if (entry.do === "choose") {
       outcome =
