@@ -44,6 +44,11 @@ const PROMPTS = {
     "Set the price range to 20 to 80",
     "What is the volume set to, and which theme is on?",
   ],
+  embeds: [
+    "Rate the notebook 4 stars and post a review titled Great value",
+    "In the email preferences, turn on the newsletter and product updates, then save",
+    "Pay with the card 4242 4242 4242 4242, expiry 12/29",
+  ],
 } as const
 
 type PageKey = keyof typeof PROMPTS

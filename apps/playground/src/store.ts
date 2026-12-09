@@ -40,6 +40,8 @@ type Board = Record<Column, string[]>
 
 type Display = { volume: number; price: [number, number]; theme: string }
 
+type Embeds = { stars: number; review: string | null; prefs: { newsletter: boolean; updates: boolean; unsubscribed: boolean } | null; paid: boolean }
+
 type State = {
   version: number
   profile: Profile
@@ -51,6 +53,7 @@ type State = {
   board: Board
   priorities: string[]
   display: Display
+  embeds: Embeds
 }
 
 type Actions = {
@@ -65,6 +68,7 @@ type Actions = {
   setBoard: (board: Board) => void
   setPriorities: (priorities: string[]) => void
   setDisplay: (display: Partial<Display>) => void
+  setEmbeds: (embeds: Partial<Embeds>) => void
   reset: () => void
 }
 
@@ -127,6 +131,7 @@ function seed(): Omit<State, "version"> {
     board: { "To do": ["Write docs", "Design logo", "Plan launch"], Doing: ["Set up CI"], Done: ["Pick a name"] },
     priorities: ["Update pricing page", "Answer support tickets", "Plan the offsite", "Fix login bug", "Review hiring pipeline"],
     display: { volume: 30, price: [10, 90], theme: "Light" },
+    embeds: { stars: 0, review: null, prefs: null, paid: false },
   }
 }
 
@@ -152,8 +157,9 @@ const useStore = create<State & Actions>()((set) => ({
   setBoard: (board) => set({ board }),
   setPriorities: (priorities) => set({ priorities }),
   setDisplay: (display) => set((state) => ({ display: { ...state.display, ...display } })),
+  setEmbeds: (embeds) => set((state) => ({ embeds: { ...state.embeds, ...embeds } })),
   reset: () => set((state) => ({ ...seed(), version: state.version + 1 })),
 }))
 
 export { useStore }
-export type { Board, Column, Display, Order, OrderStatus, Payment, Profile, Project, Settings, Shipment }
+export type { Board, Column, Display, Embeds, Order, OrderStatus, Payment, Profile, Project, Settings, Shipment }

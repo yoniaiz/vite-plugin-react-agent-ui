@@ -40,6 +40,7 @@ The key is read by the dev server only (`server/chat.ts`, the `/api/chat` route)
 | Projects | An undoable action: Archive shows an "Archived · Undo" notice and takes effect when it closes, 5 seconds later. The agent waits for it. | "Archive the Office move project" |
 | Board | Drag and drop with @hello-pangea/dnd: a To do / Doing / Done board and a list of priorities. The agent writes `drag("Write docs", "Done")`; the bridge uses the keyboard the cards advertise and checks where the card landed. | "Move Write docs to Done" |
 | Display | A Mantine slider, a two-thumb range slider in steps of 5 and a radio group. | "Set the volume to 70 and switch the theme to Dark" |
+| Embeds | A rating and a review box built as web components with open shadow roots, email preferences in a same-origin iframe (its "Unsubscribe from all" needs a person), and a card form in a sandboxed iframe no script on the page can reach. | "Rate the notebook 4 stars and post a review titled Great value" |
 
 ## What a message costs
 

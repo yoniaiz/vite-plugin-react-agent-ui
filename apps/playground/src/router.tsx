@@ -3,6 +3,7 @@ import { Layout } from "./Layout.tsx"
 import { Board } from "./pages/Board.tsx"
 import { Checkout } from "./pages/Checkout.tsx"
 import { Display } from "./pages/Display.tsx"
+import { Embeds } from "./pages/Embeds.tsx"
 import { Orders } from "./pages/Orders.tsx"
 import { Payment } from "./pages/Payment.tsx"
 import { Profile } from "./pages/Profile.tsx"
@@ -24,6 +25,7 @@ const router = createBrowserRouter([
       { path: "projects", element: <Projects /> },
       { path: "board", element: <Board /> },
       { path: "display", element: <Display /> },
+      { path: "embeds", element: <Embeds /> },
     ],
   },
 ])
