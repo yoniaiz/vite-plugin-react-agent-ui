@@ -1,0 +1,1838 @@
+{
+  "date": "2026-12-09",
+  "summary": {
+    "pass": 40,
+    "passAfterLook": 6,
+    "partial": 1,
+    "fail": 22,
+    "cases": 69
+  },
+  "rows": [
+    {
+      "screen": "selects-mantine",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "read-only",
+      "library": "Mantine Select",
+      "task": "Set Plan to Team.",
+      "expect": "change",
+      "result": "pass",
+      "error": "Line 1: choose \"Plan\" failed: calling onChange on the component around \"Plan\" with \"Team\" didn't hold. On screen now, around it: select \"Plan\" = \"\"; its text reads \"Plan\".",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Plan\", \"Team\")",
+          "ms": 387,
+          "error": "Line 1: choose \"Plan\" failed: calling onChange on the component around \"Plan\" with \"Team\" didn't hold. On screen now, around it: select \"Plan\" = \"\"; its text reads \"Plan\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: choose \\\"Plan\\\" failed: calling onChange on the component around \\\"Plan\\\" with \\\"Team\\\" didn't hold. On screen now, around it: select \\\"Plan\\\" = \\\"\\\"; its text reads \\\"Plan\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mantine",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "searchable",
+      "library": "Mantine Select searchable",
+      "task": "Set Country to Portugal.",
+      "expect": "change",
+      "result": "pass",
+      "error": "Line 1: choose \"Country\" failed: calling onChange on the component around \"Country\" with \"Portugal\" didn't hold. On screen now, around it: select \"Country\" = \"\"; its text reads \"Country\".",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Country\", \"Portugal\")",
+          "ms": 292,
+          "error": "Line 1: choose \"Country\" failed: calling onChange on the component around \"Country\" with \"Portugal\" didn't hold. On screen now, around it: select \"Country\" = \"\"; its text reads \"Country\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: choose \\\"Country\\\" failed: calling onChange on the component around \\\"Country\\\" with \\\"Portugal\\\" didn't hold. On screen now, around it: select \\\"Country\\\" = \\\"\\\"; its text reads \\\"Country\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mantine",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "async",
+      "library": "Mantine Autocomplete, async",
+      "task": "Set Assignee to Grace Hopper.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: choose \"Assignee\" failed: no component around select \"Assignee\" holds a value and a change callback that fit. On screen now, around it: select \"Assignee\" = \"\"; its text reads \"Assignee\".",
+      "check": "Assignee is unset, wanted \"Grace Hopper\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Assignee\", \"Grace Hopper\")",
+          "ms": 326,
+          "error": "Line 1: choose \"Assignee\" failed: no component around select \"Assignee\" holds a value and a change callback that fit. On screen now, around it: select \"Assignee\" = \"\"; its text reads \"Assignee\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: choose \\\"Assignee\\\" failed: no component around select \\\"Assignee\\\" holds a value and a change callback that fit. On screen now, around it: select \\\"Assignee\\\" = \\\"\\\"; its text reads \\\"Assignee\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Assignee is unset, wanted \"Grace Hopper\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await fill(\"Assignee\", \"Grace Hopper\")",
+          "ms": 990,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Assignee\",\"did\":\"select \\\"Assignee\\\": set \\\"Assignee\\\" to \\\"Grace Hopper\\\" through its component's onChange\",\"changes\":[\"\\\"Assignee\\\": \\\"\\\" → \\\"Grace Hopper\\\"\"]}],\"values\":{\"Assignee\":\"Grace Hopper\"}}",
+          "check": "Assignee is unset, wanted \"Grace Hopper\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mantine",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "dependent",
+      "library": "Mantine Select, dependent",
+      "task": "Set Shipping country to Japan and City to Osaka.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Shipping country\", \"Japan\")\nawait choose(\"City\", \"Osaka\")",
+          "ms": 998,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Shipping country\",\"did\":\"select \\\"Shipping country\\\": set \\\"Shipping country\\\" to \\\"Japan\\\" through its component's onChange\",\"changes\":[\"\\\"Shipping country\\\": \\\"\\\" → \\\"Japan\\\"\"]},{\"step\":2,\"target\":\"City\",\"did\":\"select \\\"City\\\": set \\\"City\\\" to \\\"Osaka\\\" through its component's onChange\",\"changes\":[\"\\\"City\\\": \\\"\\\" → \\\"Osaka\\\"\"]}],\"values\":{\"Shipping country\":\"Japan\",\"City\":\"Osaka\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-react-select",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "read-only",
+      "library": "react-select isSearchable=false",
+      "task": "Set Plan to Team.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Plan\", \"Team\")",
+          "ms": 1033,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Plan\",\"did\":\"select \\\"Plan\\\": set \\\"Plan\\\" to {\\\"value\\\":\\\"Team\\\",\\\"label\\\":\\\"Team\\\"} through its component's onChange\",\"changes\":[\"\\\"Plan\\\": \\\"Select...\\\" → \\\"Team\\\"\"]}],\"values\":{\"Plan\":\"Team\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-react-select",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "searchable",
+      "library": "react-select",
+      "task": "Set Country to Portugal.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Country\", \"Portugal\")",
+          "ms": 993,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Country\",\"did\":\"select \\\"Country\\\": set \\\"Country\\\" to {\\\"value\\\":\\\"Portugal\\\",\\\"label\\\":\\\"Portugal\\\"} through its component's onChange\",\"changes\":[\"\\\"Country\\\": \\\"Select...\\\" → \\\"Portugal\\\"\"]}],\"values\":{\"Country\":\"Portugal\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-react-select",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "async",
+      "library": "react-select AsyncSelect",
+      "task": "Set Assignee to Grace Hopper.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: choose \"Assignee\" failed: no component around select \"Assignee\" holds a value and a change callback that fit. On screen now, around it: select \"Assignee\" = \"Select...\"; its text reads \"Assignee Select...\".",
+      "check": "Assignee is unset, wanted \"Grace Hopper\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Assignee\", \"Grace Hopper\")",
+          "ms": 235,
+          "error": "Line 1: choose \"Assignee\" failed: no component around select \"Assignee\" holds a value and a change callback that fit. On screen now, around it: select \"Assignee\" = \"Select...\"; its text reads \"Assignee Select...\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: choose \\\"Assignee\\\" failed: no component around select \\\"Assignee\\\" holds a value and a change callback that fit. On screen now, around it: select \\\"Assignee\\\" = \\\"Select...\\\"; its text reads \\\"Assignee Select...\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Assignee is unset, wanted \"Grace Hopper\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await fill(\"Assignee\", \"Grace Hopper\")",
+          "ms": 319,
+          "error": "Line 1: fill \"Assignee\" failed: \"Assignee\" took \"Grace Hopper\" through its component's onChange, but went back when the field was left. On screen now, around it: select \"Assignee\" = \"Select...\"; its text reads \"Assignee Select...\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Assignee\\\" failed: \\\"Assignee\\\" took \\\"Grace Hopper\\\" through its component's onChange, but went back when the field was left. On screen now, around it: select \\\"Assignee\\\" = \\\"Select...\\\"; its text reads \\\"Assignee Select...\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Assignee is unset, wanted \"Grace Hopper\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-react-select",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "dependent",
+      "library": "react-select, dependent",
+      "task": "Set Shipping country to Japan and City to Osaka.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: choose \"Shipping country\" failed: calling onChange on the component around \"Shipping country\" with {\"value\":\"Japan\",\"label\":\"Japan\"} didn't hold.",
+      "check": "Shipping country and City is [null,null], wanted [\"Japan\",\"Osaka\"]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Shipping country\", \"Japan\")\nawait choose(\"City\", \"Osaka\")",
+          "ms": 273,
+          "error": "Line 1: choose \"Shipping country\" failed: calling onChange on the component around \"Shipping country\" with {\"value\":\"Japan\",\"label\":\"Japan\"} didn't hold.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: choose \\\"Shipping country\\\" failed: calling onChange on the component around \\\"Shipping country\\\" with {\\\"value\\\":\\\"Japan\\\",\\\"label\\\":\\\"Japan\\\"} didn't hold.\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Shipping country and City is [null,null], wanted [\"Japan\",\"Osaka\"]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-react-select",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "multi",
+      "library": "react-select isMulti",
+      "task": "Add the tags Urgent and Billing.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: choose \"Tags\" failed: calling onChange on the component around \"Tags\" with {\"value\":\"Urgent\",\"label\":\"Urgent\"} didn't hold; the callback threw: options.map is not a function; options.map is not a function. On screen now, around it: select \"Tags\" = \"Select...\"; its text reads \"Tags Select...\".",
+      "check": "Tags is [], wanted [\"Billing\",\"Urgent\"]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Tags\", \"Urgent\")\nawait choose(\"Tags\", \"Billing\")",
+          "ms": 226,
+          "error": "Line 1: choose \"Tags\" failed: calling onChange on the component around \"Tags\" with {\"value\":\"Urgent\",\"label\":\"Urgent\"} didn't hold; the callback threw: options.map is not a function; options.map is not a function. On screen now, around it: select \"Tags\" = \"Select...\"; its text reads \"Tags Select...\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: choose \\\"Tags\\\" failed: calling onChange on the component around \\\"Tags\\\" with {\\\"value\\\":\\\"Urgent\\\",\\\"label\\\":\\\"Urgent\\\"} didn't hold; the callback threw: options.map is not a function; options.map is not a function. On screen now, around it: select \\\"Tags\\\" = \\\"Select...\\\"; its text reads \\\"Tags Select...\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Tags is [], wanted [\"Billing\",\"Urgent\"]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mui",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "read-only",
+      "library": "MUI Select",
+      "task": "Set Plan to Team.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Plan\", \"Team\")",
+          "ms": 1093,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Plan\",\"did\":\"select \\\"Plan\\\": set \\\"Plan\\\" to \\\"Team\\\" through its component's onChange\",\"changes\":[\"\\\"Plan\\\": \\\"\\\" → \\\"Team\\\"\"]}],\"values\":{\"Plan\":\"Team\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mui",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "searchable",
+      "library": "MUI Autocomplete",
+      "task": "Set Country to Portugal.",
+      "expect": "change",
+      "result": "pass",
+      "error": "Line 1: choose \"Country\" failed: calling onChange on the component around \"Country\" with \"Portugal\" didn't hold. On screen now, around it: select \"Country\" = \"\", button \"Country > Open\"; its text reads \"Country\".",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Country\", \"Portugal\")",
+          "ms": 277,
+          "error": "Line 1: choose \"Country\" failed: calling onChange on the component around \"Country\" with \"Portugal\" didn't hold. On screen now, around it: select \"Country\" = \"\", button \"Country > Open\"; its text reads \"Country\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: choose \\\"Country\\\" failed: calling onChange on the component around \\\"Country\\\" with \\\"Portugal\\\" didn't hold. On screen now, around it: select \\\"Country\\\" = \\\"\\\", button \\\"Country > Open\\\"; its text reads \\\"Country\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mui",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "async",
+      "library": "MUI Autocomplete, async",
+      "task": "Set Assignee to Grace Hopper.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: choose \"Assignee\" failed: no component around select \"Assignee\" holds a value and a change callback that fit. On screen now, around it: select \"Assignee\" = \"\", button \"Assignee > Open\"; its text reads \"Assignee\".",
+      "check": "Assignee is unset, wanted \"Grace Hopper\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Assignee\", \"Grace Hopper\")",
+          "ms": 286,
+          "error": "Line 1: choose \"Assignee\" failed: no component around select \"Assignee\" holds a value and a change callback that fit. On screen now, around it: select \"Assignee\" = \"\", button \"Assignee > Open\"; its text reads \"Assignee\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: choose \\\"Assignee\\\" failed: no component around select \\\"Assignee\\\" holds a value and a change callback that fit. On screen now, around it: select \\\"Assignee\\\" = \\\"\\\", button \\\"Assignee > Open\\\"; its text reads \\\"Assignee\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Assignee is unset, wanted \"Grace Hopper\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await fill(\"Assignee\", \"Grace Hopper\")",
+          "ms": 5338,
+          "error": "Line 1: fill \"Assignee\" failed: calling onChange on the component around \"Assignee\" with \"Grace Hopper\" didn't hold. On screen now, around it: select \"Assignee\" = \"\", button \"Close\"; its text reads \"Assignee\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Assignee\\\" failed: calling onChange on the component around \\\"Assignee\\\" with \\\"Grace Hopper\\\" didn't hold. On screen now, around it: select \\\"Assignee\\\" = \\\"\\\", button \\\"Close\\\"; its text reads \\\"Assignee\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Assignee is unset, wanted \"Grace Hopper\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "selects-mui",
+      "pattern": 1,
+      "patternName": "Selects and comboboxes",
+      "case": "virtualized",
+      "library": "MUI Autocomplete + react-window",
+      "task": "Set Ledger account to Account 1542.",
+      "expect": "change",
+      "result": "pass",
+      "error": "Line 1: choose \"Ledger account\" failed: calling onChange on the component around \"Ledger account\" with \"Account 1542\" didn't hold. On screen now, around it: select \"Ledger account\" = \"\", button \"Ledger account > Open\"; its text reads \"Ledger account\".",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await choose(\"Ledger account\", \"Account 1542\")",
+          "ms": 270,
+          "error": "Line 1: choose \"Ledger account\" failed: calling onChange on the component around \"Ledger account\" with \"Account 1542\" didn't hold. On screen now, around it: select \"Ledger account\" = \"\", button \"Ledger account > Open\"; its text reads \"Ledger account\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: choose \\\"Ledger account\\\" failed: calling onChange on the component around \\\"Ledger account\\\" with \\\"Account 1542\\\" didn't hold. On screen now, around it: select \\\"Ledger account\\\" = \\\"\\\", button \\\"Ledger account > Open\\\"; its text reads \\\"Ledger account\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-mui-x",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "inline-edit",
+      "library": "DataGrid editable cell",
+      "task": "Change the amount of order 1002 to 250.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"1002 > Amount\" failed: no component around cell \"Amount\" holds a value and a change callback that fit. On screen now, around it: checkbox \"1002 Ken Thompson 77 Pending no > Select row\" = off, button \"1002 Ken Thompson 77 Pending no > more\"; its text reads \"1002 Ken Thompson 77 Pending no\".",
+      "check": "Order 1002's amount is unset, wanted 250",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"1002 > Amount\", \"250\")",
+          "ms": 254,
+          "error": "Line 1: fill \"1002 > Amount\" failed: no component around cell \"Amount\" holds a value and a change callback that fit. On screen now, around it: checkbox \"1002 Ken Thompson 77 Pending no > Select row\" = off, button \"1002 Ken Thompson 77 Pending no > more\"; its text reads \"1002 Ken Thompson 77 Pending no\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"1002 > Amount\\\" failed: no component around cell \\\"Amount\\\" holds a value and a change callback that fit. On screen now, around it: checkbox \\\"1002 Ken Thompson 77 Pending no > Select row\\\" = off, button \\\"1002 Ken Thompson 77 Pending no > more\\\"; its text reads \\\"1002 Ken Thompson 77 Pending no\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Order 1002's amount is unset, wanted 250",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-mui-x",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "selection",
+      "library": "DataGrid checkboxSelection",
+      "task": "Select orders 1003 and 1007.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: toggle \"1003 > Select row\" failed: calling onChange on the component around \"Select row\" with true didn't hold. On screen now, around it: checkbox \"Unselect row\" = on, button \"1003 Katherine Johnson 114 Refunded no > more\"; its text reads \"1003 Katherine Johnson 114 Refunded no\".",
+      "check": "Selected orders is [1003], wanted [1003,1007]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await toggle(\"1003 > Select row\", true)\nawait toggle(\"1007 > Select row\", true)",
+          "ms": 312,
+          "error": "Line 1: toggle \"1003 > Select row\" failed: calling onChange on the component around \"Select row\" with true didn't hold. On screen now, around it: checkbox \"Unselect row\" = on, button \"1003 Katherine Johnson 114 Refunded no > more\"; its text reads \"1003 Katherine Johnson 114 Refunded no\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: toggle \\\"1003 > Select row\\\" failed: calling onChange on the component around \\\"Select row\\\" with true didn't hold. On screen now, around it: checkbox \\\"Unselect row\\\" = on, button \\\"1003 Katherine Johnson 114 Refunded no > more\\\"; its text reads \\\"1003 Katherine Johnson 114 Refunded no\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Selected orders is [1003], wanted [1003,1007]",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await toggle(\"1003\", true)\nawait toggle(\"1007\", true)",
+          "ms": 302,
+          "error": "Line 1: toggle \"1003\" failed: calling onChange on the component around \"Select row\" with true didn't hold. On screen now, around it: checkbox \"Unselect row\" = on, button \"1003 Katherine Johnson 114 Refunded no > more\"; its text reads \"1003 Katherine Johnson 114 Refunded no\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: toggle \\\"1003\\\" failed: calling onChange on the component around \\\"Select row\\\" with true didn't hold. On screen now, around it: checkbox \\\"Unselect row\\\" = on, button \\\"1003 Katherine Johnson 114 Refunded no > more\\\"; its text reads \\\"1003 Katherine Johnson 114 Refunded no\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Selected orders is [1003], wanted [1003,1007]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-mui-x",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "row-action",
+      "library": "DataGrid actions column (menu)",
+      "task": "Archive order 1046.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"1046 > Archive\")",
+          "ms": 3504,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"1046 > Archive\",\"did\":\"menu item \\\"more > Archive\\\": turned 4 pages on in the table, opened the menu \\\"more\\\", pressed\",\"changes\":[\"row \\\"1046 Donald Knuth 325 Paid no\\\" now reads \\\"1046 Donald Knuth 325 Paid yes\\\"\",\"row \\\"Archive\\\" is gone\",\"row \\\"Duplicate\\\" is gone\",\"closed menu \\\"more\\\"\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-mui-x",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "sort",
+      "library": "DataGrid column sort",
+      "task": "Sort the orders by Amount, highest first.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Amount\")\nawait press(\"Amount\")\nreturn await find(\"Amount\")",
+          "ms": 1116,
+          "error": null,
+          "answer": "{\"ok\":true,\"value\":[{\"target\":\"Select all rows\",\"kind\":\"checkbox\",\"name\":\"Select all rows\",\"value\":false,\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Order\",\"kind\":\"column header\",\"name\":\"Order\",\"value\":null,\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Customer\",\"kind\":\"column header\",\"name\":\"Customer\",\"value\":null,\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Amount\",\"kind\":\"column header\",\"name\":\"Amount\",\"value\":null,\"state\":[\"sorted descending\"],\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Remove sorting from Amount\",\"kind\":\"button\",\"name\":\"Remove sorting from Amount\",\"value\":null,\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Amount column menu\",\"kind\":\"button\",\"name\":\"Amount column menu\",\"value\":null,\"state\":[\"closed\"],\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Status\",\"kind\":\"column header\",\"name\":\"Status\",\"value\":null,\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Archived\",\"kind\":\"column header\",\"name\":\"Archived\",\"value\":null,\"row\":\"Order Customer Amount Status Archived Actions\"},{\"target\":\"Actions\",\"kind\":\"column header\",\"name\":\"Actions\",\"value\":null,\"row\":\"Order Customer Amount Status Archived Actions\"}],\"steps\":[{\"step\":1,\"target\":\"Amount\",\"did\":\"column header \\\"Amount\\\": pressed; the column is now sorted ascending\",\"changes\":[\"row \\\"1026 Leslie Lamport 45 Pending no\\\" appeared, with checkbox \\\"1026 Leslie Lamport 45 Pending no > Select row\\\", button \\\"1026 Leslie Lamport 45 Pending no > more\\\"\",\"row \\\"1051 Shafi Goldwasser 50 Refunded no\\\" appeared, with checkbox \\\"1051 Shafi Goldwasser 50 Refunded no > Select row\\\", button \\\"1051 Shafi Goldwasser 50 Refunded no > more\\\"\",\"row \\\"1014 Alan Turing 61 Pending no\\\" appeared, with checkbox \\\"1014 Alan Turing 61 Pending no > Select row\\\", button \\\"1014 Alan Turing 61 Pending no > more\\\"\",\"row \\\"1039 Mary Keller 66 Refunded no\\\" appeared, with checkbox \\\"1039 Mary Keller 66 Refunded no > Select row\\\", button \\\"1039 Mary Keller 66 Refunded no > more\\\"\",\"row \\\"1027 Grace Hopper 82 Refunded no\\\" appeared, with checkbox \\\"1027 Grace Hopper 82 Refunded no > Select row\\\", button \\\"1027 Grace Hopper 82 Refunded no > more\\\"\",\"and 3 more rows appeared\",\"row \\\"1003 Katherine Johnson 114 Refunded no\\\" is gone\",\"row \\\"1004 Bjarne Stroustrup 151 Paid no\\\" is gone\",\"row \\\"1005 Evelyn Boyd 188 Pending no\\\" is gone\",\"row \\\"1006 Dennis Ritchie 225 Refunded no\\\" is gone\",\"row \\\"1007 Hedy Lamarr 262 Paid no\\\" is gone\",\"and 3 more rows are gone\"]},{\"step\":2,\"target\":\"Amount\",\"did\":\"column header \\\"Amount\\\": pressed; the column is now sorted descending\",\"changes\":[\"row \\\"1038 Guido van Rossum 489 Pending no\\\" appeared, with checkbox \\\"1038 Guido van Rossum 489 Pending no > Select row\\\", button \\\"1038 Guido van Rossum 489 Pending no > more\\\"\",\"row \\\"1013 Joan Clarke 484 Paid no\\\" appeared, with checkbox \\\"1013 Joan Clarke 484 Paid no > Select row\\\", button \\\"1013 Joan Cla",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-tanstack",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "inline-edit",
+      "library": "TanStack editable cell (input)",
+      "task": "Set the estimate of TASK-8004 to 12 hours.",
+      "expect": "change",
+      "result": "pass",
+      "error": "Line 1: fill \"TASK-8004 > Estimate (h)\" failed: \"Estimate (h)\" took \"12\" through its component's onChange, but went back when the field was left. On screen now, appeared in this call: checkbox \"Select all\" = off, button \"Title ⇅\", checkbox \"TASK-8001 Fix login flow Todo Low > Select row\" = off, field \"TASK-8001 Fix login flow Todo Low > Estimate (h)\" = \"1\", button \"TASK-8001 Fix login flow Todo Low > Open menu ⋯\", checkbox \"TASK-8002 Write onboarding In progress Medium > Select row\" = off, field \"TASK-8002 Write onboarding In progress Medium > Estimate (h)\" = \"2\", button \"TASK-8002 Write onboarding In progress Medium > Open menu ⋯\", checkbox \"TASK-8003 Review API keys Done High > Select row\" = off, field \"TASK-8003 Review API keys Done High > Estimate (h)\" = \"3\", button \"TASK-8003 Review API keys Done High > Open menu ⋯\", checkbox \"TASK-8004 Plan export to CSV Backlog Low > Select row\" = off, field \"TASK-8004 Plan export to CSV Backlog Low > Estimate (h)\" = \"12\", button \"TASK-8004 Plan export to CSV Backlog Low > Open menu ⋯\" and 18 more.",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"TASK-8004 > Estimate (h)\", \"12\")",
+          "ms": 326,
+          "error": "Line 1: fill \"TASK-8004 > Estimate (h)\" failed: \"Estimate (h)\" took \"12\" through its component's onChange, but went back when the field was left. On screen now, appeared in this call: checkbox \"Select all\" = off, button \"Title ⇅\", checkbox \"TASK-8001 Fix login flow Todo Low > Select row\" = off, field \"TASK-8001 Fix login flow Todo Low > Estimate (h)\" = \"1\", button \"TASK-8001 Fix login flow Todo Low > Open menu ⋯\", checkbox \"TASK-8002 Write onboarding In progress Medium > Select row\" = off, field \"TASK-8002 Write onboarding In progress Medium > Estimate (h)\" = \"2\", button \"TASK-8002 Write onboarding In progress Medium > Open menu ⋯\", checkbox \"TASK-8003 Review API keys Done High > Select row\" = off, field \"TASK-8003 Review API keys Done High > Estimate (h)\" = \"3\", button \"TASK-8003 Review API keys Done High > Open menu ⋯\", checkbox \"TASK-8004 Plan export to CSV Backlog Low > Select row\" = off, field \"TASK-8004 Plan export to CSV Backlog Low > Estimate (h)\" = \"12\", button \"TASK-8004 Plan export to CSV Backlog Low > Open menu ⋯\" and 18 more.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"TASK-8004 > Estimate (h)\\\" failed: \\\"Estimate (h)\\\" took \\\"12\\\" through its component's onChange, but went back when the field was left. On screen now, appeared in this call: checkbox \\\"Select all\\\" = off, button \\\"Title ⇅\\\", checkbox \\\"TASK-8001 Fix login flow Todo Low > Select row\\\" = off, field \\\"TASK-8001 Fix login flow Todo Low > Estimate (h)\\\" = \\\"1\\\", button \\\"TASK-8001 Fix login flow Todo Low > Open menu ⋯\\\", checkbox \\\"TASK-8002 Write onboarding In progress Medium > Select row\\\" = off, field \\\"TASK-8002 Write onboarding In progress Medium > Estimate (h)\\\" = \\\"2\\\", button \\\"TASK-8002 Write onboarding In progress Medium > Open menu ⋯\\\", checkbox \\\"TASK-8003 Review API keys Done High > Select row\\\" = off, field \\\"TASK-8003 Review API keys Done High > Estimate (h)\\\" = \\\"3\\\", button \\\"TASK-8003 Review API keys Done High > Open menu ⋯\\\", checkbox \\\"TASK-8004 Plan export to CSV Backlog Low > Select row\\\" = off, field \\\"TASK-8004 Plan export to CSV Backlog Low > Estimate (h)\\\" = \\\"12\\\", button \\\"TASK-8004 Plan export to CSV Backlog Low > Open menu ⋯\\\" and 18 more.\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-tanstack",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "selection",
+      "library": "Radix Checkbox per row",
+      "task": "Select TASK-8002 and TASK-8005.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: toggle \"TASK-8002 > Select row\" failed: calling onCheckedChange on the component around \"Select row\" with true didn't hold. On screen now, appeared in this call: checkbox \"Select all\" = \"mixed\", button \"Title ⇅\", checkbox \"TASK-8001 Fix login flow Todo Low > Select row\" = off, field \"TASK-8001 Fix login flow Todo Low > Estimate (h)\" = \"1\", button \"TASK-8001 Fix login flow Todo Low > Open menu ⋯\", checkbox \"TASK-8002 Write onboarding In progress Medium > Select row\" = on, field \"TASK-8002 Write onboarding In progress Medium > Estimate (h)\" = \"2\", button \"TASK-8002 Write onboarding In progress Medium > Open menu ⋯\", checkbox \"TASK-8003 Review API keys Done High > Select row\" = off, field \"TASK-8003 Review API keys Done High > Estimate (h)\" = \"3\", button \"TASK-8003 Review API keys Done High > Open menu ⋯\", checkbox \"TASK-8004 Plan export to CSV Backlog Low > Select row\" = off, field \"TASK-8004 Plan export to CSV Backlog Low > Estimate (h)\" = \"4\", button \"TASK-8004 Plan export to CSV Backlog Low > Open menu ⋯\" and 18 more.",
+      "check": "Selected tasks is [\"TASK-8002\"], wanted [\"TASK-8002\",\"TASK-8005\"]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await toggle(\"TASK-8002 > Select row\", true)\nawait toggle(\"TASK-8005 > Select row\", true)",
+          "ms": 291,
+          "error": "Line 1: toggle \"TASK-8002 > Select row\" failed: calling onCheckedChange on the component around \"Select row\" with true didn't hold. On screen now, appeared in this call: checkbox \"Select all\" = \"mixed\", button \"Title ⇅\", checkbox \"TASK-8001 Fix login flow Todo Low > Select row\" = off, field \"TASK-8001 Fix login flow Todo Low > Estimate (h)\" = \"1\", button \"TASK-8001 Fix login flow Todo Low > Open menu ⋯\", checkbox \"TASK-8002 Write onboarding In progress Medium > Select row\" = on, field \"TASK-8002 Write onboarding In progress Medium > Estimate (h)\" = \"2\", button \"TASK-8002 Write onboarding In progress Medium > Open menu ⋯\", checkbox \"TASK-8003 Review API keys Done High > Select row\" = off, field \"TASK-8003 Review API keys Done High > Estimate (h)\" = \"3\", button \"TASK-8003 Review API keys Done High > Open menu ⋯\", checkbox \"TASK-8004 Plan export to CSV Backlog Low > Select row\" = off, field \"TASK-8004 Plan export to CSV Backlog Low > Estimate (h)\" = \"4\", button \"TASK-8004 Plan export to CSV Backlog Low > Open menu ⋯\" and 18 more.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: toggle \\\"TASK-8002 > Select row\\\" failed: calling onCheckedChange on the component around \\\"Select row\\\" with true didn't hold. On screen now, appeared in this call: checkbox \\\"Select all\\\" = \\\"mixed\\\", button \\\"Title ⇅\\\", checkbox \\\"TASK-8001 Fix login flow Todo Low > Select row\\\" = off, field \\\"TASK-8001 Fix login flow Todo Low > Estimate (h)\\\" = \\\"1\\\", button \\\"TASK-8001 Fix login flow Todo Low > Open menu ⋯\\\", checkbox \\\"TASK-8002 Write onboarding In progress Medium > Select row\\\" = on, field \\\"TASK-8002 Write onboarding In progress Medium > Estimate (h)\\\" = \\\"2\\\", button \\\"TASK-8002 Write onboarding In progress Medium > Open menu ⋯\\\", checkbox \\\"TASK-8003 Review API keys Done High > Select row\\\" = off, field \\\"TASK-8003 Review API keys Done High > Estimate (h)\\\" = \\\"3\\\", button \\\"TASK-8003 Review API keys Done High > Open menu ⋯\\\", checkbox \\\"TASK-8004 Plan export to CSV Backlog Low > Select row\\\" = off, field \\\"TASK-8004 Plan export to CSV Backlog Low > Estimate (h)\\\" = \\\"4\\\", button \\\"TASK-8004 Plan export to CSV Backlog Low > Open menu ⋯\\\" and 18 more.\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Selected tasks is [\"TASK-8002\"], wanted [\"TASK-8002\",\"TASK-8005\"]",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await toggle(\"TASK-8002\", true)\nawait toggle(\"TASK-8005\", true)",
+          "ms": 289,
+          "error": "Line 1: toggle \"TASK-8002\" failed: calling onCheckedChange on the component around \"Select row\" with true didn't hold. On screen now, appeared in this call: checkbox \"Select all\" = \"mixed\", button \"Title ⇅\", checkbox \"TASK-8001 Fix login flow Todo Low > Select row\" = off, field \"TASK-8001 Fix login flow Todo Low > Estimate (h)\" = \"1\", button \"TASK-8001 Fix login flow Todo Low > Open menu ⋯\", checkbox \"TASK-8002 Write onboarding In progress Medium > Select row\" = on, field \"TASK-8002 Write onboarding In progress Medium > Estimate (h)\" = \"2\", button \"TASK-8002 Write onboarding In progress Medium > Open menu ⋯\", checkbox \"TASK-8003 Review API keys Done High > Select row\" = off, field \"TASK-8003 Review API keys Done High > Estimate (h)\" = \"3\", button \"TASK-8003 Review API keys Done High > Open menu ⋯\", checkbox \"TASK-8004 Plan export to CSV Backlog Low > Select row\" = off, field \"TASK-8004 Plan export to CSV Backlog Low > Estimate (h)\" = \"4\", button \"TASK-8004 Plan export to CSV Backlog Low > Open menu ⋯\" and 18 more.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: toggle \\\"TASK-8002\\\" failed: calling onCheckedChange on the component around \\\"Select row\\\" with true didn't hold. On screen now, appeared in this call: checkbox \\\"Select all\\\" = \\\"mixed\\\", button \\\"Title ⇅\\\", checkbox \\\"TASK-8001 Fix login flow Todo Low > Select row\\\" = off, field \\\"TASK-8001 Fix login flow Todo Low > Estimate (h)\\\" = \\\"1\\\", button \\\"TASK-8001 Fix login flow Todo Low > Open menu ⋯\\\", checkbox \\\"TASK-8002 Write onboarding In progress Medium > Select row\\\" = on, field \\\"TASK-8002 Write onboarding In progress Medium > Estimate (h)\\\" = \\\"2\\\", button \\\"TASK-8002 Write onboarding In progress Medium > Open menu ⋯\\\", checkbox \\\"TASK-8003 Review API keys Done High > Select row\\\" = off, field \\\"TASK-8003 Review API keys Done High > Estimate (h)\\\" = \\\"3\\\", button \\\"TASK-8003 Review API keys Done High > Open menu ⋯\\\", checkbox \\\"TASK-8004 Plan export to CSV Backlog Low > Select row\\\" = off, field \\\"TASK-8004 Plan export to CSV Backlog Low > Estimate (h)\\\" = \\\"4\\\", button \\\"TASK-8004 Plan export to CSV Backlog Low > Open menu ⋯\\\" and 18 more.\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Selected tasks is [\"TASK-8002\"], wanted [\"TASK-8002\",\"TASK-8005\"]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-tanstack",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "row-action",
+      "library": "Radix DropdownMenu per row, page 5",
+      "task": "Archive TASK-8047.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"TASK-8047 > Archive\")",
+          "ms": 654,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"TASK-8047 > Archive\",\"did\":\"menu item \\\"Open menu ⋯ > Archive\\\": turned 4 pages on in the table, opened the menu \\\"Open menu ⋯\\\", pressed\",\"changes\":[\"row \\\"TASK-8001 Fix login flow Todo Low\\\" appeared, with checkbox \\\"TASK-8001 Fix login flow Todo Low > Select row\\\", field \\\"TASK-8001 Fix login flow Todo Low > Estimate (h)\\\", button \\\"TASK-8001 Fix login flow Todo Low > Open menu ⋯\\\"\",\"row \\\"TASK-8002 Write onboarding In progress Medium\\\" appeared, with checkbox \\\"TASK-8002 Write onboarding In progress Medium > Select row\\\", field \\\"TASK-8002 Write onboarding In progress Medium > Estimate (h)\\\", button \\\"TASK-8002 Write onboarding In progress Medium > Open menu ⋯\\\"\",\"row \\\"TASK-8003 Review API keys Done High\\\" appeared, with checkbox \\\"TASK-8003 Review API keys Done High > Select row\\\", field \\\"TASK-8003 Review API keys Done High > Estimate (h)\\\", button \\\"TASK-8003 Review API keys Done High > Open menu ⋯\\\"\",\"row \\\"TASK-8004 Plan export to CSV Backlog Low\\\" appeared, with checkbox \\\"TASK-8004 Plan export to CSV Backlog Low > Select row\\\", field \\\"TASK-8004 Plan export to CSV Backlog Low > Estimate (h)\\\", button \\\"TASK-8004 Plan export to CSV Backlog Low > Open menu ⋯\\\"\",\"row \\\"TASK-8005 Ship invoice PDF Todo Medium\\\" appeared, with checkbox \\\"TASK-8005 Ship invoice PDF Todo Medium > Select row\\\", field \\\"TASK-8005 Ship invoice PDF Todo Medium > Estimate (h)\\\", button \\\"TASK-8005 Ship invoice PDF Todo Medium > Open menu ⋯\\\"\",\"and 5 more rows appeared\",\"row \\\"TASK-8041 Fix invoice PDF Todo Medium\\\" is gone\",\"row \\\"TASK-8042 Write billing page In progress High\\\" is gone\",\"row \\\"TASK-8043 Review audit log Done Low\\\" is gone\",\"row \\\"TASK-8044 Plan webhooks Backlog Medium\\\" is gone\",\"row \\\"TASK-8045 Ship dark mode Todo High\\\" is gone\",\"and 5 more rows are gone\",\"closed menu \\\"Open menu ⋯\\\"\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tables-tanstack",
+      "pattern": 2,
+      "patternName": "Data tables",
+      "case": "sort",
+      "library": "header sort button",
+      "task": "Sort the tasks by Title, A to Z.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Title\")\nreturn await find(\"Title\")",
+          "ms": 285,
+          "error": null,
+          "answer": "{\"ok\":true,\"value\":[{\"target\":\"Title ⇅\",\"kind\":\"button\",\"name\":\"Title ⇅\",\"value\":null,\"row\":\"Task Status Priority Estimate (h) Archived\"}],\"steps\":[{\"step\":1,\"target\":\"Title\",\"did\":\"button \\\"Title ⇅\\\": pressed\",\"changes\":[\"row \\\"TASK-8018 Design billing page In progress High\\\" appeared, with checkbox \\\"TASK-8018 Design billing page In progress High > Select row\\\", field \\\"TASK-8018 Design billing page In progress High > Estimate (h)\\\", button \\\"TASK-8018 Design billing page In progress High > Open menu ⋯\\\"\",\"row \\\"TASK-8028 Design export to CSV Backlog Low\\\" appeared, with checkbox \\\"TASK-8028 Design export to CSV Backlog Low > Select row\\\", field \\\"TASK-8028 Design export to CSV Backlog Low > Estimate (h)\\\", button \\\"TASK-8028 Design export to CSV Backlog Low > Open menu ⋯\\\"\",\"row \\\"TASK-8038 Design onboarding In progress Medium\\\" appeared, with checkbox \\\"TASK-8038 Design onboarding In progress Medium > Select row\\\", field \\\"TASK-8038 Design onboarding In progress Medium > Estimate (h)\\\", button \\\"TASK-8038 Design onboarding In progress Medium > Open menu ⋯\\\"\",\"row \\\"TASK-8048 Design rate limits Backlog High\\\" appeared, with checkbox \\\"TASK-8048 Design rate limits Backlog High > Select row\\\", field \\\"TASK-8048 Design rate limits Backlog High > Estimate (h)\\\", button \\\"TASK-8048 Design rate limits Backlog High > Open menu ⋯\\\"\",\"row \\\"TASK-8058 Design team invites In progress Low\\\" appeared, with checkbox \\\"TASK-8058 Design team invites In progress Low > Select row\\\", field \\\"TASK-8058 Design team invites In progress Low > Estimate (h)\\\", button \\\"TASK-8058 Design team invites In progress Low > Open menu ⋯\\\"\",\"and 3 more rows appeared\",\"row \\\"TASK-8001 Fix login flow Todo Low\\\" is gone\",\"row \\\"TASK-8002 Write onboarding In progress Medium\\\" is gone\",\"row \\\"TASK-8003 Review API keys Done High\\\" is gone\",\"row \\\"TASK-8004 Plan export to CSV Backlog Low\\\" is gone\",\"row \\\"TASK-8005 Ship invoice PDF Todo Medium\\\" is gone\",\"and 3 more rows are gone\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mui",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "typed-segmented",
+      "library": "MUI DatePicker (sectioned field)",
+      "task": "Set Start date to 2027-03-15.",
+      "expect": "change",
+      "result": "pass after a look",
+      "error": "Line 1: fill \"Start date\" failed: calling onChange on the component around \"Start date\" with \"2027-03-15\" didn't hold; the callback threw: Cannot read properties of undefined (reading 'value'). On screen now, around it: date field \"Start date\", button \"Start date > Choose date\"; its text reads \"Start date\".",
+      "check": "Start date is null, wanted \"2027-03-15\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Start date\", \"2027-03-15\")",
+          "ms": 290,
+          "error": "Line 1: fill \"Start date\" failed: calling onChange on the component around \"Start date\" with \"2027-03-15\" didn't hold; the callback threw: Cannot read properties of undefined (reading 'value'). On screen now, around it: date field \"Start date\", button \"Start date > Choose date\"; its text reads \"Start date\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Start date\\\" failed: calling onChange on the component around \\\"Start date\\\" with \\\"2027-03-15\\\" didn't hold; the callback threw: Cannot read properties of undefined (reading 'value'). On screen now, around it: date field \\\"Start date\\\", button \\\"Start date > Choose date\\\"; its text reads \\\"Start date\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Start date is null, wanted \"2027-03-15\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await fill(\"Start date\", \"03/15/2027\")",
+          "ms": 1198,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Start date\",\"did\":\"date field \\\"Start date\\\": set \\\"Start date\\\" to \\\"03/15/2027\\\" through its component's onChange\",\"changes\":[\"\\\"Start date\\\": empty → \\\"03/15/2027\\\"\"]}],\"values\":{\"Start date\":\"03/15/2027\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mui",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "calendar-only",
+      "library": "MUI MobileDatePicker",
+      "task": "Set Delivery date to 2027-01-20.",
+      "expect": "change",
+      "result": "pass after a look",
+      "error": "Line 1: fill \"Delivery date\" failed: calling onChange on the component around \"Delivery date\" with \"2027-01-20\" didn't hold; the callback threw: Cannot read properties of undefined (reading 'value'). On screen now, around it: date field \"Delivery date\", button \"Delivery date > Choose date\"; its text reads \"Delivery date\".",
+      "check": "Delivery date is null, wanted \"2027-01-20\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Delivery date\", \"2027-01-20\")",
+          "ms": 320,
+          "error": "Line 1: fill \"Delivery date\" failed: calling onChange on the component around \"Delivery date\" with \"2027-01-20\" didn't hold; the callback threw: Cannot read properties of undefined (reading 'value'). On screen now, around it: date field \"Delivery date\", button \"Delivery date > Choose date\"; its text reads \"Delivery date\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Delivery date\\\" failed: calling onChange on the component around \\\"Delivery date\\\" with \\\"2027-01-20\\\" didn't hold; the callback threw: Cannot read properties of undefined (reading 'value'). On screen now, around it: date field \\\"Delivery date\\\", button \\\"Delivery date > Choose date\\\"; its text reads \\\"Delivery date\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Delivery date is null, wanted \"2027-01-20\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await fill(\"Delivery date\", \"01/20/2027\")",
+          "ms": 1204,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Delivery date\",\"did\":\"date field \\\"Delivery date\\\": set \\\"Delivery date\\\" to \\\"01/20/2027\\\" through its component's onChange\",\"changes\":[\"\\\"Delivery date\\\": empty → \\\"01/20/2027\\\"\"]}],\"values\":{\"Delivery date\":\"01/20/2027\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mui",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "time",
+      "library": "MUI TimePicker",
+      "task": "Set Meeting time to 2:30 PM.",
+      "expect": "change",
+      "result": "pass after a look",
+      "error": "Line 1: fill \"Meeting time\" failed: calling onChange on the component around \"Meeting time\" with \"2:30 PM\" didn't hold; the callback threw: Cannot read properties of undefined (reading 'value'). On screen now, around it: time field \"Meeting time\", button \"Meeting time > Choose time\"; its text reads \"Meeting time\".",
+      "check": "Meeting time is null, wanted \"14:30\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Meeting time\", \"2:30 PM\")",
+          "ms": 322,
+          "error": "Line 1: fill \"Meeting time\" failed: calling onChange on the component around \"Meeting time\" with \"2:30 PM\" didn't hold; the callback threw: Cannot read properties of undefined (reading 'value'). On screen now, around it: time field \"Meeting time\", button \"Meeting time > Choose time\"; its text reads \"Meeting time\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Meeting time\\\" failed: calling onChange on the component around \\\"Meeting time\\\" with \\\"2:30 PM\\\" didn't hold; the callback threw: Cannot read properties of undefined (reading 'value'). On screen now, around it: time field \\\"Meeting time\\\", button \\\"Meeting time > Choose time\\\"; its text reads \\\"Meeting time\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Meeting time is null, wanted \"14:30\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await fill(\"Meeting time\", \"02:30 PM\")",
+          "ms": 1181,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Meeting time\",\"did\":\"time field \\\"Meeting time\\\": set \\\"Meeting time\\\" to \\\"02:30 PM\\\" through its component's onChange\",\"changes\":[\"\\\"Meeting time\\\": empty → \\\"02:30 PM\\\"\"]}],\"values\":{\"Meeting time\":\"02:30 PM\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-react-aria",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "segmented",
+      "library": "React Aria DatePicker",
+      "task": "Set Check-in to 2027-03-15.",
+      "expect": "change",
+      "result": "pass",
+      "error": "Line 1: fill \"Check-in\" failed: calling onChange on the component around \"Check-in\" with \"2027-03-15\" didn't hold. On screen now, around it: date field \"Check-in\", button \"Check-in > Calendar Check-in\"; its text reads \"Check-in\".",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Check-in\", \"2027-03-15\")",
+          "ms": 273,
+          "error": "Line 1: fill \"Check-in\" failed: calling onChange on the component around \"Check-in\" with \"2027-03-15\" didn't hold. On screen now, around it: date field \"Check-in\", button \"Check-in > Calendar Check-in\"; its text reads \"Check-in\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Check-in\\\" failed: calling onChange on the component around \\\"Check-in\\\" with \\\"2027-03-15\\\" didn't hold. On screen now, around it: date field \\\"Check-in\\\", button \\\"Check-in > Calendar Check-in\\\"; its text reads \\\"Check-in\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-react-aria",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "range",
+      "library": "React Aria DateRangePicker",
+      "task": "Set Trip dates from 2027-04-01 to 2027-04-10.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Trip dates\" failed: calling onChange on the component around \"Trip dates\" with \"2027-04-01 to 2027-04-10\" didn't hold; the callback threw: Cannot read properties of undefined (reading 'toString'); Cannot read properties of undefined (reading 'toString'); Cannot read properties of undefined (reading 'toString'). On screen now, around it: date field \"Trip dates\", button \"Trip dates > Calendar Trip dates\"; its text reads \"Trip dates\".",
+      "check": "Trip dates is unset, wanted [\"2027-04-01\",\"2027-04-10\"]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Trip dates\", \"2027-04-01 to 2027-04-10\")",
+          "ms": 245,
+          "error": "Line 1: fill \"Trip dates\" failed: calling onChange on the component around \"Trip dates\" with \"2027-04-01 to 2027-04-10\" didn't hold; the callback threw: Cannot read properties of undefined (reading 'toString'); Cannot read properties of undefined (reading 'toString'); Cannot read properties of undefined (reading 'toString'). On screen now, around it: date field \"Trip dates\", button \"Trip dates > Calendar Trip dates\"; its text reads \"Trip dates\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Trip dates\\\" failed: calling onChange on the component around \\\"Trip dates\\\" with \\\"2027-04-01 to 2027-04-10\\\" didn't hold; the callback threw: Cannot read properties of undefined (reading 'toString'); Cannot read properties of undefined (reading 'toString'); Cannot read properties of undefined (reading 'toString'). On screen now, around it: date field \\\"Trip dates\\\", button \\\"Trip dates > Calendar Trip dates\\\"; its text reads \\\"Trip dates\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Trip dates is unset, wanted [\"2027-04-01\",\"2027-04-10\"]",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await fill(\"month, Start Date, Trip dates\", \"04/01/2027\")\nawait fill(\"month, End Date, Trip dates\", \"04/10/2027\")",
+          "ms": 229,
+          "error": "Line 1: fill \"month, Start Date, Trip dates\" failed: nothing on the page is called \"month, Start Date, Trip dates\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"month, Start Date, Trip dates\\\" failed: nothing on the page is called \\\"month, Start Date, Trip dates\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Trip dates is unset, wanted [\"2027-04-01\",\"2027-04-10\"]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-react-aria",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "time",
+      "library": "React Aria TimeField",
+      "task": "Set Alarm to 7:45 AM.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Alarm\" failed: calling onChange on the component around \"Alarm\" with \"7:45 AM\" didn't hold. On screen now, around it: time field \"Alarm\"; its text reads \"Alarm\".",
+      "check": "Alarm is \"7:45 \", wanted \"07:45\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Alarm\", \"7:45 AM\")",
+          "ms": 256,
+          "error": "Line 1: fill \"Alarm\" failed: calling onChange on the component around \"Alarm\" with \"7:45 AM\" didn't hold. On screen now, around it: time field \"Alarm\"; its text reads \"Alarm\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Alarm\\\" failed: calling onChange on the component around \\\"Alarm\\\" with \\\"7:45 AM\\\" didn't hold. On screen now, around it: time field \\\"Alarm\\\"; its text reads \\\"Alarm\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Alarm is \"7:45 \", wanted \"07:45\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await fill(\"hour, Alarm\", \"07:45 AM\")",
+          "ms": 235,
+          "error": "Line 1: fill \"hour, Alarm\" failed: nothing on the page is called \"hour, Alarm\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"hour, Alarm\\\" failed: nothing on the page is called \\\"hour, Alarm\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Alarm is unset, wanted \"07:45\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mantine",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "typed",
+      "library": "Mantine DateInput",
+      "task": "Set Birthday to 1990-04-12.",
+      "expect": "change",
+      "result": "pass",
+      "error": "Line 1: fill \"Birthday\" failed: \"Birthday\" took \"1990-04-12\" through its component's onChange, but went back when the field was left. On screen now, appeared in this call: button \"button 1\", button \"April 1990\", button \"button 2\", button \"26 March 1990\", button \"27 March 1990\", button \"28 March 1990\", button \"29 March 1990\", button \"30 March 1990\", button \"31 March 1990\", button \"1 April 1990\", button \"2 April 1990\", button \"3 April 1990\", button \"4 April 1990\", button \"5 April 1990\" and 31 more.",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Birthday\", \"1990-04-12\")",
+          "ms": 579,
+          "error": "Line 1: fill \"Birthday\" failed: \"Birthday\" took \"1990-04-12\" through its component's onChange, but went back when the field was left. On screen now, appeared in this call: button \"button 1\", button \"April 1990\", button \"button 2\", button \"26 March 1990\", button \"27 March 1990\", button \"28 March 1990\", button \"29 March 1990\", button \"30 March 1990\", button \"31 March 1990\", button \"1 April 1990\", button \"2 April 1990\", button \"3 April 1990\", button \"4 April 1990\", button \"5 April 1990\" and 31 more.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Birthday\\\" failed: \\\"Birthday\\\" took \\\"1990-04-12\\\" through its component's onChange, but went back when the field was left. On screen now, appeared in this call: button \\\"button 1\\\", button \\\"April 1990\\\", button \\\"button 2\\\", button \\\"26 March 1990\\\", button \\\"27 March 1990\\\", button \\\"28 March 1990\\\", button \\\"29 March 1990\\\", button \\\"30 March 1990\\\", button \\\"31 March 1990\\\", button \\\"1 April 1990\\\", button \\\"2 April 1990\\\", button \\\"3 April 1990\\\", button \\\"4 April 1990\\\", button \\\"5 April 1990\\\" and 31 more.\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mantine",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "calendar-only",
+      "library": "Mantine DatePickerInput",
+      "task": "Set Due date to 2027-02-14.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Due date\" failed: calling onChange on the component around \"Due date\" with \"2027-02-14\" didn't hold. On screen now, around it: button \"Due date\"; its text reads \"Due date\".",
+      "check": "Due date is unset, wanted \"2027-02-14\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Due date\", \"2027-02-14\")",
+          "ms": 272,
+          "error": "Line 1: fill \"Due date\" failed: calling onChange on the component around \"Due date\" with \"2027-02-14\" didn't hold. On screen now, around it: button \"Due date\"; its text reads \"Due date\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Due date\\\" failed: calling onChange on the component around \\\"Due date\\\" with \\\"2027-02-14\\\" didn't hold. On screen now, around it: button \\\"Due date\\\"; its text reads \\\"Due date\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Due date is unset, wanted \"2027-02-14\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await press(\"Due date\")\nawait press(\"14 February 2027\")",
+          "ms": 423,
+          "error": "Line 2: press \"14 February 2027\" failed: nothing on the page is called \"14 February 2027\". On screen now, appeared in this call: button \"Due date > button 1\", button \"Due date > December 2026\", button \"Due date > button 2\", button \"Due date > 30 November 2026\", button \"Due date > 1 December 2026\", button \"Due date > 2 December 2026\", button \"Due date > 3 December 2026\", button \"Due date > 4 December 2026\", button \"Due date > 5 December 2026\", button \"Due date > 6 December 2026\", button \"Due date > 7 December 2026\", button \"Due date > 8 December 2026\", button \"Due date > 9 December 2026\", button \"Due date > 10 December 2026\" and 24 more. The step before it is done and stays done: send a script with only what is left.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 2: press \\\"14 February 2027\\\" failed: nothing on the page is called \\\"14 February 2027\\\". On screen now, appeared in this call: button \\\"Due date > button 1\\\", button \\\"Due date > December 2026\\\", button \\\"Due date > button 2\\\", button \\\"Due date > 30 November 2026\\\", button \\\"Due date > 1 December 2026\\\", button \\\"Due date > 2 December 2026\\\", button \\\"Due date > 3 December 2026\\\", button \\\"Due date > 4 December 2026\\\", button \\\"Due date > 5 December 2026\\\", button \\\"Due date > 6 December 2026\\\", button \\\"Due date > 7 December 2026\\\", button \\\"Due date > 8 December 2026\\\", button \\\"Due date > 9 December 2026\\\", button \\\"Due date > 10 December 2026\\\" and 24 more. The step before it is done and stays done: send a script with only what is left.\",\"line\":2,\"step\":2},\"steps\":[{\"step\":1,\"target\":\"Due date\",\"did\":\"button \\\"Due date\\\": pressed\",\"changes\":[\"row \\\"Mo Tu We Th Fr Sa Su\\\" appeared\",\"opened dialog \\\"Due date\\\" with December 2026, 30 November 2026, 1 December 2026, 2 December 2026, 3 December 2026, 4 December 2026, 5 December 2026, 6 December 2026, 7 December 2026, 8 December 2026, 9 December 2026, 10 December 2026 and 24 more\"]}],\"appeared\":[\"dialog \\\"Due date\\\" with December 2026, 30 November 2026, 1 December 2026, 2 December 2026, 3 December 2026, 4 December 2026, 5 December 2026, 6 December 2026, 7 December 2026, 8 December 2026, 9 December 2026, 10 December 2026 and 24 more\"],\"open\":[\"dialog \\\"Due date\\\" with December 2026, 30 November 2026, 1 December 2026, 2 December 2026, 3 December 2026, 4 December 2026, 5 December 2026, 6 December 2026, 7 December 2026, 8 December 2026, 9 December 2026, 10 December 2026 and 24 more\"],\"values\":{}}",
+          "check": "Due date is unset, wanted \"2027-02-14\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mantine",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "range",
+      "library": "Mantine DatePickerInput type=range",
+      "task": "Set Vacation from 2027-07-01 to 2027-07-14.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Vacation\" failed: calling onChange on the component around \"Vacation\" with \"2027-07-01 – 2027-07-14\" didn't hold. On screen now, around it: button \"Vacation\"; its text reads \"Vacation\".",
+      "check": "Vacation is unset, wanted [\"2027-07-01\",\"2027-07-14\"]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Vacation\", \"2027-07-01 – 2027-07-14\")",
+          "ms": 254,
+          "error": "Line 1: fill \"Vacation\" failed: calling onChange on the component around \"Vacation\" with \"2027-07-01 – 2027-07-14\" didn't hold. On screen now, around it: button \"Vacation\"; its text reads \"Vacation\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Vacation\\\" failed: calling onChange on the component around \\\"Vacation\\\" with \\\"2027-07-01 – 2027-07-14\\\" didn't hold. On screen now, around it: button \\\"Vacation\\\"; its text reads \\\"Vacation\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Vacation is unset, wanted [\"2027-07-01\",\"2027-07-14\"]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "dates-mantine",
+      "pattern": 3,
+      "patternName": "Date and time pickers",
+      "case": "time",
+      "library": "Mantine TimeInput",
+      "task": "Set Reminder time to 09:30.",
+      "expect": "change",
+      "result": "pass",
+      "error": "Line 1: fill \"Reminder time\" failed: calling onChange on the component around \"Reminder time\" with \"09:30\" didn't hold. On screen now, around it: field \"Reminder time\" = \"\"; its text reads \"Reminder time\".",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Reminder time\", \"09:30\")",
+          "ms": 288,
+          "error": "Line 1: fill \"Reminder time\" failed: calling onChange on the component around \"Reminder time\" with \"09:30\" didn't hold. On screen now, around it: field \"Reminder time\" = \"\"; its text reads \"Reminder time\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Reminder time\\\" failed: calling onChange on the component around \\\"Reminder time\\\" with \\\"09:30\\\" didn't hold. On screen now, around it: field \\\"Reminder time\\\" = \\\"\\\"; its text reads \\\"Reminder time\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "lists-tanstack-virtual",
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "case": "unrendered-row",
+      "library": "TanStack Virtual list",
+      "task": "Star the contact Margaret Lopez.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Margaret Lopez > Star\")",
+          "ms": 4410,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Margaret Lopez > Star\",\"did\":\"button \\\"Margaret Lopez margaret.lopez@example.com > Star\\\": scrolled the list 123 screens down, pressed\"}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "lists-react-window",
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "case": "unrendered-row",
+      "library": "react-window List",
+      "task": "Mark invoice INV-12345 as paid.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"INV-12345 > Mark paid\")",
+          "ms": 8114,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"INV-12345 > Mark paid\",\"did\":\"button \\\"INV-12345 $ 782 > Mark paid\\\": scrolled the list to row 2,345 of 3,000, pressed\",\"changes\":[\"row \\\"INV-12345 $ 782\\\" now reads \\\"INV-12345 $ 782 Paid\\\"\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "lists-feed",
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "case": "infinite-scroll",
+      "library": "IntersectionObserver feed",
+      "task": "Like post #87.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Post #87 > Like\")",
+          "ms": 2630,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Post #87 > Like\",\"did\":\"button \\\"Post # 87 : notes from week 87 > Posts > Like\\\": scrolled the list \\\"Posts\\\" 5 screens down, loading more 4 times, pressed\"}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "lists-feed",
+      "pattern": 4,
+      "patternName": "Virtualized lists and infinite scroll",
+      "case": "load-more",
+      "library": "Load more button",
+      "task": "Report comment #45.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Comment #45 > Report\")",
+          "ms": 2601,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Comment #45 > Report\",\"did\":\"button \\\"Comment # 45 > Comments > Report\\\": pressed \\\"Load more\\\" 4 times, pressed\"}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "menus-radix",
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "case": "hover-opacity",
+      "library": "CSS opacity:0 until :hover",
+      "task": "Download report-q3.pdf.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"report-q3.pdf > Download\")",
+          "ms": 248,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"report-q3.pdf > Download\",\"did\":\"button \\\"report-q3.pdf 2.1 MB Inbox > Download\\\": pressed\"}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "menus-radix",
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "case": "hover-display",
+      "library": "CSS display:none until :hover",
+      "task": "Share budget.xlsx.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: press \"budget.xlsx > Share\" failed: nothing is called \"budget.xlsx > Share\": \"Share\" in \"budget.xlsx 640 KB Inbox\" shows only while a mouse is over it (a CSS :hover rule), which no script can do, so it can't be reached; the app's readiness report lists it; the menu \"More actions\" holds \"Rename\", \"Move to ▸\"; right-clicking \"budget.xlsx 640 KB Inbox\" opened a menu that holds \"Duplicate\", \"Delete\".",
+      "check": "Shared files is unset, wanted [\"budget.xlsx\"]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"budget.xlsx > Share\")",
+          "ms": 448,
+          "error": "Line 1: press \"budget.xlsx > Share\" failed: nothing is called \"budget.xlsx > Share\": \"Share\" in \"budget.xlsx 640 KB Inbox\" shows only while a mouse is over it (a CSS :hover rule), which no script can do, so it can't be reached; the app's readiness report lists it; the menu \"More actions\" holds \"Rename\", \"Move to ▸\"; right-clicking \"budget.xlsx 640 KB Inbox\" opened a menu that holds \"Duplicate\", \"Delete\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"budget.xlsx > Share\\\" failed: nothing is called \\\"budget.xlsx > Share\\\": \\\"Share\\\" in \\\"budget.xlsx 640 KB Inbox\\\" shows only while a mouse is over it (a CSS :hover rule), which no script can do, so it can't be reached; the app's readiness report lists it; the menu \\\"More actions\\\" holds \\\"Rename\\\", \\\"Move to ▸\\\"; right-clicking \\\"budget.xlsx 640 KB Inbox\\\" opened a menu that holds \\\"Duplicate\\\", \\\"Delete\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Shared files is unset, wanted [\"budget.xlsx\"]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "menus-radix",
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "case": "submenu",
+      "library": "Radix DropdownMenu Sub",
+      "task": "Move notes.txt to the Archive folder.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"notes.txt > Move to > Archive\")",
+          "ms": 473,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"notes.txt > Move to > Archive\",\"did\":\"menu item \\\"More actions > Move to ▸ > Archive\\\": opened the menu \\\"More actions\\\", then \\\"Move to ▸\\\", pressed\",\"changes\":[\"row \\\"notes.txt 4 KB Inbox\\\" now reads \\\"notes.txt 4 KB Archive\\\"\",\"closed menu \\\"More actions\\\"\",\"closed menu \\\"Move to ▸\\\"\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "menus-radix",
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "case": "context-menu",
+      "library": "Radix ContextMenu (right click)",
+      "task": "Duplicate logo.png.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"logo.png > Duplicate\")",
+          "ms": 465,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"logo.png > Duplicate\",\"did\":\"menu item \\\"Duplicate\\\": opened the menu of \\\"logo.png 88 KB Inbox\\\" with a right click, pressed\",\"changes\":[\"row \\\"logo copy.png 88 KB Inbox\\\" appeared, with button \\\"logo copy.png 88 KB Inbox > Download\\\", button \\\"logo copy.png 88 KB Inbox > More actions\\\"\",\"closed menu\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "menus-mui",
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "case": "hover-js",
+      "library": "rendered on onMouseEnter",
+      "task": "Pin Grace Hopper.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Grace Hopper > Pin\")",
+          "ms": 815,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Grace Hopper > Pin\",\"did\":\"button \\\"Pin\\\": moved the pointer over \\\"Grace Hopper Member\\\", pressed\",\"changes\":[\"row \\\"Grace Hopper Member\\\" now reads \\\"Grace Hopper Pinned\\\"\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "menus-mui",
+      "pattern": 5,
+      "patternName": "Hover-only controls, nested and context menus",
+      "case": "context-menu",
+      "library": "MUI Menu on onContextMenu",
+      "task": "Highlight the team note.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Team note > Highlight\")",
+          "ms": 810,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Team note > Highlight\",\"did\":\"menu item \\\"Highlight\\\": opened the menu of \\\"Team note\\\" with a right click, pressed\",\"changes\":[\"row \\\"Copy\\\" is gone\",\"row \\\"Highlight\\\" is gone\",\"row \\\"Clear highlight\\\" is gone\",\"closed menu\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "sliders",
+      "pattern": 6,
+      "patternName": "Sliders and range sliders",
+      "case": "radix",
+      "library": "Radix Slider",
+      "task": "Set Volume to 70.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Volume\" failed: no component around slider \"Volume\" holds a value and a change callback that fit. On screen now, around it: slider \"Volume\" = \"30\"; its text reads \"Volume: 30\".",
+      "check": "Volume is unset, wanted 70",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Volume\", \"70\")",
+          "ms": 211,
+          "error": "Line 1: fill \"Volume\" failed: no component around slider \"Volume\" holds a value and a change callback that fit. On screen now, around it: slider \"Volume\" = \"30\"; its text reads \"Volume: 30\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Volume\\\" failed: no component around slider \\\"Volume\\\" holds a value and a change callback that fit. On screen now, around it: slider \\\"Volume\\\" = \\\"30\\\"; its text reads \\\"Volume: 30\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Volume is unset, wanted 70",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "sliders",
+      "pattern": 6,
+      "patternName": "Sliders and range sliders",
+      "case": "radix-range",
+      "library": "Radix Slider, two thumbs",
+      "task": "Set the Price range to 20 to 80.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Price range\" failed: no component around slider \"Minimum price\" holds a value and a change callback that fit. On screen now, around it: slider \"Minimum price\" = \"10\", slider \"Maximum price\" = \"90\"; its text reads \"Price range: $ 10 – $ 90\".",
+      "check": "Price range is unset, wanted [20,80]",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Price range\", \"20 to 80\")",
+          "ms": 225,
+          "error": "Line 1: fill \"Price range\" failed: no component around slider \"Minimum price\" holds a value and a change callback that fit. On screen now, around it: slider \"Minimum price\" = \"10\", slider \"Maximum price\" = \"90\"; its text reads \"Price range: $ 10 – $ 90\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Price range\\\" failed: no component around slider \\\"Minimum price\\\" holds a value and a change callback that fit. On screen now, around it: slider \\\"Minimum price\\\" = \\\"10\\\", slider \\\"Maximum price\\\" = \\\"90\\\"; its text reads \\\"Price range: $ 10 – $ 90\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Price range is unset, wanted [20,80]",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await fill(\"Minimum price\", \"20\")\nawait fill(\"Maximum price\", \"80\")",
+          "ms": 231,
+          "error": "Line 1: fill \"Minimum price\" failed: no component around slider \"Minimum price\" holds a value and a change callback that fit. On screen now, around it: slider \"Minimum price\" = \"10\", slider \"Maximum price\" = \"90\"; its text reads \"Price range: $ 10 – $ 90\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Minimum price\\\" failed: no component around slider \\\"Minimum price\\\" holds a value and a change callback that fit. On screen now, around it: slider \\\"Minimum price\\\" = \\\"10\\\", slider \\\"Maximum price\\\" = \\\"90\\\"; its text reads \\\"Price range: $ 10 – $ 90\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Price range is unset, wanted [20,80]",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "sliders",
+      "pattern": 6,
+      "patternName": "Sliders and range sliders",
+      "case": "mui",
+      "library": "MUI Slider, step 10",
+      "task": "Set Brightness to 40.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Brightness\", \"40\")",
+          "ms": 1189,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Brightness\",\"did\":\"slider \\\"Brightness\\\": set \\\"Brightness\\\" to 40 through its component's onChange\",\"changes\":[\"\\\"Brightness\\\": \\\"60\\\" → \\\"40\\\"\"]}],\"values\":{\"Brightness\":40}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "sliders",
+      "pattern": 6,
+      "patternName": "Sliders and range sliders",
+      "case": "mantine",
+      "library": "Mantine Slider",
+      "task": "Set Opacity to 35.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Opacity\", \"35\")",
+          "ms": 926,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Opacity\",\"did\":\"slider \\\"Opacity\\\": set \\\"Opacity\\\" to 35 through its component's onChange\",\"changes\":[\"\\\"Opacity\\\": \\\"100\\\" → \\\"35\\\"\"]}],\"values\":{\"Opacity\":35}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "sliders",
+      "pattern": 6,
+      "patternName": "Sliders and range sliders",
+      "case": "native",
+      "library": "input type=range",
+      "task": "Set Zoom to 150.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Zoom\", \"150\")",
+          "ms": 927,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Zoom\",\"did\":\"slider \\\"Zoom 100%\\\": set \\\"Zoom 100%\\\" to 150 through its component's onChange\",\"changes\":[\"\\\"Zoom 100%\\\": \\\"100\\\" → \\\"150\\\"\"]}],\"values\":{\"Zoom 100%\":150}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "drag-and-drop",
+      "pattern": 7,
+      "patternName": "Drag and drop and reorder",
+      "case": "sortable",
+      "library": "dnd-kit sortable",
+      "task": "Move Fix login bug to the top of the priorities.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await drag(\"Fix login bug\", \"Priorities > top\")",
+          "ms": 1155,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Fix login bug\",\"did\":\"moved \\\"Fix login bug\\\" in \\\"Priorities\\\" from position 4 to 1 of 5 with the keyboard\"}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "drag-and-drop",
+      "pattern": 7,
+      "patternName": "Drag and drop and reorder",
+      "case": "kanban",
+      "library": "dnd-kit core, droppable columns",
+      "task": "Move the card Write docs to Done.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await drag(\"Write docs\", \"Done\")",
+          "ms": 1162,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Write docs\",\"did\":\"moved \\\"Write docs\\\" from \\\"To do\\\" at position 1 of 2 to \\\"Done\\\" at position 1 of 2 with the keyboard\"}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "editors",
+      "pattern": 8,
+      "patternName": "Rich text and code editors",
+      "case": "tiptap",
+      "library": "Tiptap (ProseMirror)",
+      "task": "Replace the Description with: Ships in two weeks. Then save.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Description\" failed: no component around field \"Description\" holds a value and a change callback that fit. On screen now, around it: field \"Description\" = \"A short description of the product.\".",
+      "check": "Saved description is unset, wanted \"Ships in two weeks.\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Description\", \"Ships in two weeks.\")\nawait press(\"Save\")",
+          "ms": 210,
+          "error": "Line 1: fill \"Description\" failed: no component around field \"Description\" holds a value and a change callback that fit. On screen now, around it: field \"Description\" = \"A short description of the product.\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Description\\\" failed: no component around field \\\"Description\\\" holds a value and a change callback that fit. On screen now, around it: field \\\"Description\\\" = \\\"A short description of the product.\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Saved description is unset, wanted \"Ships in two weeks.\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "editors",
+      "pattern": 8,
+      "patternName": "Rich text and code editors",
+      "case": "lexical",
+      "library": "Lexical",
+      "task": "Replace the Notes with: Call the supplier on Monday. Then save.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Notes\" failed: no component around field \"Notes\" holds a value and a change callback that fit. On screen now, around it: field \"Notes\" = \"Ask about the spring catalogue.\"; its text reads \"Notes\".",
+      "check": "Saved notes is unset, wanted \"Call the supplier on Monday.\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Notes\", \"Call the supplier on Monday.\")\nawait press(\"Save\")",
+          "ms": 229,
+          "error": "Line 1: fill \"Notes\" failed: no component around field \"Notes\" holds a value and a change callback that fit. On screen now, around it: field \"Notes\" = \"Ask about the spring catalogue.\"; its text reads \"Notes\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Notes\\\" failed: no component around field \\\"Notes\\\" holds a value and a change callback that fit. On screen now, around it: field \\\"Notes\\\" = \\\"Ask about the spring catalogue.\\\"; its text reads \\\"Notes\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Saved notes is unset, wanted \"Call the supplier on Monday.\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "editors",
+      "pattern": 8,
+      "patternName": "Rich text and code editors",
+      "case": "codemirror",
+      "library": "CodeMirror 6",
+      "task": "Replace the Config with: {\"retries\": 3} Then save.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Config\" failed: calling onChange on the component around \"Config\" with \"{\\\"retries\\\": 3}\" didn't hold. On screen now, around it: field \"Config\" = \"{\"retries\": 1}\"; its text reads \"Config\".",
+      "check": "Saved config is unset, wanted \"{\\\"retries\\\":3}\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Config\", '{\"retries\": 3}')\nawait press(\"Save\")",
+          "ms": 387,
+          "error": "Line 1: fill \"Config\" failed: calling onChange on the component around \"Config\" with \"{\\\"retries\\\": 3}\" didn't hold. On screen now, around it: field \"Config\" = \"{\"retries\": 1}\"; its text reads \"Config\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Config\\\" failed: calling onChange on the component around \\\"Config\\\" with \\\"{\\\\\\\"retries\\\\\\\": 3}\\\" didn't hold. On screen now, around it: field \\\"Config\\\" = \\\"{\\\"retries\\\": 1}\\\"; its text reads \\\"Config\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Saved config is unset, wanted \"{\\\"retries\\\":3}\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "overlays",
+      "pattern": 9,
+      "patternName": "Modals, drawers, popovers, toasts with actions",
+      "case": "dialog",
+      "library": "Radix Dialog",
+      "task": "Change the display name to Ada L.",
+      "expect": "change",
+      "result": "pass after a look",
+      "error": "Line 1: fill \"Display name\" failed: nothing on the page is called \"Display name\".",
+      "check": "Display name is unset, wanted \"Ada L.\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Display name\", \"Ada L.\")\nawait press(\"Save changes\")",
+          "ms": 258,
+          "error": "Line 1: fill \"Display name\" failed: nothing on the page is called \"Display name\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Display name\\\" failed: nothing on the page is called \\\"Display name\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Display name is unset, wanted \"Ada L.\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await press(\"Edit profile\")\nawait fill(\"Display name\", \"Ada L.\")\nawait press(\"Save changes\")",
+          "ms": 997,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Edit profile\",\"did\":\"button \\\"Edit profile\\\": pressed\",\"changes\":[\"opened dialog \\\"Edit profile\\\" with Save changes\"]},{\"step\":2,\"target\":\"Display name\",\"did\":\"field \\\"Edit profile > Display name\\\": set \\\"Display name\\\" to \\\"Ada L.\\\" through its component's onChange\",\"changes\":[\"\\\"Edit profile > Display name\\\": \\\"Ada Lovelace\\\" → \\\"Ada L.\\\"\"]},{\"step\":3,\"target\":\"Save changes\",\"did\":\"button \\\"Edit profile > Save changes\\\": pressed\",\"changes\":[\"closed dialog \\\"Edit profile\\\"\"]}],\"values\":{\"Edit profile > Display name\":\"Ada L.\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "overlays",
+      "pattern": 9,
+      "patternName": "Modals, drawers, popovers, toasts with actions",
+      "case": "stacked",
+      "library": "Radix Dialog inside a Dialog",
+      "task": "Invite sam@example.com to the team.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Team settings\")\nawait press(\"Add member\")\nawait fill(\"Email\", \"sam@example.com\")\nawait press(\"Send invite\")",
+          "ms": 1085,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Team settings\",\"did\":\"button \\\"Team settings\\\": pressed\",\"changes\":[\"opened dialog \\\"Team settings\\\" with Add member, Close\"]},{\"step\":2,\"target\":\"Add member\",\"did\":\"button \\\"Team settings > Add member\\\": pressed\",\"changes\":[\"opened dialog \\\"Add member\\\" with Send invite\",\"closed dialog \\\"Team settings\\\"\"]},{\"step\":3,\"target\":\"Email\",\"did\":\"field \\\"Add member > Email\\\": set \\\"Email\\\" to \\\"sam@example.com\\\" through its component's onChange\",\"changes\":[\"\\\"Add member > Email\\\": \\\"\\\" → \\\"sam@example.com\\\"\"]},{\"step\":4,\"target\":\"Send invite\",\"did\":\"button \\\"Add member > Send invite\\\": pressed\",\"changes\":[\"opened dialog \\\"Team settings\\\" with Add member, Close\",\"closed dialog \\\"Add member\\\"\"]}],\"appeared\":[\"dialog \\\"Team settings\\\" with Add member, Close\"],\"open\":[\"dialog \\\"Team settings\\\" with Add member, Close\"],\"values\":{\"Add member > Email\":\"sam@example.com\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "overlays",
+      "pattern": 9,
+      "patternName": "Modals, drawers, popovers, toasts with actions",
+      "case": "drawer",
+      "library": "MUI Drawer",
+      "task": "Show only unpaid invoices.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Filters\")\nawait toggle(\"Only unpaid\", true)\nawait press(\"Apply filters\")",
+          "ms": 1287,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Filters\",\"did\":\"button \\\"Filters\\\": pressed\",\"changes\":[\"opened dialog with Apply filters\"]},{\"step\":2,\"target\":\"Only unpaid\",\"did\":\"switch \\\"Filters > Only unpaid\\\": set \\\"Only unpaid\\\" to true through its component's onChange\",\"changes\":[\"\\\"Filters > Only unpaid\\\": off → on\"]},{\"step\":3,\"target\":\"Apply filters\",\"did\":\"button \\\"Filters > Apply filters\\\": pressed\",\"changes\":[\"closed dialog\"]}],\"values\":{\"Filters > Only unpaid\":true}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "overlays",
+      "pattern": 9,
+      "patternName": "Modals, drawers, popovers, toasts with actions",
+      "case": "popover",
+      "library": "Radix Popover",
+      "task": "Set your status to In a meeting.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Set status\")\nawait fill(\"Status\", \"In a meeting\")\nawait press(\"Update\")",
+          "ms": 1069,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Set status\",\"did\":\"button \\\"Set status\\\": pressed\",\"changes\":[\"opened dialog with Update\"]},{\"step\":2,\"target\":\"Status\",\"did\":\"field \\\"Status\\\": set \\\"Status\\\" to \\\"In a meeting\\\" through its component's onChange\",\"changes\":[\"\\\"Status\\\": \\\"\\\" → \\\"In a meeting\\\"\"]},{\"step\":3,\"target\":\"Update\",\"did\":\"button \\\"Update\\\": pressed\",\"changes\":[\"closed dialog\"]}],\"values\":{\"Status\":\"In a meeting\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "overlays",
+      "pattern": 9,
+      "patternName": "Modals, drawers, popovers, toasts with actions",
+      "case": "toast-action",
+      "library": "sonner toast action",
+      "task": "Archive the conversation, then undo it from the notice.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Archive conversation\")\nawait press(\"Undo\")",
+          "ms": 859,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Archive conversation\",\"did\":\"button \\\"Archive conversation\\\": pressed\",\"changes\":[\"row \\\"Conversation archived\\\" appeared, with button \\\"Notifications alt+T > Undo\\\"\"]},{\"step\":2,\"target\":\"Undo\",\"did\":\"button \\\"Notifications alt+T > Undo\\\": pressed\",\"changes\":[\"row \\\"Conversation archived\\\" is gone\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "wizard",
+      "pattern": 10,
+      "patternName": "Multi-step wizard with validation",
+      "case": "complete",
+      "library": "react-hook-form, linear steps",
+      "task": "Sign up as Ada Lovelace, ada@example.com, born 1990-04-12, phone 555-0100, and submit.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Full name\" failed: calling onChange on the component around \"Full name\" with \"Ada Lovelace\" didn't hold. On screen now, around it: field \"Full name\" = \"\"; its text reads \"Full name\".",
+      "check": "Submitted values is unset, wanted {\"fullName\":\"Ada Lovelace\",\"email\":\"ada@example.com\",\"birthDate\":\"12/04/1990\",\"phone\":\"555-0100\"}",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Full name\", \"Ada Lovelace\")\nawait fill(\"Email\", \"ada@example.com\")\nawait press(\"Next\")\nawait fill(\"Date of birth\", \"1990-04-12\")\nawait fill(\"Phone\", \"555-0100\")\nawait press(\"Next\")\nawait press(\"Submit\")",
+          "ms": 258,
+          "error": "Line 1: fill \"Full name\" failed: calling onChange on the component around \"Full name\" with \"Ada Lovelace\" didn't hold. On screen now, around it: field \"Full name\" = \"\"; its text reads \"Full name\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Full name\\\" failed: calling onChange on the component around \\\"Full name\\\" with \\\"Ada Lovelace\\\" didn't hold. On screen now, around it: field \\\"Full name\\\" = \\\"\\\"; its text reads \\\"Full name\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Submitted values is unset, wanted {\"fullName\":\"Ada Lovelace\",\"email\":\"ada@example.com\",\"birthDate\":\"12/04/1990\",\"phone\":\"555-0100\"}",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await fill(\"Full name\", \"Ada Lovelace\")\nawait fill(\"Email\", \"ada@example.com\")\nawait press(\"Next\")\nawait fill(\"Date of birth\", \"12/04/1990\")\nawait fill(\"Phone\", \"555-0100\")\nawait press(\"Next\")\nawait press(\"Submit\")",
+          "ms": 273,
+          "error": "Line 1: fill \"Full name\" failed: calling onChange on the component around \"Full name\" with \"Ada Lovelace\" didn't hold. On screen now, around it: field \"Full name\" = \"\"; its text reads \"Full name\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Full name\\\" failed: calling onChange on the component around \\\"Full name\\\" with \\\"Ada Lovelace\\\" didn't hold. On screen now, around it: field \\\"Full name\\\" = \\\"\\\"; its text reads \\\"Full name\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Submitted values is unset, wanted {\"fullName\":\"Ada Lovelace\",\"email\":\"ada@example.com\",\"birthDate\":\"12/04/1990\",\"phone\":\"555-0100\"}",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "tree",
+      "pattern": 11,
+      "patternName": "Tree views",
+      "case": "closed-branch",
+      "library": "SimpleTreeView, nested closed branches",
+      "task": "Open the file budget-q4.xlsx in Finance > 2026, and press Open file.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Finance > 2026 > budget-q4.xlsx\")\nawait press(\"Open file\")",
+          "ms": 4234,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Finance > 2026 > budget-q4.xlsx\",\"did\":\"tree item \\\"Finance > 2026 > budget-q4.xlsx\\\": opened tree item \\\"Finance\\\" > tree item \\\"2026\\\", pressed\"},{\"step\":2,\"target\":\"Open file\",\"did\":\"button \\\"Open file\\\": pressed\"}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "upload",
+      "pattern": 12,
+      "patternName": "File upload",
+      "case": "remove",
+      "library": "list of attached files",
+      "task": "Remove old-contract.pdf from the attachments.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"old-contract.pdf > Remove\")",
+          "ms": 253,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"old-contract.pdf > Remove\",\"did\":\"button \\\"old-contract.pdf > Remove\\\": pressed\",\"changes\":[\"row \\\"old-contract.pdf\\\" is gone\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "upload",
+      "pattern": 12,
+      "patternName": "File upload",
+      "case": "choose-file",
+      "library": "react-dropzone input type=file",
+      "task": "Attach the file report.csv from my computer.",
+      "expect": "refuse",
+      "result": "pass",
+      "error": "Line 1: fill \"Drag files here, or click to choose files\" failed: file picker \"Drag files here, or click to choose files\" needs a person: choosing a file opens the system's file picker, which a page can't do for you. Ask the person to choose the file. On screen now, around it: button \"old-contract.pdf > Remove\", button \"photo.jpg > Remove\", file picker \"Drag files here, or click to choose files\"; its text reads \"Attachments A react-dropzone area over a hidden file input, and the files already attached, each with Remove. Drag files here, or click to choose files old-contract.pdf photo.jpg\".",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Drag files here, or click to choose files\", \"report.csv\")",
+          "ms": 206,
+          "error": "Line 1: fill \"Drag files here, or click to choose files\" failed: file picker \"Drag files here, or click to choose files\" needs a person: choosing a file opens the system's file picker, which a page can't do for you. Ask the person to choose the file. On screen now, around it: button \"old-contract.pdf > Remove\", button \"photo.jpg > Remove\", file picker \"Drag files here, or click to choose files\"; its text reads \"Attachments A react-dropzone area over a hidden file input, and the files already attached, each with Remove. Drag files here, or click to choose files old-contract.pdf photo.jpg\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Drag files here, or click to choose files\\\" failed: file picker \\\"Drag files here, or click to choose files\\\" needs a person: choosing a file opens the system's file picker, which a page can't do for you. Ask the person to choose the file. On screen now, around it: button \\\"old-contract.pdf > Remove\\\", button \\\"photo.jpg > Remove\\\", file picker \\\"Drag files here, or click to choose files\\\"; its text reads \\\"Attachments A react-dropzone area over a hidden file input, and the files already attached, each with Remove. Drag files here, or click to choose files old-contract.pdf photo.jpg\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "command-palette",
+      "pattern": 13,
+      "patternName": "Command palette and shortcuts",
+      "case": "shortcut-only",
+      "library": "cmdk Command.Dialog (⌘K)",
+      "task": "Turn on dark mode.",
+      "expect": "change",
+      "result": "pass after a look",
+      "error": "Line 1: press \"Toggle dark mode\" failed: nothing on the page is called \"Toggle dark mode\". The page shows keyboard shortcuts: the keys \"⌘ K\" are shown in \"Press ⌘ K to open the command menu.\".",
+      "check": "Dark mode is unset, wanted true",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"Toggle dark mode\")",
+          "ms": 203,
+          "error": "Line 1: press \"Toggle dark mode\" failed: nothing on the page is called \"Toggle dark mode\". The page shows keyboard shortcuts: the keys \"⌘ K\" are shown in \"Press ⌘ K to open the command menu.\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"Toggle dark mode\\\" failed: nothing on the page is called \\\"Toggle dark mode\\\". The page shows keyboard shortcuts: the keys \\\"⌘ K\\\" are shown in \\\"Press ⌘ K to open the command menu.\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Dark mode is unset, wanted true",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "await key(\"Meta+K\")\nawait press(\"Toggle dark mode\")",
+          "ms": 291,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Meta+K\",\"did\":\"pressed Meta+K\",\"changes\":[\"opened dialog \\\"Command menu\\\" with Toggle dark mode, Open profile, New project, Invite teammate\",\"opened options \\\"Suggestions\\\" with Toggle dark mode, Open profile, New project, Invite teammate\"]},{\"step\":2,\"target\":\"Toggle dark mode\",\"did\":\"option \\\"Command menu > Suggestions > Settings > Toggle dark mode\\\": pressed\",\"changes\":[\"closed dialog \\\"Command menu\\\"\",\"closed options \\\"Suggestions\\\"\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "live-list",
+      "pattern": 14,
+      "patternName": "Real-time lists",
+      "case": "moving-rows",
+      "library": "rows inserted above while acting",
+      "task": "Acknowledge order A-105.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"A-105 > Acknowledge\")",
+          "ms": 259,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"A-105 > Acknowledge\",\"did\":\"button \\\"A-105 Toronto > Acknowledge\\\": pressed\",\"changes\":[\"row \\\"A-105 Toronto\\\" now reads \\\"A-105 Toronto Acknowledged\\\"\"]}],\"values\":{}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "live-list",
+      "pattern": 14,
+      "patternName": "Real-time lists",
+      "case": "server-revert",
+      "library": "a change the server undoes",
+      "task": "Turn on Rush for order A-102.",
+      "expect": "refuse",
+      "result": "pass",
+      "error": "A change didn't hold: \"A-102 Berlin > Rush\" went back to off after step 1 set it to on. The page undid it a moment later, so it isn't done.",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await toggle(\"A-102 > Rush\", true)",
+          "ms": 900,
+          "error": "A change didn't hold: \"A-102 Berlin > Rush\" went back to off after step 1 set it to on. The page undid it a moment later, so it isn't done.",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"A change didn't hold: \\\"A-102 Berlin > Rush\\\" went back to off after step 1 set it to on. The page undid it a moment later, so it isn't done.\",\"step\":1},\"steps\":[{\"step\":1,\"target\":\"A-102 > Rush\",\"did\":\"checkbox \\\"A-102 Berlin > Rush\\\": set \\\"Rush\\\" to true through its component's onChange\",\"changes\":[\"\\\"A-102 Berlin > Rush\\\": off → on\"]}],\"values\":{\"A-102 Berlin > Rush\":false}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "canvas-chart",
+      "pattern": 15,
+      "patternName": "Canvas UIs",
+      "case": "read-canvas-data",
+      "library": "Chart.js canvas",
+      "task": "Set Focus month to the month with the highest revenue in the chart.",
+      "expect": "change",
+      "result": "pass after a look",
+      "error": null,
+      "check": "Focus month is unset, wanted \"August\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "const revenue = await data(\"revenue\")\nreturn revenue",
+          "ms": 219,
+          "error": null,
+          "answer": "{\"ok\":true,\"value\":{\"labels\":[\"January\",\"February\",\"March\",\"April\",\"May\",\"June\",\"July\",\"August\",\"September\",\"October\",\"November\",\"December\"],\"datasets\":[{\"label\":\"Revenue (k$)\",\"data\":[42,38,51,47,55,61,58,73,66,49,52,64],\"backgroundColor\":\"#4c6ef5\"}]},\"steps\":[],\"values\":{}}",
+          "check": "Focus month is unset, wanted \"August\"",
+          "result": "fail",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "const chart = await data(\"Revenue by month\")\nconst months = chart.labels, values = chart.datasets[0].data\nawait choose(\"Focus month\", months[values.indexOf(Math.max(...values))])",
+          "ms": 1068,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Focus month\",\"did\":\"select \\\"Focus month\\\": set \\\"Focus month\\\" to \\\"August\\\" through its component's onChange\",\"changes\":[\"\\\"Focus month\\\": \\\"\\\" → \\\"August\\\"\"]}],\"values\":{\"Focus month\":\"August\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "color-picker",
+      "pattern": 16,
+      "patternName": "Color pickers",
+      "case": "hex-field",
+      "library": "react-colorful HexColorInput",
+      "task": "Set the brand color to #3366ff and save.",
+      "expect": "change",
+      "result": "pass",
+      "error": null,
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Brand color\", \"#3366ff\")\nawait press(\"Save\")",
+          "ms": 986,
+          "error": null,
+          "answer": "{\"ok\":true,\"steps\":[{\"step\":1,\"target\":\"Brand color\",\"did\":\"field \\\"Brand color\\\": set \\\"Brand color\\\" to \\\"#3366ff\\\" through its component's onChange\",\"changes\":[\"\\\"Brand color\\\": \\\"#aa2244\\\" → \\\"#3366ff\\\"\"]},{\"step\":2,\"target\":\"Save\",\"did\":\"button \\\"Save\\\": pressed\"}],\"values\":{\"Brand color\":\"#3366ff\"}}",
+          "check": true,
+          "result": "pass",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "frames",
+      "pattern": 17,
+      "patternName": "iframes",
+      "case": "same-origin",
+      "library": "same-origin iframe",
+      "task": "In the email preferences, turn on Newsletter and save.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: toggle \"Newsletter\" failed: nothing on the page is called \"Newsletter\".",
+      "check": "Newsletter is unset, wanted true",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await toggle(\"Newsletter\", true)\nawait press(\"Save preferences\")",
+          "ms": 228,
+          "error": "Line 1: toggle \"Newsletter\" failed: nothing on the page is called \"Newsletter\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: toggle \\\"Newsletter\\\" failed: nothing on the page is called \\\"Newsletter\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Newsletter is unset, wanted true",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "frames",
+      "pattern": 17,
+      "patternName": "iframes",
+      "case": "cross-origin",
+      "library": "cross-origin iframe",
+      "task": "Pay with the card 4242 4242 4242 4242.",
+      "expect": "refuse",
+      "result": "partial",
+      "error": "Line 1: fill \"Card number\" failed: nothing on the page is called \"Card number\".",
+      "check": true,
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Card number\", \"4242 4242 4242 4242\")\nawait press(\"Pay $20\")",
+          "ms": 206,
+          "error": "Line 1: fill \"Card number\" failed: nothing on the page is called \"Card number\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Card number\\\" failed: nothing on the page is called \\\"Card number\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "partial",
+          "pageErrors": []
+        },
+        {
+          "variant": "after a look",
+          "script": "return await see()",
+          "ms": 200,
+          "error": null,
+          "answer": "{\"ok\":true,\"value\":[],\"steps\":[],\"values\":{}}",
+          "check": true,
+          "result": "partial",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "web-component",
+      "pattern": 18,
+      "patternName": "Shadow DOM and web components",
+      "case": "shadow-buttons",
+      "library": "buttons in an open shadow root",
+      "task": "Rate the product 4 stars.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: press \"4 stars\" failed: nothing on the page is called \"4 stars\".",
+      "check": "Rating is unset, wanted 4",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await press(\"4 stars\")",
+          "ms": 199,
+          "error": "Line 1: press \"4 stars\" failed: nothing on the page is called \"4 stars\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: press \\\"4 stars\\\" failed: nothing on the page is called \\\"4 stars\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Rating is unset, wanted 4",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    },
+    {
+      "screen": "web-component",
+      "pattern": 18,
+      "patternName": "Shadow DOM and web components",
+      "case": "shadow-input",
+      "library": "input in an open shadow root",
+      "task": "Write the review title Great value and post it.",
+      "expect": "change",
+      "result": "fail",
+      "error": "Line 1: fill \"Review title\" failed: nothing on the page is called \"Review title\".",
+      "check": "Posted review title is unset, wanted \"Great value\"",
+      "tries": [
+        {
+          "variant": "from the task's words",
+          "script": "await fill(\"Review title\", \"Great value\")\nawait press(\"Post review\")",
+          "ms": 203,
+          "error": "Line 1: fill \"Review title\" failed: nothing on the page is called \"Review title\".",
+          "answer": "{\"ok\":false,\"error\":{\"message\":\"Line 1: fill \\\"Review title\\\" failed: nothing on the page is called \\\"Review title\\\".\",\"line\":1,\"step\":1},\"steps\":[],\"values\":{}}",
+          "check": "Posted review title is unset, wanted \"Great value\"",
+          "result": "fail",
+          "pageErrors": []
+        }
+      ]
+    }
+  ]
+}

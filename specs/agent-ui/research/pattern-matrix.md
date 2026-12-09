@@ -2,6 +2,18 @@
 
 Written by task 34 on 2026-12-07, on the bridge as task 32 left it. Design input: `research/ui-sdk-advanced-patterns.md` (each "Fix" below is that file's recommendation unless it says "new"). Lab: `apps/pattern-lab` (26 screens, 18 patterns, the libraries as their docs show them, no agent code). Raw results: `benchmarks/patterns/results/2026-12-07-probe/` and `2026-12-07-agent/`.
 
+## After tasks 40, 49 and 50, 2026-12-09
+
+Probes (no model): **64 pass, 4 pass only after a look, 0 partial, 1 fail**, of 69 (`benchmarks/patterns/results/2026-12-09-final-probe/`). Four cases moved up with task 40, and none got worse:
+- frames / same-origin: fail → pass
+- frames / cross-origin: partial → pass, since it is correctly left alone and the answer now names the frame
+- web-component / shadow-buttons: fail → pass
+- web-component / shadow-input: fail → pass
+
+The one fail left is the button only CSS `:hover` shows (Radix menus). Rows 17 and 18 below still show the release results.
+
+Task 50 measured acting through the component's own `onChange` instead of the driver. Alone it passed 40 of 69, and as a first try before the driver 58. It was rejected and removed; the numbers are in `reports/50.md`.
+
 ## Release run, 2026-12-08 (code hash 6d36014e)
 
 Task 43, on the frozen 0.1.0 release code (`find packages/*/src -type f | sort | xargs shasum | shasum` gives `6d36014ebb6289db04a15d900a20cb134efff4ae`, the same before and after). The column "Release (task 43)" shows each case. Raw results: `benchmarks/patterns/results/2026-12-08-43-release-probe/` and `2026-12-08-43-release-agent/`.
