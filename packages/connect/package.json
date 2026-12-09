@@ -7,12 +7,17 @@
     "ai",
     "agent",
     "llm",
+    "mcp",
     "tools",
     "ai-sdk",
     "assistant-ui",
     "copilotkit",
     "ag-ui"
   ],
+  "homepage": "https://github.com/yoniaiz/vite-plugin-react-agent-ui/tree/main/packages/connect#readme",
+  "bugs": {
+    "url": "https://github.com/yoniaiz/vite-plugin-react-agent-ui/issues"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",

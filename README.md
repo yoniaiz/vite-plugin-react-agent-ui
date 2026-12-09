@@ -53,7 +53,7 @@ import { defineConfig } from "vite"
 export default defineConfig({ plugins: [react(), agentUI()] })
 ```
 
-That's the whole install. The page now carries the tools at `window.agentUI`, and the dev server serves them over MCP too. Nothing is registered by hand, and your components stay as they are. To put them in your own chat, see [Connecting an agent](#connecting-an-agent).
+Works with Vite 6, 7 and 8, and React 18 and 19. That's the whole install. The page now carries the tools at `window.agentUI`, and the dev server serves them over MCP too. Nothing is registered by hand, and your components stay as they are. To put them in your own chat, see [Connecting an agent](#connecting-an-agent).
 
 ## Try it in a minute
 
@@ -249,6 +249,14 @@ node benchmarks/real-apps/run.mjs --task operate,cross --tools agent --runs 3 --
 ```
 
 Run `pnpm bench:check` after any change to a tool description or to what the bridge returns.
+
+## Releasing
+
+A pushed tag `vX.Y.Z` runs [`.github/workflows/release.yml`](.github/workflows/release.yml): install, typecheck, unit tests, build, then `pnpm publish --provenance --access public` for `vite-plugin-react-agent-ui` and `agent-ui-connect`.
+
+1. Once: add an npm access token that can publish both packages as the repository secret `NPM_TOKEN` (Settings → Secrets and variables → Actions). The repository must be public, since npm only signs provenance for public repositories.
+2. Set the same new `version` in `packages/vite-plugin/package.json` and `packages/connect/package.json`, add its entry to [`CHANGELOG.md`](CHANGELOG.md), and merge to `main`.
+3. Tag that commit and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
 ## Acknowledgements
 

@@ -9,10 +9,16 @@
     "ai",
     "agent",
     "llm",
+    "mcp",
     "webmcp",
+    "ai-agent",
     "accessibility",
     "automation"
   ],
+  "homepage": "https://github.com/yoniaiz/vite-plugin-react-agent-ui#readme",
+  "bugs": {
+    "url": "https://github.com/yoniaiz/vite-plugin-react-agent-ui/issues"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -81,6 +87,6 @@
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
-    "vite": "catalog:"
+    "vite": "^6.0.0 || ^7.0.0 || ^8.0.0"
   }
 }

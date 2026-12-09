@@ -2,7 +2,11 @@
 
 One line in a Vite config lets any AI agent operate a React app's UI, know its screens and its building blocks.
 
+Full docs, results and the safety marks: [the project README on GitHub](https://github.com/yoniaiz/vite-plugin-react-agent-ui#readme).
+
 ## Install
+
+Works with Vite 6, 7 and 8, and React 18 and 19.
 
 ```bash
 pnpm add -D vite-plugin-react-agent-ui
