@@ -53,4 +53,4 @@ pnpm --filter playground e2e                        # mock model, no cost: one p
 PLAYGROUND_REAL=1 pnpm --filter playground e2e      # one real message per page through OpenRouter, stops at $1 (add NODE_USE_SYSTEM_CA=1 behind a TLS-inspecting proxy)
 ```
 
-The mock run starts its own server on port 6801 with `PLAYGROUND_MODEL=mock` (`server/mock.ts`: a scripted model that knows the first suggested prompt of each page). The real run uses port 6802, logs each model call's cost to `test-output/spend.jsonl` and each turn to `test-output/real-runs.jsonl`. Vite runs one dev server per project folder, so stop `pnpm dev` before running the tests.
+The mock run starts its own server on port 6801 with `PLAYGROUND_MODEL=mock` (`server/mock.ts`: a scripted model that knows the first suggested prompt of each page, and the second on Embeds). The real run uses port 6802, logs each model call's cost to `test-output/spend.jsonl` and each turn to `test-output/real-runs.jsonl`. Both start Vite with `--bypass-lock`, so they run beside a `pnpm dev` server.

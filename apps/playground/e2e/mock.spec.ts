@@ -127,3 +127,18 @@ test("display: sets a slider and a radio group", async ({ page }) => {
   await done(page)
   await expect(page.getByTestId("display")).toHaveText("Volume 70 · price 10 to 90 · theme Dark")
 })
+
+test("embeds: a web component's shadow DOM, then a same-origin iframe", async ({ page }) => {
+  await openPage(page, "/embeds")
+  const received = page.getByLabel("What the page received")
+  await send(page, PROMPTS.embeds[0])
+  await done(page)
+  await expect(received).toContainText("Rating: 4 of 5")
+  await expect(received).toContainText('Review: "Great value"')
+  await send(page, PROMPTS.embeds[1])
+  await done(page)
+  await expect(received).toContainText("newsletter on, product updates on")
+  await goVia(page, "Payment")
+  await goVia(page, "Embeds")
+  await expect(page.getByLabel("What the page received")).toContainText("Rating: 4 of 5")
+})

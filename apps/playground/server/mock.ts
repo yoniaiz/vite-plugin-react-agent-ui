@@ -40,6 +40,8 @@ const SCRIPTS: Record<string, string> = {
   [PROMPTS.projects[0]]: 'await press("Office move > Archive")',
   [PROMPTS.board[0]]: 'await drag("Write docs", "Done")',
   [PROMPTS.display[0]]: ['await fill("Volume", "70")', 'await choose("Theme", "Dark")'].join("\n"),
+  [PROMPTS.embeds[0]]: ['await press("4 stars")', 'await fill("Review title", "Great value")', 'await press("Post review")'].join("\n"),
+  [PROMPTS.embeds[1]]: ['await toggle("Newsletter", true)', 'await toggle("Product updates", true)', 'await press("Save preferences")'].join("\n"),
 }
 
 const USAGE = {
