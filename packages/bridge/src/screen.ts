@@ -1,7 +1,7 @@
 import type { FindResult, ScreenResult, SeenControl } from "@agent-ui/types"
 import { allOptions, click } from "./driver"
 import { listedOptions } from "./options"
-import { kindWords, type Control, describe, descriptionOf, nameOf, notesOnScreen, placePath, readControls, stateOf, targetOf, valueOf } from "./reader"
+import { kindWords, type Control, describe, descriptionOf, nameOf, notesOnScreen, placePath, readControls, stateOf, targetOf, unreachableParts, valueOf } from "./reader"
 import { closedPlaces, pagerButton, placeText, pointToFind, REACH, scrollToFind, turnBack } from "./revealer"
 import { hasLive, screenLive } from "./live-source"
 import { keyFacts } from "./keys"
@@ -80,8 +80,10 @@ async function seeScreen(): Promise<ScreenResult> {
   const { modal, shown, ...rest } = await screenParts()
   const lines = shown.map(describe)
   const notes = notesOnScreen()
+  const unreachable = unreachableParts()
   return {
     controls: modal !== null ? [`open dialog ${quote(modal)}: only its controls can be used`, ...lines] : lines,
+    ...(unreachable.length ? { unreachable } : {}),
     ...(notes.length ? { notes } : {}),
     ...rest,
     ...(hasLive() ? screenLive(shown.map((control) => control.el)) : {}),
@@ -186,11 +188,13 @@ async function findControls(input: unknown): Promise<FindResult> {
   if (typeof looked === "string") return { found: [], message: looked }
   const all = looked.found.map((seen) => seen.text)
   const lists = listFacts()
+  const unreachable = unreachableParts()
   return {
     found: all.slice(0, FIND_CAP),
     ...(all.length > FIND_CAP ? { more: all.length - FIND_CAP } : {}),
     ...(lists.length ? { lists } : {}),
     ...(all.length ? {} : { message: [nothingFits(looked.closed), ...looked.notes, ...shortcutsNote()].join(" ") }),
+    ...(unreachable.length ? { unreachable } : {}),
   }
 }
 

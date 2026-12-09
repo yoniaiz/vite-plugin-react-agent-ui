@@ -1,6 +1,7 @@
 import { computeAccessibleName } from "dom-accessibility-api"
 import { type Control, isShown, placePath, readControls } from "./reader"
 import { collapse, quote } from "./text"
+import { isHTML } from "./dom"
 
 type Position = { at: number; of: number }
 
@@ -121,7 +122,7 @@ function scrollers(controls: Control[] = readControls().controls): HTMLElement[]
     for (let at = control.el.parentElement; at && at !== document.body && at !== document.documentElement; at = at.parentElement) {
       if (seen.has(at)) break
       seen.add(at)
-      if (at instanceof HTMLElement && !at.closest("[data-agent-ui]") && scrolls(at)) found.push(at)
+      if (isHTML(at) && !at.closest("[data-agent-ui]") && scrolls(at)) found.push(at)
     }
   }
   const page = document.scrollingElement

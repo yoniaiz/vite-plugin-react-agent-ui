@@ -1,6 +1,7 @@
 import { computeAccessibleDescription, computeAccessibleName, getRole } from "dom-accessibility-api"
 import type { Value } from "@agent-ui/types"
 import { dateFieldRole, dateFieldValue, nativeDate, parseWhen } from "./dates"
+import { allElements, closestDeep, composedParent, frameDocument, frameName, frameOrigin, framesShown, isElement, isFrame, isTag, outerOf } from "./dom"
 import { inferName, pagerName } from "./naming"
 import { FILE_NOTE, filePickers } from "./files"
 import { SIGNATURE_NOTE, signaturePads } from "./signature"
@@ -139,14 +140,14 @@ const ROW_BUTTONS = new Set(["button", "link"])
 const SAME_ROWS = 2
 
 function isShown(el: Element) {
-  if (el.closest(`[aria-hidden=true], [${HIDDEN}]`)) {
+  if (closestDeep(el, `[aria-hidden=true], [${HIDDEN}]`)) {
     return false
   }
-  return el.checkVisibility({ visibilityProperty: true })
+  return el.checkVisibility({ visibilityProperty: true }) && framesShown(el)
 }
 
 function roleOf(el: Element) {
-  if (el instanceof HTMLInputElement && (el.type === "password" || nativeDate(el))) return "textbox"
+  if (isTag(el, "input") && (el.type === "password" || nativeDate(el))) return "textbox"
   const field = dateFieldRole(el)
   if (field) return field
   const role = getRole(el)
@@ -184,8 +185,9 @@ function descriptionOf(control: Control) {
 
 function notesOf(el: Element | null) {
   const notes: string[] = []
-  for (let at = el?.closest(`[${NOTE}]`) ?? null; at; at = at.parentElement?.closest(`[${NOTE}]`) ?? null) {
-    if (at.closest(`[${HIDDEN}]`)) continue
+  const noted = (from: Element | null) => (from ? closestDeep(from, `[${NOTE}]`) : null)
+  for (let at = noted(el); at; at = noted(composedParent(at))) {
+    if (closestDeep(at, `[${HIDDEN}]`)) continue
     const text = collapse(at.getAttribute(NOTE) ?? "").slice(0, NOTE_CAP)
     if (text) notes.push(text)
   }
@@ -204,7 +206,7 @@ function notesOnScreen() {
 }
 
 function isSecret(el: Element) {
-  if (!(el instanceof HTMLInputElement)) {
+  if (!isTag(el, "input")) {
     return false
   }
   if (el.type === "password") {
@@ -216,19 +218,19 @@ function isSecret(el: Element) {
 function isDisabled(el: Element) {
   return (
     el.matches(":disabled") ||
-    el.closest("[aria-disabled=true]") !== null ||
-    el.closest("[inert]") !== null
+    closestDeep(el, "[aria-disabled=true]") !== null ||
+    closestDeep(el, "[inert]") !== null
   )
 }
 
 function textOutsideControls(root: Element) {
-  if (root.closest(`[${SECRET}], [${HIDDEN}]`)) return ""
+  if (closestDeep(root, `[${SECRET}], [${HIDDEN}]`)) return ""
   const parts: string[] = []
   const walk = (node: Node) => {
     for (const child of node.childNodes) {
       if (child.nodeType === Node.TEXT_NODE) {
         parts.push(child.textContent ?? "")
-      } else if (child instanceof Element) {
+      } else if (isElement(child)) {
         if (child.getAttribute("aria-hidden") === "true" || child.hasAttribute(HIDDEN) || child.hasAttribute(SECRET)) {
           continue
         }
@@ -277,9 +279,11 @@ const HEADINGS = "h1, h2, h3, h4, h5, h6, [role=heading]"
 
 function headingBefore(el: Element) {
   let nearest: Element | null = null
-  for (const heading of document.querySelectorAll(HEADINGS)) {
-    if (heading.contains(el) || !(heading.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) continue
-    if (heading.checkVisibility({ visibilityProperty: true })) nearest = heading
+  for (let at: Element | null = el; at && !nearest; at = outerOf(at)) {
+    for (const heading of (at.getRootNode() as ParentNode).querySelectorAll(HEADINGS)) {
+      if (heading.contains(at) || !(heading.compareDocumentPosition(at) & Node.DOCUMENT_POSITION_FOLLOWING)) continue
+      if (heading.checkVisibility({ visibilityProperty: true })) nearest = heading
+    }
   }
   const level = nearest?.getAttribute("aria-level") ?? nearest?.tagName.match(/^H(\d)$/)?.[1]
   return level === "1" ? null : nearest
@@ -292,7 +296,7 @@ function context(el: Element) {
   const marks: Marks = { secret: false, hidden: false }
   let row: Element | null = null
   let popup: Element | null = null
-  let node: Element | null = el.parentElement
+  let node: Element | null = composedParent(el)
   const seen = new Set<Element>()
   markOf(el, marks)
   while (node && node !== document.body && !seen.has(node)) {
@@ -308,6 +312,10 @@ function context(el: Element) {
     if (role === "treeitem") {
       const name = branchName(node)
       if (name) places.unshift({ kind: "tree item", name, el: node })
+    }
+    if (isFrame(node)) {
+      const name = frameName(node)
+      if (name) places.unshift({ kind: "frame", name, el: node })
     }
     if (placeKind) {
       const name = collapse(computeAccessibleName(node))
@@ -329,7 +337,7 @@ function context(el: Element) {
     if (!row && node.matches(ROW_SELECTOR)) {
       row = node
     }
-    node = node.parentElement
+    node = composedParent(node)
   }
   if (el.matches(ROW_SELECTOR)) {
     row = el
@@ -445,7 +453,7 @@ function readControls(root: Element = document.body) {
   const modal = openModal()
   const scope = modal ?? root
   const controls: Control[] = []
-  for (const el of scope.querySelectorAll<HTMLElement>("*")) {
+  for (const el of allElements(scope) as HTMLElement[]) {
     const role = roleOf(el)
     if (!CONTROL_ROLES.has(role) && !(role === "columnheader" && sortableHeader(el))) {
       continue
@@ -453,7 +461,7 @@ function readControls(root: Element = document.body) {
     if (role === "listbox" && el.querySelector("[role=option]")) {
       continue
     }
-    if (role === "combobox" && !(el instanceof HTMLInputElement) && el.querySelector("input, textarea")) {
+    if (role === "combobox" && !isTag(el, "input") && el.querySelector("input, textarea")) {
       continue
     }
     if (role === "spinbutton" && inDateField(el)) {
@@ -554,7 +562,7 @@ function checkedOf(el: Element): boolean | "mixed" | null {
   if (aria === "true") return true
   if (aria === "false") return false
   if (aria === "mixed") return "mixed"
-  if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) {
+  if (isTag(el, "input") && (el.type === "checkbox" || el.type === "radio")) {
     return el.checked
   }
   return null
@@ -594,15 +602,15 @@ function valueOf(control: Control): Value {
       return pickedDate(el)
     case "textbox":
     case "searchbox":
-      return el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement
+      return isTag(el, "input") || isTag(el, "textarea")
         ? el.value
         : collapse(el.textContent ?? "")
     case "combobox":
     case "listbox": {
-      if (el instanceof HTMLSelectElement) {
+      if (isTag(el, "select")) {
         return [...el.selectedOptions].map((option) => option.label).join(", ")
       }
-      if (el instanceof HTMLInputElement) {
+      if (isTag(el, "input")) {
         const chips = el.value === "" ? chipsOf(el) : []
         return chips.length ? chips.join(", ") : el.value
       }
@@ -687,16 +695,30 @@ function describe(control: Control) {
 
 function isAutocomplete(el: Element) {
   const typing =
-    el instanceof HTMLTextAreaElement ||
-    (el instanceof HTMLInputElement && !["checkbox", "radio", "range", "button", "submit", "reset", "file", "color"].includes(el.type))
+    isTag(el, "textarea") ||
+    (isTag(el, "input") && !["checkbox", "radio", "range", "button", "submit", "reset", "file", "color"].includes(el.type))
   if (!typing) return false
   if (el.getAttribute("role") === "combobox") return true
   if (["list", "both"].includes(el.getAttribute("aria-autocomplete") ?? "")) return true
   return el.parentElement?.closest("[role=combobox]") != null
 }
 
+function unreachableParts() {
+  return allElements(openModal() ?? document.body)
+    .filter((el): el is HTMLIFrameElement => {
+      if (!isFrame(el) || frameDocument(el) !== null || !isShown(el)) return false
+      const box = el.getBoundingClientRect()
+      return box.width > 0 && box.height > 0
+    })
+    .map((frame) => {
+      const name = frameName(frame)
+      const origin = frameOrigin(frame)
+      return `${name ? `frame ${quote(name)}` : "an untitled frame"}${origin ? ` from ${origin}` : ""}, which the browser keeps apart: no script on this page can read it or act inside it, only a person can`
+    })
+}
+
 function isMarkedHidden(el: Element) {
-  return el.closest(`[${HIDDEN}]`) !== null
+  return closestDeep(el, `[${HIDDEN}]`) !== null
 }
 
 export { hoverOnlyControls } from "./hover"
@@ -729,5 +751,6 @@ export {
   stateOf,
   targetOf,
   textOutsideControls,
+  unreachableParts,
   valueOf,
 }

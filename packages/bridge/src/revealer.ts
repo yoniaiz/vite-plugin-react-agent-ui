@@ -7,6 +7,7 @@ import { columnBox, columnHeaderAbove, isColumnHeader, semanticHeader, SLACK } f
 import { boxName, number, positionOf, scrollers } from "./lists"
 import { type Control, isShown, nameOf, placePath, readControl, readControls, shortRow, textOutsideControls } from "./reader"
 import { collapse, hasWords, quote, sameWords, words } from "./text"
+import { isHTML } from "./dom"
 
 type Closed = {
   kind: "section" | "tab" | "branch"
@@ -123,6 +124,10 @@ function affirmative(controls: Control[], wanted: Wanted, modal: Element | null)
   return buttons.length === 1 ? { kind: "one", control: buttons[0] } : { kind: "none" }
 }
 
+function bareAffirm(wanted: Wanted, step: Asked) {
+  return step.do === "press" && wanted.places.length === 0 && wanted.name.length === 1 && wanted.name[0] === "confirm"
+}
+
 function menuItemFor(items: Control[], wanted: Wanted, step: Asked): Found {
   const inside = findIn(items, wanted, step.do)
   if (inside.kind !== "none" || step.do !== "choose" || typeof step.value !== "string") return inside
@@ -175,7 +180,8 @@ function gridCell(wanted: Wanted, step: Asked): Look | null {
 
 async function look(wanted: Wanted, step: Asked): Promise<Look> {
   const { controls, modal } = readControls()
-  const found = findIn(controls, wanted, step.do)
+  const pool = !modal && bareAffirm(wanted, step) ? controls.filter((control) => sameWords(control.name, wanted.name[0])) : controls
+  const found = findIn(pool, wanted, step.do)
   if (found.kind !== "none") return { found }
   const confirm = affirmative(controls, wanted, modal)
   if (confirm.kind === "one") return { found: confirm, confirm: true }
@@ -349,7 +355,7 @@ function innermostOf(elements: Element[]) {
 function spotOf(segment: string[], rows: Map<Element, Control[]>): HTMLElement | null {
   if (rows.size > 1) return null
   const [row] = rows.keys()
-  if (row instanceof HTMLElement) return row
+  if (isHTML(row)) return row
   for (const selector of [SPOTS, HEADINGS]) {
     const fits = innermostOf(
       [...document.querySelectorAll(selector)].filter((el) => !el.closest("[data-agent-ui]") && isShown(el) && hasWords(words(textOutsideControls(el)), segment))
@@ -874,6 +880,7 @@ export {
   scrollToFind,
   startLooking,
   type Asked,
+  bareAffirm,
   cellOf,
   fieldUnderHeader,
   lastEditedRow,

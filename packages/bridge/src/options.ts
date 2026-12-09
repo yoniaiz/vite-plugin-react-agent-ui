@@ -1,4 +1,5 @@
 import { collapse } from "./text"
+import { isTag } from "./dom"
 
 type Listed = { names: string[]; total: number }
 
@@ -44,7 +45,7 @@ function counted(options: Element[]): Listed {
 }
 
 function listedOptions(el: Element): Listed | null {
-  if (el instanceof HTMLSelectElement) {
+  if (isTag(el, "select")) {
     const names = [...el.options].map((option) => collapse(option.label))
     return { names, total: names.length }
   }

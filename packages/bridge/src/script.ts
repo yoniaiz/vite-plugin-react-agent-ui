@@ -6,6 +6,7 @@ import { checkStep, closeSession, doStep, failure, holdValues, keyStep, onOff, o
 import { holdPending, notePending } from "./pending"
 import { actionList, findAction, hasLive, liveSource, safeResult } from "./live-source"
 import { findItems, seeScreenItems } from "./screen"
+import { unreachableParts } from "./reader"
 import { quote } from "./text"
 
 type Box = Awaited<ReturnType<typeof import("@agent-ui/box").createBox>>
@@ -155,6 +156,11 @@ async function runScript(input: unknown, turn: Turn): Promise<RunResult> {
     return { ok: false, error: { message: failure(error) + "." }, steps: [], values: {} }
   }
   const session = openSession()
+  const unreachable = new Set<string>()
+  const reading = <T>(items: T) => {
+    for (const part of unreachableParts()) unreachable.add(part)
+    return items
+  }
   let box: Box | undefined
   let calls = 0
   let tried = 0
@@ -290,11 +296,11 @@ async function runScript(input: unknown, turn: Turn): Promise<RunResult> {
           }
         })
       },
-      see: () => pageCall(async () => seeScreenItems()),
+      see: () => pageCall(async () => reading(await seeScreenItems())),
       find: (text: unknown, options?: unknown) => {
         const query =
           text && typeof text === "object" ? text : { ...(options && typeof options === "object" ? options : {}), text }
-        return pageCall(() => findItems(query))
+        return pageCall(async () => reading(await findItems(query)))
       },
     },
   }
@@ -311,7 +317,7 @@ async function runScript(input: unknown, turn: Turn): Promise<RunResult> {
     await queue
     await holdPending(session, turn.signal)
     const lost = await holdValues(session, turn.signal)
-    const closing = closeSession(session)
+    const closing = { ...closeSession(session), ...(unreachable.size ? { unreachable: [...unreachable] } : {}) }
     if (turn.signal.aborted) {
       return { ok: false, error: { message: `The ${STOPPED}.` }, ...closing }
     }

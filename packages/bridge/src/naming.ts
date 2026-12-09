@@ -1,6 +1,7 @@
 import { computeAccessibleName } from "dom-accessibility-api"
 import { hasLive, liveSource } from "./live-source"
 import { collapse } from "./text"
+import { isTag } from "./dom"
 
 type Inferred = { name: string; from: "column header" | "placeholder" | "preceding text" | "component props" | "pager" }
 
@@ -46,7 +47,7 @@ function tableColumn(cell: HTMLTableCellElement) {
 function tableHeader(cell: HTMLTableCellElement) {
   const table = cell.closest("table")
   const row = cell.parentElement
-  if (!table || !(row instanceof HTMLTableRowElement)) return ""
+  if (!table || !isTag(row, "tr")) return ""
   const head =
     (table.tHead && table.tHead.rows[table.tHead.rows.length - 1]) ??
     [...table.rows].find((candidate) => candidate !== row && [...candidate.cells].every((item) => item.tagName === "TH"))
@@ -84,7 +85,7 @@ function ariaHeader(cell: Element) {
 function semanticHeader(el: Element) {
   const cell = el.closest(CELLS)
   if (!cell || cell.matches("th, [role=columnheader]")) return ""
-  return cell instanceof HTMLTableCellElement ? tableHeader(cell) : ariaHeader(cell)
+  return (isTag(cell, "td") || isTag(cell, "th")) ? tableHeader(cell) : ariaHeader(cell)
 }
 
 function headerBoxes(except?: Element) {

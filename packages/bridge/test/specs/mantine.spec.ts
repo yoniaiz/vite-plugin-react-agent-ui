@@ -164,8 +164,32 @@ test.describe("stock Mantine selects and pagination", () => {
     await page.evaluate(() => ((window as unknown as { __asked: number }).__asked = 0))
     const result = await run(page, 'await press("Actions for Beta > Archive project")')
     expect(result.error).toBeUndefined()
-    expect(result.steps[0].did).toContain(`it needed a person and the app's approval allowed it: "This archives the project"`)
+    expect(result.steps[0].did).toContain(`it needed a person and was approved: "This archives the project"`)
     await expect(page.getByTestId("projects")).toHaveText("Alpha")
     expect(await page.evaluate(() => (window as unknown as { __asked: number }).__asked)).toBe(1)
+  })
+
+  test("Confirm with no dialog open presses only a control named just Confirm, not one that holds the word", async ({ page }) => {
+    await page.evaluate(() => {
+      const probe = window as unknown as { __agent: { setApprover(approve: () => Promise<boolean>): void } }
+      probe.__agent.setApprover(async () => true)
+      document.body.insertAdjacentHTML("beforeend", '<a href="#confirm-help">How we confirm an archive</a>')
+    })
+    const result = await run(page, 'await press("Actions for Beta > Archive project")\nawait press("Confirm")')
+    expect(result.steps[0].did).toContain("it needed a person and was approved")
+    expect(result.error?.message).toContain("no dialog is open")
+    expect(await page.evaluate(() => location.hash)).toBe("")
+    await expect(page.getByTestId("projects")).toHaveText("Alpha")
+
+    await page.evaluate(() => {
+      const button = document.createElement("button")
+      button.textContent = "Confirm"
+      button.addEventListener("click", () => (button.dataset.pressed = "yes"))
+      document.body.append(button)
+    })
+    const lone = await run(page, 'await press("Confirm")')
+    expect(lone.error).toBeUndefined()
+    await expect(page.getByRole("button", { name: "Confirm", exact: true })).toHaveAttribute("data-pressed", "yes")
+    expect(await page.evaluate(() => location.hash)).toBe("")
   })
 })

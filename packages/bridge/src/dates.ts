@@ -1,4 +1,5 @@
 import { collapse, words } from "./text"
+import { isTag } from "./dom"
 
 type When = { year?: number; month?: number; day?: number; hour?: number; minute?: number; second?: number }
 
@@ -253,7 +254,7 @@ function partReads(segment: Segment, when: When, twelve: boolean) {
 }
 
 function nativeDate(el: Element): el is HTMLInputElement {
-  return el instanceof HTMLInputElement && NATIVE_DATES.has(el.type)
+  return isTag(el, "input") && NATIVE_DATES.has(el.type)
 }
 
 function nativeValue(type: string, when: When): string | null {

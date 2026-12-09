@@ -7,6 +7,7 @@ import { counted, type Listed, listboxOf, listedOptions } from "./options"
 import { checkedOf, type Control, isAutocomplete, isDisabled, isShown, label, nameOf, readControl, readControls, sortHeader, targetOf, valueOf } from "./reader"
 import { setSlider, setThumbs } from "./slider"
 import { collapse, hasWords, quote, sameNumber, sameWords, words } from "./text"
+import { activeDeep, hitAt, isHTML, isTag } from "./dom"
 
 type Outcome = { ok: true; did: string; el?: HTMLElement } | { ok: false; message: string }
 
@@ -67,12 +68,43 @@ const KEY_NAMES: Record<string, string> = {
 }
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
-let person: ReturnType<typeof userEvent.setup> | null = null
+const people = new Map<Document, ReturnType<typeof userEvent.setup>>()
+const guarded = new WeakSet<HTMLElement>()
 const stuck = new WeakSet<Element>()
 
-function user() {
-  person ??= userEvent.setup({ delay: null, pointerEventsCheck: 0, document })
+function user(on: Element | null = activeDeep()) {
+  const doc = on?.ownerDocument ?? document
+  let person = people.get(doc)
+  if (!person) {
+    const proto = doc.defaultView?.HTMLElement.prototype
+    const native = proto && !guarded.has(proto) ? { focus: proto.focus, blur: proto.blur } : null
+    person = userEvent.setup({ delay: null, pointerEventsCheck: 0, document: doc })
+    if (proto && native) keepNativeWithoutWindow(proto, native)
+    people.set(doc, person)
+  }
   return person
+}
+
+// user-event's focus patch dispatches events through the element's window, which is null once its frame is removed
+function keepNativeWithoutWindow(proto: HTMLElement, native: Pick<HTMLElement, "focus" | "blur">) {
+  guarded.add(proto)
+  const patched = { focus: proto.focus, blur: proto.blur }
+  Object.defineProperties(proto, {
+    focus: {
+      configurable: true,
+      writable: true,
+      value(this: HTMLElement, options?: FocusOptions) {
+        return (this.ownerDocument.defaultView ? patched : native).focus.call(this, options)
+      },
+    },
+    blur: {
+      configurable: true,
+      writable: true,
+      value(this: HTMLElement) {
+        return (this.ownerDocument.defaultView ? patched : native).blur.call(this)
+      },
+    },
+  })
 }
 
 const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
@@ -127,7 +159,7 @@ function pointTarget(el: HTMLElement): HTMLElement {
     }
   }
   const label =
-    (el instanceof HTMLInputElement && el.labels?.[0]) || el.closest("label") || el.parentElement
+    (isTag(el, "input") && el.labels?.[0]) || el.closest("label") || el.parentElement
   return (label as HTMLElement | null) ?? el
 }
 
@@ -156,7 +188,7 @@ function pointOf(el: HTMLElement) {
 
 function aimAt(target: HTMLElement) {
   const point = pointOf(target)
-  const hit = document.elementFromPoint(point.x, point.y)
+  const hit = hitAt(target, point.x, point.y)
   return { ...point, hit }
 }
 
@@ -164,7 +196,8 @@ function aim(el: HTMLElement) {
   const target = pointTarget(el)
   let { x, y, hit } = aimAt(target)
   if (!hit || !target.contains(hit)) {
-    const outside = y < 0 || y > window.innerHeight || x < 0 || x > window.innerWidth
+    const view = target.ownerDocument.defaultView ?? window
+    const outside = y < 0 || y > view.innerHeight || x < 0 || x > view.innerWidth
     if (outside) {
       target.scrollIntoView({ block: "nearest", inline: "nearest" })
       ;({ x, y, hit } = aimAt(target))
@@ -176,19 +209,19 @@ function aim(el: HTMLElement) {
 
 async function click(el: HTMLElement) {
   const { at, coords } = aim(el)
-  await user().pointer([{ target: at, coords }, { keys: "[MouseLeft]", target: at, coords }])
+  await user(at).pointer([{ target: at, coords }, { keys: "[MouseLeft]", target: at, coords }])
   await settle()
 }
 
 async function hover(el: HTMLElement) {
   const { at, coords } = aim(el)
-  await user().pointer({ target: at, coords })
+  await user(at).pointer({ target: at, coords })
   await settle()
 }
 
 async function rightClick(el: HTMLElement) {
   const { at, coords } = aim(el)
-  await user().pointer([{ target: at, coords }, { keys: "[MouseRight]", target: at, coords }])
+  await user(at).pointer([{ target: at, coords }, { keys: "[MouseRight]", target: at, coords }])
   await settle()
 }
 
@@ -356,7 +389,15 @@ function listing(names: string[], text: string, total = names.length) {
 }
 
 function editable(el: Element): el is HTMLInputElement | HTMLTextAreaElement {
-  return (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) && !el.readOnly && !el.disabled && el.getAttribute("aria-readonly") !== "true"
+  return (isTag(el, "input") || isTag(el, "textarea")) && !el.readOnly && !el.disabled && el.getAttribute("aria-readonly") !== "true"
+}
+
+async function clearField(el: HTMLElement) {
+  if (!editable(el) || el.getRootNode() === el.ownerDocument) return user(el).clear(el)
+  // user-event's clear checks ownerDocument.activeElement, which is the host when the field is in a shadow root
+  el.focus()
+  el.select()
+  if (el.value !== "") await user(el).keyboard("{Backspace}")
 }
 
 function chosen(value: Value, name: string) {
@@ -373,9 +414,10 @@ async function close(control: Control) {
 }
 
 async function restoreFocus(active: Element | null) {
-  if (document.activeElement === active) return
-  if (!(active instanceof HTMLElement) || active === document.body || !active.isConnected) {
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+  const now = activeDeep()
+  if (now === active) return
+  if (!isHTML(active) || active === document.body || !active.isConnected) {
+    if (isHTML(now)) now.blur()
     return
   }
   const wasOpen = active.getAttribute("aria-expanded") === "true"
@@ -385,15 +427,15 @@ async function restoreFocus(active: Element | null) {
 }
 
 function before(control: Control): Before {
-  return { text: editable(control.el) ? control.el.value : null, active: document.activeElement }
+  return { text: editable(control.el) ? control.el.value : null, active: activeDeep() }
 }
 
 async function putBack(control: Control, was: Before) {
   const { el } = control
   await close(control)
   if (was.text !== null && editable(el) && el.isConnected && el.value !== was.text) {
-    await user().clear(el)
-    if (was.text !== "") await user().type(el, typed(was.text), { skipClick: true })
+    await clearField(el)
+    if (was.text !== "") await user(el).type(el, typed(was.text), { skipClick: true })
     await settle()
   }
   const shown = el.isConnected ? optionsFor(control).filter((option) => option.matches(LIST_OPTIONS)).map(nameOf).filter(Boolean) : []
@@ -457,7 +499,7 @@ function scroller(control: Control): HTMLElement | null {
 
 async function typeAhead(control: Control, label: string) {
   const prefix = label.match(/^[\p{L}\p{N}]+/u)?.[0]
-  const active = document.activeElement
+  const active = activeDeep()
   const popup = popupOf(control)
   if (!prefix || !active || !(control.el.contains(active) || popup?.contains(active))) return []
   if (editable(active)) return []
@@ -501,8 +543,8 @@ async function typeAndPick(control: Control, text: string, mustPick: boolean): P
   const { el } = control
   const was = valueOf(control)
   const listed = listedOptions(el) !== null
-  await user().clear(el)
-  if (text !== "") await user().type(el, typed(text), { skipClick: true })
+  await clearField(el)
+  if (text !== "") await user(el).type(el, typed(text), { skipClick: true })
   await settle()
   const loaded = await optionsDue(control)
   let options = optionsFor(control)
@@ -550,7 +592,7 @@ async function pickFromList(control: Control, label: string): Promise<Picked | M
 
 async function dropsUnlisted(control: Control, text: string) {
   const { el } = control
-  if (document.activeElement !== el) return false
+  if (activeDeep() !== el) return false
   el.blur()
   await settle()
   return el.isConnected && String(valueOf(fresh(control)) ?? "") !== text
@@ -574,15 +616,15 @@ async function fill(control: Control, value: string): Promise<Outcome> {
       return { ok: true, did: picked.did }
     }
   } else {
-    await user().clear(el)
+    await clearField(el)
     if (!editable(el)) await settle()
     if (!editable(el) && collapse(el.textContent ?? "") !== "") await replaceAll(el, value)
-    else if (value !== "") await user().type(el, typed(value), { skipClick: true })
+    else if (value !== "") await user(el).type(el, typed(value), { skipClick: true })
     await settle()
   }
   const now = fresh(control)
   if (control.secret) {
-    const length = el instanceof HTMLInputElement ? el.value.length : 0
+    const length = isTag(el, "input") ? el.value.length : 0
     return length === value.length
       ? { ok: true, did: "filled (secret, value not shown)" }
       : { ok: false, message: `filling ${quote(control.name)} didn't take` }
@@ -821,8 +863,8 @@ async function typeRun(control: Control, run: Segment[], when: When) {
     await user().keyboard(keysFor(segment.part, when, twelve)!)
     await settle()
   }
-  const active = document.activeElement
-  if (active instanceof HTMLElement && control.el.contains(active)) active.blur()
+  const active = activeDeep()
+  if (isHTML(active) && control.el.contains(active)) active.blur()
   await settle()
 }
 
@@ -921,13 +963,13 @@ async function open(control: Control) {
 
 async function choose(control: Control, label: string): Promise<Outcome> {
   const { el } = control
-  if (el instanceof HTMLSelectElement) {
+  if (isTag(el, "select")) {
     const options = [...el.options].filter((option) => sameWords(option.label, label) || hasWords(words(option.label), words(label)))
     if (options.length !== 1) {
       const all = [...el.options].map((option) => option.label)
       return { ok: false, message: `${quote(control.name)} has no single option ${quote(label)}. Its options, closest first: ${listing(all, label)}` }
     }
-    await user().selectOptions(el, options[0])
+    await user(el).selectOptions(el, options[0])
     await settle()
     const after = valueOf(fresh(control))
     if (!hasWords(words(String(after ?? "")), words(label))) {
@@ -970,8 +1012,8 @@ async function toggleNativeOption(control: Control, on: boolean): Promise<Outcom
   const select = option.closest("select")
   if (!select) return { ok: false, message: `option ${quote(control.name)} isn't in a select` }
   if (option.selected === on) return { ok: true, did: `${quote(control.name)} was already ${on ? "chosen" : "not chosen"}` }
-  if (on) await user().selectOptions(select, option)
-  else if (select.multiple) await user().deselectOptions(select, option)
+  if (on) await user(select).selectOptions(select, option)
+  else if (select.multiple) await user(select).deselectOptions(select, option)
   else return { ok: false, message: `${quote(control.name)} is the choice of a single select: choose another option instead` }
   await settle()
   if (option.selected !== on) return { ok: false, message: `${on ? "choosing" : "removing"} ${quote(control.name)} didn't take` }
@@ -1144,7 +1186,7 @@ async function openEditor(find: () => Element | null) {
   const entered = find()
   if (entered && cellEditor(entered)) return cellEditor(entered)
   if (entered instanceof HTMLElement) {
-    await user().dblClick(entered)
+    await user(entered).dblClick(entered)
     await settle()
   }
   const doubled = find()
@@ -1160,7 +1202,7 @@ async function fillCell(control: Control, value: string, find: () => Element | n
   const open = find()
   const still = open ? cellEditor(open) : null
   if (still) {
-    if (document.activeElement !== still) still.focus()
+    if (activeDeep() !== still) still.focus()
     await key("{Enter}")
   }
   const cell = find()

@@ -18,6 +18,7 @@ import {
   stateOf,
   targetOf,
   textOutsideControls,
+  unreachableParts,
   valueOf,
 } from "./reader"
 import { STOPPED } from "./gate"
@@ -28,12 +29,13 @@ import { actionList, hasLive } from "./live-source"
 import { loadMap } from "./map-source"
 import { navigate } from "./navigate"
 import { holdPending, notePending, type Pending } from "./pending"
-import { cellOf, describePath, fieldUnderHeader, lastEditedRow, look, pagesNote, pageThrough, REACH, reachUnrendered, readCell, regionAround, rememberRow, replay, revealCell, search, startLooking, textUnder } from "./revealer"
+import { bareAffirm, cellOf, describePath, fieldUnderHeader, lastEditedRow, look, pagesNote, pageThrough, REACH, reachUnrendered, readCell, regionAround, rememberRow, replay, revealCell, search, startLooking, textUnder } from "./revealer"
 import { nativeDate, orderOf, runsOf, sameDates, segmentsOf } from "./dates"
 import { FILE_NOTE, watchingFilePickers } from "./files"
 import { SIGNATURE_NOTE } from "./signature"
 import { slidersUnder, thumbsOf } from "./slider"
 import { collapse, hasWords, quote, sameNumber, sameWords, words } from "./text"
+import { activeDeep, isHTML, isTag } from "./dom"
 
 type Touched = {
   key: string
@@ -104,8 +106,8 @@ class Refused extends StepError {}
 
 function rawValue(control: Control): string | boolean | null {
   const { el } = control
-  if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) return el.checked
-  if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) return el.value
+  if (isTag(el, "input") && (el.type === "checkbox" || el.type === "radio")) return el.checked
+  if (isTag(el, "input") || isTag(el, "textarea")) return el.value
   const value = valueOf({ ...control, secret: false })
   return typeof value === "number" ? String(value) : value
 }
@@ -273,6 +275,12 @@ function checkShape(input: unknown): Step[] | string {
   return steps as Step[]
 }
 
+function notFound(target: string, unreachable: string[]) {
+  if (!unreachable.length) return `nothing on the page is called ${quote(target)}.`
+  const where = unreachable.length === 1 ? "that frame" : "one of those frames"
+  return `the screen shows ${unreachable.join("; ")}. Nothing this page's scripts can reach is called ${quote(target)}; if it is in ${where}, a person has to do this step.`
+}
+
 function candidatesText(found: Extract<Found, { kind: "many" }>) {
   const shown = found.candidates.slice(0, 10).map((control) => `${control.kind} ${quote(label(control))}`)
   const more = found.candidates.length - shown.length
@@ -328,6 +336,9 @@ async function resolve(step: Step): Promise<Resolved> {
   }
   if (first.note) {
     throw new StepError(`nothing is called ${quote(step.target)}: ${first.note}`)
+  }
+  if (bareAffirm(wanted, step) && !openModal()) {
+    throw new StepError(`no dialog is open to answer with ${quote(step.target)}, and no control is called just ${quote(step.target)}`)
   }
   const radio = step.do === "choose" ? radioIn(wanted, String(step.value)) : null
   if (radio) return radio
@@ -393,7 +404,8 @@ async function resolve(step: Step): Promise<Resolved> {
     const pages = paged.turned ? ` Looked through ${paged.turned} more page${paged.turned === 1 ? "" : "s"} of the table${paged.full ? `, stopping at ${REACH}` : ""}.` : ""
     const keys = keyFacts()
     const shortcuts = keys.length ? ` The page shows keyboard shortcuts: ${keys.join("; ")}.` : ""
-    throw new StepError(`nothing on the page is called ${quote(step.target)}.${holds}${limit}${pages}${scrolled}${shortcuts}${await mapHint(step.target)}`)
+    const unreachable = unreachableParts()
+    throw new StepError(`${notFound(step.target, unreachable)}${holds}${limit}${pages}${scrolled}${shortcuts}${await mapHint(step.target, unreachable.length > 0)}`)
   }
   if (!(await replay(result.path))) {
     throw new StepError(`${quote(step.target)} was in ${describePath(result.path)}, but it closed again`)
@@ -489,7 +501,7 @@ async function perform(step: Step, control: Control, reads?: Resolved["reads"], 
     const outcome = await toggle(control, true)
     return outcome.ok ? { ...outcome, did: outcome.did.startsWith("was") ? `${quote(control.name)} was already chosen` : `chose ${quote(control.name)}` } : outcome
   }
-  if (control.el instanceof HTMLOptionElement && step.do === "toggle") return toggleNativeOption(control, onOff(step.value)!)
+  if (isTag(control.el, "option") && step.do === "toggle") return toggleNativeOption(control, onOff(step.value)!)
   if (end !== undefined) return control.disabled ? { ok: false, message: `${control.kind} ${quote(control.name)} is disabled` } : fillRangeEnd(control, String(step.value), end)
   if (option !== undefined) {
     return control.disabled ? { ok: false, message: `${control.kind} ${quote(control.name)} is disabled` } : chooseOption(control, option, onOff(step.value)!)
@@ -558,7 +570,8 @@ function openSession(): Session {
 function nearNow(session: Session, resolved: Control | null) {
   const { controls, modal } = readControls()
   const fresh = controls.filter((control) => !session.seen.has(control.el))
-  const focused = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null
+  const active = activeDeep()
+  const focused = isHTML(active) && active !== document.body ? active : null
   const anchor = focused ?? lastEditedRow() ?? resolved?.el ?? null
   const region = modal ?? (fresh.length ? null : anchor?.isConnected ? regionAround(anchor) : null)
   const shown = region ? controls.filter((control) => region.contains(control.el)) : fresh
@@ -607,8 +620,8 @@ async function goStep(session: Session, step: Step, number: number, turn: Turn):
 }
 
 function focusedControl() {
-  const el = document.activeElement
-  return el instanceof HTMLElement && el !== document.body && !el.closest("[data-agent-ui]") ? readControl(el) : null
+  const el = activeDeep()
+  return isHTML(el) && el !== document.body && !el.closest("[data-agent-ui]") ? readControl(el) : null
 }
 
 async function keyStep(session: Session, keys: string, number: number, turn: Turn): Promise<Value> {
@@ -617,7 +630,7 @@ async function keyStep(session: Session, keys: string, number: number, turn: Tur
     throw new StepError(`${quote(keys)} isn't a key: name keys like "Escape", "Enter", "ArrowDown" or "k", joined by + to hold modifiers ("Meta+K", "Control+Shift+P"), and separated by spaces to press one after another`)
   }
   const focused = focusedControl()
-  if (focused?.hidden || isMarkedHidden(document.activeElement ?? document.body)) throw new StepError("what has focus is in a part of the page hidden from agents")
+  if (focused?.hidden || isMarkedHidden(activeDeep() ?? document.body)) throw new StepError("what has focus is in a part of the page hidden from agents")
   const on = focused ? ` on ${focused.kind} ${quote(label(focused))}` : ""
   const refused = await turn.allow({
     step: number,
@@ -700,11 +713,11 @@ async function doStep(session: Session, step: Step, number: number, turn: Turn):
 
 function multiValued(control: Control) {
   const { el } = control
-  return el instanceof HTMLInputElement && el.value === "" && valueOf(control) !== ""
+  return isTag(el, "input") && el.value === "" && valueOf(control) !== ""
 }
 
 function approvedNote(confirm: string | undefined) {
-  return confirm === undefined ? "" : `; it needed a person and the app's approval allowed it: ${quote(confirm)}`
+  return confirm === undefined ? "" : `; it needed a person and was approved: ${quote(confirm)}`
 }
 
 function pickerNeedsPerson(control: Control) {
@@ -791,7 +804,7 @@ async function actStep(
 
 async function revertedOnLeaving(control: Control, typed: string, was: Value, cell: Touched["cell"]): Promise<Value> {
   const { el } = control
-  if (document.activeElement === el) {
+  if (activeDeep() === el) {
     if (cell) rememberRow(cell.row)
     el.blur()
     await settle()

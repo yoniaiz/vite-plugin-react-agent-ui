@@ -36,6 +36,7 @@ type RunResult = {
   open?: string[]
   values: Record<string, Value>
   notes?: string[]
+  unreachable?: string[]
 }
 
 type DataSummary = {
@@ -93,6 +94,7 @@ type SeenControl = {
 
 type ScreenResult = {
   controls: string[]
+  unreachable?: string[]
   notes?: string[]
   data?: DataSummary[]
   moreData?: number
@@ -110,6 +112,7 @@ type FindResult = {
   more?: number
   lists?: string[]
   message?: string
+  unreachable?: string[]
 }
 
 type JSONSchema = {

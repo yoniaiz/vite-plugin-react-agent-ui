@@ -1,5 +1,6 @@
 import type { Control } from "./reader"
 import { quote } from "./text"
+import { isTag } from "./dom"
 
 type Outcome = { ok: true; did: string } | { ok: false; message: string }
 
@@ -15,7 +16,7 @@ function numbersIn(text: string) {
 }
 
 function bounds(el: HTMLElement) {
-  if (el instanceof HTMLInputElement) {
+  if (isTag(el, "input")) {
     const min = el.min === "" ? 0 : Number(el.min)
     const max = el.max === "" ? 100 : Number(el.max)
     return { min, max }
@@ -28,7 +29,7 @@ function bounds(el: HTMLElement) {
 }
 
 function now(el: HTMLElement) {
-  const value = el instanceof HTMLInputElement ? el.value : el.getAttribute("aria-valuenow")
+  const value = isTag(el, "input") ? el.value : el.getAttribute("aria-valuenow")
   return value === null || value === "" ? null : Number(value)
 }
 
@@ -126,7 +127,7 @@ async function setSlider(control: Control, text: string, press: Press, settle: (
   const problem = outside(control, want)
   if (problem) return { ok: false, message: problem }
   const { el } = control
-  return el instanceof HTMLInputElement && el.type === "range" ? setNative(control, el, want, settle) : setByKeys(control, want, press, settle)
+  return isTag(el, "input") && el.type === "range" ? setNative(control, el, want, settle) : setByKeys(control, want, press, settle)
 }
 
 function thumbsOf(candidates: Control[], text: string) {

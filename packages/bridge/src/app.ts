@@ -489,7 +489,7 @@ async function seeApp(input: unknown): Promise<SeeAppResult> {
   return overview(map)
 }
 
-async function mapHint(target: string): Promise<string> {
+async function mapHint(target: string, alsoHere = false): Promise<string> {
   let map: AppMapData | null
   try {
     map = await loadMap()
@@ -516,6 +516,7 @@ async function mapHint(target: string): Promise<string> {
     return `${screen.path} (${what.slice(0, 3).join("; ")}): ${reach}`
   })
   const more = screens.length > HINT_SCREENS ? ` and ${screens.length - HINT_SCREENS} more screens` : ""
+  if (alsoHere) return ` The app map also has it on another screen: ${listed.join(" | ")}${more}.`
   return ` The app map has it on another screen: ${listed.join(" | ")}${more}. Go there first, then retry the step.`
 }
 
