@@ -204,3 +204,40 @@ test.describe("cross-origin frames", () => {
     )
   })
 })
+
+test.describe("the app's own clipboard", () => {
+  const untouched = (page: Page) =>
+    page.evaluate(() => {
+      const frame = document.querySelector<HTMLIFrameElement>('iframe[title="Email preferences"]')!.contentWindow as Window & typeof globalThis
+      const native = (view: Window & typeof globalThis) =>
+        Object.getOwnPropertyDescriptor(view.navigator, "clipboard") === undefined &&
+        Object.getPrototypeOf(view.navigator.clipboard) === view.Clipboard.prototype
+      return { page: native(window), frame: native(frame) }
+    })
+  const real = (page: Page, write?: string) =>
+    page.evaluate((write) => {
+      const clipboard = Object.getOwnPropertyDescriptor(Navigator.prototype, "clipboard")!.get!.call(navigator) as Clipboard
+      return write === undefined ? clipboard.readText() : clipboard.writeText(write).then(() => write)
+    }, write)
+
+  test.beforeEach(async ({ page }) => {
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"])
+    await real(page, "before")
+  })
+
+  test("a Copy button on the page still reaches the real clipboard after a run", async ({ page }) => {
+    const result = await run(page, `await press("4 stars")`)
+    expect(result.error).toBeUndefined()
+    expect((await untouched(page)).page).toBe(true)
+    await page.getByRole("button", { name: "Copy link" }).click()
+    await expect.poll(() => real(page)).toBe("https://example.com/review/42")
+  })
+
+  test("a Copy button in a same-origin frame still reaches the real clipboard after a run there", async ({ page }) => {
+    const result = await run(page, `await toggle("Newsletter", true)\nawait fill("Reply-to", "ops@example.com")`)
+    expect(result.error).toBeUndefined()
+    expect(await untouched(page)).toEqual({ page: true, frame: true })
+    await page.frameLocator('iframe[title="Email preferences"]').getByRole("button", { name: "Copy address" }).click()
+    await expect.poll(() => real(page)).toBe("prefs@example.com")
+  })
+})

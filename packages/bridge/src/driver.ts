@@ -68,7 +68,7 @@ const KEY_NAMES: Record<string, string> = {
 }
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
-const people = new Map<Document, ReturnType<typeof userEvent.setup>>()
+const people = new WeakMap<Document, ReturnType<typeof userEvent.setup>>()
 const guarded = new WeakSet<HTMLElement>()
 const stuck = new WeakSet<Element>()
 
@@ -76,13 +76,22 @@ function user(on: Element | null = activeDeep()) {
   const doc = on?.ownerDocument ?? document
   let person = people.get(doc)
   if (!person) {
-    const proto = doc.defaultView?.HTMLElement.prototype
+    const view = doc.defaultView
+    const proto = view?.HTMLElement.prototype
     const native = proto && !guarded.has(proto) ? { focus: proto.focus, blur: proto.blur } : null
+    const clipboard = view && Object.getOwnPropertyDescriptor(view.navigator, "clipboard")
     person = userEvent.setup({ delay: null, pointerEventsCheck: 0, document: doc })
     if (proto && native) keepNativeWithoutWindow(proto, native)
+    if (view) keepClipboard(view, clipboard)
     people.set(doc, person)
   }
   return person
+}
+
+// user-event's setup puts a test stub on navigator.clipboard, which would cut the app's own copy and paste off from the real clipboard
+function keepClipboard(view: Window, own: PropertyDescriptor | null | undefined) {
+  if (own) Object.defineProperty(view.navigator, "clipboard", own)
+  else Reflect.deleteProperty(view.navigator, "clipboard")
 }
 
 // user-event's focus patch dispatches events through the element's window, which is null once its frame is removed

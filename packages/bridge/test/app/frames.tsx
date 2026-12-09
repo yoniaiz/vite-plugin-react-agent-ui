@@ -7,6 +7,7 @@ const PREFS = `<!doctype html><html><head><title>Email preferences</title></head
   <label><input type="checkbox" id="product" checked /> Product updates</label>
   <label>Reply-to <input id="reply" /></label>
   <button type="submit">Save preferences</button>
+  <button type="button" id="copy">Copy address</button>
   <button type="button" id="all" data-agent-confirm="Unsubscribes this address from every list.">Unsubscribe from all</button>
   <div data-agent-hidden><button type="button" id="internal">Internal reset</button></div>
   <label data-agent-secret>Mail token <input id="token" value="tok-frame-555" /></label>
@@ -16,6 +17,7 @@ const PREFS = `<!doctype html><html><head><title>Email preferences</title></head
     event.preventDefault()
     parent.__prefs = { newsletter: document.getElementById("newsletter").checked, reply: document.getElementById("reply").value }
   })
+  document.getElementById("copy").addEventListener("click", () => navigator.clipboard.writeText("prefs@example.com"))
   document.getElementById("all").addEventListener("click", () => (parent.__unsubscribed = true))
   document.getElementById("internal").addEventListener("click", () => (parent.__internal = true))
 </script>
@@ -90,6 +92,9 @@ function Frames() {
         {React.createElement("star-rating")}
         {React.createElement("review-box")}
         <div data-agent-hidden="">{React.createElement("hidden-widget")}</div>
+        <button type="button" onClick={() => navigator.clipboard.writeText("https://example.com/review/42")}>
+          Copy link
+        </button>
       </section>
       {prefsOpen ? <iframe title="Email preferences" srcDoc={PREFS} style={{ width: 400, height: 220 }} /> : <p>Preferences closed</p>}
       <iframe title="Card details" srcDoc={CARD} sandbox="allow-scripts allow-forms" style={{ width: 400, height: 120 }} />
