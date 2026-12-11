@@ -1,8 +1,17 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.1 (2026-12-11)
 
-The first release. Add one line to the Vite config of a React app, and any AI agent can operate the app's UI and move between its screens, on the components the app already has. Two packages are published: `vite-plugin-react-agent-ui`, the plugin, and `agent-ui-connect`, adapters for agent libraries. Everything else in the repository is bundled into the plugin or not published.
+One package. 0.1.0 went out as two packages; the adapters package, `agent-ui-connect`, is removed from npm and its adapters are now part of the plugin.
+
+### Changed
+
+- **The adapters are subpaths of the plugin.** `agent-ui-connect` is gone. Its entries are now `vite-plugin-react-agent-ui/tools`, `/ai-sdk`, `/ai-sdk/server`, `/assistant-ui`, `/copilotkit` and `/ag-ui`. What `agent-ui-connect` itself exported (`agentUI`, `connect`, `createApprovals`, `toolText` and their types) is in `/tools`.
+- **The chat libraries are optional peers** of the plugin: `ai`, `@ai-sdk/react`, `@assistant-ui/react`, `@copilotkit/react-core` and `@ag-ui/client`. The plugin in `vite.config.ts` needs none of them, and each adapter needs only its own.
+
+## 0.1.0 (2026-12-11)
+
+The first release. Add one line to the Vite config of a React app, and any AI agent can operate the app's UI and move between its screens, on the components the app already has. It was published as two packages: `vite-plugin-react-agent-ui`, the plugin, and `agent-ui-connect`, adapters for agent libraries (one package from 0.1.1). Everything else in the repository is bundled into the plugin or not published.
 
 ### Added
 

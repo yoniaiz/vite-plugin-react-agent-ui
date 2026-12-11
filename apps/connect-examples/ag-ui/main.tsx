@@ -1,7 +1,7 @@
-import { createAgentUIRunner } from "agent-ui-connect/ag-ui"
 import { HttpAgent, type Message } from "@ag-ui/client"
 import { useEffect, useState, useSyncExternalStore } from "react"
 import { createRoot } from "react-dom/client"
+import { createAgentUIRunner } from "vite-plugin-react-agent-ui/ag-ui"
 import { brainMode } from "../shared/brain.ts"
 import { Composer } from "../shared/Composer.tsx"
 import { Settings } from "../shared/Settings.tsx"

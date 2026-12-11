@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@ag-ui/client": "1.0.5",
-    "agent-ui-connect": "workspace:*",
     "@ai-sdk/openai": "3.0.147",
     "@ai-sdk/provider": "4.0.40",
     "@ai-sdk/react": "^4.0.196",

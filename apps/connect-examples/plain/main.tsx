@@ -1,6 +1,6 @@
-import { createToolRunner, toolList } from "agent-ui-connect/tools"
 import { useState, useSyncExternalStore } from "react"
 import { createRoot } from "react-dom/client"
+import { createToolRunner, toolList } from "vite-plugin-react-agent-ui/tools"
 import { askBrain, brainMode, type BrainMessage } from "../shared/brain.ts"
 import { Composer } from "../shared/Composer.tsx"
 import { Settings } from "../shared/Settings.tsx"

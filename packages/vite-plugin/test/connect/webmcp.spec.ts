@@ -9,7 +9,7 @@ type Context = {
 
 declare global {
   interface Window {
-    __asked: Asked[]
+    __webmcpAsked: Asked[]
   }
 }
 
@@ -23,9 +23,9 @@ async function open(page: Page, answer: boolean) {
   await page.goto("/plain/")
   await page.waitForFunction(() => Array.isArray((window as { agentUI?: { tools?: unknown } }).agentUI?.tools))
   await page.evaluate((yes) => {
-    window.__asked = []
+    window.__webmcpAsked = []
     ;(window as unknown as { agentUI: { setApprover(fn: (request: Asked) => boolean): void } }).agentUI.setApprover((request) => {
-      window.__asked.push({ source: request.source, target: request.target, ...(request.confirm ? { confirm: request.confirm } : {}) })
+      window.__webmcpAsked.push({ source: request.source, target: request.target, ...(request.confirm ? { confirm: request.confirm } : {}) })
       return yes
     })
   }, answer)
@@ -57,14 +57,14 @@ test.describe("WebMCP through the 03 stand-in", () => {
     const answer = await execute(page, "run", SAVE)
     expect(answer).toMatchObject({ ok: true, value: "saved" })
     expect(await saved(page)).toMatchObject({ alerts: false, plan: "Team" })
-    expect(await page.evaluate(() => window.__asked.map((asked) => asked.source))).toEqual(["webmcp", "webmcp", "webmcp"])
+    expect(await page.evaluate(() => window.__webmcpAsked.map((asked) => asked.source))).toEqual(["webmcp", "webmcp", "webmcp"])
   })
 
   test("a confirm-marked step from the browser's agent is asked with the app's sentence, and a no keeps the app as it was", async ({ page }) => {
     await open(page, false)
     const answer = await execute(page, "run", DELETE)
     expect(JSON.stringify(answer)).toContain("the person said no")
-    expect(await page.evaluate(() => window.__asked)).toEqual([{ source: "webmcp", target: "Delete account", confirm: "Deletes the account for good." }])
+    expect(await page.evaluate(() => window.__webmcpAsked)).toEqual([{ source: "webmcp", target: "Delete account", confirm: "Deletes the account for good." }])
     expect(await saved(page)).toMatchObject({ deleted: false })
   })
 })

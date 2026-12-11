@@ -1,6 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
 import type { Message, RunAgentInput } from "@ag-ui/client"
-import { agentUIToolsFrom } from "agent-ui-connect/ai-sdk/server"
 import { createOpenAI } from "@ai-sdk/openai"
 import { frontendTools } from "@assistant-ui/react-ai-sdk"
 import { createOpenRouter } from "@openrouter/ai-sdk-provider"
@@ -18,6 +17,7 @@ import {
   type UIMessage,
 } from "ai"
 import type { Connect, Plugin } from "vite"
+import { agentUIToolsFrom } from "vite-plugin-react-agent-ui/ai-sdk/server"
 import { brainModel } from "../shared/brain-model.ts"
 import { MAX_OUTPUT_TOKENS, type BrainRequest } from "../shared/brain.ts"
 import { think } from "./brain.ts"

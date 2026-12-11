@@ -24,7 +24,7 @@ pnpm --filter agent-benchmark e2e                # the benchmark screens and the
 pnpm --filter cross-screen-benchmark e2e
 ```
 
-CI runs all of these on every pull request. None of them calls a model. The one test that does (`packages/connect/test/specs/real-model.spec.ts`) is skipped unless `CONNECT_REAL_MODEL=1`.
+CI runs all of these on every pull request. None of them calls a model. The one test that does (`packages/vite-plugin/test/connect/real-model.spec.ts`) is skipped unless `CONNECT_REAL_MODEL=1`.
 
 Code style: no comments, unless they explain a why the code cannot show or a license requires them.
 

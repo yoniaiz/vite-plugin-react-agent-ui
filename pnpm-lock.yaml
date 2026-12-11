@@ -92,9 +92,6 @@ importers:
       '@openrouter/ai-sdk-provider':
         specifier: 3.1.0
         version: 3.1.0(ai@7.1.1(zod@4.6.7))(zod@4.6.7)
-      agent-ui-connect:
-        specifier: workspace:*
-        version: link:../../packages/connect
       ai:
         specifier: ^7.1.1
         version: 7.1.1(zod@4.6.7)
@@ -368,9 +365,6 @@ importers:
       '@tabler/icons-react':
         specifier: ^3.55.0
         version: 3.55.0(react@19.2.3)
-      agent-ui-connect:
-        specifier: workspace:*
-        version: link:../../packages/connect
       ai:
         specifier: ^7.1.1
         version: 7.1.1(zod@4.6.7)
@@ -675,51 +669,6 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@24.19.4)(happy-dom@21.0.4)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.34)))
 
-  packages/connect:
-    devDependencies:
-      '@ag-ui/client':
-        specifier: 1.0.5
-        version: 1.0.5(zod@4.6.7)
-      '@agent-ui/types':
-        specifier: workspace:*
-        version: link:../types
-      '@ai-sdk/react':
-        specifier: ^4.0.196
-        version: 4.0.196(react@19.2.3)(zod@4.6.7)
-      '@assistant-ui/react':
-        specifier: ^0.15.38
-        version: 0.15.38(@opentelemetry/api@1.10.0)(@types/react-dom@19.2.7(@types/react@19.2.18))(@types/react@19.2.18)(ai@7.1.1(zod@4.6.7))(immer@11.2.14)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(use-sync-external-store@1.7.0(react@19.2.3))
-      '@copilotkit/react-core':
-        specifier: ^1.91.0
-        version: 1.91.0(@cfworker/json-schema@4.1.8)(@types/mdast@4.0.4)(@types/react-dom@19.2.7(@types/react@19.2.18))(@types/react@19.2.18)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.2.3(react@19.2.3))(react-is@19.3.1)(react@19.2.3)(redux@5.0.1)(zod@4.6.7)
-      '@playwright/test':
-        specifier: 'catalog:'
-        version: 1.65.2
-      '@types/node':
-        specifier: 'catalog:'
-        version: 24.19.4
-      '@types/react':
-        specifier: 'catalog:'
-        version: 19.2.18
-      '@vitejs/plugin-react':
-        specifier: 'catalog:'
-        version: 6.3.1(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.34)))
-      ai:
-        specifier: ^7.1.1
-        version: 7.1.1(zod@4.6.7)
-      react:
-        specifier: 'catalog:'
-        version: 19.2.3
-      tsdown:
-        specifier: 'catalog:'
-        version: 0.23.7(typescript@5.9.3)
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-      vite:
-        specifier: 'catalog:'
-        version: 8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.34))
-
   packages/live:
     dependencies:
       '@agent-ui/code-reader':
@@ -861,6 +810,9 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
     devDependencies:
+      '@ag-ui/client':
+        specifier: 1.0.5
+        version: 1.0.5(zod@4.6.7)
       '@agent-ui/bridge':
         specifier: workspace:*
         version: link:../bridge
@@ -873,6 +825,15 @@ importers:
       '@agent-ui/types':
         specifier: workspace:*
         version: link:../types
+      '@ai-sdk/react':
+        specifier: ^4.0.196
+        version: 4.0.196(react@19.2.3)(zod@4.6.7)
+      '@assistant-ui/react':
+        specifier: ^0.15.38
+        version: 0.15.38(@opentelemetry/api@1.10.0)(@types/react-dom@19.2.7(@types/react@19.2.18))(@types/react@19.2.18)(ai@7.1.1(zod@4.6.7))(immer@11.2.14)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(use-sync-external-store@1.7.0(react@19.2.3))
+      '@copilotkit/react-core':
+        specifier: ^1.91.0
+        version: 1.91.0(@cfworker/json-schema@4.1.8)(@types/mdast@4.0.4)(@types/react-dom@19.2.7(@types/react@19.2.18))(@types/react@19.2.18)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.2.3(react@19.2.3))(react-is@19.3.1)(react@19.2.3)(redux@5.0.1)(zod@4.6.7)
       '@modelcontextprotocol/client':
         specifier: 2.4.0
         version: 2.4.0
@@ -894,6 +855,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: 'catalog:'
         version: 6.3.1(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.34)))
+      ai:
+        specifier: ^7.1.1
+        version: 7.1.1(zod@4.6.7)
       react:
         specifier: 'catalog:'
         version: 19.2.3

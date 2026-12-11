@@ -1,6 +1,6 @@
-import { agentUIBody, useAgentUIChat } from "agent-ui-connect/ai-sdk"
 import { DefaultChatTransport } from "ai"
 import { createRoot } from "react-dom/client"
+import { agentUIBody, useAgentUIChat } from "vite-plugin-react-agent-ui/ai-sdk"
 import { Composer } from "../shared/Composer.tsx"
 import { Settings } from "../shared/Settings.tsx"
 import { brainMode } from "../shared/brain.ts"

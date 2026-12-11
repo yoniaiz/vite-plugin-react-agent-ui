@@ -134,7 +134,7 @@ All optional. With none of them, agents act freely, as they do today with browse
 
 ## Connecting an agent
 
-- **In-app assistants:** `agent-ui-connect` passes the tools through unchanged to Vercel AI SDK (in the browser, or with the model on your server and tools run in the browser), assistant-ui, CopilotKit, AG-UI agents, or a plain `{ name, description, input_schema }` list for any model API. Each adapter wires stop and "needs a person" into the library's own UI. See [`packages/connect/README.md`](packages/connect/README.md).
+- **In-app assistants:** the plugin's adapter entries pass the tools through unchanged to Vercel AI SDK (`vite-plugin-react-agent-ui/ai-sdk` in the browser, `/ai-sdk/server` with the model on your server and tools run in the browser), assistant-ui (`/assistant-ui`), CopilotKit (`/copilotkit`), AG-UI agents (`/ag-ui`), or a plain `{ name, description, input_schema }` list for any model API (`/tools`). Each adapter wires stop and "needs a person" into the library's own UI. The chat libraries are optional peers: install only the one you use. See [Use with your chat library](packages/vite-plugin/README.md#use-with-your-chat-library).
 - **Coding agents (Claude Code or any MCP client):** `vite dev` serves the same tools over MCP at `/__agent-ui/mcp`, run in the open browser tab: `claude mcp add --transport http agent-ui http://localhost:5173/__agent-ui/mcp`. Dev only.
 - **Browser agents with WebMCP:** the tools register with `document.modelContext` where the browser supports it (tested in Chromium with `--enable-features=WebMCP`).
 - **Agents that drive the browser** (Playwright MCP, Claude in Chrome): the skill in [`skills/agent-ui/SKILL.md`](skills/agent-ui/SKILL.md) makes them check for `window.agentUI` before clicking. In a test, a browser agent used the tools 3 of 3 times with the skill and 0 of 4 without. The page also carries a `<meta name="agent-ui">` pointer and an `llms.txt` entry (added only if the app has none). There is no standard for this yet.
@@ -209,12 +209,11 @@ No catalog, no registration, no required config.
 
 | Path | What it is |
 | --- | --- |
-| `packages/vite-plugin` | The plugin: injects the bridge, reads the code, the readiness report, the discovery pointer |
+| `packages/vite-plugin` | The plugin: injects the bridge, reads the code, the readiness report, the discovery pointer, and the adapters for agent libraries (`src/connect`) |
 | `packages/bridge` | The runtime in the page: the tools, finding, acting, waiting, the gate |
 | `packages/box` | The sealed interpreter for `run` (QuickJS) |
 | `packages/code-reader` | The build-time reader of routes, screens and components |
 | `packages/live` | The light instrumentation of the app's own components (data and actions) |
-| `packages/connect` | Adapters for agent libraries |
 | `packages/types` | Shared types |
 | `packages/render`, `packages/markup` | Rendering new UI into the app: phase 2, not wired in ([plan](specs/agent-ui/phase-2-rendering.md)) |
 | `apps/demo` | "Tallyhouse", a demo app (Mantine, React Router) with no agent code |
@@ -238,7 +237,7 @@ pnpm --filter demo dev                      # the demo app on :5500, with the pl
 pnpm build                                  # dist/ for the published packages
 ```
 
-Inside the workspace every package runs from its TypeScript source, so tests and the demo need no build. Only `vite-plugin-react-agent-ui` and `agent-ui-connect` are published. `pnpm build` writes their `dist/`, and `pnpm pack` points their `exports` at it (`publishConfig`). The plugin's build bundles the other packages in: its Node side into `dist/index.js` and the bridge, already pre-bundled for the page, into `dist/bridge/`.
+Inside the workspace every package runs from its TypeScript source, so tests and the demo need no build. Only `vite-plugin-react-agent-ui` is published. `pnpm build` writes its `dist/`, and `pnpm pack` points its `exports` at it (`publishConfig`). The plugin's build bundles the other packages in: its Node side into `dist/index.js` and the bridge, already pre-bundled for the page, into `dist/bridge/`.
 
 Benchmarks need the Claude Code CLI signed in and Chromium for Playwright, and they cost model usage:
 
@@ -252,10 +251,10 @@ Run `pnpm bench:check` after any change to a tool description or to what the bri
 
 ## Releasing
 
-A pushed tag `vX.Y.Z` runs [`.github/workflows/release.yml`](.github/workflows/release.yml): install, typecheck, unit tests, build, then `pnpm publish --provenance --access public` for `vite-plugin-react-agent-ui` and `agent-ui-connect`.
+A pushed tag `vX.Y.Z` runs [`.github/workflows/release.yml`](.github/workflows/release.yml): install, typecheck, unit tests, build, then `pnpm publish --provenance --access public` for `vite-plugin-react-agent-ui`.
 
-1. Once: add an npm access token that can publish both packages as the repository secret `NPM_TOKEN` (Settings → Secrets and variables → Actions). The repository must be public, since npm only signs provenance for public repositories.
-2. Set the same new `version` in `packages/vite-plugin/package.json` and `packages/connect/package.json`, add its entry to [`CHANGELOG.md`](CHANGELOG.md), and merge to `main`.
+1. Once: add an npm access token that can publish the package as the repository secret `NPM_TOKEN` (Settings → Secrets and variables → Actions). The repository must be public, since npm only signs provenance for public repositories.
+2. Set the new `version` in `packages/vite-plugin/package.json`, add its entry to [`CHANGELOG.md`](CHANGELOG.md), and merge to `main`.
 3. Tag that commit and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
 ## Acknowledgements

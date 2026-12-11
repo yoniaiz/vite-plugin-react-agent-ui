@@ -1,7 +1,7 @@
-import { agentUITools } from "agent-ui-connect/ai-sdk"
 import { useChat } from "@ai-sdk/react"
 import { DirectChatTransport, stepCountIs, ToolLoopAgent } from "ai"
 import { createRoot } from "react-dom/client"
+import { agentUITools } from "vite-plugin-react-agent-ui/ai-sdk"
 import { brainModel } from "../shared/brain-model.ts"
 import { createOpenRouter } from "@openrouter/ai-sdk-provider"
 import { askBrain, brainMode, MAX_OUTPUT_TOKENS, SYSTEM } from "../shared/brain.ts"

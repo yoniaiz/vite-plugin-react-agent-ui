@@ -10,7 +10,6 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "agent-ui-connect": "workspace:*",
     "@assistant-ui/react": "^0.15.38",
     "@assistant-ui/react-ai-sdk": "^1.4.25",
     "@hello-pangea/dnd": "^18.0.1",

@@ -8,7 +8,7 @@ type Context = {
 
 declare global {
   interface Window {
-    __asked: Asked[]
+    __webmcpAsked: Asked[]
   }
 }
 
@@ -21,9 +21,9 @@ async function open(page: Page, answer: boolean) {
   await page.goto("/plain/")
   await page.waitForFunction(() => Array.isArray((window as { agentUI?: { tools?: unknown } }).agentUI?.tools))
   await page.evaluate((yes) => {
-    window.__asked = []
+    window.__webmcpAsked = []
     ;(window as unknown as { agentUI: { setApprover(fn: (request: Asked) => boolean): void } }).agentUI.setApprover((request) => {
-      window.__asked.push({ source: request.source, target: request.target, ...(request.confirm ? { confirm: request.confirm } : {}) })
+      window.__webmcpAsked.push({ source: request.source, target: request.target, ...(request.confirm ? { confirm: request.confirm } : {}) })
       return yes
     })
   }, answer)
@@ -52,7 +52,7 @@ test.describe("WebMCP in this machine's Chromium, the real document.modelContext
     const answer = await page.webmcp.callTool("run", SAVE)
     expect(answer).toMatchObject({ ok: true, value: "saved" })
     expect(await saved(page)).toMatchObject({ alerts: false, plan: "Team" })
-    expect(await page.evaluate(() => window.__asked.every((asked) => asked.source === "webmcp"))).toBe(true)
+    expect(await page.evaluate(() => window.__webmcpAsked.every((asked) => asked.source === "webmcp"))).toBe(true)
   })
 
   test("the page's own executeTool reaches the bridge the same way", async ({ page }) => {

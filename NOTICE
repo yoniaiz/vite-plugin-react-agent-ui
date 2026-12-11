@@ -30,7 +30,7 @@ benchmarks/real-apps/agent.mjs
 =================================================
 
 Packages: vite-plugin-react-agent-ui, @agent-ui/bridge, @agent-ui/box,
-@agent-ui/live, @agent-ui/code-reader, agent-ui-connect, @agent-ui/types.
+@agent-ui/live, @agent-ui/code-reader, @agent-ui/types.
 The bridge and the sealed box are bundled into the app's page, so the code
 of the packages marked [in the page] ships to the app's users.
 

@@ -13,4 +13,19 @@ export default defineConfig([
     dts: false,
     deps: { neverBundle: [/^virtual:/, /^react(\/|$)/] },
   },
+  {
+    ...shared,
+    outDir: "dist/connect",
+    entry: {
+      tools: "src/connect/tools.ts",
+      "ai-sdk": "src/connect/ai-sdk.ts",
+      "ai-sdk-server": "src/connect/ai-sdk-server.ts",
+      "assistant-ui": "src/connect/assistant-ui.tsx",
+      copilotkit: "src/connect/copilotkit.tsx",
+      "ag-ui": "src/connect/ag-ui.ts",
+    },
+    platform: "neutral",
+    target: "es2022",
+    dts: { tsc: { eager: true } },
+  },
 ])

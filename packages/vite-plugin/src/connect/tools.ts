@@ -34,4 +34,6 @@ function createToolRunner(options: { bridge?: AgentUIBridge; ask?: Ask } = {}) {
 }
 
 export { createToolRunner, openAITools, toolList }
+export { agentUI, connect, createApprovals, toolText } from "./index.ts"
 export type { OpenAIFunctionTool, ToolListEntry }
+export type { AgentUIBridge, ApprovalRequest, Approvals, Ask, Connection, PendingApproval, ToolDescription } from "./index.ts"

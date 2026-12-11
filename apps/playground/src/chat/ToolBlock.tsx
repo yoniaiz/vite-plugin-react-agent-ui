@@ -1,4 +1,4 @@
-import type { ApprovalRequest } from "agent-ui-connect"
+import type { ApprovalRequest } from "vite-plugin-react-agent-ui/tools"
 import type { ToolCallMessagePartComponent } from "@assistant-ui/react"
 import { Alert, Badge, Button, Code, Collapse, Group, Paper, Stack, Text, UnstyledButton } from "@mantine/core"
 import { IconChevronDown, IconChevronRight, IconHandStop } from "@tabler/icons-react"

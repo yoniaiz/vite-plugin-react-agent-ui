@@ -1,4 +1,4 @@
-import type { AgentUIBridge } from "agent-ui-connect"
+import type { AgentUIBridge } from "vite-plugin-react-agent-ui/tools"
 import type { Bridge } from "vite-plugin-react-agent-ui/client"
 
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false

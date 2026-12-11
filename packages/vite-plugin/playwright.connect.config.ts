@@ -5,7 +5,7 @@ const port = 6310
 const examples = fileURLToPath(new URL("../../apps/connect-examples", import.meta.url))
 
 export default defineConfig({
-  testDir: "test/specs",
+  testDir: "test/connect",
   timeout: 60_000,
   workers: 2,
   use: { headless: true, baseURL: `http://localhost:${port}`, viewport: { width: 1200, height: 900 } },
