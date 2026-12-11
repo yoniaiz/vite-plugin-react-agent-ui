@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 (2026-12-11)
+
+### Fixed
+
+- **An AI SDK agent in the page can ask a person.** `agentUITools()` kept its approvals to itself, so a step on a control marked `data-agent-confirm` waited 5 minutes for an answer nobody could give, then failed. `createAgentUITools()` from `vite-plugin-react-agent-ui/ai-sdk` returns `{ tools, approvals, stop }`: pass `tools` to `ToolLoopAgent` or `generateText`, show `approvals.list()`, and answer each with `respond(true | false)`, as with `createToolRunner`. `agentUITools()` still works as before.
+
 ## 0.1.2 (2026-12-11)
 
 Docs only. A shorter README, with the details moved to [`docs/`](https://github.com/yoniaiz/vite-plugin-react-agent-ui/tree/main/docs): chat libraries, coding and browser agents, safety, the app map, how it works, the reference and the limits. Facts corrected on the way: UI SDK's cost on our own run, the number of runs for the destructive task, which hover controls are out of reach, and which fields are secret automatically.

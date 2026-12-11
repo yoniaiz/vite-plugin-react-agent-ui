@@ -52,8 +52,6 @@ for (const flow of flows) {
       await expect(chat(page)).toContainText('"ok":true')
     })
 
-    if (flow.name === "AI SDK, agent in the page") return
-
     test("a step that needs a person asks in the chat, and Allow lets it run", async ({ page }) => {
       await flow.send(page, `/call run ${DELETE}`)
       const ask = chat(page).getByRole("group", { name: "Approve the agent's step" })
@@ -84,7 +82,7 @@ for (const flow of flows) {
       expect(await page.evaluate(() => (window as { __saved?: { deleted: boolean } }).__saved?.deleted ?? false)).toBe(false)
     })
 
-    if (flow.name === "plain tool list") return
+    if (flow.name === "plain tool list" || flow.name === "AI SDK, agent in the page") return
 
     // Rendering is phase 2 and not wired in: see specs/agent-ui/phase-2-rendering.md.
     test.skip("an event from a rendered view is pushed to the agent", async ({ page }) => {

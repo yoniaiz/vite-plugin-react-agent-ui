@@ -57,13 +57,16 @@ return result.toUIMessageStreamResponse()
 For `DirectChatTransport`, `ToolLoopAgent` or `generateText`:
 
 ```ts
-import { agentUITools } from "vite-plugin-react-agent-ui/ai-sdk"
+import { createAgentUITools } from "vite-plugin-react-agent-ui/ai-sdk"
 import { ToolLoopAgent } from "ai"
 
-const agent = new ToolLoopAgent({ model, tools: agentUITools() })
+const { tools, approvals, stop } = createAgentUITools()
+const agent = new ToolLoopAgent({ model, tools })
 ```
 
-- **Approvals.** `agentUITools()` doesn't hand out its approvals yet. A step marked `data-agent-confirm` waits out the timeout (5 minutes by default), then fails. Use `useAgentUIChat` or `createToolRunner` when steps need a person.
+- **Approvals.** `approvals` works as in [AG-UI](#ag-ui): `approvals.list()` gives what waits for a person, `approvals.subscribe(fn)` tells you when that changes, and `approvals.forCall(toolCallId)` gives one tool call's. Answer each item with `respond(true | false)`. In React, `useSyncExternalStore(approvals.subscribe, approvals.list)` keeps the list on screen.
+- **Stop.** The AI SDK abort signal (`useChat`'s `stop()`, or `abortSignal` in `generateText`) also stops the call in the page and ends a waiting approval. `stop()` stops only the page, not the agent.
+- `agentUITools()` gives the same tools without the approvals, for an app with no step marked `data-agent-confirm`. There, such a step would wait out the timeout (5 minutes by default), then fail.
 
 ## assistant-ui
 

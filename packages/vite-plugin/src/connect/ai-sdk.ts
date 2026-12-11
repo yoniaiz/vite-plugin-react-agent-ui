@@ -1,7 +1,7 @@
 import { useChat, type UseChatOptions } from "@ai-sdk/react"
 import { jsonSchema, lastAssistantMessageIsCompleteWithToolCalls, tool, type ToolSet, type UIMessage } from "ai"
 import { useMemo, useRef } from "react"
-import { agentUI, connect, createApprovals, type AgentUIBridge } from "./index.ts"
+import { agentUI, connect, createApprovals, type AgentUIBridge, type Ask } from "./index.ts"
 import { usePendingApprovals } from "./react.ts"
 import { toolList } from "./tools.ts"
 
@@ -12,10 +12,10 @@ function agentUIBody(bridge?: AgentUIBridge) {
   return { [BODY_KEY]: toolList(bridge) }
 }
 
-function agentUITools(options: { bridge?: AgentUIBridge } = {}): ToolSet {
+function createAgentUITools(options: { bridge?: AgentUIBridge; ask?: Ask } = {}) {
   const approvals = createApprovals()
-  const connection = connect({ source: `${SOURCE}-page`, ask: approvals.ask, ...(options.bridge ? { bridge: options.bridge } : {}) })
-  return Object.fromEntries(
+  const connection = connect({ source: `${SOURCE}-page`, ask: options.ask ?? approvals.ask, ...(options.bridge ? { bridge: options.bridge } : {}) })
+  const tools: ToolSet = Object.fromEntries(
     agentUI(options.bridge).tools.map((described) => [
       described.name,
       tool({
@@ -26,6 +26,11 @@ function agentUITools(options: { bridge?: AgentUIBridge } = {}): ToolSet {
       }),
     ])
   )
+  return { tools, approvals, stop: () => connection.stop() }
+}
+
+function agentUITools(options: { bridge?: AgentUIBridge } = {}): ToolSet {
+  return createAgentUITools(options).tools
 }
 
 function useAgentUIChat<MESSAGE extends UIMessage = UIMessage>(options: Exclude<UseChatOptions<MESSAGE>, { chat: unknown }> & { bridge?: AgentUIBridge } = {}) {
@@ -66,5 +71,5 @@ function useAgentUIChat<MESSAGE extends UIMessage = UIMessage>(options: Exclude<
   }
 }
 
-export { agentUIBody, agentUITools, useAgentUIChat }
+export { agentUIBody, agentUITools, createAgentUITools, useAgentUIChat }
 export type { PendingApproval } from "./index.ts"
