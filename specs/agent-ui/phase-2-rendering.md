@@ -66,7 +66,7 @@ Here is what the patch puts back, by file:
 - **`packages/types/src/index.ts`**
   - `ViewSurface`, `ViewInput`, `MarkedSurface`, `ViewMessage`, `ViewLayout`, `ViewShown`, `ViewResult`, `ViewChange`, `ViewHost`, `ViewIdentity`, `ViewPowers`, `PowerSetting`, `Powers`, `AgentEvent` and `WaitEventResult`.
   - `RunResult.views`, `ScreenResult.surfaces`, and `"power"` in `ApprovalRequest.do`.
-- **`packages/connect`**
+- **`packages/connect`** (since task 56: `packages/vite-plugin/src/connect`, its tests in `packages/vite-plugin/test/connect`, its README text in the plugin README's "Use with your chat library")
   - `AgentUIBridge.wait_event` and `onEvent`, and `pumpEvents` and `eventText` in `index.ts`.
   - The event effects in `ai-sdk.ts` (`useAgentUIChat`), `assistant-ui.tsx` (`useAgentUIEvents`) and `copilotkit.tsx` (`useAgentUITools`).
   - The README's events bullet, and `apps/connect-examples/assistant-ui/main.tsx`'s `useAgentUIEvents(runtime)`.
