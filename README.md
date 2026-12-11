@@ -251,9 +251,9 @@ Run `pnpm bench:check` after any change to a tool description or to what the bri
 
 ## Releasing
 
-A pushed tag `vX.Y.Z` runs [`.github/workflows/release.yml`](.github/workflows/release.yml): install, typecheck, unit tests, build, then `pnpm publish --provenance --access public` for `vite-plugin-react-agent-ui`.
+A pushed tag `vX.Y.Z` runs [`.github/workflows/release.yml`](.github/workflows/release.yml): install, typecheck, unit tests, build, pack, then publish `vite-plugin-react-agent-ui` to npm with provenance through npm's trusted publishing, so no token is stored anywhere. The job stops if the tag doesn't match the package version, and skips the upload if that version is already on npm.
 
-1. Once: add an npm access token that can publish the package as the repository secret `NPM_TOKEN` (Settings → Secrets and variables → Actions). The repository must be public, since npm only signs provenance for public repositories.
+1. Once: on npmjs.com, the package's Settings → Trusted Publisher → GitHub Actions, with this repository and the workflow `release.yml`.
 2. Set the new `version` in `packages/vite-plugin/package.json`, add its entry to [`CHANGELOG.md`](CHANGELOG.md), and merge to `main`.
 3. Tag that commit and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 

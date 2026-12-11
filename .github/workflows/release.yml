@@ -40,11 +40,14 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: npm auth
-        run: echo '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > ~/.npmrc
+      - name: Pack
+        working-directory: packages/vite-plugin
+        run: pnpm pack --pack-destination "$RUNNER_TEMP"
 
       - name: Publish vite-plugin-react-agent-ui
         working-directory: packages/vite-plugin
-        run: pnpm publish --no-git-checks --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then echo "tag $GITHUB_REF_NAME doesn't match version $version"; exit 1; fi
+          if npm view "vite-plugin-react-agent-ui@$version" version >/dev/null 2>&1; then echo "$version is already on npm, nothing to publish"; exit 0; fi
+          npx -y npm@11 publish "$RUNNER_TEMP/vite-plugin-react-agent-ui-$version.tgz" --provenance --access public
