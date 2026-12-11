@@ -1,62 +1,66 @@
-# vite-plugin-react-agent-ui
+# Agent UI
 
-One line in a Vite config lets any AI agent operate a React app's UI, know its screens and its building blocks.
+**Let the AI assistant in your React app use the app.** Add one Vite plugin, then hand its tools to your chat.
 
-Full docs, results and the safety marks: [the project README on GitHub](https://github.com/yoniaiz/vite-plugin-react-agent-ui#readme).
+Your assistant can fill forms, move between screens and act on tables, using the components you already have. You don't write a tool per action or rebuild your UI.
 
-## Install
+![The playground: the agent opens a closed tab and section to change two settings, then deletes an order only after the person clicks Allow](https://raw.githubusercontent.com/yoniaiz/vite-plugin-react-agent-ui/main/.github/assets/demo.gif)
 
-Works with Vite 6, 7 and 8, and React 18 and 19.
+## Quick start
 
 ```bash
-pnpm add -D vite-plugin-react-agent-ui
+npm install vite-plugin-react-agent-ui
 ```
 
 ```ts
+// vite.config.ts
 import agentUI from "vite-plugin-react-agent-ui"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 
-export default defineConfig({
-  plugins: [react(), agentUI()],
-})
+export default defineConfig({ plugins: [react(), agentUI()] })
 ```
 
-Nothing else: no import in the app, no provider, no catalog. The page gets `window.agentUI`, whose `tools` an agent calls (`run`, `see_screen`, `find`, `see_app` when the app has screens), and WebMCP tools once the app sets an approval function with `window.agentUI.setApprover(fn)`.
+Your pages now have the agent tools at `window.agentUI`, in development and in production builds. Next, [connect your assistant](#connect-your-assistant): about 10 lines.
 
-Options: `enabled` (default `true`; `false` leaves nothing of the plugin in the build), `timeout` (ms an approval may take, default 5 minutes) and `webmcp` (default `true`). `readiness` (default `true`) turns the agent-readiness report on or off. `mcp` (default `true`) serves the page's tools over MCP at `/__agent-ui/mcp` in `vite dev` only; see [Coding agents](#coding-agents-the-mcp-endpoint-in-the-dev-server).
+**Requirements:** Vite 6, 7 or 8, and React 19 (React 18 is supported, less tested). Works with any component library: MUI, Radix, Mantine, shadcn or plain HTML. Screens are read from React Router, TanStack Router or react-admin. Not for Next.js or other non-Vite apps.
 
-The bridge reaches the app as one pre-bundled set of ES modules, built on first start into the app's Vite cache folder (`node_modules/.vite/agent-ui/`) and rebuilt only when their sources change. Only React stays external, so the app's settings for resolving packages, such as `resolve.preserveSymlinks: true`, don't affect the bridge.
+## How it works
 
-## Use with your chat library
+1. **The agent sends one short script for the whole task.** It names controls by the words on screen. `"Priya Shah > Role"` means the Role control in Priya Shah's row.
+2. **The plugin runs it the way a person would.** It opens closed tabs, menus and table pages to reach each control, then clicks or types.
+3. **Each step is checked.** A step fails unless its change really held, and the answer lists what changed. So the agent doesn't need a second call to look.
 
-The plugin ships thin adapters from the page's agent tools (`window.agentUI`, put there by `agentUI()` in the Vite config) to the tool format of agent libraries. Tool names, descriptions and JSON schemas pass through unchanged, and every call runs in the page. No adapter calls a model.
+A real call from a benchmark run on [Actual Budget](https://github.com/actualbudget/actual), trimmed:
 
-Each adapter is its own entry, and its chat library is an optional peer: install only the one you use. The plugin itself (`vite-plugin-react-agent-ui` in `vite.config.ts`) needs none of them.
+```js
+await fill("Payee", "Kroger")
+await fill("Category", "Food")
+await fill("Payment", "12.34")
+```
 
-| Entry | For | Needs |
-| --- | --- | --- |
-| `vite-plugin-react-agent-ui/ai-sdk` | Vercel AI SDK in the browser | `ai` 7, `@ai-sdk/react` 4 |
-| `vite-plugin-react-agent-ui/ai-sdk/server` | Vercel AI SDK, the model on your server | `ai` 7 |
-| `vite-plugin-react-agent-ui/assistant-ui` | assistant-ui | `@assistant-ui/react` 0.15 |
-| `vite-plugin-react-agent-ui/copilotkit` | CopilotKit | `@copilotkit/react-core` 1.91 |
-| `vite-plugin-react-agent-ui/ag-ui` | any AG-UI agent | `@ag-ui/client` 1.0 |
-| `vite-plugin-react-agent-ui/tools` | any model API: a plain tool list and runner, plus the shared pieces (`agentUI`, `connect`, `createApprovals`, `toolText` and their types) | nothing |
+```json
+{
+  "ok": true,
+  "steps": [
+    { "target": "Payee", "did": "field \"Payee\": pressed the cell under the column \"Payee\" to edit it, filled \"Kroger\" and picked the option \"Kroger\"" },
+    { "target": "Category", "did": "field \"Category\": pressed the cell under the column \"Category\" to edit it, typed \"Food\" and picked the option \"Food 1,155.00\"" },
+    { "target": "Payment", "did": "field \"Payment\": pressed the cell under the column \"Payment\" to edit it, filled \"12.34\"" }
+  ],
+  "values": { "Payee": "Kroger", "Category": "Food", "Payment": "12.34" }
+}
+```
 
-The adapters run in your app's code, which Vite bundles, so a dev dependency is enough. A server that imports `vite-plugin-react-agent-ui/ai-sdk/server` at runtime needs the plugin installed where it runs: make it a regular dependency there.
+The plugin also reads your routes at build time, so the agent can go straight to a screen it has never opened.
 
-What every adapter does the same way:
+## Connect your assistant
 
-- **Stop.** The library's own stop (or abort signal) reaches the bridge, so a waiting approval ends with the turn.
-- **Needs a person.** A step on a control marked `data-agent-confirm` is shown in the chat with the app's sentence and Allow / Deny. Unmarked steps run without asking. The adapter sets the page's approval function; steps that come from WebMCP are refused while it is set, since no chat call is waiting for them.
+### Your app's chat
 
-Example apps for each section, in the repository: `apps/connect-examples/<name>/main.tsx`.
-
-### Vercel AI SDK (`ai` 7, `@ai-sdk/react` 4)
-
-The model runs on your server and the tools run in the browser: keys stay on the server.
+With Vercel AI SDK, the model runs on your server and the tools run in the page:
 
 ```tsx
+// in the page
 import { agentUIBody, useAgentUIChat } from "vite-plugin-react-agent-ui/ai-sdk"
 import { DefaultChatTransport } from "ai"
 
@@ -65,152 +69,83 @@ const chat = useAgentUIChat({ transport })
 ```
 
 ```ts
+// on your server
 import { agentUIToolsFrom } from "vite-plugin-react-agent-ui/ai-sdk/server"
+import { convertToModelMessages, streamText } from "ai"
 
 const body = await request.json()
-const result = streamText({ model, messages: await convertToModelMessages(body.messages), tools: agentUIToolsFrom(body) })
+const result = streamText({
+  model,
+  messages: await convertToModelMessages(body.messages),
+  tools: agentUIToolsFrom(body),
+})
+return result.toUIMessageStreamResponse()
 ```
 
-`useAgentUIChat` is `useChat` with the tools wired: `onToolCall`, `addToolOutput`, sending again when the results are in, and `stop()` that also stops the page. AI SDK has no confirmation step for tools that run in the browser, so `chat.approvals` lists what waits for a person. Show each one by its `call` (the tool call id) with `respond(true | false)`.
+Each adapter is part of this package. You only need the chat library you already use:
 
-An agent that runs in the page itself (`DirectChatTransport`, `ToolLoopAgent`, `generateText`):
+| Library | Import from |
+| --- | --- |
+| Vercel AI SDK | `vite-plugin-react-agent-ui/ai-sdk` |
+| assistant-ui | `vite-plugin-react-agent-ui/assistant-ui` |
+| CopilotKit | `vite-plugin-react-agent-ui/copilotkit` |
+| AG-UI (LangGraph, Mastra, …) | `vite-plugin-react-agent-ui/ag-ui` |
+| Any model API | `vite-plugin-react-agent-ui/tools` |
 
-```ts
-import { agentUITools } from "vite-plugin-react-agent-ui/ai-sdk"
+Setup for each: [chat libraries](https://github.com/yoniaiz/vite-plugin-react-agent-ui/blob/main/docs/chat-libraries.md).
 
-const agent = new ToolLoopAgent({ model, tools: agentUITools() })
-```
+### Claude Code, Cursor and other coding agents
 
-### assistant-ui (`@assistant-ui/react` 0.15)
-
-```tsx
-import { agentUIToolkit } from "vite-plugin-react-agent-ui/assistant-ui"
-
-const toolkit = agentUIToolkit()
-const runtime = useChatRuntime({ transport, sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls })
-
-<AssistantRuntimeProvider runtime={runtime} config={AuiConfig({ tools: Tools({ toolkit }) })}>
-```
-
-Server: `tools: frontendTools(body.tools)` from `@assistant-ui/react-ai-sdk`, as for any assistant-ui frontend tool. A step that needs a person pauses the tool through assistant-ui's own `human()`. The default tool UI shows the request with Allow / Deny; pass `agentUIToolkit({ render })` for your own. The local runtime (`useLocalRuntime`) doesn't run frontend tools, so use a runtime that does, such as `useChatRuntime`. While a tool waits, the composer's cancel button is off; `runtime.thread.cancelRun()` stops it.
-
-### CopilotKit (`@copilotkit/react-core` 1.91, v2 API)
-
-```tsx
-import { useAgentUITools } from "vite-plugin-react-agent-ui/copilotkit"
-
-function AgentTools() {
-  useAgentUITools()
-  return null
-}
-
-<CopilotKitProvider runtimeUrl="/api/copilotkit">
-  <AgentTools />
-  <CopilotChat />
-</CopilotKitProvider>
-```
-
-The tools are CopilotKit frontend tools (`useFrontendTools`), and their schemas pass through as Standard JSON Schema. A step that needs a person is shown in the tool call's render in the chat. While a tool runs, CopilotChat shows no stop button; `copilotkit.stopAgent({ agent })` stops it, and so does `stop()` from the hook.
-
-Server (`@copilotkit/runtime` 1.91, v2 API): a `CopilotRuntime` with any agent that takes client tools, such as `BuiltInAgent`. Nothing about the page's tools goes on the server: the page sends them with every run, and the runtime hands each call back to the page.
-
-```ts
-import { BuiltInAgent, CopilotRuntime, createCopilotRuntimeHandler } from "@copilotkit/runtime/v2"
-import { createCopilotNodeHandler } from "@copilotkit/runtime/v2/node"
-import { createOpenAI } from "@ai-sdk/openai"
-
-const model = createOpenAI({ apiKey: process.env.OPENAI_API_KEY }).chat(process.env.OPENAI_MODEL!)
-const runtime = new CopilotRuntime({ agents: { default: new BuiltInAgent({ model }) } })
-const handle = createCopilotNodeHandler(createCopilotRuntimeHandler({ runtime, basePath: "/api/copilotkit" }))
-```
-
-- Mount `handle(request, response)` for every path under `/api/copilotkit` in Node, Connect or Express. The page uses `/info` and `/agent/<name>/run` under it. `apps/connect-examples/server/plugin.ts` does this in a Vite dev server, with OpenRouter as the model.
-- CopilotChat ignores Enter and keeps its Send button disabled until the runtime's `/info` has answered. A message typed earlier stays in the box, unsent. Scripts that drive the chat should wait for Send to be enabled.
-- At startup the runtime logs that listing and clearing threads need `identifyUser`. That is about CopilotKit's thread list, not tools: runs work without it. Pass `identifyUser` when your app lists threads.
-
-### AG-UI (`@ag-ui/client` 1.0)
-
-For any agent served over AG-UI, the protocol LangGraph, Mastra and others speak, or your own. The page's tools go to the agent as AG-UI frontend tools in every run, and their calls run in the page.
-
-```ts
-import { createAgentUIRunner } from "vite-plugin-react-agent-ui/ag-ui"
-import { HttpAgent } from "@ag-ui/client"
-
-const agent = new HttpAgent({ url: "/api/agent" })
-const runner = createAgentUIRunner(agent)
-
-agent.addMessage({ id: crypto.randomUUID(), role: "user", content: text })
-await runner.run()
-```
-
-`runner.run(parameters?)` runs the agent with the tools, runs each tool call it ends with in the page, adds the result as a tool message and runs it again, until a run ends without one of these calls (at most 10 runs; `maxRuns` changes it). Your own frontend tools in `parameters.tools` are passed along, and their calls are left to you. `runner.stop()` aborts the run (`agent.abortRun()`) and stops the page. AG-UI has no confirmation step of its own, so `runner.approvals` lists what waits for a person: show each with `respond(true | false)`. `agentUIAgUITools()` gives the tool list alone, in AG-UI's `{ name, description, parameters }` shape.
-
-### Anything else: a plain tool list
-
-```ts
-import { createToolRunner, openAITools, toolList } from "vite-plugin-react-agent-ui/tools"
-
-const tools = toolList()
-const runner = createToolRunner()
-const output = await runner.call(name, input, { id: toolCallId, signal })
-```
-
-`toolList()` gives `{ name, description, input_schema }` (Anthropic Messages API shape). `openAITools()` gives `{ type: "function", function: { name, description, parameters } }`. `runner.callText` returns the result as a JSON string, `runner.approvals` lists what waits for a person, and `runner.stop()` ends the turn.
-
-## Coding agents: the MCP endpoint in the dev server
-
-`vite dev` serves an MCP endpoint (Streamable HTTP) at `/__agent-ui/mcp`, printed under the dev server's URLs. Its tools are the page's tools. Each call is sent to an open browser tab of the app and runs there with `source: "mcp"`. Nothing to install in the app, and nothing of it is in a production build.
-
-Claude Code:
+`vite dev` serves the same tools over MCP, so your coding agent can use the app while you build it:
 
 ```bash
 claude mcp add --transport http agent-ui http://localhost:5173/__agent-ui/mcp
 ```
 
-With `--scope project` the server goes in the project's `.mcp.json` for the team, and Claude Code asks once to approve it. Any other MCP client takes the same URL as a Streamable HTTP server.
+Cursor, other MCP clients and browser agents: [coding and browser agents](https://github.com/yoniaiz/vite-plugin-react-agent-ui/blob/main/docs/coding-and-browser-agents.md).
 
-- **A tab must be open.** The call goes to the focused tab, else a visible one, else the last one that reported. With no tab open, a call answers with the address to open. The tool list is the open tab's list, or the last list a tab reported, which is kept in Vite's cache folder.
-- **Stop.** Cancelling the MCP request stops the call in the page. A tab that closes or reloads during a call ends it with an error.
-- **Needs a person.** A step on a control marked `data-agent-confirm` is refused with "needs a person" and the app's sentence, so the agent asks the developer to do it in the browser. An approval function the app sets itself is asked instead, with `source: "mcp"`.
-- **Who may call.** Only localhost and the dev server's `server.allowedHosts`, and no request from another site's page (`Origin` must match the host).
-- **Off:** `agentUI({ mcp: false })`.
+## You stay in charge
 
-## Browser agents
+Add these attributes to elements to control what agents may do:
 
-- **WebMCP.** The bridge registers the same tools with `document.modelContext` once the app sets an approval function (`window.agentUI.setApprover(fn)`). Chrome's origin trial covers Chrome 149 to 156; locally, start Chrome with `--enable-features=WebMCP`.
-- **Agents that only drive the browser** find the tools through the skill in `skills/agent-ui/SKILL.md`. The plugin also puts `<meta name="agent-ui">` and an `llms.txt` entry on the page, unless the app has its own `llms.txt`.
+| Attribute | What it does |
+| --- | --- |
+| `data-agent-confirm="This deletes the account"` | A person must approve the step first. |
+| `data-agent-secret` | The agent can type into it but never read it. Password, one-time-code and card fields get this automatically, by their `autocomplete`. |
+| `data-agent-hidden` | The agent never sees it. |
 
-## The app map
+All optional. The model sees what the agent reads: the names and values of controls, and data your components hold. Hide anything private with `data-agent-hidden`. More, including your own approval function: [safety](https://github.com/yoniaiz/vite-plugin-react-agent-ui/blob/main/docs/safety.md).
 
-At build time the plugin reads the app's code once with the TypeScript compiler and works out the screens from the router: React Router (data routers, `<Routes>`, `useRoutes`), TanStack Router (code-based and file-based) and react-admin (`<Admin>` with its `<Resource name list create edit show>` views at `/name`, `/name/create`, `/name/:id` and `/name/:id/show`, `<CustomRoutes>`, the dashboard and the login page). When the router keeps the path in the URL's hash (react-admin by default, `createHashRouter`, `<HashRouter>`), `go` moves the hash. For each screen it records its headings, controls, sections, texts, links, params and how it is reached.
+## Results
 
-- In the dev server the reader stays alive. When a file changes it updates the map and pushes it to the page, with no restart and no reload.
-- A production build carries the map in its own small chunk, which the page loads only when an agent first asks for it.
+On the agent benchmark from Vercel Labs' [UI SDK](https://github.com/vercel-labs/ui) (not the AI SDK), unchanged: update a project's settings screen and save.
 
-`see_app` answers from the map: with no input, the screens, one line each; with `text`, the screens and sections that hold those words and how to get there; with `screen`, one screen in detail. Inside `run`, `go("/settings/team")` or `go("Settings > Team")` moves to a screen through the app's own router, so its guards and loaders run, and `go("/projects/:id", { id: "42" })` fills params. A step whose target is not on this screen fails with the screens that hold it.
+| How the agent works the app | Change to the app | Correct | Tool calls | Cost |
+| --- | --- | --- | --- | --- |
+| Browser tools (click, then read the page again) | none | 3/3 | 17 | $0.131 |
+| UI SDK's agent tools | rebuilt on UI SDK's components | 3/3 | 2 | $0.017 |
+| **Agent UI** | **one plugin line** | **3/3** | **2** | **$0.017** |
 
-### What the map cannot see
+The same result as UI SDK, without rebuilding the app. Three real apps and every run: [results on GitHub](https://github.com/yoniaiz/vite-plugin-react-agent-ui#results).
 
-The map is read from code, so it is approximate. It cannot see:
+## Limits
 
-- **Labels from translation files.** `t("settings.save")`, `<Trans>` and `<FormattedMessage>` give only a key and maybe a fallback; the words a person sees live in the translation files.
-- **Labels from data.** Rows, names and anything else read from an API, a store or props at runtime: an invoice number in a table, a customer's name. The map lists them as coming from data, with the expression (`{invoice.number}`), so an agent knows something is there but not what it says.
+- **It reads what your page tells screen readers.** Unlabelled controls are hard for agents too. In development, the console lists each one with where it is in your source and the fix.
+- **Some things are out of reach:** another site's iframes (like payment forms), controls that only a CSS `:hover` rule shows, and file pickers. The agent says so instead of guessing.
+- **Agent scripts run in a sandbox** (QuickJS). A script can only call Agent UI's functions; it has no direct access to the page, the network or storage. The sandbox hasn't had an independent security review yet.
+- **This is version 0.1.** The API may still change.
 
-It also misses routes it cannot read statically and components past its depth limit. The screen itself is the truth once the agent is there, and every answer says so.
+All limits: [limits](https://github.com/yoniaiz/vite-plugin-react-agent-ui/blob/main/docs/limits.md).
 
-## Navigation and its limits
+## Docs
 
-`go` adds a history entry shaped like the router's own (its counters moved on by one, fresh keys) with the browser's native `pushState`, then sends `popstate`, the event every browser router listens to. The router then matches the URL and runs its guards, loaders and lazy routes as for the browser's forward button. Because of that, the app sees the move as a history traversal (`POP` in React Router, `FORWARD` in TanStack Router), not a push. Paths are relative to Vite's `base`; a router `basename` that differs from it is not read.
+- [Chat libraries](https://github.com/yoniaiz/vite-plugin-react-agent-ui/blob/main/docs/chat-libraries.md): AI SDK, assistant-ui, CopilotKit, AG-UI, any model API
+- [Coding and browser agents](https://github.com/yoniaiz/vite-plugin-react-agent-ui/blob/main/docs/coding-and-browser-agents.md): Claude Code, Cursor, WebMCP
+- [Safety](https://github.com/yoniaiz/vite-plugin-react-agent-ui/blob/main/docs/safety.md): the attributes and the approval function
+- [The app map](https://github.com/yoniaiz/vite-plugin-react-agent-ui/blob/main/docs/app-map.md): how screens are read from your routes
+- [How it works](https://github.com/yoniaiz/vite-plugin-react-agent-ui/blob/main/docs/how-it-works.md) and the [reference](https://github.com/yoniaiz/vite-plugin-react-agent-ui/blob/main/docs/reference.md): tools, page API, plugin options
+- [Limits](https://github.com/yoniaiz/vite-plugin-react-agent-ui/blob/main/docs/limits.md)
 
-## Rendering
+## License
 
-Rendering new UI (`see_design`, `render` in `run`, marked surfaces, keep) is phase 2 and not wired in: see `specs/agent-ui/phase-2-rendering.md`.
-
-## Agent readiness
-
-An agent addresses controls by their names, as a screen-reader user does. Where the app gives a control no name, both are stuck. In the dev server the plugin checks each screen once it settles, and each dialog once it opens. It prints one collapsed group per screen in the browser console: controls with no name, form fields with no label, and icons that carry meaning but are hidden from the accessibility tree. Each item comes with where it is in the source (exact where the code reader can tell, otherwise the screen's component) and the fix, such as `add aria-label="Delete"`.
-
-- The check is the bridge's own: the controls that the reader the agent's steps use finds with no accessible name, and hidden icons. The suggested name comes from the element's title, name attribute or icon, else from what the bridge infers (column header, placeholder, the text before it).
-- `vite build` ends with a short summary of what the last dev run saw.
-- Nothing of it reaches a production build.
-- `agentUI({ readiness: false })` turns it off.
+MIT

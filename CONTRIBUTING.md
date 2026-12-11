@@ -39,6 +39,45 @@ The benchmarks are the project's evidence, so they have rules:
 
 Benchmark runs call a model through the Claude Code CLI and cost money: `pnpm bench:check` is about $0.35; a three-run set of a harness is a dollar or more. The real-apps runner needs the three apps cloned at their pinned commits into the folder `PROOF_APPS` names (default `../agent-ui-proof-apps`, next to the repository); see [`benchmarks/real-apps/README.md`](benchmarks/real-apps/README.md).
 
+## Repository layout
+
+| Path | What it is |
+| --- | --- |
+| `packages/vite-plugin` | The plugin: injects the bridge, reads the code, the readiness report, the discovery pointer, and the adapters for agent libraries (`src/connect`) |
+| `packages/bridge` | The runtime in the page: the tools, finding, acting, waiting, the gate |
+| `packages/box` | The sealed interpreter for `run` (QuickJS) |
+| `packages/code-reader` | The build-time reader of routes, screens and components |
+| `packages/live` | The light instrumentation of the app's own components (data and actions) |
+| `packages/types` | Shared types |
+| `packages/render`, `packages/markup` | Rendering new UI into the app: phase 2, not wired in ([plan](specs/agent-ui/phase-2-rendering.md)) |
+| `apps/demo` | "Tallyhouse", a demo app (Mantine, React Router) with no agent code |
+| `apps/connect-examples` | One small app per adapter |
+| `benchmarks/agent` | UI SDK's agent benchmark (Apache-2.0, copied with attribution), with our rows |
+| `benchmarks/cross-screen` | A task across two screens of the demo app |
+| `benchmarks/real-apps` | The runner and fixed task set for the three real apps |
+| `skills/agent-ui` | The skill for browser-driving agents |
+| `specs/agent-ui` | Design decisions, the PRD, research, and a report for every task |
+
+## How the build works
+
+Inside the workspace every package runs from its TypeScript source, so tests and the demo need no build. Only `vite-plugin-react-agent-ui` is published. `pnpm build` writes its `dist/`, and `pnpm pack` points its `exports` at it (`publishConfig`). The plugin's build bundles the other packages in: its Node side into `dist/index.js` and the bridge, already pre-bundled for the page, into `dist/bridge/`.
+
+Benchmark commands:
+
+```bash
+pnpm bench:check   # four tasks once, fails if a run is wrong or takes more calls than before (about $0.35)
+pnpm --filter agent-benchmark bench --framework react-bridge-run --runs 3 --headless --out "$PWD/benchmarks/agent/results/<name>"
+node benchmarks/real-apps/run.mjs --task operate,cross --tools agent --runs 3 --headless   # needs the apps cloned, see benchmarks/real-apps/README.md
+```
+
+## Releasing
+
+A pushed tag `vX.Y.Z` runs [`.github/workflows/release.yml`](.github/workflows/release.yml): install, typecheck, unit tests, build, pack, then publish `vite-plugin-react-agent-ui` to npm with provenance through npm's trusted publishing, so no token is stored anywhere. The job stops if the tag doesn't match the package version, and skips the upload if that version is already on npm.
+
+1. Once: on npmjs.com, the package's Settings → Trusted Publisher → GitHub Actions, with this repository and the workflow `release.yml`.
+2. Set the new `version` in `packages/vite-plugin/package.json`, add its entry to [`CHANGELOG.md`](CHANGELOG.md), and merge to `main`.
+3. Tag that commit and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
 ## Pull requests
 
 - One change per pull request, with the tests that show it.

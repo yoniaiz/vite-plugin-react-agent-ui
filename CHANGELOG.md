@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (2026-12-11)
+
+Docs only. A shorter README, with the details moved to [`docs/`](https://github.com/yoniaiz/vite-plugin-react-agent-ui/tree/main/docs): chat libraries, coding and browser agents, safety, the app map, how it works, the reference and the limits. Facts corrected on the way: UI SDK's cost on our own run, the number of runs for the destructive task, which hover controls are out of reach, and which fields are secret automatically.
+
 ## 0.1.1 (2026-12-11)
 
 One package. 0.1.0 went out as two packages; the adapters package, `agent-ui-connect`, is removed from npm and its adapters are now part of the plugin.
